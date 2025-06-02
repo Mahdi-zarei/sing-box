@@ -8,6 +8,7 @@ import (
 
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-box/adapter/outbound"
+	"github.com/sagernet/sing-box/common/clientpool"
 	"github.com/sagernet/sing-box/common/dialer"
 	"github.com/sagernet/sing-box/common/tls"
 	C "github.com/sagernet/sing-box/constant"
@@ -39,7 +40,7 @@ var (
 type Outbound struct {
 	outbound.Adapter
 	logger    logger.ContextLogger
-	client    *tuic.Client
+	clients   *clientpool.Pool[*tuic.Client]
 	udpStream bool
 }
 
@@ -74,7 +75,7 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 	if err != nil {
 		return nil, err
 	}
-	client, err := tuic.NewClient(tuic.ClientOptions{
+	clientOptions := tuic.ClientOptions{
 		Context:       ctx,
 		Dialer:        outboundDialer,
 		ServerAddress: options.ServerOptions.Build(),
@@ -94,27 +95,39 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 		UDPStream:         tuicUDPStream,
 		ZeroRTTHandshake:  options.ZeroRTTHandshake,
 		Heartbeat:         time.Duration(options.Heartbeat),
-	})
+	}
+	client, err := tuic.NewClient(clientOptions)
 	if err != nil {
 		return nil, err
 	}
 	return &Outbound{
-		Adapter:   outbound.NewAdapterWithDialerOptions(C.TypeTUIC, tag, options.Network.Build(), options.DialerOptions),
-		logger:    logger,
-		client:    client,
+		Adapter: outbound.NewAdapterWithDialerOptions(C.TypeTUIC, tag, options.Network.Build(), options.DialerOptions),
+		logger:  logger,
+		clients: clientpool.New(clientpool.Options[*tuic.Client]{
+			Logger: logger,
+			Create: func() (*tuic.Client, error) {
+				return tuic.NewClient(clientOptions)
+			},
+			IdleTime: (*tuic.Client).IdleTime,
+			Close:    (*tuic.Client).CloseWithError,
+		}, client),
 		udpStream: options.UDPOverStream,
 	}, nil
 }
 
 func (h *Outbound) DialContext(ctx context.Context, network string, destination M.Socksaddr) (net.Conn, error) {
+	client, err := h.clients.Get(ctx)
+	if err != nil {
+		return nil, err
+	}
 	switch N.NetworkName(network) {
 	case N.NetworkTCP:
 		h.logger.InfoContext(ctx, "outbound connection to ", destination)
-		return h.client.DialConn(ctx, destination)
+		return client.DialConn(ctx, destination)
 	case N.NetworkUDP:
 		if h.udpStream {
 			h.logger.InfoContext(ctx, "outbound stream packet connection to ", destination)
-			streamConn, err := h.client.DialConn(ctx, uot.RequestDestination(uot.Version))
+			streamConn, err := client.DialConn(ctx, uot.RequestDestination(uot.Version))
 			if err != nil {
 				return nil, err
 			}
@@ -135,9 +148,13 @@ func (h *Outbound) DialContext(ctx context.Context, network string, destination 
 }
 
 func (h *Outbound) ListenPacket(ctx context.Context, destination M.Socksaddr) (net.PacketConn, error) {
+	client, err := h.clients.Get(ctx)
+	if err != nil {
+		return nil, err
+	}
 	if h.udpStream {
 		h.logger.InfoContext(ctx, "outbound stream packet connection to ", destination)
-		streamConn, err := h.client.DialConn(ctx, uot.RequestDestination(uot.Version))
+		streamConn, err := client.DialConn(ctx, uot.RequestDestination(uot.Version))
 		if err != nil {
 			return nil, err
 		}
@@ -147,12 +164,12 @@ func (h *Outbound) ListenPacket(ctx context.Context, destination M.Socksaddr) (n
 		}), nil
 	} else {
 		h.logger.InfoContext(ctx, "outbound packet connection to ", destination)
-		return h.client.ListenPacket(ctx)
+		return client.ListenPacket(ctx)
 	}
 }
 
 func (h *Outbound) InterfaceUpdated(ctx context.Context) {
-	_ = h.client.CloseWithError(E.New("network changed"))
+	h.clients.CloseAll(E.New("network changed"))
 }
 
 func (h *Outbound) MultiplexEnabled() bool {
@@ -160,19 +177,21 @@ func (h *Outbound) MultiplexEnabled() bool {
 }
 
 func (h *Outbound) SetKeepIdleConnections(keep bool) {
-	h.client.SetKeepIdleConnections(keep)
+	h.clients.SetKeepIdleConnections(keep)
 }
 
 func (h *Outbound) CloseIdleConnections() {
-	h.client.CloseIdleConnections()
+	h.clients.CloseIdleConnections()
 }
 
 func (h *Outbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 	if stage != adapter.StartStateInitialize {
 		return nil
 	}
+	h.clients.Start(scope.Context())
 	scope.Add(func() error {
-		return h.client.CloseWithError(os.ErrClosed)
+		h.clients.CloseAll(os.ErrClosed)
+		return nil
 	})
 	return nil
 }
