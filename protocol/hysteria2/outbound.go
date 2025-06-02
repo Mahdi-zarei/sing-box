@@ -11,6 +11,7 @@ import (
 
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-box/adapter/outbound"
+	"github.com/sagernet/sing-box/common/clientpool"
 	"github.com/sagernet/sing-box/common/dialer"
 	"github.com/sagernet/sing-box/common/tls"
 	C "github.com/sagernet/sing-box/constant"
@@ -42,8 +43,8 @@ var (
 
 type Outbound struct {
 	outbound.Adapter
-	logger logger.ContextLogger
-	client *hysteria2.Client
+	logger  logger.ContextLogger
+	clients *clientpool.Pool[*hysteria2.Client]
 }
 
 func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextLogger, tag string, options option.Hysteria2OutboundOptions) (adapter.Outbound, error) {
@@ -132,7 +133,7 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 		}
 	}
 	networkList := options.Network.Build()
-	client, err := hysteria2.NewClient(hysteria2.ClientOptions{
+	clientOptions := hysteria2.ClientOptions{
 		Context:            ctx,
 		Dialer:             outboundDialer,
 		Logger:             logger,
@@ -162,14 +163,22 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 		BBRProfile:   options.BBRProfile,
 		ChromeParrot: !options.DisableChromeParrot,
 		RealmOptions: realmOptions,
-	})
+	}
+	client, err := hysteria2.NewClient(clientOptions)
 	if err != nil {
 		return nil, err
 	}
 	return &Outbound{
 		Adapter: outbound.NewAdapterWithDialerOptions(C.TypeHysteria2, tag, networkList, options.DialerOptions),
 		logger:  logger,
-		client:  client,
+		clients: clientpool.New(clientpool.Options[*hysteria2.Client]{
+			Logger: logger,
+			Create: func() (*hysteria2.Client, error) {
+				return hysteria2.NewClient(clientOptions)
+			},
+			IdleTime: (*hysteria2.Client).IdleTime,
+			Close:    (*hysteria2.Client).CloseWithError,
+		}, client),
 	}, nil
 }
 
@@ -195,8 +204,12 @@ func outboundTLSOptions(options option.Hysteria2OutboundOptions) (string, option
 func (h *Outbound) DialContext(ctx context.Context, network string, destination M.Socksaddr) (net.Conn, error) {
 	switch N.NetworkName(network) {
 	case N.NetworkTCP:
+		client, err := h.clients.Get(ctx)
+		if err != nil {
+			return nil, err
+		}
 		h.logger.InfoContext(ctx, "outbound connection to ", destination)
-		return h.client.DialConn(ctx, destination)
+		return client.DialConn(ctx, destination)
 	case N.NetworkUDP:
 		conn, err := h.ListenPacket(ctx, destination)
 		if err != nil {
@@ -209,12 +222,16 @@ func (h *Outbound) DialContext(ctx context.Context, network string, destination 
 }
 
 func (h *Outbound) ListenPacket(ctx context.Context, destination M.Socksaddr) (net.PacketConn, error) {
+	client, err := h.clients.Get(ctx)
+	if err != nil {
+		return nil, err
+	}
 	h.logger.InfoContext(ctx, "outbound packet connection to ", destination)
-	return h.client.ListenPacket(ctx)
+	return client.ListenPacket(ctx)
 }
 
 func (h *Outbound) InterfaceUpdated(ctx context.Context) {
-	h.client.CloseWithError(E.New("network changed"))
+	h.clients.CloseAll(E.New("network changed"))
 }
 
 func (h *Outbound) MultiplexEnabled() bool {
@@ -222,19 +239,21 @@ func (h *Outbound) MultiplexEnabled() bool {
 }
 
 func (h *Outbound) SetKeepIdleConnections(keep bool) {
-	h.client.SetKeepIdleConnections(keep)
+	h.clients.SetKeepIdleConnections(keep)
 }
 
 func (h *Outbound) CloseIdleConnections() {
-	h.client.CloseIdleConnections()
+	h.clients.CloseIdleConnections()
 }
 
 func (h *Outbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 	if stage != adapter.StartStateInitialize {
 		return nil
 	}
+	h.clients.Start(scope.Context())
 	scope.Add(func() error {
-		return h.client.CloseWithError(os.ErrClosed)
+		h.clients.CloseAll(os.ErrClosed)
+		return nil
 	})
 	return nil
 }

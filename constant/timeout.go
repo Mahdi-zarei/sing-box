@@ -17,6 +17,7 @@ const (
 	StopTimeout               = 5 * time.Second
 	FatalStopTimeout          = 10 * time.Second
 	TLSFragmentFallbackDelay  = 500 * time.Millisecond
+	ClientIdleTimeout         = 3 * time.Minute
 )
 
 var PortProtocols = map[uint16]string{
