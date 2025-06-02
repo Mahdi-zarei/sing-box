@@ -3,9 +3,11 @@ package trojan
 import (
 	"context"
 	"net"
+	"os"
 
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-box/adapter/outbound"
+	"github.com/sagernet/sing-box/common/clientpool"
 	"github.com/sagernet/sing-box/common/dialer"
 	"github.com/sagernet/sing-box/common/mux"
 	"github.com/sagernet/sing-box/common/tls"
@@ -38,7 +40,7 @@ type Outbound struct {
 	dialer          N.Dialer
 	serverAddr      M.Socksaddr
 	key             [56]byte
-	multiplexDialer *mux.Client
+	multiplexDialer *clientpool.Pool[*mux.Client]
 	tlsConfig       tls.Config
 	tlsDialer       tls.Dialer
 	transport       adapter.V2RayClientTransport
@@ -79,9 +81,22 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 			return nil, E.Cause(err, "create client transport: ", options.Transport.Type)
 		}
 	}
-	outbound.multiplexDialer, err = mux.NewClientWithOptions((*trojanDialer)(outbound), logger, common.PtrValueOrDefault(options.Multiplex))
+	multiplexOptions := common.PtrValueOrDefault(options.Multiplex)
+	multiplexClient, err := mux.NewClientWithOptions((*trojanDialer)(outbound), logger, multiplexOptions)
 	if err != nil {
 		return nil, err
+	}
+	if multiplexClient != nil {
+		outbound.multiplexDialer = clientpool.New(clientpool.Options[*mux.Client]{
+			Logger: logger,
+			Create: func() (*mux.Client, error) {
+				return mux.NewClientWithOptions((*trojanDialer)(outbound), logger, multiplexOptions)
+			},
+			IdleTime: (*mux.Client).GetClientIdleTime,
+			Close: func(client *mux.Client, _ error) error {
+				return client.Close()
+			},
+		}, multiplexClient)
 	}
 	return outbound, nil
 }
@@ -96,13 +111,17 @@ func (h *Outbound) DialContext(ctx context.Context, network string, destination 
 		}
 		return (*trojanDialer)(h).DialContext(ctx, network, destination)
 	} else {
+		client, err := h.multiplexDialer.Get(ctx)
+		if err != nil {
+			return nil, err
+		}
 		switch N.NetworkName(network) {
 		case N.NetworkTCP:
 			h.logger.InfoContext(ctx, "outbound multiplex connection to ", destination)
 		case N.NetworkUDP:
 			h.logger.InfoContext(ctx, "outbound multiplex packet connection to ", destination)
 		}
-		return h.multiplexDialer.DialContext(ctx, network, destination)
+		return client.DialContext(ctx, network, destination)
 	}
 }
 
@@ -111,8 +130,12 @@ func (h *Outbound) ListenPacket(ctx context.Context, destination M.Socksaddr) (n
 		h.logger.InfoContext(ctx, "outbound packet connection to ", destination)
 		return (*trojanDialer)(h).ListenPacket(ctx, destination)
 	} else {
+		client, err := h.multiplexDialer.Get(ctx)
+		if err != nil {
+			return nil, err
+		}
 		h.logger.InfoContext(ctx, "outbound multiplex packet connection to ", destination)
-		return h.multiplexDialer.ListenPacket(ctx, destination)
+		return client.ListenPacket(ctx, destination)
 	}
 }
 
@@ -129,7 +152,7 @@ func (h *Outbound) InterfaceUpdated(ctx context.Context) {
 		h.transport.Close()
 	}
 	if h.multiplexDialer != nil {
-		h.multiplexDialer.Reset()
+		h.multiplexDialer.CloseAll(E.New("network changed"))
 	}
 }
 
@@ -161,7 +184,11 @@ func (h *Outbound) Start(stage adapter.StartStage, scope *adapter.Scope) error {
 		scope.Add(h.transport.Close)
 	}
 	if h.multiplexDialer != nil {
-		scope.Add(h.multiplexDialer.Close)
+		h.multiplexDialer.Start(scope.Context())
+		scope.Add(func() error {
+			h.multiplexDialer.CloseAll(os.ErrClosed)
+			return nil
+		})
 	}
 	return nil
 }
