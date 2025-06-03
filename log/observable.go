@@ -2,6 +2,7 @@ package log
 
 import (
 	"context"
+	"errors"
 	"io"
 	"os"
 	"sync"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"github.com/sagernet/sing/common"
+	"github.com/sagernet/sing/common/baderror"
 	F "github.com/sagernet/sing/common/format"
 	"github.com/sagernet/sing/common/observable"
 	"github.com/sagernet/sing/service/filemanager"
@@ -184,6 +186,19 @@ func (l *observableLogger) Log(ctx context.Context, level Level, args []any) {
 	}
 	nowTime := time.Now()
 	message := F.ToString(args...)
+	if baderror.Contains(errors.New(message),
+		"i/o timeout",
+		"tls: protocol is shutdown",
+		"handle stream request: read request: EOF",
+		"ws closed: 1000",
+		"keepalive timeout",
+		"connection timed out",
+		"read multiplex stream request: EOF",
+		"name error",
+		"connection refused",
+	) {
+		return
+	}
 	if !l.started.Load() && level != LevelFatal && level != LevelPanic {
 		l.startAccess.Lock()
 		if !l.started.Load() {
