@@ -2,6 +2,11 @@ module github.com/sagernet/sing-box
 
 go 1.26.11
 
+replace (
+	github.com/sagernet/sing-mux => github.com/Mahdi-zarei/sing-mux v0.1.4-0.20261126120641-9a9c567c9386
+	github.com/sagernet/sing-quic => github.com/Mahdi-zarei/sing-quic v0.1.3-0.20261126120757-391d2124e409
+)
+
 require (
 	filippo.io/age v1.3.1
 	github.com/anthropics/anthropic-sdk-go v1.26.0
