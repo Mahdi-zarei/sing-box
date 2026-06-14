@@ -2,6 +2,11 @@ module github.com/sagernet/sing-box
 
 go 1.26.11
 
+replace (
+	github.com/sagernet/sing-mux => github.com/Mahdi-zarei/sing-mux v0.1.4-0.20261213021324-ef05a5a46d2a
+	github.com/sagernet/sing-quic => github.com/Mahdi-zarei/sing-quic v0.1.3-0.20261213021332-de1b1bc2887f
+)
+
 require (
 	filippo.io/age v1.3.1
 	github.com/caddyserver/certmagic v0.25.3-0.20260421143802-60d9d8b415d6
