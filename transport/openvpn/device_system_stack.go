@@ -1,5 +1,3 @@
-//go:build with_gvisor
-
 package openvpn
 
 import (
@@ -18,18 +16,18 @@ type systemStackDevice struct {
 }
 
 func newSystemStackDevice(options DeviceOptions) (*systemStackDevice, error) {
-	stackOptions := options
-	stackOptions.System = false
-	if options.Name != "" {
-		stackOptions.ExcludeInterface = []string{options.Name}
-	}
-	stackDevice, err := newStackDevice(stackOptions)
+	system, err := newSystemDevice(options)
 	if err != nil {
+		return nil, err
+	}
+	stackDevice, err := newStackDevice(options)
+	if err != nil {
+		system.Close()
 		return nil, err
 	}
 	stackDevice.logRouteOptions = false
 	return &systemStackDevice{
-		systemDevice: newSystemDevice(options),
+		systemDevice: system,
 		stackDevice:  stackDevice,
 	}, nil
 }
@@ -57,14 +55,10 @@ func (d *systemStackDevice) UpdateConfiguration(configuration Configuration) err
 }
 
 func (d *systemStackDevice) WriteInboundBuffers(packetBuffers []*buf.Buffer) error {
-	return d.WriteInboundBuffersWithUser(packetBuffers, "")
+	return d.systemDevice.processInboundBuffers(packetBuffers, d.writeBuffers)
 }
 
-func (d *systemStackDevice) WriteInboundBuffersWithUser(packetBuffers []*buf.Buffer, user string) error {
-	return d.systemDevice.processInboundBuffers(packetBuffers, user, d.writeBuffers)
-}
-
-func (d *systemStackDevice) writeBuffers(packetBuffers []*buf.Buffer, user string) error {
+func (d *systemStackDevice) writeBuffers(packetBuffers []*buf.Buffer) error {
 	addresses := d.systemDevice.configurationAddresses()
 	runStart := 0
 	runUsesSystemDevice := false
@@ -81,9 +75,9 @@ func (d *systemStackDevice) writeBuffers(packetBuffers []*buf.Buffer, user strin
 		if i > runStart && useSystemDevice != runUsesSystemDevice {
 			var err error
 			if runUsesSystemDevice {
-				err = d.systemDevice.writeBuffers(packetBuffers[runStart:i], user)
+				err = d.systemDevice.writeBuffers(packetBuffers[runStart:i])
 			} else {
-				err = d.stackDevice.writeBuffers(packetBuffers[runStart:i], user)
+				err = d.stackDevice.writeBuffers(packetBuffers[runStart:i])
 			}
 			writeErr = E.Errors(writeErr, err)
 			runStart = i
@@ -96,9 +90,9 @@ func (d *systemStackDevice) writeBuffers(packetBuffers []*buf.Buffer, user strin
 		return writeErr
 	}
 	if runUsesSystemDevice {
-		return E.Errors(writeErr, d.systemDevice.writeBuffers(packetBuffers[runStart:], user))
+		return E.Errors(writeErr, d.systemDevice.writeBuffers(packetBuffers[runStart:]))
 	}
-	return E.Errors(writeErr, d.stackDevice.writeBuffers(packetBuffers[runStart:], user))
+	return E.Errors(writeErr, d.stackDevice.writeBuffers(packetBuffers[runStart:]))
 }
 
 func packetDestination(packet []byte) netip.Addr {

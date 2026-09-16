@@ -17,6 +17,7 @@ import (
 	C "github.com/sagernet/sing-box/constant"
 	"github.com/sagernet/sing-box/log"
 	"github.com/sagernet/sing-box/option"
+	"github.com/sagernet/sing-box/service/oomkiller"
 	ovpntransport "github.com/sagernet/sing-box/transport/openvpn"
 	ovpn "github.com/sagernet/sing-openvpn"
 	"github.com/sagernet/sing-tun"
@@ -50,6 +51,7 @@ type ClientEndpoint struct {
 	outboundDialer N.Dialer
 	queryOptions   adapter.DNSQueryOptions
 	client         *ovpn.Client
+	deviceOptions  *ovpntransport.DeviceOptions
 	device         ovpntransport.Device
 	onDemand       bool
 	stateAccess    sync.Mutex
@@ -92,9 +94,6 @@ func NewClientEndpoint(ctx context.Context, router adapter.Router, logger log.Co
 		if success {
 			return
 		}
-		if clientEndpoint.device != nil {
-			_ = clientEndpoint.device.Close()
-		}
 		cancelLoop()
 	}()
 	clientOptions, err := clientEndpoint.buildClientOptions(options)
@@ -123,7 +122,7 @@ func NewClientEndpoint(ctx context.Context, router adapter.Router, logger log.Co
 	if options.UDPTimeout != 0 {
 		udpTimeout = time.Duration(options.UDPTimeout)
 	}
-	device, err := ovpntransport.NewDevice(ovpntransport.DeviceOptions{
+	clientEndpoint.deviceOptions = &ovpntransport.DeviceOptions{
 		Context:         ctx,
 		Logger:          logger,
 		System:          options.System,
@@ -140,12 +139,7 @@ func NewClientEndpoint(ctx context.Context, router adapter.Router, logger log.Co
 			MTU:     options.MTU,
 			Address: clientOptions.Tunnel.LocalAddress,
 		},
-	})
-	if err != nil {
-		return nil, err
 	}
-	clientEndpoint.device = device
-	device.SetPacketWriter(clientEndpoint.writePacketBuffers)
 	client, err := ovpn.NewClient(clientOptions)
 	if err != nil {
 		return nil, err
@@ -604,11 +598,19 @@ func (c *ClientEndpoint) Start(stage adapter.StartStage, scope *adapter.Scope) e
 			c.notifyStatusUpdated()
 			return nil
 		})
-		scope.Add(c.device.Close)
 		scope.Add(func() error {
 			c.cancelLoop()
 			return nil
 		})
+		c.deviceOptions.MemoryPressure = oomkiller.MemoryPressure(c.ctx)
+		device, err := ovpntransport.NewDevice(*c.deviceOptions)
+		if err != nil {
+			return err
+		}
+		scope.Add(device.Close)
+		device.SetPacketWriter(c.writePacketBuffers)
+		c.device = device
+		c.deviceOptions = nil
 	case adapter.StartStatePostStart:
 		var loopGroup sync.WaitGroup
 		scope.Add(func() error {
@@ -733,11 +735,11 @@ func (c *ClientEndpoint) DetachReturn(returnPath tun.Return) error {
 }
 
 func (c *ClientEndpoint) JudgeFlow(network uint8, source netip.AddrPort, destination netip.AddrPort, firstPacket []byte) tun.FlowVerdict {
-	return c.judgeFlow("", c.state.Load().localAddresses, network, source, destination, firstPacket)
+	return judgeOpenVPNFlow(c.router, c.Tag(), c.Type(), c.state.Load().localAddresses, network, source, destination, firstPacket)
 }
 
 func (c *ClientEndpoint) NewDNSPacket(payload []byte, source M.Socksaddr, destination M.Socksaddr, writer N.PacketWriter) {
-	c.newDNSPacket(log.ContextWithNewID(c.ctx), "", payload, source, destination, writer)
+	c.newDNSPacket(log.ContextWithNewID(c.ctx), c, payload, source, destination, writer)
 }
 
 func (c *ClientEndpoint) ready() bool {
@@ -807,11 +809,11 @@ func (c *ClientEndpoint) writePacketBuffers(packetBuffers []*buf.Buffer) error {
 }
 
 func (c *ClientEndpoint) NewConnectionEx(ctx context.Context, conn net.Conn, source M.Socksaddr, destination M.Socksaddr, onClose N.CloseHandlerFunc) {
-	c.newConnection(ctx, "", c.state.Load().localAddresses, conn, source, destination, onClose)
+	c.newConnection(ctx, c, c.state.Load().localAddresses, conn, source, destination, onClose)
 }
 
 func (c *ClientEndpoint) NewPacketConnectionEx(ctx context.Context, conn N.PacketConn, source M.Socksaddr, destination M.Socksaddr, onClose N.CloseHandlerFunc) {
-	c.newPacketConnection(ctx, "", c.state.Load().localAddresses, conn, source, destination, onClose)
+	c.newPacketConnection(ctx, c, c.state.Load().localAddresses, conn, source, destination, onClose)
 }
 
 func (c *ClientEndpoint) DialContext(ctx context.Context, network string, destination M.Socksaddr) (net.Conn, error) {
