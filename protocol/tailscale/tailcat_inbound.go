@@ -233,6 +233,7 @@ func (i *TailcatInbound) NewPacketConnectionEx(ctx context.Context, conn N.Packe
 	var metadata adapter.InboundContext
 	metadata.Inbound = i.Tag()
 	metadata.InboundType = i.Type()
+	metadata.InboundUDPTimeout = C.UDPTimeout
 	metadata.Source = source
 	node := i.node.Load()
 	metadata.User = node.userName(source.Addr)
