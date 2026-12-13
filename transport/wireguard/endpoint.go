@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/sagernet/sing-box/common/dialer"
 	"github.com/sagernet/sing-box/service/powerreport"
@@ -41,8 +42,10 @@ type Endpoint struct {
 	pause          pause.Manager
 	pauseCallback  *list.Element[pause.Callback]
 	stateAccess    sync.Mutex
-	suspended      atomic.Bool
-	networkPaused  bool
+	idle           bool
+	resumePending  atomic.Bool
+	resumeErr      error
+	resumeRetryAt  time.Time
 }
 
 func NewEndpoint(options EndpointOptions) (*Endpoint, error) {
@@ -265,8 +268,8 @@ func (e *Endpoint) Start(postStart bool) error {
 		}
 	}
 	e.tunDevice.SetDevice(wgDevice, wgPeers)
-	e.device.Store(wgDevice)
 	e.pause = service.FromContext[pause.Manager](e.options.Context)
+	e.device.Store(wgDevice)
 	if e.pause != nil {
 		e.pauseCallback = e.pause.RegisterCallback(e.onPauseUpdated)
 	}
@@ -278,7 +281,10 @@ func (e *Endpoint) DialContext(ctx context.Context, network string, destination 
 	if !destination.Addr.IsValid() {
 		return nil, E.Cause(os.ErrInvalid, "invalid non-IP destination")
 	}
-	e.resume()
+	err := e.resume()
+	if err != nil {
+		return nil, err
+	}
 	return e.tunDevice.DialContext(ctx, network, destination)
 }
 
@@ -286,49 +292,65 @@ func (e *Endpoint) ListenPacket(ctx context.Context, destination M.Socksaddr) (n
 	if !destination.Addr.IsValid() {
 		return nil, E.Cause(os.ErrInvalid, "invalid non-IP destination")
 	}
-	e.resume()
+	err := e.resume()
+	if err != nil {
+		return nil, err
+	}
 	return e.tunDevice.ListenPacket(ctx, destination)
 }
 
 func (e *Endpoint) SetIdle(idle bool) {
-	e.stateAccess.Lock()
-	defer e.stateAccess.Unlock()
-	wgDevice := e.device.Load()
-	if wgDevice == nil {
-		return
-	}
-	if idle {
-		if e.suspended.Load() {
-			return
-		}
-		e.suspended.Store(true)
-		wgDevice.Down()
-	} else {
-		e.resumeLocked(wgDevice)
-	}
-}
-
-func (e *Endpoint) resume() {
-	if !e.suspended.Load() {
+	if !idle {
+		e.resume()
 		return
 	}
 	e.stateAccess.Lock()
 	defer e.stateAccess.Unlock()
 	wgDevice := e.device.Load()
-	if wgDevice == nil {
+	if wgDevice == nil || e.idle {
 		return
 	}
-	e.resumeLocked(wgDevice)
+	e.idle = true
+	e.resumeErr = nil
+	e.resumePending.Store(true)
+	wgDevice.Down()
 }
 
-func (e *Endpoint) resumeLocked(wgDevice *device.Device) {
-	if !e.suspended.Load() {
-		return
+func (e *Endpoint) resume() error {
+	if !e.resumePending.Load() {
+		return nil
 	}
-	e.suspended.Store(false)
-	if !e.networkPaused {
-		wgDevice.Up()
+	e.stateAccess.Lock()
+	defer e.stateAccess.Unlock()
+	wgDevice := e.device.Load()
+	if wgDevice == nil {
+		return net.ErrClosed
 	}
+	if !e.resumePending.Load() {
+		return nil
+	}
+	e.idle = false
+	if e.pause != nil && e.pause.IsNetworkPaused() {
+		return nil
+	}
+	if e.resumeErr != nil && time.Now().Before(e.resumeRetryAt) {
+		return e.resumeErr
+	}
+	return e.upLocked(wgDevice)
+}
+
+func (e *Endpoint) upLocked(wgDevice *device.Device) error {
+	err := wgDevice.Up()
+	e.setResumeErrorLocked(err)
+	return err
+}
+
+func (e *Endpoint) setResumeErrorLocked(err error) {
+	e.resumeErr = err
+	if err != nil {
+		e.resumeRetryAt = time.Now().Add(time.Second)
+	}
+	e.resumePending.Store(err != nil)
 }
 
 func (e *Endpoint) Close() error {
@@ -361,11 +383,22 @@ func (e *Endpoint) Lookup(address netip.Addr) *device.Peer {
 }
 
 func (e *Endpoint) BindUpdate() error {
+	e.stateAccess.Lock()
+	defer e.stateAccess.Unlock()
 	wgDevice := e.device.Load()
-	if wgDevice == nil {
+	if wgDevice == nil || e.idle || e.pause != nil && e.pause.IsNetworkPaused() {
 		return nil
 	}
-	return wgDevice.BindUpdate()
+	if e.resumePending.Load() {
+		return e.upLocked(wgDevice)
+	}
+	err := wgDevice.BindUpdate()
+	if err != nil {
+		// wireguard-go leaves the device up when reopening its bind fails.
+		wgDevice.Down()
+		e.setResumeErrorLocked(err)
+	}
+	return err
 }
 
 func (e *Endpoint) onPauseUpdated(event int) {
@@ -382,11 +415,10 @@ func (e *Endpoint) updateNetworkPause() {
 	if wgDevice == nil {
 		return
 	}
-	e.networkPaused = e.pause.IsNetworkPaused()
-	if e.networkPaused {
+	if e.pause.IsNetworkPaused() {
 		wgDevice.Down()
-	} else if !e.suspended.Load() {
-		wgDevice.Up()
+	} else if !e.idle {
+		e.upLocked(wgDevice)
 	}
 }
 
