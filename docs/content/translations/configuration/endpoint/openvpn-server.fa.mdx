@@ -4,6 +4,12 @@ title: سرور OpenVPN
 
 <Callout type="info" title="از sing-box 1.14.0" />
 
+<Callout type="info" title="تغییرات در sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## ساختار [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: سرور OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ MTU رابط OpenVPN.
 ### users.password
 
 گذرواژه.
+
+### users.address
+
+<Callout type="info" title="از sing-box 1.15.0" />
+
+فهرست پیشوندهای IP در محدودهٔ [address](#address) که برای کاربر رزرو شده‌اند.
 
 ### static_key
 

@@ -259,7 +259,7 @@ Boş bırakılırsa sınırlandırılmaz.
 
 #### auth_user
 
-Kullanıcı adı; ayrıntılar için ilgili gelen bağlantıya bakın.
+Kimliği doğrulanmış kullanıcı adıyla eşleşir. Ayrıntılar için ilgili gelen bağlantının açıklamasına bakın.
 
 #### protocol
 
@@ -507,6 +507,10 @@ Belirtilen giden bağlantıların tercih edilen rotalarını eşleştirir.
 |----------------|-------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | MagicDNS alan adlarını ve eşlerin izin verilen IP adreslerini eşleştirir                                    |
 | `wireguard`    | Eşlerin izin verilen IP adreslerini eşleştirir                                                              |
+| `openvpn-client` | Tünel rotalarını, bölünmüş DNS alan adlarını ve arama alan adlarını eşleştirir |
+| `openconnect` | Tünel rotalarını, bölünmüş DNS alan adlarını ve arama alan adlarını eşleştirir |
+| `masque-client` | Sunucunun duyurduğu rotaları eşleştirir |
+| `masque-server` | İstemcilere atanan adresleri ve istemcilerin duyurduğu rotaları eşleştirir |
 | `ikev2-client` | Anlaşılan rotaları ve bölünmüş DNS alan adlarını eşleştirir                                                 |
 | `ikev2-server` | İstemcilere atanan adresleri eşleştirir                                                                     |
 | `bridge`       | Makinenin yerel adresleri dışındaki tüm adresleri yalnızca [ön eşleme](/configuration/shared/pre-match/) sırasında eşleştirir |

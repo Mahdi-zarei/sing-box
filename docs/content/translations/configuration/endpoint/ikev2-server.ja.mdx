@@ -28,7 +28,8 @@ title: IKEv2サーバ
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -146,6 +147,10 @@ TCP経由の接続も受け付けます（[RFC 9329](https://datatracker.ietf.or
 EAP-MSCHAPv2ユーザを受け付けます。
 
 サーバ証明書が必要です。
+
+### users.address
+
+このユーザー用に予約する [address](#address) 内の IP プレフィックスのリスト。
 
 ### client_certificate
 

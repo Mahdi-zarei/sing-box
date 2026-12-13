@@ -19,7 +19,8 @@ Endpoint `masque-server` adalah server proxy IP melalui HTTP ([RFC 9484](https:/
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ TLS wajib untuk `3`.
 Pengguna HTTP, diverifikasi melalui header `Authorization`.
 
 Tidak diperlukan autentikasi jika kosong.
+
+### users.address
+
+Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
 
 ### tls
 

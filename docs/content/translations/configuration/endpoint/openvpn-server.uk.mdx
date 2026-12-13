@@ -4,6 +4,12 @@ title: Сервер OpenVPN
 
 <Callout type="info" title="Починаючи з sing-box 1.14.0" />
 
+<Callout type="info" title="Зміни в sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Структура [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Сервер OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ MTU інтерфейсу OpenVPN.
 ### users.password
 
 Пароль.
+
+### users.address
+
+<Callout type="info" title="Починаючи з sing-box 1.15.0" />
+
+Список IP-префіксів у межах [address](#address), зарезервованих за користувачем.
 
 ### static_key
 

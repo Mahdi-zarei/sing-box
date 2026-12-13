@@ -259,7 +259,7 @@ Brak ograniczeń, jeśli puste.
 
 #### auth_user
 
-Nazwa użytkownika, szczegóły zobacz w opisie poszczególnych połączeń przychodzących.
+Dopasowuje nazwę uwierzytelnionego użytkownika. Szczegóły znajdziesz w opisie poszczególnych połączeń przychodzących.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Dopasowuje preferowane trasy wskazanych połączeń wychodzących.
 |---|---|
 | `tailscale` | Dopasowuje domeny MagicDNS oraz dozwolone adresy IP peerów |
 | `wireguard` | Dopasowuje dozwolone adresy IP peerów |
+| `openvpn-client` | Dopasowuje trasy tunelu, domeny split DNS oraz domeny wyszukiwania |
+| `openconnect` | Dopasowuje trasy tunelu, domeny split DNS oraz domeny wyszukiwania |
+| `masque-client` | Dopasowuje trasy ogłaszane przez serwer |
+| `masque-server` | Dopasowuje adresy przydzielone klientom oraz trasy ogłaszane przez klientów |
 | `ikev2-client` | Dopasowuje wynegocjowane trasy oraz domeny split DNS |
 | `ikev2-server` | Dopasowuje adresy przydzielone klientom |
 | `bridge` | Dopasowuje wszystkie adresy poza lokalnymi adresami maszyny, wyłącznie w [dopasowaniu wstępnym](/configuration/shared/pre-match/) |

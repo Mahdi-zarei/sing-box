@@ -259,7 +259,7 @@ Ikke begrenset hvis feltet er tomt.
 
 #### auth_user
 
-Brukernavn, se den enkelte inbound for detaljer.
+Sjekk om det autentiserte brukernavnet samsvarer. Se den enkelte inbound for detaljer.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Match foretrukne ruter for de angitte outbound-ene.
 |-------------|----------------------------------------------------|
 | `tailscale` | Match MagicDNS-domener og peers’ tillatte IP-adresser |
 | `wireguard` | Match peers’ tillatte IP-adresser |
+| `openvpn-client` | Match tunnelruter, split DNS-domener og søkedomener |
+| `openconnect` | Match tunnelruter, split DNS-domener og søkedomener |
+| `masque-client` | Match ruter annonsert av serveren |
+| `masque-server` | Match adresser tildelt klienter og ruter annonsert av klienter |
 | `ikev2-client` | Match forhandlede ruter og split DNS-domener |
 | `ikev2-server` | Match adresser tildelt klienter |
 | `bridge` | Match alle adresser unntatt maskinens lokale adresser, bare ved [forhåndsmatching](/configuration/shared/pre-match/) |

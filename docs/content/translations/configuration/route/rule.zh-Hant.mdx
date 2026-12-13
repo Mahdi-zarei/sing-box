@@ -259,7 +259,7 @@ title: 路由規則
 
 #### auth_user
 
-使用者名稱，詳情請參閱各入站。
+比對已通過驗證的使用者名稱。詳情請參閱各入站的說明。
 
 #### protocol
 
@@ -507,6 +507,10 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 中移除，請參閱[遷移指南](
 |-------------|----------------------------------------------------|
 | `tailscale` | 比對 MagicDNS 網域與對等端的允許 IP                              |
 | `wireguard` | 比對對等端的允許 IP                                         |
+| `openvpn-client` | 比對隧道路由、分割 DNS 網域與搜尋網域 |
+| `openconnect` | 比對隧道路由、分割 DNS 網域與搜尋網域 |
+| `masque-client` | 比對伺服器通告的路由 |
+| `masque-server` | 比對指派給用戶端的位址與用戶端通告的路由 |
 | `ikev2-client` | 比對協商的路由與分割 DNS 網域 |
 | `ikev2-server` | 比對指派給用戶端的位址 |
 | `bridge`    | 比對本機位址以外的所有位址，僅限於[預先比對](/configuration/shared/pre-match/) |

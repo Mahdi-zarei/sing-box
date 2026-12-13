@@ -19,7 +19,8 @@ Het `masque-server`-eindpunt is een server voor IP-proxying via HTTP ([RFC 9484]
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Voor `3` is TLS vereist.
 HTTP-gebruikers, gecontroleerd via de header `Authorization`.
 
 Als dit leeg is, is geen verificatie vereist.
+
+### users.address
+
+Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
 
 ### tls
 

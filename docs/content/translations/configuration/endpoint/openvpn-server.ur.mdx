@@ -4,6 +4,12 @@ title: OpenVPN سرور
 
 <Callout type="info" title="sing-box 1.14.0 سے" />
 
+<Callout type="info" title="sing-box 1.15.0 میں تبدیلیاں">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## ساخت [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN سرور
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ OpenVPN صارف نام/پاس ورڈ صارفین کی فہرست۔
 ### users.password
 
 پاس ورڈ۔
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 سے" />
+
+صارف کے لیے مخصوص، [address](#address) کے اندر IP پریفکسز کی فہرست۔
 
 ### static_key
 

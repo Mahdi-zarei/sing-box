@@ -259,7 +259,7 @@ Aucune limite si ce champ est vide.
 
 #### auth_user
 
-Nom d’utilisateur; voir chaque entrant pour plus de détails.
+Compare le nom d’utilisateur authentifié. Pour en savoir plus, consultez la documentation de chaque entrant.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Correspond aux routes préférées des sortants indiqués.
 |-------------|----------------------------------------------------|
 | `tailscale` | Domaines MagicDNS et adresses IP autorisées des pairs |
 | `wireguard` | Adresses IP autorisées des pairs                   |
+| `openvpn-client` | Routes du tunnel, domaines DNS fractionné et domaines de recherche |
+| `openconnect` | Routes du tunnel, domaines DNS fractionné et domaines de recherche |
+| `masque-client` | Routes annoncées par le serveur |
+| `masque-server` | Adresses attribuées aux clients et routes annoncées par les clients |
 | `ikev2-client` | Routes négociées et domaines DNS fractionné |
 | `ikev2-server` | Adresses attribuées aux clients |
 | `bridge`    | Toutes les adresses sauf les adresses locales de la machine, uniquement lors de la [pré-correspondance](/configuration/shared/pre-match/) |

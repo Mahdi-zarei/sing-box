@@ -19,7 +19,8 @@ Titik akhir `masque-server` ialah pelayan pemproksian IP melalui HTTP ([RFC 9484
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ TLS wajib untuk `3`.
 Pengguna HTTP, disahkan melalui pengepala `Authorization`.
 
 Tiada pengesahan diperlukan jika kosong.
+
+### users.address
+
+Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
 
 ### tls
 

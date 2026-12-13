@@ -28,7 +28,8 @@ Az `ikev2-server` végpont egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -146,6 +147,10 @@ A `pre_shared_key`, a `users`, a `client_certificate` vagy `client_certificate_p
 EAP-MSCHAPv2 felhasználók elfogadása.
 
 Szervertanúsítványt igényel.
+
+### users.address
+
+A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
 
 ### client_certificate
 

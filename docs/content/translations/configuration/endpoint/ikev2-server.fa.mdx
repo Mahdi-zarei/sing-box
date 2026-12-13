@@ -28,7 +28,8 @@ title: سرور IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 پذیرش کاربران EAP-MSCHAPv2.
 
 نیازمند گواهی سرور است.
+
+### users.address
+
+فهرست پیشوندهای IP در محدودهٔ [address](#address) که برای کاربر رزرو شده‌اند.
 
 ### client_certificate
 

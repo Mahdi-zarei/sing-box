@@ -4,6 +4,12 @@ title: OpenVPN ಸರ್ವರ್
 
 <Callout type="info" title="sing-box 1.14.0 ರಿಂದ" />
 
+<Callout type="info" title="sing-box 1.15.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## ರಚನೆ [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN ಸರ್ವರ್
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ TLS ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.
 ### users.password
 
 ಪಾಸ್‌ವರ್ಡ್.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 ರಿಂದ" />
+
+ಬಳಕೆದಾರರಿಗಾಗಿ ಕಾಯ್ದಿರಿಸಲಾದ, [address](#address) ಒಳಗಿನ IP ಪ್ರಿಫಿಕ್ಸ್‌ಗಳ ಪಟ್ಟಿ.
 
 ### static_key
 

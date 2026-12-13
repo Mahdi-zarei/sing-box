@@ -4,6 +4,12 @@ title: OpenVPN-Server
 
 <Callout type="info" title="Seit sing-box 1.14.0" />
 
+<Callout type="info" title="Änderungen in sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktur [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN-Server
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Benutzername.
 ### users.password
 
 Passwort.
+
+### users.address
+
+<Callout type="info" title="Seit sing-box 1.15.0" />
+
+Liste der IP-Präfixe innerhalb von [address](#address), die für den Benutzer reserviert sind.
 
 ### static_key
 

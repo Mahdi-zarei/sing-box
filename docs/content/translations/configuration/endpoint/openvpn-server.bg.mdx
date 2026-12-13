@@ -4,6 +4,12 @@ title: Сървър OpenVPN
 
 <Callout type="info" title="От sing-box 1.14.0" />
 
+<Callout type="info" title="Промени в sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Структура [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Сървър OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ IPv6 адрес на пиъра в тунела.
 ### users.password
 
 Парола.
+
+### users.address
+
+<Callout type="info" title="От sing-box 1.15.0" />
+
+Списък с IP префикси в рамките на [address](#address), запазени за потребителя.
 
 ### static_key
 

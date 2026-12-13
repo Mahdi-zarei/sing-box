@@ -19,7 +19,8 @@ Končna točka `masque-server` je strežnik za posredovanje IP prek HTTP ([RFC 9
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Za `3` je potreben TLS.
 Uporabniki HTTP, preverjeni z glavo `Authorization`.
 
 Če je prazno, overjanje ni potrebno.
+
+### users.address
+
+Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
 
 ### tls
 

@@ -19,7 +19,8 @@ Der `masque-server`-Endpunkt ist ein Server für IP-Proxying über HTTP ([RFC 94
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Für `3` ist TLS erforderlich.
 HTTP-Benutzer:innen, die über den `Authorization`-Header verifiziert werden.
 
 Wenn leer, ist keine Authentifizierung erforderlich.
+
+### users.address
+
+Liste der IP-Präfixe innerhalb von [address](#address), die für den Benutzer reserviert sind.
 
 ### tls
 

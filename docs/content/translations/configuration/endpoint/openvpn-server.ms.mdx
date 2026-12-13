@@ -4,6 +4,12 @@ title: Pelayan OpenVPN
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
 
+<Callout type="info" title="Perubahan dalam sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktur [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Pelayan OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ Nama pengguna.
 ### users.password
 
 Kata laluan.
+
+### users.address
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
 
 ### static_key
 

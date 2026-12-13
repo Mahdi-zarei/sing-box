@@ -19,7 +19,8 @@ title: Сервер MASQUE
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ title: Сервер MASQUE
 Пользователи HTTP, проверяемые по заголовку `Authorization`.
 
 Если не задано, аутентификация не требуется.
+
+### users.address
+
+Список IP-префиксов в пределах [address](#address), зарезервированных за пользователем.
 
 ### tls
 

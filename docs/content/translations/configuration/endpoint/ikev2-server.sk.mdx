@@ -28,7 +28,8 @@ Koncový bod `ikev2-server` je server IKEv2/IPsec ([RFC 7296](https://datatracke
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Musí byť nastavené aspoň jedno z polí `pre_shared_key`, `users`, `client_ce
 Prijíma používateľov EAP-MSCHAPv2.
 
 Vyžaduje certifikát servera.
+
+### users.address
+
+Zoznam IP prefixov v rámci [address](#address) vyhradených pre používateľa.
 
 ### client_certificate
 

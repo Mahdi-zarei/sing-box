@@ -28,7 +28,8 @@ Punkt końcowy `ikev2-server` to serwer IKEv2/IPsec ([RFC 7296](https://datatrac
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Należy ustawić co najmniej jedno z pól: `pre_shared_key`, `users`, `client_ce
 Akceptuje użytkowników EAP-MSCHAPv2.
 
 Wymaga certyfikatu serwera.
+
+### users.address
+
+Lista prefiksów IP w obrębie [address](#address) zarezerwowanych dla użytkownika.
 
 ### client_certificate
 

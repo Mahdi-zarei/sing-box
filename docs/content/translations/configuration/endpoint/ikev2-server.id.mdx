@@ -28,7 +28,8 @@ Endpoint `ikev2-server` adalah server IKEv2/IPsec ([RFC 7296](https://datatracke
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Setidaknya satu dari `pre_shared_key`, `users`, `client_certificate` atau `clien
 Menerima pengguna EAP-MSCHAPv2.
 
 Memerlukan sertifikat server.
+
+### users.address
+
+Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
 
 ### client_certificate
 

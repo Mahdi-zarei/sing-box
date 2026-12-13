@@ -259,7 +259,7 @@ Sense límit si és buit.
 
 #### auth_user
 
-Nom d’usuari; consulta cada entrada per obtenir més detalls.
+Comprova si coincideix el nom de l’usuari autenticat. Consulta cada entrada per obtenir més detalls.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Coincideix amb les rutes preferides de les sortides especificades.
 |----------------|---------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Coincideix amb dominis MagicDNS i les IP permeses dels iguals                                                 |
 | `wireguard`    | Coincideix amb les IP permeses dels iguals                                                                    |
+| `openvpn-client` | Coincideix amb rutes del túnel, dominis split DNS i dominis de cerca |
+| `openconnect` | Coincideix amb rutes del túnel, dominis split DNS i dominis de cerca |
+| `masque-client` | Coincideix amb les rutes anunciades pel servidor |
+| `masque-server` | Coincideix amb les adreces assignades als clients i les rutes anunciades pels clients |
 | `ikev2-client` | Coincideix amb rutes negociades i dominis split DNS                                                           |
 | `ikev2-server` | Coincideix amb les adreces assignades als clients                                                             |
 | `bridge`       | Coincideix amb totes les adreces excepte les adreces locals de la màquina, només en [precoincidència](/configuration/shared/pre-match/) |

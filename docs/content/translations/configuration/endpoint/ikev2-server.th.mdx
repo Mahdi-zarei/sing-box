@@ -28,7 +28,8 @@ title: เซิร์ฟเวอร์ IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 ยอมรับผู้ใช้ EAP-MSCHAPv2
 
 จำเป็นต้องมีใบรับรองเซิร์ฟเวอร์
+
+### users.address
+
+รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
 
 ### client_certificate
 

@@ -19,7 +19,8 @@ O ponto final `masque-server` é um servidor de proxy IP sobre HTTP ([RFC 9484](
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Por predefinição, são utilizadas todas as versões.
 Utilizadores HTTP, verificados pelo cabeçalho `Authorization`.
 
 Se estiver vazio, não é exigida autenticação.
+
+### users.address
+
+Lista de prefixos IP dentro de [address](#address) reservados para o utilizador.
 
 ### tls
 

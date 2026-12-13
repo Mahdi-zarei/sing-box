@@ -19,7 +19,8 @@ Punkt końcowy `masque-server` to serwer proxy IP przez HTTP ([RFC 9484](https:/
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Dla wersji `3` wymagany jest TLS.
 Użytkownicy HTTP weryfikowani za pomocą nagłówka `Authorization`.
 
 Jeśli puste, uwierzytelnianie nie jest wymagane.
+
+### users.address
+
+Lista prefiksów IP w obrębie [address](#address) zarezerwowanych dla użytkownika.
 
 ### tls
 

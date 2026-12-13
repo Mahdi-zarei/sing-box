@@ -28,7 +28,8 @@ title: Сервер IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ TCP-порт для `tcp_encapsulation`.
 Принимать пользователей EAP-MSCHAPv2.
 
 Требуется сертификат сервера.
+
+### users.address
+
+Список IP-префиксов в пределах [address](#address), зарезервированных за пользователем.
 
 ### client_certificate
 

@@ -4,6 +4,12 @@ title: Server OpenVPN
 
 <Callout type="info" title="Începând cu sing-box 1.14.0" />
 
+<Callout type="info" title="Modificări în sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Structură [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Server OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Numele de utilizator.
 ### users.password
 
 Parola.
+
+### users.address
+
+<Callout type="info" title="Începând cu sing-box 1.15.0" />
+
+Lista prefixelor IP din [address](#address) rezervate pentru utilizator.
 
 ### static_key
 

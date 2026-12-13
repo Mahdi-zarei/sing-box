@@ -4,6 +4,12 @@ title: เซิร์ฟเวอร์ OpenVPN
 
 <Callout type="info" title="ตั้งแต่ sing-box 1.14.0" />
 
+<Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## โครงสร้าง [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: เซิร์ฟเวอร์ OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ title: เซิร์ฟเวอร์ OpenVPN
 ### users.password
 
 รหัสผ่าน
+
+### users.address
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.15.0" />
+
+รายการ IP prefix ภายใน [address](#address) ที่สงวนไว้สำหรับผู้ใช้
 
 ### static_key
 

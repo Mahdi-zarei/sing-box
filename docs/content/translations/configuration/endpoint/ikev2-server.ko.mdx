@@ -28,7 +28,8 @@ title: IKEv2 서버
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -146,6 +147,10 @@ TCP를 통한 연결도 수락합니다([RFC 9329](https://datatracker.ietf.org/
 EAP-MSCHAPv2 사용자를 수락합니다.
 
 서버 인증서가 필요합니다.
+
+### users.address
+
+사용자에게 예약된 [address](#address) 범위 내 IP 접두사 목록입니다.
 
 ### client_certificate
 

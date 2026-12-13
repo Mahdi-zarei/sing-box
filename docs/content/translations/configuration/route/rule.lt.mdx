@@ -259,7 +259,7 @@ Jei tuščia – neribojama.
 
 #### auth_user
 
-Naudotojo vardas; išsamiau žr. kiekvieną įeinantįjį ryšį.
+Tikrinama, ar sutampa autentifikuoto naudotojo vardas. Daugiau informacijos pateikiama kiekvieno įeinančiojo ryšio apraše.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Atitikti nurodytų išeinančiųjų ryšių pageidaujamus maršrutus.
 |----------------|----------------------------------------------------------------------------------------------------|
 | `tailscale`    | Atitinka MagicDNS domenus ir partnerių leidžiamus IP                                               |
 | `wireguard`    | Atitinka partnerių leidžiamus IP                                                                   |
+| `openvpn-client` | Atitinka tunelio maršrutus, padalyto DNS domenus ir paieškos domenus |
+| `openconnect` | Atitinka tunelio maršrutus, padalyto DNS domenus ir paieškos domenus |
+| `masque-client` | Atitinka serverio skelbiamus maršrutus |
+| `masque-server` | Atitinka klientams priskirtus adresus ir klientų skelbiamus maršrutus |
 | `ikev2-client` | Atitinka suderintus maršrutus ir padalyto DNS domenus                                              |
 | `ikev2-server` | Atitinka klientams priskirtus adresus                                                              |
 | `bridge`       | Atitinka visus adresus, išskyrus vietinius kompiuterio adresus, tik [išankstiniame atitikime](/configuration/shared/pre-match/) |

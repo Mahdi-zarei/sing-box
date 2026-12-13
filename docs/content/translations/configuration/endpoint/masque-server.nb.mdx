@@ -19,7 +19,8 @@ Endepunktet `masque-server` er en server for IP-proxy over HTTP ([RFC 9484](http
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ TLS kreves for `3`.
 HTTP-brukere, verifiseres med headeren `Authorization`.
 
 Ingen autentisering kreves hvis feltet er tomt.
+
+### users.address
+
+Liste over IP-prefikser innenfor [address](#address) som er reservert for brukeren.
 
 ### tls
 

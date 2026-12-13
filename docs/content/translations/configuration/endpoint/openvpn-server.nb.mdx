@@ -4,6 +4,12 @@ title: OpenVPN-server
 
 <Callout type="info" title="Siden sing-box 1.14.0" />
 
+<Callout type="info" title="Endringer i sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktur [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN-server
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Brukernavn.
 ### users.password
 
 Passord.
+
+### users.address
+
+<Callout type="info" title="Siden sing-box 1.15.0" />
+
+Liste over IP-prefikser innenfor [address](#address) som er reservert for brukeren.
 
 ### static_key
 

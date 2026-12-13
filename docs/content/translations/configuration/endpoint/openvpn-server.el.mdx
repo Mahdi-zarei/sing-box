@@ -4,6 +4,12 @@ title: Διακομιστής OpenVPN
 
 <Callout type="info" title="Από το sing-box 1.14.0" />
 
+<Callout type="info" title="Αλλαγές στο sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Δομή [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Διακομιστής OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ MTU διεπαφής OpenVPN.
 ### users.password
 
 Κωδικός πρόσβασης.
+
+### users.address
+
+<Callout type="info" title="Από το sing-box 1.15.0" />
+
+Λίστα προθεμάτων IP εντός του [address](#address) που δεσμεύονται για τον χρήστη.
 
 ### static_key
 

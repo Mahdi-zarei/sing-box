@@ -28,7 +28,8 @@ El punt final `ikev2-server` és un servidor IKEv2/IPsec ([RFC 7296](https://dat
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ S’ha de definir com a mínim un de `pre_shared_key`, `users`, `client_certific
 Accepta els usuaris d’EAP-MSCHAPv2.
 
 Requereix un certificat del servidor.
+
+### users.address
+
+Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
 
 ### client_certificate
 

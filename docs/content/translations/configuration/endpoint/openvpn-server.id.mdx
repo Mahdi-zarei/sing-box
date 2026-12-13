@@ -4,6 +4,12 @@ title: Server OpenVPN
 
 <Callout type="info" title="Sejak sing-box 1.14.0" />
 
+<Callout type="info" title="Perubahan di sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktur [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Server OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Nama pengguna.
 ### users.password
 
 Kata sandi.
+
+### users.address
+
+<Callout type="info" title="Sejak sing-box 1.15.0" />
+
+Daftar prefiks IP dalam [address](#address) yang dicadangkan untuk pengguna.
 
 ### static_key
 

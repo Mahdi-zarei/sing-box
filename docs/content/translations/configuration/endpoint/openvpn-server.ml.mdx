@@ -4,6 +4,12 @@ title: OpenVPN സെർവർ
 
 <Callout type="info" title="sing-box 1.14.0 മുതൽ" />
 
+<Callout type="info" title="sing-box 1.15.0-ലെ മാറ്റങ്ങൾ">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## ഘടന [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN സെർവർ
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ TLS മോഡിൽ മാത്രം ലഭ്യം.
 ### users.password
 
 പാസ്‌വേഡ്.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 മുതൽ" />
+
+ഉപയോക്താവിനായി റിസർവ് ചെയ്ത, [address](#address)-നുള്ളിലെ IP പ്രിഫിക്സുകളുടെ ലിസ്റ്റ്.
 
 ### static_key
 

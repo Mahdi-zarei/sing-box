@@ -259,7 +259,7 @@ Sem limite se estiver vazio.
 
 #### auth_user
 
-Nome de utilizador; consulte cada entrada para obter mais detalhes.
+Corresponde ao nome do utilizador autenticado. Consulte a descrição de cada entrada para obter mais detalhes.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Corresponde às rotas preferidas das saídas especificadas.
 |-------------|----------------------------------------------------|
 | `tailscale` | Corresponde aos domínios do MagicDNS e aos IP permitidos dos pares      |
 | `wireguard` | Corresponde aos IP permitidos dos pares                          |
+| `openvpn-client` | Corresponde às rotas do túnel, aos domínios de DNS dividido e aos domínios de pesquisa |
+| `openconnect` | Corresponde às rotas do túnel, aos domínios de DNS dividido e aos domínios de pesquisa |
+| `masque-client` | Corresponde às rotas anunciadas pelo servidor |
+| `masque-server` | Corresponde aos endereços atribuídos aos clientes e às rotas anunciadas pelos clientes |
 | `ikev2-client` | Corresponde às rotas negociadas e aos domínios de DNS dividido |
 | `ikev2-server` | Corresponde aos endereços atribuídos aos clientes |
 | `bridge`    | Corresponde a todos os endereços, exceto os endereços locais da máquina; apenas na [pré-correspondência](/configuration/shared/pre-match/) |

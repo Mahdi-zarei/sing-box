@@ -4,6 +4,12 @@ title: OpenVPNサーバ
 
 <Callout type="info" title="sing-box 1.14.0以降" />
 
+<Callout type="info" title="sing-box 1.15.0での変更">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## 構造
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPNサーバ
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ TLSモードでのみ使用できます。
 ### users.password
 
 パスワード。
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0以降" />
+
+このユーザー用に予約する [address](#address) 内の IP プレフィックスのリスト。
 
 ### static_key
 

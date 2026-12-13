@@ -28,7 +28,8 @@ Le point de terminaison `ikev2-server` est un serveur IKEv2/IPsec ([RFC 7296](ht
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Au moins un des éléments suivants doit être défini : `pre_shared_key`, `use
 Accepte les utilisateurs EAP-MSCHAPv2.
 
 Nécessite un certificat de serveur.
+
+### users.address
+
+Liste des préfixes IP compris dans [address](#address) réservés à l’utilisateur.
 
 ### client_certificate
 

@@ -28,7 +28,8 @@ Het `ikev2-server`-eindpunt is een IKEv2/IPsec-server ([RFC 7296](https://datatr
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Ten minste één van `pre_shared_key`, `users`, `client_certificate` of `client_
 Accepteer EAP-MSCHAPv2-gebruikers.
 
 Vereist een servercertificaat.
+
+### users.address
+
+Lijst met IP-prefixen binnen [address](#address) die voor de gebruiker zijn gereserveerd.
 
 ### client_certificate
 

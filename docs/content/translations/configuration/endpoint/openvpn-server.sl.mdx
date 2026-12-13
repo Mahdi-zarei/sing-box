@@ -4,6 +4,12 @@ title: Strežnik OpenVPN
 
 <Callout type="info" title="Od različice sing-box 1.14.0" />
 
+<Callout type="info" title="Spremembe v različici sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktura [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Strežnik OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Uporabniško ime.
 ### users.password
 
 Geslo.
+
+### users.address
+
+<Callout type="info" title="Od različice sing-box 1.15.0" />
+
+Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
 
 ### static_key
 

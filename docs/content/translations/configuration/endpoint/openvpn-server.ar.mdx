@@ -4,6 +4,12 @@ title: خادم OpenVPN
 
 <Callout type="info" title="منذ sing-box 1.14.0" />
 
+<Callout type="info" title="التغييرات في sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## الهيكل [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: خادم OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ title: خادم OpenVPN
 ### users.password
 
 كلمة المرور.
+
+### users.address
+
+<Callout type="info" title="منذ sing-box 1.15.0" />
+
+قائمة ببادئات IP ضمن [address](#address) المحجوزة للمستخدم.
 
 ### static_key
 

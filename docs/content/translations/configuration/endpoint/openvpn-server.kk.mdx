@@ -4,6 +4,12 @@ title: OpenVPN сервері
 
 <Callout type="info" title="sing-box 1.14.0 нұсқасынан бастап" />
 
+<Callout type="info" title="sing-box 1.15.0 нұсқасындағы өзгерістер">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Құрылым [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN сервері
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ OpenVPN пайдаланушы аты/құпиясөз пайдаланушыл�
 ### users.password
 
 Құпиясөз.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
+
+Пайдаланушыға сақталған, [address](#address) ішіндегі IP префикстерінің тізімі.
 
 ### static_key
 

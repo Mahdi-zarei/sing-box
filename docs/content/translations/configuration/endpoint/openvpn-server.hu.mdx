@@ -4,6 +4,12 @@ title: OpenVPN-szerver
 
 <Callout type="info" title="A sing-box 1.14.0 verziója óta" />
 
+<Callout type="info" title="Változások a sing-box 1.15.0 verziójában">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Szerkezet [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN-szerver
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ Felhasználónév.
 ### users.password
 
 Jelszó.
+
+### users.address
+
+<Callout type="info" title="A sing-box 1.15.0 verziója óta" />
+
+A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
 
 ### static_key
 

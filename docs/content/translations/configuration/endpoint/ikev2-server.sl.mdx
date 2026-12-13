@@ -28,7 +28,8 @@ Končna točka `ikev2-server` je strežnik IKEv2/IPsec ([RFC 7296](https://datat
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Nastavljen mora biti vsaj eden od `pre_shared_key`, `users`, `client_certificate
 Sprejema uporabnike EAP-MSCHAPv2.
 
 Zahteva potrdilo strežnika.
+
+### users.address
+
+Seznam predpon IP znotraj [address](#address), rezerviranih za uporabnika.
 
 ### client_certificate
 

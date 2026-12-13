@@ -259,7 +259,7 @@ Tidak dibatasi jika kosong.
 
 #### auth_user
 
-Nama pengguna, lihat masing-masing inbound untuk detailnya.
+Cocokkan nama pengguna yang telah diautentikasi. Lihat dokumentasi setiap inbound untuk detailnya.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Mencocokkan rute pilihan dari outbound yang ditentukan.
 |----------------|------------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Mencocokkan domain MagicDNS dan IP yang diizinkan dari peer                                                      |
 | `wireguard`    | Mencocokkan IP yang diizinkan dari peer                                                                          |
+| `openvpn-client` | Mencocokkan rute tunnel, domain split DNS, dan domain pencarian |
+| `openconnect` | Mencocokkan rute tunnel, domain split DNS, dan domain pencarian |
+| `masque-client` | Mencocokkan rute yang diumumkan oleh server |
+| `masque-server` | Mencocokkan alamat yang ditetapkan ke klien dan rute yang diumumkan oleh klien |
 | `ikev2-client` | Mencocokkan rute yang dinegosiasikan dan domain split DNS                                                        |
 | `ikev2-server` | Mencocokkan alamat yang ditetapkan ke klien                                                                      |
 | `bridge`       | Mencocokkan semua alamat kecuali alamat lokal mesin, hanya di [pra-pencocokan](/configuration/shared/pre-match/) |

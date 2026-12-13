@@ -259,7 +259,7 @@ Không giới hạn nếu để trống.
 
 #### auth_user
 
-Tên người dùng, xem từng inbound để biết chi tiết.
+Đối chiếu tên người dùng đã xác thực. Xem từng inbound để biết chi tiết.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Khớp các tuyến ưu tiên của những outbound được chỉ định.
 |----------------|-------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Khớp tên miền MagicDNS và IP được phép của các peer                                                   |
 | `wireguard`    | Khớp IP được phép của các peer                                                                        |
+| `openvpn-client` | Khớp các tuyến của đường hầm, tên miền split DNS và tên miền tìm kiếm |
+| `openconnect` | Khớp các tuyến của đường hầm, tên miền split DNS và tên miền tìm kiếm |
+| `masque-client` | Khớp các tuyến do máy chủ quảng bá |
+| `masque-server` | Khớp địa chỉ được cấp cho ứng dụng khách và các tuyến do ứng dụng khách quảng bá |
 | `ikev2-client` | Khớp các tuyến đã thương lượng và tên miền split DNS                                                  |
 | `ikev2-server` | Khớp địa chỉ được cấp cho ứng dụng khách                                                              |
 | `bridge`       | Khớp mọi địa chỉ ngoại trừ địa chỉ cục bộ của máy, chỉ trong [khớp trước](/configuration/shared/pre-match/) |

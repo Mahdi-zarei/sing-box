@@ -19,7 +19,8 @@ Le point de terminaison `masque-server` est un serveur de proxy IP sur HTTP ([RF
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ TLS est requis pour `3`.
 Utilisateurs HTTP, vérifiés au moyen de l’en-tête `Authorization`.
 
 Aucune authentification n’est requise si ce champ est vide.
+
+### users.address
+
+Liste des préfixes IP compris dans [address](#address) réservés à l’utilisateur.
 
 ### tls
 

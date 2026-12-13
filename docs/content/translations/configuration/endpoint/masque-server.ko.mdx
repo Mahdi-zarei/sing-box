@@ -19,7 +19,8 @@ title: MASQUE 서버
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ title: MASQUE 서버
 `Authorization` 헤더로 검증되는 HTTP 사용자입니다.
 
 비어 있으면 인증이 필요하지 않습니다.
+
+### users.address
+
+사용자에게 예약된 [address](#address) 범위 내 IP 접두사 목록입니다.
 
 ### tls
 

@@ -28,7 +28,8 @@ El endpoint `ikev2-server` es un servidor IKEv2/IPsec ([RFC 7296](https://datatr
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Debe establecerse al menos uno de los siguientes: `pre_shared_key`, `users`, `cl
 Acepta usuarios EAP-MSCHAPv2.
 
 Requiere un certificado de servidor.
+
+### users.address
+
+Lista de prefijos IP dentro de [address](#address) reservados para el usuario.
 
 ### client_certificate
 

@@ -259,7 +259,7 @@ Nije ograničeno ako je prazno.
 
 #### auth_user
 
-Korisničko ime; pojedinosti potražite u dokumentaciji pojedine dolazne veze.
+Usporedba s korisničkim imenom potvrđenim pri autentifikaciji. Pojedinosti potražite u dokumentaciji odgovarajuće ulazne veze.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Podudara preferirane rute navedenih odlaznih veza.
 |---|---|
 | `tailscale` | Podudara MagicDNS domene i dopuštene IP adrese parnjaka |
 | `wireguard` | Podudara dopuštene IP adrese parnjaka |
+| `openvpn-client` | Podudara rute tunela, domene podijeljenog DNS-a i domene pretraživanja |
+| `openconnect` | Podudara rute tunela, domene podijeljenog DNS-a i domene pretraživanja |
+| `masque-client` | Podudara rute koje oglašava poslužitelj |
+| `masque-server` | Podudara adrese dodijeljene klijentima i rute koje oglašavaju klijenti |
 | `ikev2-client` | Podudara dogovorene rute i domene podijeljenog DNS-a |
 | `ikev2-server` | Podudara adrese dodijeljene klijentima |
 | `bridge` | Podudara sve adrese osim lokalnih adresa računala, samo u [predpodudaranju](/configuration/shared/pre-match/) |

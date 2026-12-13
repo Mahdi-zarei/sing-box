@@ -19,7 +19,8 @@ Krajnja točka `masque-server` je poslužitelj za IP proxy preko HTTP-a ([RFC 94
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Za `3` potreban je TLS.
 HTTP korisnici, provjeravaju se putem zaglavlja `Authorization`.
 
 Ako je prazno, autentifikacija nije potrebna.
+
+### users.address
+
+Popis IP prefiksa unutar [address](#address) rezerviranih za korisnika.
 
 ### tls
 

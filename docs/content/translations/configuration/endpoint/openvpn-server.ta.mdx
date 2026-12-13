@@ -4,6 +4,12 @@ title: OpenVPN சர்வர்
 
 <Callout type="info" title="sing-box 1.14.0 முதல்" />
 
+<Callout type="info" title="sing-box 1.15.0 இல் மாற்றங்கள்">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## கட்டமைப்பு [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN சர்வர்
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ TLS பயன்முறையில் மட்டுமே கிடைக�
 ### users.password
 
 கடவுச்சொல்.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 முதல்" />
+
+பயனருக்காக ஒதுக்கப்பட்ட, [address](#address) க்குள் உள்ள IP முன்னொட்டுகளின் பட்டியல்.
 
 ### static_key
 

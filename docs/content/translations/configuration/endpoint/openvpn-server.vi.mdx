@@ -4,6 +4,12 @@ title: Máy chủ OpenVPN
 
 <Callout type="info" title="Kể từ sing-box 1.14.0" />
 
+<Callout type="info" title="Thay đổi trong sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Cấu trúc [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Máy chủ OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Tên người dùng.
 ### users.password
 
 Mật khẩu.
+
+### users.address
+
+<Callout type="info" title="Kể từ sing-box 1.15.0" />
+
+Danh sách các tiền tố IP trong [address](#address) được dành riêng cho người dùng.
 
 ### static_key
 

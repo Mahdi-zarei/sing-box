@@ -28,7 +28,8 @@ Slutpunkten `ikev2-server` är en IKEv2/IPsec-server ([RFC 7296](https://datatra
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Minst ett av `pre_shared_key`, `users`, `client_certificate` eller `client_certi
 Acceptera EAP-MSCHAPv2-användare.
 
 Kräver ett servercertifikat.
+
+### users.address
+
+Lista över IP-prefix inom [address](#address) som är reserverade för användaren.
 
 ### client_certificate
 

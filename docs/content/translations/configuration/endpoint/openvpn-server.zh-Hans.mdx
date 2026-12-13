@@ -4,6 +4,12 @@ title: OpenVPN 服务器
 
 <Callout type="info" title="自 sing-box 1.14.0 起" />
 
+<Callout type="info" title="sing-box 1.15.0 中的更改">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## 结构
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN 服务器
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ OpenVPN 用户名/密码用户列表。
 ### users.password
 
 密码。
+
+### users.address
+
+<Callout type="info" title="自 sing-box 1.15.0 起" />
+
+为该用户预留的 [address](#address) 范围内 IP 前缀列表。
 
 ### static_key
 

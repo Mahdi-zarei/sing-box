@@ -19,7 +19,8 @@ A `masque-server` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ A `3` verzióhoz TLS szükséges.
 HTTP-felhasználók, az `Authorization` fejléc alapján ellenőrizve.
 
 Ha üres, nincs szükség hitelesítésre.
+
+### users.address
+
+A felhasználónak fenntartott, [address](#address) tartományba eső IP-előtagok listája.
 
 ### tls
 

@@ -4,6 +4,12 @@ title: OpenVPN-palvelin
 
 <Callout type="info" title="sing-box 1.14.0:sta alkaen" />
 
+<Callout type="info" title="Muutokset sing-box 1.15.0:ssa">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Rakenne [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN-palvelin
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Käyttäjänimi.
 ### users.password
 
 Salasana.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0:sta alkaen" />
+
+Luettelo [address](#address)-alueeseen kuuluvista IP-etuliitteistä, jotka on varattu käyttäjälle.
 
 ### static_key
 

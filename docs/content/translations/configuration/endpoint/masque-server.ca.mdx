@@ -19,7 +19,8 @@ El punt final `masque-server` és un servidor intermediari IP sobre HTTP ([RFC 9
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Per defecte s’utilitzen totes les versions.
 Usuaris HTTP, verificats mitjançant la capçalera `Authorization`.
 
 Si és buit, no cal autenticació.
+
+### users.address
+
+Llista de prefixos IP dins d’[address](#address) reservats per a l’usuari.
 
 ### tls
 

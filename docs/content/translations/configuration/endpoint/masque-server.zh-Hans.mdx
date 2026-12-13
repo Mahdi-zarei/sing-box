@@ -19,7 +19,8 @@ title: MASQUE 服务器
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ title: MASQUE 服务器
 HTTP 用户，通过 `Authorization` 标头验证。
 
 如果为空则不需要验证。
+
+### users.address
+
+为该用户预留的 [address](#address) 范围内 IP 前缀列表。
 
 ### tls
 

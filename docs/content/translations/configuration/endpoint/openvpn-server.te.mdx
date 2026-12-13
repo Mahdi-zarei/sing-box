@@ -4,6 +4,12 @@ title: OpenVPN సర్వర్
 
 <Callout type="info" title="sing-box 1.14.0 నుండి" />
 
+<Callout type="info" title="sing-box 1.15.0 లో మార్పులు">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## నిర్మాణం [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN సర్వర్
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ TLS మోడ్‌లో మాత్రమే అందుబాటులో �
 ### users.password
 
 పాస్‌వర్డ్.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 నుండి" />
+
+వినియోగదారు కోసం రిజర్వ్ చేసిన, [address](#address) పరిధిలోని IP ప్రిఫిక్స్‌ల జాబితా.
 
 ### static_key
 

@@ -28,7 +28,8 @@ title: שרת IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 קבלת משתמשי EAP-MSCHAPv2.
 
 דורש תעודת שרת.
+
+### users.address
+
+רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
 ### client_certificate
 

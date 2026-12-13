@@ -28,7 +28,8 @@ title: IKEv2 伺服器
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -144,6 +145,10 @@ NAT 穿透使用的 UDP 連接埠（[RFC 3948](https://datatracker.ietf.org/doc/
 接受 EAP-MSCHAPv2 使用者。
 
 需要伺服器憑證。
+
+### users.address
+
+為該使用者保留的 [address](#address) 範圍內 IP 前綴清單。
 
 ### client_certificate
 

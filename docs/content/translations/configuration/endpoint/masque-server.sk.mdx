@@ -19,7 +19,8 @@ Koncový bod `masque-server` je server na proxovanie IP cez HTTP ([RFC 9484](htt
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Pre `3` je vyžadované TLS.
 Používatelia HTTP overovaní pomocou hlavičky `Authorization`.
 
 Ak je prázdne, nevyžaduje sa žiadne overovanie.
+
+### users.address
+
+Zoznam IP prefixov v rámci [address](#address) vyhradených pre používateľa.
 
 ### tls
 

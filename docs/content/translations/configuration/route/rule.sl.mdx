@@ -259,7 +259,7 @@ Ni omejeno, če je prazno.
 
 #### auth_user
 
-Uporabniško ime; podrobnosti so pri posamezni dohodni povezavi.
+Preveri ujemanje uporabniškega imena overjenega uporabnika. Podrobnosti so v opisu posamezne dohodne povezave.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Ujema prednostne poti določenih odhodnih povezav.
 |---|---|
 | `tailscale` | Ujema domene MagicDNS in dovoljene naslove IP vrstnikov |
 | `wireguard` | Ujema dovoljene naslove IP vrstnikov |
+| `openvpn-client` | Ujema poti tunela, domene deljenega DNS in iskalne domene |
+| `openconnect` | Ujema poti tunela, domene deljenega DNS in iskalne domene |
+| `masque-client` | Ujema poti, ki jih oglašuje strežnik |
+| `masque-server` | Ujema naslove, dodeljene odjemalcem, in poti, ki jih oglašujejo odjemalci |
 | `ikev2-client` | Ujema dogovorjene poti in domene deljenega DNS |
 | `ikev2-server` | Ujema naslove, dodeljene odjemalcem |
 | `bridge` | Ujema vse naslove razen lokalnih naslovov računalnika, samo pri [predhodnem ujemanju](/configuration/shared/pre-match/) |

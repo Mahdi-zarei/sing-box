@@ -4,6 +4,12 @@ title: Server OpenVPN
 
 <Callout type="info" title="Od sing-box 1.14.0" />
 
+<Callout type="info" title="Zmeny v sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Štruktúra [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: Server OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ Používateľské meno.
 ### users.password
 
 Heslo.
+
+### users.address
+
+<Callout type="info" title="Od sing-box 1.15.0" />
+
+Zoznam IP prefixov v rámci [address](#address) vyhradených pre používateľa.
 
 ### static_key
 

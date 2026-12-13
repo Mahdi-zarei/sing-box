@@ -259,7 +259,7 @@ Niet beperkt indien leeg.
 
 #### auth_user
 
-Gebruikersnaam, zie elke inbound voor details.
+Controleer of de geauthenticeerde gebruikersnaam overeenkomt. Zie de beschrijving van elke inbound voor meer informatie.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Komt overeen met de voorkeursroutes van opgegeven outbounds.
 |----------------|-----------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Komt overeen met MagicDNS-domeinen en toegestane IP’s van peers                                           |
 | `wireguard`    | Komt overeen met toegestane IP’s van peers                                                                |
+| `openvpn-client` | Komt overeen met tunnelroutes, split-DNS-domeinen en zoekdomeinen |
+| `openconnect` | Komt overeen met tunnelroutes, split-DNS-domeinen en zoekdomeinen |
+| `masque-client` | Komt overeen met routes die de server aankondigt |
+| `masque-server` | Komt overeen met aan clients toegewezen adressen en routes die clients aankondigen |
 | `ikev2-client` | Komt overeen met onderhandelde routes en split-DNS-domeinen                                               |
 | `ikev2-server` | Komt overeen met aan clients toegewezen adressen                                                          |
 | `bridge`       | Komt overeen met alle adressen behalve lokale adressen van de machine, alleen in [pre-match](/configuration/shared/pre-match/) |

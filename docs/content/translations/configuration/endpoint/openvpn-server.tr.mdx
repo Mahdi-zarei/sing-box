@@ -4,6 +4,12 @@ title: OpenVPN Sunucusu
 
 <Callout type="info" title="sing-box 1.14.0 sürümünden itibaren" />
 
+<Callout type="info" title="sing-box 1.15.0 sürümündeki değişiklikler">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Yapı [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN Sunucusu
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ Kullanıcı adı.
 ### users.password
 
 Parola.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+Kullanıcıya ayrılmış, [address](#address) içindeki IP öneklerinin listesi.
 
 ### static_key
 

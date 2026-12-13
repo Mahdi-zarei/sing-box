@@ -4,6 +4,12 @@ title: OpenVPN serveris
 
 <Callout type="info" title="Nuo sing-box 1.14.0" />
 
+<Callout type="info" title="Pakeitimai sing-box 1.15.0 versijoje">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## Struktūra [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN serveris
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -222,6 +229,12 @@ Naudotojo vardas.
 ### users.password
 
 Slaptažodis.
+
+### users.address
+
+<Callout type="info" title="Nuo sing-box 1.15.0" />
+
+Naudotojui rezervuotų IP prefiksų, esančių [address](#address) ribose, sąrašas.
 
 ### static_key
 

@@ -259,7 +259,7 @@ title: 라우팅 규칙
 
 #### auth_user
 
-사용자 이름입니다. 자세한 내용은 각 인바운드를 참조하십시오.
+인증된 사용자 이름과 일치하는지 확인합니다. 자세한 내용은 각 인바운드를 참조하십시오.
 
 #### protocol
 
@@ -507,6 +507,10 @@ Wi-Fi BSSID를 매칭합니다.
 |-------------|----------------------------------------------------|
 | `tailscale` | MagicDNS 도메인 및 피어의 허용 IP      |
 | `wireguard` | 피어의 허용 IP                          |
+| `openvpn-client` | 터널 경로, 분할 DNS 도메인 및 검색 도메인 |
+| `openconnect` | 터널 경로, 분할 DNS 도메인 및 검색 도메인 |
+| `masque-client` | 서버가 알리는 경로 |
+| `masque-server` | 클라이언트에 할당된 주소 및 클라이언트가 알리는 경로 |
 | `ikev2-client` | 협상된 경로 및 분할 DNS 도메인 |
 | `ikev2-server` | 클라이언트에 할당된 주소 |
 | `bridge`    | 머신의 로컬 주소를 제외한 모든 주소([사전 매칭](/configuration/shared/pre-match/)에서만) |

@@ -28,7 +28,8 @@ Krajnja točka `ikev2-server` je IKEv2/IPsec ([RFC 7296](https://datatracker.iet
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Mora biti postavljeno barem jedno od `pre_shared_key`, `users`, `client_certific
 Prihvaća EAP-MSCHAPv2 korisnike.
 
 Zahtijeva certifikat poslužitelja.
+
+### users.address
+
+Popis IP prefiksa unutar [address](#address) rezerviranih za korisnika.
 
 ### client_certificate
 

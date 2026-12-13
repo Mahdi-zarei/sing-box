@@ -19,7 +19,8 @@ El endpoint `masque-server` es un servidor de proxy IP sobre HTTP ([RFC 9484](ht
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ Se usan todas las versiones de forma predeterminada.
 Usuarios HTTP, verificados mediante el encabezado `Authorization`.
 
 Si está vacío, no se requiere autenticación.
+
+### users.address
+
+Lista de prefijos IP dentro de [address](#address) reservados para el usuario.
 
 ### tls
 

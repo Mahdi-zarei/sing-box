@@ -28,7 +28,8 @@ Der `ikev2-server`-Endpunkt ist ein IKEv2/IPsec-Server ([RFC 7296](https://datat
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Mindestens eines von `pre_shared_key`, `users`, `client_certificate` oder `clien
 Akzeptiert EAP-MSCHAPv2-Benutzer:innen.
 
 Erfordert ein Serverzertifikat.
+
+### users.address
+
+Liste der IP-Präfixe innerhalb von [address](#address), die für den Benutzer reserviert sind.
 
 ### client_certificate
 

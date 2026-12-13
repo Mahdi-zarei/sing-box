@@ -28,7 +28,8 @@ Titik akhir `ikev2-server` ialah pelayan IKEv2/IPsec ([RFC 7296](https://datatra
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Sekurang-kurangnya satu daripada `pre_shared_key`, `users`, `client_certificate`
 Terima pengguna EAP-MSCHAPv2.
 
 Memerlukan sijil pelayan.
+
+### users.address
+
+Senarai awalan IP dalam [address](#address) yang dikhaskan untuk pengguna.
 
 ### client_certificate
 

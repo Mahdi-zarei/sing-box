@@ -259,7 +259,7 @@ Ei rajoitettu, jos kenttä on tyhjä.
 
 #### auth_user
 
-Käyttäjätunnus; katso lisätietoja kunkin inboundin sivulta.
+Vertaa todennettua käyttäjätunnusta. Katso lisätietoja kunkin inboundin sivulta.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Täsmää määritettyjen outboundien ensisijaiset reitit.
 |-------------|----------------------------------------------------|
 | `tailscale` | Täsmää MagicDNS-verkkotunnukset ja vertaisten sallitut IP-osoitteet |
 | `wireguard` | Täsmää vertaisten sallitut IP-osoitteet |
+| `openvpn-client` | Täsmää tunnelin reitit, split DNS -verkkotunnukset ja hakutoimialueet |
+| `openconnect` | Täsmää tunnelin reitit, split DNS -verkkotunnukset ja hakutoimialueet |
+| `masque-client` | Täsmää palvelimen ilmoittamat reitit |
+| `masque-server` | Täsmää asiakkaille määritetyt osoitteet ja asiakkaiden ilmoittamat reitit |
 | `ikev2-client` | Täsmää neuvotellut reitit ja split DNS -verkkotunnukset |
 | `ikev2-server` | Täsmää asiakkaille määritetyt osoitteet |
 | `bridge` | Täsmää kaikki osoitteet paitsi koneen paikalliset osoitteet, vain [esitäsmäytyksessä](/configuration/shared/pre-match/) |

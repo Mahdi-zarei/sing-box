@@ -259,7 +259,7 @@ Tidak terhad jika kosong.
 
 #### auth_user
 
-Nama pengguna, lihat setiap inbound untuk butiran.
+Padankan nama pengguna yang telah disahkan. Lihat setiap inbound untuk butiran.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Padankan laluan pilihan bagi outbound yang ditentukan.
 |----------------|------------------------------------------------------------------------------------------------------------|
 | `tailscale`    | Padankan domain MagicDNS dan IP dibenarkan rakan                                                           |
 | `wireguard`    | Padankan IP dibenarkan rakan                                                                               |
+| `openvpn-client` | Padankan laluan terowong, domain split DNS dan domain carian |
+| `openconnect` | Padankan laluan terowong, domain split DNS dan domain carian |
+| `masque-client` | Padankan laluan yang diumumkan oleh pelayan |
+| `masque-server` | Padankan alamat yang diperuntukkan kepada klien dan laluan yang diumumkan oleh klien |
 | `ikev2-client` | Padankan laluan dirundingkan dan domain split DNS                                                          |
 | `ikev2-server` | Padankan alamat yang diperuntukkan kepada klien                                                            |
 | `bridge`       | Padankan semua alamat kecuali alamat setempat mesin, hanya dalam [pra-padanan](/configuration/shared/pre-match/) |

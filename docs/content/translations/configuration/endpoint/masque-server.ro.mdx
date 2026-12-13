@@ -19,7 +19,8 @@ Punctul final `masque-server` este un server de proxy IP prin HTTP ([RFC 9484](h
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "tls": {},
@@ -62,6 +63,10 @@ TLS este necesar pentru `3`.
 Utilizatori HTTP, verificați prin antetul `Authorization`.
 
 Dacă este gol, nu este necesară autentificarea.
+
+### users.address
+
+Lista prefixelor IP din [address](#address) rezervate pentru utilizator.
 
 ### tls
 

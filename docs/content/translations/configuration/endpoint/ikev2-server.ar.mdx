@@ -28,7 +28,8 @@ title: خادم IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -147,6 +148,10 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 قبول مستخدمي EAP-MSCHAPv2.
 
 يتطلب شهادة خادم.
+
+### users.address
+
+قائمة ببادئات IP ضمن [address](#address) المحجوزة للمستخدم.
 
 ### client_certificate
 

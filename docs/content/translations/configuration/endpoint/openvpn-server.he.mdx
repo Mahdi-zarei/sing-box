@@ -4,6 +4,12 @@ title: שרת OpenVPN
 
 <Callout type="info" title="החל מ-sing-box 1.14.0" />
 
+<Callout type="info" title="שינויים ב-sing-box 1.15.0">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## מבנה [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: שרת OpenVPN
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -223,6 +230,12 @@ title: שרת OpenVPN
 ### users.password
 
 סיסמה.
+
+### users.address
+
+<Callout type="info" title="החל מ-sing-box 1.15.0" />
+
+רשימת קידומות IP בתוך [address](#address) השמורות למשתמש.
 
 ### static_key
 

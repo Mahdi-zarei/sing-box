@@ -259,7 +259,7 @@ Bez omezení, pokud je prázdné.
 
 #### auth_user
 
-Uživatelské jméno, podrobnosti viz jednotlivá příchozí spojení.
+Porovnává jméno ověřeného uživatele. Podrobnosti viz jednotlivá příchozí spojení.
 
 #### protocol
 
@@ -508,6 +508,10 @@ Porovnává preferované trasy zadaných odchozích spojení.
 |---|---|
 | `tailscale` | Porovnává domény MagicDNS a povolené IP adresy protějšků |
 | `wireguard` | Porovnává povolené IP adresy protějšků |
+| `openvpn-client` | Porovnává trasy tunelu, domény split DNS a vyhledávací domény |
+| `openconnect` | Porovnává trasy tunelu, domény split DNS a vyhledávací domény |
+| `masque-client` | Porovnává trasy ohlášené serverem |
+| `masque-server` | Porovnává adresy přidělené klientům a trasy ohlášené klienty |
 | `ikev2-client` | Porovnává vyjednané trasy a domény split DNS |
 | `ikev2-server` | Porovnává adresy přidělené klientům |
 | `bridge` | Porovnává všechny adresy kromě místních adres zařízení, pouze v [předběžné shodě](/configuration/shared/pre-match/) |

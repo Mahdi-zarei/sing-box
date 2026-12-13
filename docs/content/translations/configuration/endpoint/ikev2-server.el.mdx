@@ -28,7 +28,8 @@ title: Διακομιστής IKEv2
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "client_certificate": [],
@@ -146,6 +147,10 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 Αποδοχή χρηστών EAP-MSCHAPv2.
 
 Απαιτεί πιστοποιητικό διακομιστή.
+
+### users.address
+
+Λίστα προθεμάτων IP εντός του [address](#address) που δεσμεύονται για τον χρήστη.
 
 ### client_certificate
 

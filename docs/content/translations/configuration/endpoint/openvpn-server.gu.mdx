@@ -4,6 +4,12 @@ title: OpenVPN સર્વર
 
 <Callout type="info" title="sing-box 1.14.0 થી" />
 
+<Callout type="info" title="sing-box 1.15.0 માં ફેરફારો">
+
+- ➕ [users.address](#usersaddress)
+
+</Callout>
+
 ## માળખું [#structure]
 
 ```json
@@ -29,7 +35,8 @@ title: OpenVPN સર્વર
   "users": [
     {
       "username": "",
-      "password": ""
+      "password": "",
+      "address": []
     }
   ],
   "static_key": [],
@@ -224,6 +231,12 @@ OpenVPN યુઝરનેમ/પાસવર્ડ યુઝરની સૂચ
 ### users.password
 
 પાસવર્ડ.
+
+### users.address
+
+<Callout type="info" title="sing-box 1.15.0 થી" />
+
+વપરાશકર્તા માટે અનામત રાખેલા, [address](#address)ની અંદરના IP પ્રિફિક્સની યાદી.
 
 ### static_key
 
