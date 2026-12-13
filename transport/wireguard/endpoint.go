@@ -11,7 +11,6 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
-	"time"
 
 	"github.com/sagernet/sing-box/common/dialer"
 	"github.com/sagernet/sing-box/service/powerreport"
@@ -42,10 +41,8 @@ type Endpoint struct {
 	pause          pause.Manager
 	pauseCallback  *list.Element[pause.Callback]
 	stateAccess    sync.Mutex
-	idle           bool
-	resumePending  atomic.Bool
-	resumeErr      error
-	resumeRetryAt  time.Time
+	idle           atomic.Bool
+	resumeErr      common.TypedValue[error]
 }
 
 func NewEndpoint(options EndpointOptions) (*Endpoint, error) {
@@ -300,25 +297,24 @@ func (e *Endpoint) ListenPacket(ctx context.Context, destination M.Socksaddr) (n
 }
 
 func (e *Endpoint) SetIdle(idle bool) {
-	if !idle {
-		e.resume()
-		return
-	}
 	e.stateAccess.Lock()
 	defer e.stateAccess.Unlock()
 	wgDevice := e.device.Load()
-	if wgDevice == nil || e.idle {
+	if wgDevice == nil {
 		return
 	}
-	e.idle = true
-	e.resumeErr = nil
-	e.resumePending.Store(true)
-	wgDevice.Down()
+	if idle {
+		if !e.idle.Swap(true) {
+			wgDevice.Down()
+		}
+	} else if e.idle.Load() || e.resumeErr.Load() != nil {
+		e.resumeLocked(wgDevice)
+	}
 }
 
 func (e *Endpoint) resume() error {
-	if !e.resumePending.Load() {
-		return nil
+	if !e.idle.Load() {
+		return e.resumeErr.Load()
 	}
 	e.stateAccess.Lock()
 	defer e.stateAccess.Unlock()
@@ -326,31 +322,24 @@ func (e *Endpoint) resume() error {
 	if wgDevice == nil {
 		return net.ErrClosed
 	}
-	if !e.resumePending.Load() {
-		return nil
+	if !e.idle.Load() {
+		return e.resumeErr.Load()
 	}
-	e.idle = false
+	return e.resumeLocked(wgDevice)
+}
+
+func (e *Endpoint) resumeLocked(wgDevice *device.Device) error {
+	defer e.idle.Store(false)
 	if e.pause != nil && e.pause.IsNetworkPaused() {
 		return nil
-	}
-	if e.resumeErr != nil && time.Now().Before(e.resumeRetryAt) {
-		return e.resumeErr
 	}
 	return e.upLocked(wgDevice)
 }
 
 func (e *Endpoint) upLocked(wgDevice *device.Device) error {
 	err := wgDevice.Up()
-	e.setResumeErrorLocked(err)
+	e.resumeErr.Store(err)
 	return err
-}
-
-func (e *Endpoint) setResumeErrorLocked(err error) {
-	e.resumeErr = err
-	if err != nil {
-		e.resumeRetryAt = time.Now().Add(time.Second)
-	}
-	e.resumePending.Store(err != nil)
 }
 
 func (e *Endpoint) Close() error {
@@ -386,38 +375,32 @@ func (e *Endpoint) BindUpdate() error {
 	e.stateAccess.Lock()
 	defer e.stateAccess.Unlock()
 	wgDevice := e.device.Load()
-	if wgDevice == nil || e.idle || e.pause != nil && e.pause.IsNetworkPaused() {
+	if wgDevice == nil || e.idle.Load() || e.pause != nil && e.pause.IsNetworkPaused() {
 		return nil
 	}
-	if e.resumePending.Load() {
+	if e.resumeErr.Load() != nil {
 		return e.upLocked(wgDevice)
 	}
-	err := wgDevice.BindUpdate()
-	if err != nil {
-		// wireguard-go leaves the device up when reopening its bind fails.
-		wgDevice.Down()
-		e.setResumeErrorLocked(err)
-	}
-	return err
+	return wgDevice.BindUpdate()
 }
 
 func (e *Endpoint) onPauseUpdated(event int) {
 	switch event {
 	case pause.EventNetworkPause, pause.EventNetworkWake:
-		go e.updateNetworkPause()
+		go e.updateNetworkPause(event == pause.EventNetworkPause)
 	}
 }
 
-func (e *Endpoint) updateNetworkPause() {
+func (e *Endpoint) updateNetworkPause(paused bool) {
 	e.stateAccess.Lock()
 	defer e.stateAccess.Unlock()
 	wgDevice := e.device.Load()
-	if wgDevice == nil {
+	if wgDevice == nil || paused != e.pause.IsNetworkPaused() {
 		return
 	}
-	if e.pause.IsNetworkPaused() {
+	if paused {
 		wgDevice.Down()
-	} else if !e.idle {
+	} else if !e.idle.Load() {
 		e.upLocked(wgDevice)
 	}
 }
