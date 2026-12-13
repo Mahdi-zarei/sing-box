@@ -2,7 +2,10 @@
 
 import { slug as headingId } from "github-slugger";
 import { notFound } from "next/navigation";
-import { use } from "react";
+import { use, useMemo } from "react";
+import { decodeHTML } from "entities";
+import { StaticBody } from "./static-body";
+import type { ArticleData } from "@/lib/articles";
 import {
   DocsBody,
   DocsDescription,
@@ -20,17 +23,39 @@ import {
   readLocaleSource,
 } from "@/lib/source";
 
-export function Article({ lang, slug }: { lang: string; slug: string[] }) {
+export function Article({
+  lang,
+  slug,
+  article,
+}: {
+  lang: string;
+  slug: string[];
+  article?: ArticleData;
+}) {
   if (!hasLocale(lang)) notFound();
   const { source, label } = readLocaleSource(lang);
   const page = source.getPage(slug, lang);
   if (!page || !hasTranslation(page.slugs, lang)) notFound();
 
-  const { body: MDX, toc } = use(page.data.load());
+  const mdx = article ? null : use(page.data.load());
+  const toc = useMemo(
+    () =>
+      mdx?.toc ??
+      Array.from(
+        article!.html.matchAll(/<h(\d) id="([^"]+)">([\s\S]*?)<\/h\1>/g),
+        ([, depth, id, text]) => ({
+          depth: Number(depth),
+          url: "#" + decodeHTML(id),
+          title: decodeHTML(text.replace(/<[^>]*>/g, "")),
+        }),
+      ),
+    [mdx, article],
+  );
+  const data = article ?? page.data;
   const home = page.slugs.length === 0;
-  const titleId = headingId(page.data.title);
-  const content = (
-    <MDX
+  const titleId = headingId(data.title);
+  const content = mdx ? (
+    <mdx.body
       components={getMDXComponents(label, {
         ...(home && {
           h2: () => (
@@ -58,12 +83,14 @@ export function Article({ lang, slug }: { lang: string; slug: string[] }) {
         },
       })}
     />
+  ) : (
+    <StaticBody html={article!.html} label={label} />
   );
 
   return (
     <DocsPage
       toc={toc}
-      full={home || page.data.full}
+      full={home || data.full}
       breadcrumb={{ enabled: !home }}
       footer={{ enabled: !home }}
     >
@@ -78,9 +105,9 @@ export function Article({ lang, slug }: { lang: string; slug: string[] }) {
                 : titleId
             }
           >
-            {page.data.title}
+            {data.title}
           </DocsTitle>
-          <DocsDescription>{page.data.description}</DocsDescription>
+          <DocsDescription>{data.description}</DocsDescription>
         </>
       )}
       <DocsBody>{content}</DocsBody>

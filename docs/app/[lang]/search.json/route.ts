@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import type { AdvancedIndex } from "fumadocs-core/search/server";
 import { i18n } from "@/lib/i18n";
 import {
@@ -19,6 +20,14 @@ export async function GET(
 ) {
   const { lang } = await context.params;
   if (!hasLocale(lang)) return new Response("Not Found", { status: 404 });
+  if (process.env.NODE_ENV === "production")
+    return new Response(
+      await readFile(
+        /* turbopackIgnore: true */ ".source/static/" + lang + "/search.json",
+        "utf8",
+      ),
+      { headers: { "Content-Type": "application/json" } },
+    );
   const { source } = await loadLocaleSource(lang);
   const indexes: AdvancedIndex[] = await Promise.all(
     source

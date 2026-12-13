@@ -107,7 +107,12 @@ await mkdir(localesDir, { recursive: true });
 
 const availability: Record<string, { has?: string[]; missing?: string[] }> = {};
 const allLabels = labelsData as Record<string, Partial<typeof labelsData.en>>;
-const expectedFiles = new Set(["meta.json", "en-slugs.json", "index.ts"]);
+const expectedFiles = new Set([
+  "meta.json",
+  "en-slugs.json",
+  "pages.json",
+  "index.ts",
+]);
 
 for (const lang of i18n.languages) {
   const ui = translations.get(lang) ?? defaultUi;
@@ -116,6 +121,7 @@ for (const lang of i18n.languages) {
   expectedFiles.add(fileName);
 
   if (lang === i18n.defaultLanguage) {
+    if (process.argv.includes("--export")) continue;
     const code = `import { defineCollections } from "fumadocs-mdx/macro";
 import { pageSchema } from "fumadocs-core/source/schema";
 
@@ -153,6 +159,7 @@ export const fallbackPages: readonly { path: string; title: string }[] = [];
     availability[lang] = { missing };
   }
 
+  if (process.argv.includes("--export")) continue;
   const hasFiles = (translatedFileCount.get(lang) ?? 0) > 0;
   const code = hasFiles
     ? `import { defineCollections } from "fumadocs-mdx/macro";
@@ -188,6 +195,8 @@ const meta = {
   availability,
 };
 await writeIfChanged(join(localesDir, "meta.json"), JSON.stringify(meta));
+
+await writeIfChanged(join(localesDir, "pages.json"), JSON.stringify(enPages));
 
 const allSlugs = enPages.map((page) => page.slugs);
 for (const [, keys] of translatedByLang) {
