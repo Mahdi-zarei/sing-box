@@ -35,10 +35,10 @@ title: Taisyklės veiksmas
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // numatytoji reikšmė
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options laukai
 }
 ```
 
@@ -56,8 +56,6 @@ Tikslinio išeinančiojo ryšio žymė.
 
 ### bypass
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 <Callout type="info">
 
 Palaikoma tik Linux sistemoje su įjungtu `auto_redirect`.
@@ -69,7 +67,7 @@ Palaikoma tik Linux sistemoje su įjungtu `auto_redirect`.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options laukai
 }
 ```
 
@@ -94,14 +92,14 @@ iš automatinio nukreipimo, o kituose kontekstuose praleidžiama.
 
 <Callout type="info" title="Pakeitimai sing-box 1.13.0 versijoje">
 
-Nuo sing-box 1.13.0 galite atmesti (arba tiesiogiai atsakyti į) ICMP echo (ping) užklausas naudodami veiksmą `reject`.
+Galite atmesti (arba tiesiogiai atsakyti į) ICMP echo (ping) užklausas naudodami veiksmą `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // numatytoji reikšmė
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Jei protokolas neatpažintas, pagal numatytuosius nustatymus šie prievadai atpa
 
 #### tls_fragment
 
-<Callout type="info" title="Nuo sing-box 1.12.0" />
-
 Skaidyti TLS rankos paspaudimus, kad būtų apeitos užkardos.
 
 Ši funkcija skirta apeiti paprastas užkardas, paremtas **nešifruotų paketų atitikimu**,
@@ -238,15 +234,11 @@ nes tikslas laikomas vietiniu arba esančiu už skaidraus tarpinio serverio.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Nuo sing-box 1.12.0" />
-
 Atsarginė reikšmė, naudojama kai TLS segmentavimas negali automatiškai nustatyti laukimo laiko.
 
 Numatytoji reikšmė – `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 Skaidyti TLS rankos paspaudimą į kelis TLS įrašus, kad būtų apeitos užkardos.
 
@@ -327,8 +319,6 @@ Pagal numatytuosius nustatymus naudojama `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Nuo sing-box 1.12.0" />
-
 Išjungti podėlį ir jo įrašymą šioje užklausoje.
 
 #### disable_optimistic_cache
@@ -338,8 +328,6 @@ Išjungti podėlį ir jo įrašymą šioje užklausoje.
 Išjungti optimistinį DNS podėlį šioje užklausoje.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 Perrašyti TTL DNS atsakymuose.
 
@@ -352,8 +340,6 @@ Perrašyti DNS užklausos laukimo laiką šiai paieškai.
 Perrašys `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 Pagal numatytuosius nustatymus prie kiekvienos užklausos pridėti `edns0-subnet` OPT papildomą įrašą su nurodytu IP prefiksu.
 

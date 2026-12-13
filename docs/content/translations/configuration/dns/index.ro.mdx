@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // sau {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Învechit
+
+    "independent_cache": false,
+
+    // Eliminate
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Intră în conflict cu `optimistic`.
 Face ca memoria cache a fiecărui server DNS să fie independentă, pentru scopuri speciale. Dacă este activat, performanța scade ușor.
 
 #### cache_capacity
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Capacitatea memoriei cache LRU.
 
@@ -141,8 +145,6 @@ Deoarece acest proces se bazează pe faptul că o aplicație rezolvă numele de 
 problematic în medii precum macOS, unde DNS-ul este trecut prin proxy și memorat în cache de sistem.
 
 #### client_subnet
-
-<Callout type="info" title="Începând cu sing-box 1.9.0" />
 
 Adaugă implicit fiecărei interogări o înregistrare suplimentară OPT `edns0-subnet` cu prefixul IP specificat.
 

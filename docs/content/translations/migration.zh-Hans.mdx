@@ -4,15 +4,15 @@ title: 迁移指南
 
 ## 1.15.0
 
-### 迁移 TUN stack
+### 迁移 TUN 协议栈 [#迁移-tun-stack]
 
-自 1.15.0 起，sing-tun 使用自有 TCP/IP stack，极限性能、能效以及内存占用均大幅领先于所有旧实现。
-移除 `stack` 参数以使用。
+自 1.15.0 起，sing-tun 使用自有的 TCP/IP 协议栈，与此前的所有实现相比，峰值性能和能效大幅提升，内存占用显著降低。
+移除 `stack` 参数即可使用。
 
 `stack` 参数自 sing-box 1.15.0 起废弃，并将在 sing-box 1.17.0 中被移除。
 
 `with_gvisor` [构建标记](/installation/build-from-source/#构建标记)已不再默认启用；
-未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP stack。
+未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP 协议栈。
 
 <Tabs items={["已废弃", "已迁移"]}>
 <Tab value="已废弃">
@@ -48,9 +48,9 @@ title: 迁移指南
 
 ## 1.14.0
 
-### 迁移 macOS standalone 客户端数据
+### 迁移 macOS 独立版客户端数据 [#迁移-macos-standalone-客户端数据]
 
-Apple 平台客户端已迁移至新的 Apple 开发者账户，因此 macOS standalone 客户端是一个新应用，
+Apple 平台客户端已迁移至新的 Apple 开发者账户，因此 macOS 独立版客户端是一个新应用，
 配置文件与设置不会被继承。
 
 在启动 sing-box 1.14.0-rc.2 或更高版本之前，可使用以下命令迁移：
@@ -221,7 +221,7 @@ sing-box 1.14.0 新增字段参阅 [ACME](/configuration/shared/certificate-prov
 </Tab>
 </Tabs>
 
-### 迁移 independent DNS cache
+### 迁移独立 DNS 缓存 [#迁移-independent-dns-cache]
 
 `independent_cache` 已废弃，直接移除该字段即可。
 
@@ -318,7 +318,7 @@ DNS 规则动作 `strategy` 选项，或旧版 `rule_set_ip_cidr_accept_empty` D
 <Callout type="info" title="参考">
 
 [DNS 规则](/configuration/dns/rule/) /
-[Headless 规则](/configuration/rule-set/headless-rule/) /
+[无头规则](/configuration/rule-set/headless-rule/) /
 [路由规则动作](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -327,7 +327,7 @@ DNS 规则动作 `strategy` 选项，或旧版 `rule_set_ip_cidr_accept_empty` D
 
 ### 迁移到新的 DNS 服务器格式
 
-DNS 服务器已经重构。
+DNS 服务器已重构，以提升性能和可扩展性。
 
 <Callout type="info" title="引用">
 
@@ -336,8 +336,8 @@ DNS 服务器已经重构。
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "带有域名地址的服务器", "带有域策略的服务器", "带有客户端子网的服务器"]}>
-<Tab value="Local">
+<Tabs items={["本地", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "带有域名地址的服务器", "带有域策略的服务器", "带有客户端子网的服务器"]}>
+<Tab value="本地">
 
 <Tabs items={["弃用的", "新的"]}>
 <Tab value="弃用的">
@@ -918,7 +918,7 @@ DNS 服务器已经重构。
 
 ### 迁移 outbound DNS 规则项到域解析选项
 
-旧的 `outbound` DNS 规则已废弃，且可新的域解析选项代替。
+旧的 `outbound` DNS 规则已废弃，可改用新的域名解析器选项。
 
 <Callout type="info" title="参考">
 
@@ -1241,7 +1241,7 @@ direct 出站中的目标地址覆盖字段已废弃，且可以被路由字段�
 
 <Callout type="info" title="参考">
 
-[Rule Action](/configuration/route/rule_action/) /
+[规则动作](/configuration/route/rule_action/) /
 [Direct](/configuration/outbound/direct/)
 
 </Callout>
@@ -1434,10 +1434,10 @@ WireGuard 出站已被弃用，且可以被端点替代。
 
 ## 1.9.5
 
-### Apple 平台客户端的 Bundle Identifier 更新
+### Apple 平台客户端的套装标识符更新 [#apple-平台客户端的-bundle-identifier-更新]
 
-由于我们旧的苹果开发者账户存在问题，我们只能通过更新 Bundle Identifiers
-来重新上架 sing-box 应用， 这意味着数据不会自动继承。
+由于旧的 Apple 开发者账户存在问题，我们必须更改应用的套装标识符（Bundle Identifier）才能重新上架 sing-box 应用。
+这意味着应用不会自动继承旧数据。
 
 对于 iOS，您需要自行备份旧的数据（如果您仍然可以访问）；  
 对于 Apple tvOS，您需要从 iPhone 或 iPad 重新导入配置或者手动创建；  
@@ -1452,15 +1452,15 @@ cd ~/Library/Group\ Containers && \
 
 ### `domain_suffix` 行为更新
 
-由于历史原因，sing-box 的 `domain_suffix` 规则匹配字面前缀，而不与其他项目相同。
+在 sing-box 1.9.0 之前，`domain_suffix` 按字面值匹配后缀。
 
 sing-box 1.9.0 修改了 `domain_suffix` 的行为：如果规则值以 `.` 为前缀则行为不变，否则改为匹配 `(domain|.+\.domain)`。
 
 ### 对 Windows 上 `process_path` 格式的更新
 
-sing-box 的 `process_path` 规则继承自Clash，
+sing-box 的 `process_path` 规则继承自 Clash，
 原始代码使用本地系统的路径格式（例如 `\Device\HarddiskVolume1\folder\program.exe`），
-但是当设备有多个硬盘时，该 HarddiskVolume 系列号并不稳定。
+但是当设备有多个硬盘时，HarddiskVolume 的序号并不稳定。
 
 sing-box 1.9.0 使 QueryFullProcessImageNameW 输出 Win32 路径（如 `C:\folder\program.exe`），
 这将会破坏现有的 Windows `process_path` 用例。
@@ -1472,7 +1472,7 @@ sing-box 1.9.0 使 QueryFullProcessImageNameW 输出 Win32 路径（如 `C:\fold
 <Callout type="info" title="参考">
 
 [Clash API](/configuration/experimental/clash-api/) / 
-[Cache File](/configuration/experimental/cache-file/)
+[缓存文件](/configuration/experimental/cache-file/)
 
 </Callout>
 
@@ -1597,7 +1597,7 @@ sing-box 1.9.0 使 QueryFullProcessImageNameW 输出 Win32 路径（如 `C:\fold
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // 保存规则集缓存时需要启用此选项
     }
   }
 }
@@ -1667,7 +1667,7 @@ sing-box 1.9.0 使 QueryFullProcessImageNameW 输出 Win32 路径（如 `C:\fold
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // 保存规则集缓存时需要启用此选项
     }
   }
 }

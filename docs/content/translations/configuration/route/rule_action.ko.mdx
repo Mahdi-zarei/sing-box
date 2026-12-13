@@ -35,10 +35,10 @@ title: 규칙 동작
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // 기본값
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options 필드
 }
 ```
 
@@ -56,8 +56,6 @@ title: 규칙 동작
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 <Callout type="info">
 
 `auto_redirect`가 활성화된 Linux에서만 지원됩니다.
@@ -69,7 +67,7 @@ title: 규칙 동작
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options 필드
 }
 ```
 
@@ -91,14 +89,14 @@ title: 규칙 동작
 
 <Callout type="info" title="sing-box 1.13.0의 변경 사항">
 
-sing-box 1.13.0부터 `reject` 동작을 사용하여 ICMP 에코(ping) 요청을 거부(또는 직접 응답)할 수 있습니다.
+`reject` 동작을 사용하여 ICMP 에코(ping) 요청을 거부(또는 직접 응답)할 수 있습니다.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // 기본값
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP 연결의 타임아웃입니다.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 방화벽을 우회하기 위해 TLS 핸드셰이크를 분할합니다.
 
 이 기능은 **평문 패킷 매칭**에 기반한 단순한 방화벽을 우회하기 위한 것이며, 실제 검열을 우회하는 데 사용해서는 안 됩니다.
@@ -228,15 +224,11 @@ Linux, Apple 플랫폼 및 Windows(관리자 권한 필요)에서는 대기 시�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 TLS 분할 시 대기 시간을 자동으로 결정할 수 없을 때 사용하는 폴백 값입니다.
 
 기본값은 `500ms`입니다.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 방화벽을 우회하기 위해 TLS 핸드셰이크를 여러 TLS 레코드로 분할합니다.
 
@@ -315,8 +307,6 @@ DNS 확인 전략입니다. 사용 가능한 값: `prefer_ipv4`, `prefer_ipv6`, 
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 이 쿼리에서 캐시 사용 및 저장을 비활성화합니다.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS 확인 전략입니다. 사용 가능한 값: `prefer_ipv4`, `prefer_ipv6`, 
 이 쿼리에서 낙관적 DNS 캐시를 비활성화합니다.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 DNS 응답의 TTL을 다시 씁니다.
 
@@ -340,8 +328,6 @@ DNS 응답의 TTL을 다시 씁니다.
 `dns.timeout`을 재정의합니다.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 기본적으로 지정한 IP 접두사를 포함하는 `edns0-subnet` OPT 추가 레코드를 모든 쿼리에 덧붙입니다.
 

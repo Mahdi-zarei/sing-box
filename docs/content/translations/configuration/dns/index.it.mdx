@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // o {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Deprecati
+
+    "independent_cache": false,
+
+    // Rimossi
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ In conflitto con `optimistic`.
 Rende indipendente la cache di ciascun server DNS per scopi speciali. Se abilitato, riduce leggermente le prestazioni.
 
 #### cache_capacity
-
-<Callout type="info" title="Da sing-box 1.11.0" />
 
 Capacità della cache LRU.
 
@@ -141,8 +145,6 @@ Poiché questo processo si basa sulla risoluzione dei nomi di dominio da parte d
 problematico in ambienti come macOS, dove il DNS viene gestito tramite proxy e memorizzato nella cache dal sistema.
 
 #### client_subnet
-
-<Callout type="info" title="Da sing-box 1.9.0" />
 
 Aggiunge per impostazione predefinita un record OPT aggiuntivo `edns0-subnet` con il prefisso IP specificato a ogni query.
 

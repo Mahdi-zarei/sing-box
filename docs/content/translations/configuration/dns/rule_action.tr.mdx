@@ -22,8 +22,6 @@ title: DNS kuralı eylemi
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 ### Yapı [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS kuralı eylemi
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Eylem alanları
 }
 ```
 
@@ -63,7 +61,7 @@ değerlendirilmemişken eşleşen diğer kuralların eylemi, hiçbir race kural�
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // varsayılan
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ kuralının eşleşmediği anlaşılana kadar sorgusunu bekletir.
 yanıtı yalnızca hiçbir race kuralının eşleşmediği anlaşıldıktan sonra kullanılır.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 <Callout type="error" title="sing-box 1.14.0 sürümünde kullanımdan kaldırıldı">
 
@@ -294,8 +290,6 @@ Etkinleştirilmezse `method`, 30 saniye içinde 50 tetiklemeden sonra geçici ol
 `method` drop olarak ayarlandığında kullanılamaz.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 ```json
 {

@@ -238,7 +238,7 @@ title: DNS-regel
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Utgått
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Standardregelen bruker følgende samsvarslogikk:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`øvrige felt`
 
 Når et regelsett bare inneholder én standardregel uten `invert`, regnes feltene som slått sammen med den ytre regelen etter logikken ovenfor; ellers samsvares det som et `other field`. Ulike regelsett beholder alltid OR-semantikk.
 
@@ -404,8 +404,6 @@ Samsvar med kildens IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Siden sing-box 1.8.0" />
-
 Samsvar med ikke-offentlig kilde-IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Støttes bare på Linux, Windows og macOS.
 Samsvar med prosessbane.
 
 #### process_path_regex
-
-<Callout type="info" title="Siden sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Samsvar med Clash-modus.
 
 #### network_type
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android- og Apple-plattformer.
@@ -506,8 +500,6 @@ Tilgjengelige verdier: `wifi`, `cellular`, `ethernet` og `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android- og Apple-plattformer.
@@ -519,8 +511,6 @@ for eksempel mobilnett eller en personlig Wi-Fi-sone (på Apple-plattformer).
 
 #### network_is_constrained
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Apple-plattformer.
@@ -530,8 +520,6 @@ Støttes bare i grafiske klienter på Apple-plattformer.
 Samsvar hvis nettverket er i modus for lav databruk.
 
 #### interface_address
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Samsvar med grensesnittadresse.
 
 #### network_interface_address
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android- og Apple-plattformer.
@@ -554,8 +540,6 @@ Støttes bare i grafiske klienter på Android- og Apple-plattformer.
 Samsvarer med adressen til nettverksgrensesnittet (samme verdier som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Samsvar med de foretrukne domenene til de angitte DNS-serverne.
 | `local` | Samsvarer med hosts-oppføringer, verter slått opp via naboer og lokale mDNS-domener |
 | `mdns` | Samsvarer med lokale mDNS-domener (`*.local.` og omvendte soner for lenkelokale IPv4-/IPv6-adresser) |
 | `tailscale` | Samsvarer med MagicDNS-verter og suffikser for DNS-ruter |
+| `openvpn`     | Samsvarer med split DNS- og søkedomener som VPN-serveren sender ut |
 | `openconnect` | Samsvarer med split DNS- og søkedomener som VPN-serveren sender ut |
 | `ikev2` | Samsvarer med split DNS-domener som VPN-serveren sender ut |
 | `resolved` | Samsvarer med split DNS- og søkedomener fra systemd-resolved-lenker |
@@ -659,13 +644,9 @@ Samsvar med Wi-Fi-BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Siden sing-box 1.8.0" />
-
 Samsvar med [regelsett](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Siden sing-box 1.9.0" />
 
 <Callout type="error" title="Avviklet i sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Samsvar med [regelsett](/configuration/route/#rule_set).
 La regelelementene `ip_cidr` i regelsett samsvare med kilde-IP-adressen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Siden sing-box 1.10.0" />
 
 La regelelementene `ip_cidr` i regelsett samsvare med kilde-IP-adressen.
 
@@ -699,8 +678,6 @@ Kreves for feltene for svarsamsvar (`response_rcode`, `response_answer`, `respon
 Kreves også for `ip_cidr`, `ip_is_private` og `ip_accept_any` når de brukes med `evaluate` eller feltene for svarsamsvar.
 
 #### ip_accept_any
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 Samsvar når svaret på DNS-forespørselen inneholder minst én adresse.
 
@@ -793,8 +770,6 @@ Samsvar GeoIP mot forespørselssvaret.
 
 #### ip_cidr
 
-<Callout type="info" title="Siden sing-box 1.9.0" />
-
 Samsvar IP CIDR mot forespørselssvaret.
 
 Avviklet som eldre adressefilterfelt. Bruk i stedet sammen med `match_response`,
@@ -802,16 +777,12 @@ se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="Siden sing-box 1.9.0" />
-
 Samsvar privat IP mot forespørselssvaret.
 
 Avviklet som eldre adressefilterfelt. Bruk i stedet sammen med `match_response`,
 se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Siden sing-box 1.10.0" />
 
 <Callout type="error" title="Avviklet i sing-box 1.14.0">
 

@@ -205,7 +205,7 @@ title: Маршрут ережесі
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Ескірген
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: Маршрут ережесі
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 Анықталған клиент түрі; толығырақ: [Протоколды анықтау](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 нұсқасындағы өзгерістер">
 
-sing-box 1.13.0 нұсқасынан бастап жаңа `icmp` желісі арқылы ICMP echo (ping) сұрауларын сәйкестендіруге болады.
+Жаңа `icmp` желісі арқылы ICMP echo (ping) сұрауларын сәйкестендіруге болады.
 
 Мұндай трафик `TUN`, `WireGuard` және `Tailscale` кіріс қосылымдарынан келеді және `Direct`, `WireGuard` пен `Tailscale` шығыс қосылымдарына бағытталуы мүмкін.
 
@@ -337,8 +335,6 @@ geoip сәйкестендіру.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
-
 Қоғамдық емес IP-ді сәйкестендіру.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip сәйкестендіру.
 IP CIDR сәйкестендіру.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
 
 Қоғамдық емес бастапқы IP-ді сәйкестендіру.
 
@@ -388,8 +382,6 @@ IP CIDR сәйкестендіру.
 Процесс жолын сәйкестендіру.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash режимін сәйкестендіру.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -449,8 +439,6 @@ Clash режимін сәйкестендіру.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -460,8 +448,6 @@ Clash режимін сәйкестендіру.
 Желі шектеулі тарифті (Android жүйесінде) немесе ұялы байланыс не жеке кіру нүктесі сияқты қымбат (Apple платформаларында) деп есептелсе сәйкес келеді.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Clash режимін сәйкестендіру.
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Linux, Windows және macOS жүйелерінде қолдау көрсетіледі.
@@ -485,8 +469,6 @@ Clash режимін сәйкестендіру.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -496,8 +478,6 @@ Clash режимін сәйкестендіру.
 Желілік интерфейс (`network_type` сияқты мәндер) мекенжайын сәйкестендіру.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ Wi-Fi BSSID мәнін сәйкестендіру.
 Толығырақ: [Wi-Fi күйі](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 Көрсетілген шығыс қосылымдардың басым маршруттарын сәйкестендіру.
 
@@ -591,13 +569,9 @@ DHCP жалға алу деректерінен бастапқы құрылғы�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
-
 [Ережелер жинағын](/configuration/route/#rule_set) сәйкестендіру.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
 
 <Callout type="error" title="sing-box 1.10.0 нұсқасында ескірді">
 
@@ -608,8 +582,6 @@ DHCP жалға алу деректерінен бастапқы құрылғы�
 Ережелер жинағындағы `ip_cidr` өрісін бастапқы IP-мен сәйкестендіру.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 Ережелер жинағындағы `ip_cidr` өрісін бастапқы IP-мен сәйкестендіру.
 

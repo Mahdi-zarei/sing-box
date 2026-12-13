@@ -238,7 +238,7 @@ title: قانون DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // منسوخ‌شده
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: قانون DNS
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`سایر فیلدها`
 
 وقتی یک rule-set فقط شامل یک قانون پیش‌فرض بدون `invert` باشد، فیلدهای آن طبق منطق بالا با قانون بیرونی ادغام‌شده در نظر گرفته می‌شوند؛ در غیر این صورت، به‌عنوان یک `other field` تطبیق داده می‌شود؛ rule-setهای مختلف همیشه معنای OR را حفظ می‌کنند.
 
@@ -352,7 +352,7 @@ tagهای [ورودی](/configuration/inbound/).
 
 #### network
 
-`tcp` or `udp`.
+`tcp` یا `udp`.
 
 #### auth_user
 
@@ -404,8 +404,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### source_ip_is_private
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
 تطبیق IP مبدأ غیرعمومی.
 
 #### source_port
@@ -445,8 +443,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق مسیر فرایند.
 
 #### process_path_regex
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -506,8 +500,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_is_expensive
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -519,8 +511,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_is_constrained
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی سکوهای Apple پشتیبانی می‌شود.
@@ -530,8 +520,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق در صورتی که شبکه در حالت Low Data Mode باشد.
 
 #### interface_address
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_interface_address
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -554,8 +540,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق آدرس رابط شبکه (با همان مقادیر `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -571,7 +555,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 <Callout type="info">
 
-فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [Neighbor Resolution](/configuration/shared/neighbor/) را ببینید.
+فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [تفکیک همسایه](/configuration/shared/neighbor/) را ببینید.
 
 </Callout>
 
@@ -583,7 +567,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 <Callout type="info">
 
-فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [Neighbor Resolution](/configuration/shared/neighbor/) را ببینید.
+فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [تفکیک همسایه](/configuration/shared/neighbor/) را ببینید.
 
 </Callout>
 
@@ -601,6 +585,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 | `local`       | تطبیق مدخل‌های hosts، میزبان‌های تفکیک‌شده از طریق همسایه و دامنه‌های محلی mDNS         |
 | `mdns`        | تطبیق دامنه‌های محلی mDNS ‏(`*.local.` و ناحیه‌های معکوس link-local در IPv4/IPv6) |
 | `tailscale`   | تطبیق میزبان‌های MagicDNS و پسوندهای مسیر DNS                                  |
+| `openvpn`     | تطبیق دامنه‌های split DNS و جست‌وجوی ارسال‌شده توسط سرور VPN                  |
 | `openconnect` | تطبیق دامنه‌های split DNS و جست‌وجوی ارسال‌شده توسط سرور VPN                  |
 | `ikev2`       | تطبیق دامنه‌های split DNS ارسال‌شده توسط سرور VPN                             |
 | `resolved`    | تطبیق دامنه‌های split DNS و جست‌وجو از پیوندهای systemd-resolved               |
@@ -659,13 +644,9 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### rule_set
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
-تطبیق [rule-set](/configuration/route/#rule_set).
+تطبیق [مجموعه قوانین](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="از sing-box 1.9.0" />
 
 <Callout type="error" title="منسوخ‌شده در sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 باعث می‌شود آیتم‌های قانون `ip_cidr` در rule-setها با IP مبدأ تطبیق داده شوند.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 باعث می‌شود آیتم‌های قانون `ip_cidr` در rule-setها با IP مبدأ تطبیق داده شوند.
 
@@ -699,8 +678,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 همچنین برای `ip_cidr`، `ip_is_private` و `ip_accept_any` هنگامی که همراه با `evaluate` یا فیلدهای تطبیق پاسخ استفاده می‌شوند الزامی است.
 
 #### ip_accept_any
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 تطبیق در صورتی که پاسخ پرس‌وجوی DNS دست‌کم شامل یک نشانی باشد.
 
@@ -793,8 +770,6 @@ GeoIP در sing-box 1.8.0 منسوخ شده و در sing-box 1.12.0 حذف شد�
 
 #### ip_cidr
 
-<Callout type="info" title="از sing-box 1.9.0" />
-
 تطبیق IP CIDR با پاسخ پرس‌وجو.
 
 به‌عنوان فیلد فیلتر نشانی قدیمی، منسوخ شده است. به‌جای آن همراه با `match_response` استفاده کنید؛
@@ -802,16 +777,12 @@ GeoIP در sing-box 1.8.0 منسوخ شده و در sing-box 1.12.0 حذف شد�
 
 #### ip_is_private
 
-<Callout type="info" title="از sing-box 1.9.0" />
-
 تطبیق IP خصوصی با پاسخ پرس‌وجو.
 
 به‌عنوان فیلد فیلتر نشانی قدیمی، منسوخ شده است. به‌جای آن همراه با `match_response` استفاده کنید؛
 [مهاجرت](/migration/#migrate-address-filter-fields-to-response-matching) را ببینید.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 <Callout type="error" title="منسوخ‌شده در sing-box 1.14.0">
 

@@ -4,7 +4,7 @@ title: MASQUE सर्व्हर
 
 <Callout type="info" title="sing-box 1.15.0 पासून" />
 
-`masque-server` एंडपॉइंट हा IP proxying over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) सर्व्हर आहे.
+`masque-server` एंडपॉइंट हा HTTP वरील IP प्रॉक्सीसाठीचा सर्व्हर आहे ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## रचना [#structure]
 
@@ -13,7 +13,7 @@ title: MASQUE सर्व्हर
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // लिसन फील्ड
 
   "version": [],
   "users": [
@@ -30,14 +30,14 @@ title: MASQUE सर्व्हर
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // HTTP2 फील्ड / QUIC फील्ड
+  ... // UDP NAT फील्ड
 }
 ```
 
 <Callout type="info">
 
-मजकुरात फक्त एकच आयटम असल्यास तुम्ही JSON Array [] टॅग वगळू शकता
+फक्त एकच आयटम असल्यास JSON अ‍ॅरेचे चौकोनी कंस `[]` वगळता येतात.
 
 </Callout>
 

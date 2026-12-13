@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // أو {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // مهمل
+
+    "independent_cache": false,
+
+    // تمت الإزالة
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ title: DNS
 جعل ذاكرة التخزين المؤقت لكل خادم DNS مستقلة لأغراض خاصة. عند التفعيل، سينخفض الأداء قليلًا.
 
 #### cache_capacity
-
-<Callout type="info" title="منذ sing-box 1.11.0" />
 
 سعة ذاكرة التخزين المؤقت LRU.
 
@@ -141,8 +145,6 @@ title: DNS
 مشكِلة في بيئات مثل macOS، حيث يقوم النظام بتمرير DNS عبر وكيل وتخزينه مؤقتًا.
 
 #### client_subnet
-
-<Callout type="info" title="منذ sing-box 1.9.0" />
 
 إلحاق سجل OPT إضافي من نوع `edns0-subnet` بالبادئة المحددة لعنوان IP بكل استعلام افتراضيًا.
 

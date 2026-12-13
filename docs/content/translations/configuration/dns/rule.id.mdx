@@ -238,7 +238,7 @@ title: Aturan DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Usang
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -356,7 +356,7 @@ Nama pengguna, lihat masing-masing inbound untuk detailnya.
 
 #### protocol
 
-Protokol yang terdeteksi oleh sniff, lihat [Sniff](/configuration/route/sniff/) untuk detailnya.
+Protokol yang terdeteksi oleh sniff, lihat [Sniff Protokol](/configuration/route/sniff/) untuk detailnya.
 
 #### domain
 
@@ -400,8 +400,6 @@ Mencocokkan CIDR IP sumber.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Mencocokkan IP sumber non-publik.
 
 #### source_port
@@ -441,8 +439,6 @@ Hanya didukung di Linux, Windows, dan macOS.
 Mencocokkan jalur proses.
 
 #### process_path_regex
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ Mencocokkan mode Clash.
 
 #### network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -502,8 +496,6 @@ Nilai yang tersedia: `wifi`, `cellular`, `ethernet`, dan `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -515,8 +507,6 @@ seperti Seluler atau Hotspot Pribadi (di platform Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di platform Apple.
@@ -526,8 +516,6 @@ Hanya didukung pada klien grafis di platform Apple.
 Cocok jika jaringan berada dalam Mode Data Rendah.
 
 #### interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ Mencocokkan alamat antarmuka.
 
 #### network_interface_address
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -550,8 +536,6 @@ Hanya didukung pada klien grafis di Android dan platform Apple.
 Mencocokkan alamat antarmuka jaringan (nilai yang sama dengan `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ Mencocokkan domain pilihan dari server DNS yang ditentukan.
 | `local`        | Mencocokkan entri hosts, host hasil resolusi tetangga, dan domain lokal mDNS    |
 | `mdns`         | Mencocokkan domain lokal mDNS (`*.local.` dan zona balik link-local IPv4/IPv6)  |
 | `tailscale`    | Mencocokkan host MagicDNS dan akhiran rute DNS                                  |
+| `openvpn`      | Mencocokkan split DNS dan domain pencarian yang didorong oleh server VPN        |
 | `openconnect`  | Mencocokkan split DNS dan domain pencarian yang didorong oleh server VPN        |
 | `ikev2`        | Mencocokkan domain split DNS yang didorong oleh server VPN                      |
 | `resolved`     | Mencocokkan split DNS dan domain pencarian dari tautan systemd-resolved         |
@@ -655,13 +640,9 @@ Mencocokkan BSSID Wi-Fi.
 
 #### rule_set
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Mencocokkan [set aturan](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.9.0" />
 
 <Callout type="error" title="Tidak lagi digunakan di sing-box 1.10.0">
 
@@ -672,8 +653,6 @@ Mencocokkan [set aturan](/configuration/route/#rule_set).
 Membuat item aturan `ip_cidr` dalam set aturan mencocokkan IP sumber.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Membuat item aturan `ip_cidr` dalam set aturan mencocokkan IP sumber.
 
@@ -695,8 +674,6 @@ Wajib untuk Field Pencocokan Respons (`response_rcode`, `response_answer`, `resp
 Juga wajib untuk `ip_cidr`, `ip_is_private`, dan `ip_accept_any` saat digunakan dengan `evaluate` atau Field Pencocokan Respons.
 
 #### ip_accept_any
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Cocok ketika respons kueri DNS berisi setidaknya satu alamat.
 
@@ -789,8 +766,6 @@ Mencocokkan GeoIP dengan respons kueri.
 
 #### ip_cidr
 
-<Callout type="info" title="Sejak sing-box 1.9.0" />
-
 Mencocokkan CIDR IP dengan respons kueri.
 
 Sebagai Field Filter Alamat Lama, opsi ini tidak lagi digunakan. Gunakan bersama `match_response` sebagai gantinya,
@@ -798,16 +773,12 @@ lihat [Migrasi](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="Sejak sing-box 1.9.0" />
-
 Mencocokkan IP privat dengan respons kueri.
 
 Sebagai Field Filter Alamat Lama, opsi ini tidak lagi digunakan. Gunakan bersama `match_response` sebagai gantinya,
 lihat [Migrasi](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="error" title="Tidak lagi digunakan di sing-box 1.14.0">
 

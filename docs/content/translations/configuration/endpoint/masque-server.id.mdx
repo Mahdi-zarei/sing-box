@@ -13,7 +13,7 @@ Endpoint `masque-server` adalah server proxy IP melalui HTTP ([RFC 9484](https:/
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // Field Listen
 
   "version": [],
   "users": [
@@ -30,14 +30,14 @@ Endpoint `masque-server` adalah server proxy IP melalui HTTP ([RFC 9484](https:/
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // Field HTTP2 / Field QUIC
+  ... // Field UDP NAT
 }
 ```
 
 <Callout type="info">
 
-Anda dapat mengabaikan tanda JSON Array `[]` apabila isinya hanya satu item.
+Jika hanya ada satu item, tanda kurung siku `[]` pada larik JSON dapat dihilangkan.
 
 </Callout>
 

@@ -110,9 +110,9 @@ title: OpenVPN-kliens
   "mtu": 1500,
   "on_demand": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-mezők
 
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -556,25 +556,25 @@ Például a `route ` a küldött IPv4 útvonalbeállításokra illeszkedik anél
 
 ### routes
 
-A sing-box útválasztás által ehhez az OpenVPN endpointhoz előnyben részesített IPv4 és IPv6 előtagok.
+A sing-box útválasztás által ehhez az OpenVPN végponthoz előnyben részesített IPv4 és IPv6 előtagok.
 
 Ezek az útvonalak a szervertől elfogadott útvonalakon felül kerülnek felhasználásra.
 
 ### route_gateway
 
-IPv4 átjáró az OpenVPN endpointon keresztüli útvonalakhoz.
+IPv4 átjáró az OpenVPN végponton keresztüli útvonalakhoz.
 
 Üres érték esetén a szervertől kapott VPN-átjáró kerül felhasználásra.
 
 ### route_metric
 
-Alapértelmezett metrika az OpenVPN endpointon keresztüli útvonalakhoz.
+Alapértelmezett metrika az OpenVPN végponton keresztüli útvonalakhoz.
 
 `0` esetén a platform alapértelmezése kerül felhasználásra.
 
 ### redirect_gateway
 
-Az OpenVPN endpoint előnyben részesítése minden IPv4 célhoz a sing-box útválasztásban.
+Az OpenVPN végpont előnyben részesítése minden IPv4 célhoz a sing-box útválasztásban.
 
 Alapértelmezés szerint le van tiltva.
 
@@ -682,7 +682,7 @@ OpenVPN interfész MTU értéke.
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-Lehetővé teszi az endpoint bontását, amikor szükséges.
+Lehetővé teszi a végpont bontását, amikor szükséges.
 
 ## UDP NAT-mezők [#udp-nat-fields]
 
@@ -694,4 +694,4 @@ Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
 
 ## Interaktív hitelesítés [#interactive-authentication]
 
-Az endpoint hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Tools` > `Endpoints` menüjét.
+A végpont hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Eszközök` > `Végpontok` menüjét.

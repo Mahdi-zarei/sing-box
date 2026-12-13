@@ -23,7 +23,7 @@ title: Build dari sumber
 ### sing-box 1.9
 
 * Go 1.18.5 - 1.22.x
-* Go 1.20.0 - 1.22.x with tag `with_quic`, or `with_utls` enabled
+* Go 1.20.0 - 1.22.x ketika tag `with_quic` atau `with_utls` diaktifkan
 
 ## Build Sederhana [#simple-build]
 
@@ -49,12 +49,12 @@ atau
 go build -tags "tag_a tag_b" ./cmd/sing-box
 ```
 
-## Build Tag [#build-tags]
+## Tag Build [#build-tags]
 
-| Build Tag                          | Aktif secara default | Deskripsi                                                                                                                                                                                                                                                                                                                    |
+| Tag Build                          | Aktif secara default | Deskripsi                                                                                                                                                                                                                                                                                                                    |
 |------------------------------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `with_quic`                        | ✅     | Build dengan dukungan QUIC, lihat [transport DNS QUIC dan HTTP3](/configuration/dns/server/), [Inbound Naive](/configuration/inbound/naive/), [Inbound Hysteria](/configuration/inbound/hysteria/), [Outbound Hysteria](/configuration/outbound/hysteria/) dan [V2Ray Transport#QUIC](/configuration/shared/v2ray-transport/#quic). |
-| `with_grpc`                        | ❌    | Build dengan dukungan gRPC standar, lihat [V2Ray Transport#gRPC](/configuration/shared/v2ray-transport/#grpc).                                                                                                                                                                                                                      |
+| `with_quic`                        | ✅     | Build dengan dukungan QUIC, lihat [transport DNS QUIC dan HTTP3](/configuration/dns/server/), [Inbound Naive](/configuration/inbound/naive/), [Inbound Hysteria](/configuration/inbound/hysteria/), [Outbound Hysteria](/configuration/outbound/hysteria/) dan [Lapisan transpor V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
+| `with_grpc`                        | ❌    | Build dengan dukungan gRPC standar, lihat [Lapisan transpor V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc).                                                                                                                                                                                                                      |
 | `with_dhcp`                        | ✅     | Build dengan dukungan DHCP, lihat [transport DNS DHCP](/configuration/dns/server/).                                                                                                                                                                                                                                                 |
 | `with_wireguard`                   | ✅     | Build dengan dukungan WireGuard, lihat [outbound WireGuard](/configuration/outbound/wireguard/).                                                                                                                                                                                                                                    |
 | `with_ikev2`                       | ✅     | Build dengan dukungan IKEv2, lihat [Endpoint Klien IKEv2](/configuration/endpoint/ikev2-client/), [Endpoint Server IKEv2](/configuration/endpoint/ikev2-server/) dan [Server DNS IKEv2](/configuration/dns/server/ikev2/).                                                                                                         |
@@ -70,7 +70,7 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `badlinkname`                      | ✅     | Mengaktifkan akses `go:linkname` ke fungsi internal pustaka standar.                                                                                                                                                                                                                                                            |
 | `tfogo_checklinkname0`             | ✅     | Menandakan bahwa build menggunakan flag linker `-checklinkname=0`. Wajib digunakan bersama `badlinkname`.                                                                                                                                                                                                                            |
 
-Tidak disarankan mengubah daftar build tag default kecuali Anda benar-benar tahu apa yang Anda tambahkan.
+Tidak disarankan mengubah daftar tag build default kecuali Anda benar-benar tahu apa yang Anda tambahkan.
 
 ## Flag Linker [#linker-flags]
 
@@ -78,11 +78,11 @@ Flag linker yang diperlukan untuk build resmi dikelola di `release/LDFLAGS`. Bui
 
 | Flag                                                        | Deskripsi                                                                                                                                                                                                             |
 |-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `-checklinkname=0`                                          | Wajib digunakan bersama build tag `badlinkname`.                                                                                                                                                                     |
+| `-checklinkname=0`                                          | Wajib digunakan bersama tag build `badlinkname`.                                                                                                                                                                     |
 
 ## Untuk Pemaket Downstream [#for-downstream-packagers]
 
-Daftar build tag default dan flag linker tersedia sebagai berkas di repositori agar pemaket downstream dapat merujuknya secara langsung:
+Daftar tag build default dan flag linker tersedia sebagai berkas di repositori agar pemaket downstream dapat merujuknya secara langsung:
 
 | Berkas | Deskripsi |
 |------|-------------|
@@ -100,8 +100,8 @@ Outbound NaiveProxy memerlukan konfigurasi build khusus tergantung pada platform
 | Platform        | Arsitektur                                             | Mode   | Persyaratan                                                    |
 |-----------------|--------------------------------------------------------|--------|-----------------------------------------------------------------|
 | Linux           | amd64, arm64                                           | purego | Tidak ada (pustaka disertakan dalam rilis resmi)                    |
-| Linux           | 386, amd64, arm, arm64, mipsle, mips64le, riscv64, loong64 | CGO    | Toolchain Chromium, glibc >= 2.31 (loong64: >= 2.36) saat runtime |
-| Linux (musl)    | 386, amd64, arm, arm64, mipsle, riscv64, loong64       | CGO    | Chromium toolchain                                              |
+| Linux           | 386, amd64, arm, arm64, mipsle, mips64le, riscv64, loong64 | CGO    | Rangkaian alat Chromium, glibc >= 2.31 (loong64: >= 2.36) saat runtime |
+| Linux (musl)    | 386, amd64, arm, arm64, mipsle, riscv64, loong64       | CGO    | Rangkaian alat Chromium                                              |
 | Windows         | amd64, arm64                                           | purego | Tidak ada (pustaka disertakan dalam rilis resmi)                    |
 | Platform Apple | *                                                      | CGO    | Xcode                                                           |
 | Android         | *                                                      | CGO    | Android NDK                                                     |
@@ -110,13 +110,13 @@ Outbound NaiveProxy memerlukan konfigurasi build khusus tergantung pada platform
 
 Gunakan tag `with_purego`.
 
-Untuk rilis resmi, `libcronet.dll` sudah disertakan dalam arsip. Untuk biner yang di-build sendiri, unduh dari [cronet-go releases](https://github.com/sagernet/cronet-go/releases) dan letakkan di direktori yang sama dengan `sing-box.exe` atau di direktori yang tercantum dalam `PATH`.
+Untuk rilis resmi, `libcronet.dll` sudah disertakan dalam arsip. Untuk biner yang di-build sendiri, unduh dari [halaman rilis cronet-go](https://github.com/sagernet/cronet-go/releases) dan letakkan di direktori yang sama dengan `sing-box.exe` atau di direktori yang tercantum dalam `PATH`.
 
 ### Linux (purego, hanya amd64/arm64) [#linux-purego-amd64arm64-only]
 
 Gunakan tag `with_purego`.
 
-Untuk rilis resmi, `libcronet.so` sudah disertakan dalam arsip. Untuk biner yang di-build sendiri, unduh dari [cronet-go releases](https://github.com/sagernet/cronet-go/releases) dan letakkan di direktori yang sama dengan biner sing-box atau di jalur pustaka sistem.
+Untuk rilis resmi, `libcronet.so` sudah disertakan dalam arsip. Untuk biner yang di-build sendiri, unduh dari [halaman rilis cronet-go](https://github.com/sagernet/cronet-go/releases) dan letakkan di direktori yang sama dengan biner sing-box atau di jalur pustaka sistem.
 
 ### Linux (CGO)
 

@@ -53,7 +53,7 @@ title: Listen-Felder
   "udp_timeout": "",
   "detour": "",
 
-  // Deprecated
+  // Veraltet
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -77,13 +77,9 @@ Listen-Port.
 
 #### bind_interface
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Netzwerkschnittstelle, an die gebunden wird.
 
 #### routing_mark
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -97,13 +93,9 @@ Ganzzahlen (z. B. `1234`) und hexadezimale Zeichenketten (z. B. `"0x1234"`) werd
 
 #### reuse_addr
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Verwendet die Listener-Adresse wieder.
 
 #### netns
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -131,13 +123,11 @@ Aktiviert TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Deaktiviert TCP-Keepalive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Seit sing-box 1.13.0">
+<Callout type="info">
 
 Standardwert von `10m` auf `5m` geändert.
 
@@ -167,7 +157,7 @@ Standardmäßig wird `5m` verwendet.
 
 Ist dies gesetzt, werden Verbindungen an das angegebene Inbound weitergeleitet.
 
-Erfordert Unterstützung durch das Ziel-Inbound, siehe [Injectable](/configuration/inbound/#fields).
+Erfordert Unterstützung durch das Ziel-Inbound, siehe [Injizierbar](/configuration/inbound/#fields).
 
 #### sniff
 

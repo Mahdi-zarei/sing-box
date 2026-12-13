@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // अप्रचलित
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // अप्रचलित
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // डायल फ़ील्ड
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // अप्रचलित
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ ClientHello में सर्वर नाम न भेजें।
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 समर्थित की एक्सचेंज तंत्र का सेट। सूची का क्रम अनदेखा किया जाता है, और की एक्सचेंज तंत्र
 Golang द्वारा आंतरिक प्राथमिकता क्रम का इस्तेमाल करके इस सूची से चुने जाते हैं।
 
@@ -353,16 +351,14 @@ Golang द्वारा आंतरिक प्राथमिकता क�
 किसी सर्टिफ़िकेट के लिए SHA-256 हैश जनरेट करने हेतु, नीचे दिए कमांड इस्तेमाल करें :
 
 ```bash
-# For a certificate file
+# सर्टिफ़िकेट फ़ाइल के लिए
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# रिमोट सर्वर से मिले सर्टिफ़िकेट के लिए
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 **केवल क्लाइंट**
 
@@ -371,16 +367,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 किसी सर्टिफ़िकेट की पब्लिक की के लिए SHA-256 हैश जनरेट करने हेतु, नीचे दिए कमांड इस्तेमाल करें :
 
 ```bash
-# For a certificate file
+# सर्टिफ़िकेट फ़ाइल के लिए
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# रिमोट सर्वर से मिले सर्टिफ़िकेट के लिए
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 **केवल क्लाइंट**
 
@@ -388,23 +382,17 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल क्लाइंट**
 
 क्लाइंट सर्टिफ़िकेट चेन का पाथ, PEM फ़ॉर्मैट में।
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल क्लाइंट**
 
 क्लाइंट प्राइवेट की लाइन ऐरे, PEM फ़ॉर्मैट में।
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 **केवल क्लाइंट**
 
@@ -430,8 +418,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल सर्वर**
 
 इस्तेमाल करने के लिए क्लाइंट प्रमाणीकरण का प्रकार।
@@ -449,15 +435,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल सर्वर**
 
 क्लाइंट सर्टिफ़िकेट चेन लाइन ऐरे, PEM फ़ॉर्मैट में।
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 **केवल सर्वर**
 
@@ -481,8 +463,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल सर्वर**
 
 क्लाइंट सर्टिफ़िकेट पब्लिक की के SHA-256 हैश की सूची, base64 फ़ॉर्मैट में।
@@ -490,16 +470,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 किसी सर्टिफ़िकेट की पब्लिक की के लिए SHA-256 हैश जनरेट करने हेतु, नीचे दिए कमांड इस्तेमाल करें :
 
 ```bash
-# For a certificate file
+# सर्टिफ़िकेट फ़ाइल के लिए
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# रिमोट सर्वर से मिले सर्टिफ़िकेट के लिए
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX तभी प्रदर्शन सुधार सकता है �
 कर्नेल TLS ट्रांसमिट समर्थन चालू करें।
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ ECH कॉन्फ़िगरेशन का पाथ, PEM फ़ॉर्�
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 **केवल क्लाइंट**
 
 ECH HTTPS रिकॉर्ड क्वेरी के लिए इस्तेमाल किए जाने वाले डोमेन नाम को ओवरराइड करता है।
@@ -696,8 +670,6 @@ ECH HTTPS रिकॉर्ड क्वेरी के लिए इस्त
 खाली होने पर, क्वेरी के लिए `server_name` इस्तेमाल होता है।
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 **केवल क्लाइंट**
 
@@ -717,8 +689,6 @@ Linux, Apple प्लैटफ़ॉर्म, और (एडमिनिस्
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 से" />
-
 **केवल क्लाइंट**
 
 जब TLS सेगमेंटेशन अपने आप प्रतीक्षा समय तय न कर सके तब इस्तेमाल किया जाने वाला फ़ॉलबैक मान।
@@ -726,8 +696,6 @@ Linux, Apple प्लैटफ़ॉर्म, और (एडमिनिस्
 डिफ़ॉल्ट रूप से `500ms` इस्तेमाल होता है।
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 **केवल क्लाइंट**
 

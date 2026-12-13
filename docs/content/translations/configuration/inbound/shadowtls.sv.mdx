@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Listen-fält
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Dial-fält
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial-fält
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ Strikt läge för ShadowTLS.
 Endast tillgängligt i ShadowTLS-protokoll 3.
 
 #### wildcard_sni
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Wildcard SNI-läge för ShadowTLS.
 

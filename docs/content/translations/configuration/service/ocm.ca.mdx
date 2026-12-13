@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
+<Callout type="error" title="Eliminat a sing-box 1.14.10">
+
+El servei OCM es va eliminar a sing-box 1.14.10. Aquest ús no té cap valor; utilitza ADE en el seu lloc. Fa temps que el servei no pot funcionar correctament i comporta riscos.
+
+</Callout>
 
 El servei OCM (OpenAI Codex Multiplexer) és un servei de multiplexació que et permet accedir remotament a la subscripció local d’OpenAI Codex mitjançant testimonis personalitzats.
 
@@ -14,7 +18,7 @@ Gestiona l’autenticació OAuth amb l’API d’OpenAI a la màquina local ment
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Camps d’escolta
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ Configuració TLS; consulta [TLS](/configuration/shared/tls/#inbound).
 Afegeix a `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # estableix-lo com a perfil per defecte
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # si l’últim model encara no s’ha publicat
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Afegeix a `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # estableix-lo com a perfil per defecte
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # si l’últim model encara no s’ha publicat
 # model_reasoning_effort = "xhigh"
 ```
 

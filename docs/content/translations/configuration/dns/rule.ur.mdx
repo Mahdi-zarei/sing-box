@@ -238,7 +238,7 @@ title: DNS اصول
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // متروک
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS اصول
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`دیگر فیلڈز`
 
 جب کسی رول سیٹ میں `invert` کے بغیر صرف ایک ڈیفالٹ اصول ہو، تو اوپر دی گئی منطق کے مطابق اس کی فیلڈز بیرونی اصول میں ضم سمجھی جاتی ہیں؛ بصورت دیگر، اسے `other field` کے طور پر میچ کیا جاتا ہے؛ مختلف رول سیٹس ہمیشہ OR معنی برقرار رکھتے ہیں۔
 
@@ -398,8 +398,6 @@ GeoIP فرسودہ ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گ�
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 غیر عوامی سورس IP سے میچ کریں۔
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP فرسودہ ہے اور sing-box 1.12.0 میں ہٹا دیا جائے گ�
 پراسیس پاتھ سے میچ کریں۔
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 سے" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ Clash موڈ سے میچ کریں۔
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
@@ -500,8 +494,6 @@ Clash موڈ سے میچ کریں۔
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
@@ -513,8 +505,6 @@ Clash موڈ سے میچ کریں۔
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
@@ -524,8 +514,6 @@ Clash موڈ سے میچ کریں۔
 میچ کریں اگر نیٹ ورک لو ڈیٹا موڈ میں ہو۔
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Clash موڈ سے میچ کریں۔
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز کے گرافیکل کلائنٹس میں معاونت یافتہ۔
@@ -548,8 +534,6 @@ Clash موڈ سے میچ کریں۔
 نیٹ ورک انٹرفیس (ویلیوز `network_type` جیسی) کے ایڈریس سے میچ کرتا ہے۔
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ DHCP لیزز سے سورس ڈیوائس کے ہوسٹ نیم سے میچ کری
 | `local`       | hosts اندراجات، نیبر ریزالوڈ ہوسٹس اور mDNS لوکل ڈومینز سے میچ کریں |
 | `mdns`        | mDNS لوکل ڈومینز (`*.local.` اور IPv4/IPv6 link-local ریورس زونز) سے میچ کریں |
 | `tailscale`   | MagicDNS ہوسٹس اور DNS روٹ سفکسز سے میچ کریں |
+| `openvpn`     | VPN سرور کی جانب سے پش کیے گئے split DNS اور سرچ ڈومینز سے میچ کریں |
 | `openconnect` | VPN سرور کی جانب سے پش کیے گئے split DNS اور سرچ ڈومینز سے میچ کریں |
 | `ikev2`       | VPN سرور کی جانب سے پش کیے گئے split DNS ڈومینز سے میچ کریں |
 | `resolved`    | systemd-resolved لنکس کے split DNS اور سرچ ڈومینز سے میچ کریں |
@@ -653,13 +638,9 @@ WiFi BSSID سے میچ کریں۔
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 [رول سیٹ](/configuration/route/#rule_set) سے میچ کریں۔
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 سے" />
 
 <Callout type="error" title="sing-box 1.10.0 میں فرسودہ">
 
@@ -670,8 +651,6 @@ WiFi BSSID سے میچ کریں۔
 رول سیٹس میں `ip_cidr` اصول آئٹمز کو سورس IP سے میچ کروائیں۔
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 سے" />
 
 رول سیٹس میں `ip_cidr` اصول آئٹمز کو سورس IP سے میچ کروائیں۔
 
@@ -692,8 +671,6 @@ WiFi BSSID سے میچ کریں۔
 `evaluate` یا جواب میچ فیلڈز کے ساتھ استعمال ہونے پر `ip_cidr`، `ip_is_private` اور `ip_accept_any` کے لیے بھی لازمی۔
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 میچ کریں جب DNS کوئری کے جواب میں کم از کم ایک ایڈریس ہو۔
 
@@ -786,8 +763,6 @@ GeoIP sing-box 1.8.0 میں فرسودہ ہوا اور sing-box 1.12.0 میں ہ
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 سے" />
-
 کوئری کے جواب کے ساتھ IP CIDR میچ کریں۔
 
 پرانی ایڈریس فلٹر فیلڈ کے طور پر فرسودہ۔ اس کے بجائے `match_response` کے ساتھ استعمال کریں،
@@ -795,16 +770,12 @@ GeoIP sing-box 1.8.0 میں فرسودہ ہوا اور sing-box 1.12.0 میں ہ
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 سے" />
-
 کوئری کے جواب کے ساتھ پرائیویٹ IP میچ کریں۔
 
 پرانی ایڈریس فلٹر فیلڈ کے طور پر فرسودہ۔ اس کے بجائے `match_response` کے ساتھ استعمال کریں،
 [مائیگریشن](/migration/#migrate-address-filter-fields-to-response-matching) دیکھیں۔
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 سے" />
 
 <Callout type="error" title="sing-box 1.14.0 میں فرسودہ">
 

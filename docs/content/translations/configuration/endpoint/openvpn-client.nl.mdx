@@ -352,7 +352,7 @@ OpenSSL-namen, object-ID's en de aliassen `server` en `client` worden geacceptee
 
 Als dit is ingesteld, vervangt dit veld de standaardcontrole van `tls.remote_certificate_tls`.
 
-Conflicteert met an explicitly configured `tls.remote_certificate_tls`.
+Conflicteert met `tls.remote_certificate_tls` als dat veld expliciet is ingesteld.
 
 ### tls.remote_certificate_tls
 
@@ -499,7 +499,7 @@ Maximale grootte van OpenVPN-UDP-pakketten voor fragmentatie van het OpenVPN-dat
 
 Uitgeschakeld bij `0`. Een waarde ongelijk aan nul moet ten minste `68` zijn.
 
-Conflicteert met TCP transport.
+Conflicteert met TCP-transport.
 
 ### replay_window
 
@@ -529,7 +529,7 @@ Beleid voor door de server gepushte compressie, een van `no`, `asym` of `yes`.
 
 Standaard wordt `no` gebruikt, dat alleen stub-framing voor compressie toestaat. `asym` accepteert gecomprimeerde pakketten van de server, maar comprimeert uitgaande pakketten niet. `yes` is een verouderde alias voor `asym`.
 
-Conflicteert met non-stub compression enabled by `compression` of `compression_lzo` when set to `no`.
+Bij de waarde `no` is alleen stub-framing toegestaan. Andere vormen van compressie die via `compression` of `compression_lzo` zijn ingeschakeld, veroorzaken een conflict.
 
 ### route_no_pull
 
@@ -562,25 +562,25 @@ Hoofdlettergevoelig voorvoegsel dat wordt vergeleken met de naam en waarde van d
 
 ### routes
 
-IPv4- en IPv6-prefixen waarvoor de routering van sing-box dit OpenVPN-endpoint verkiest.
+IPv4- en IPv6-prefixen waarvoor de routering van sing-box dit OpenVPN-eindpunt verkiest.
 
 Deze routes worden gebruikt naast de routes die van de server zijn geaccepteerd.
 
 ### route_gateway
 
-IPv4-gateway voor routes via het OpenVPN-endpoint.
+IPv4-gateway voor routes via het OpenVPN-eindpunt.
 
 Als dit leeg is, wordt de VPN-gateway gebruikt die van de server is ontvangen.
 
 ### route_metric
 
-Standaardmetriek voor routes via het OpenVPN-endpoint.
+Standaardmetriek voor routes via het OpenVPN-eindpunt.
 
 Bij `0` wordt de standaardwaarde van het platform gebruikt.
 
 ### redirect_gateway
 
-Verkies het OpenVPN-endpoint voor alle IPv4-bestemmingen in de routering van sing-box.
+Verkies het OpenVPN-eindpunt voor alle IPv4-bestemmingen in de routering van sing-box.
 
 Standaard uitgeschakeld.
 
@@ -692,7 +692,7 @@ Als dit leeg is, wordt `1500` gebruikt totdat een door de server gepushte MTU wo
 
 <Callout type="info" title="Sinds sing-box 1.15.0" />
 
-Sta toe dat het endpoint wordt losgekoppeld als dat nodig is.
+Sta toe dat het eindpunt wordt losgekoppeld als dat nodig is.
 
 ## UDP-NAT-velden [#udp-nat-fields]
 
@@ -704,4 +704,4 @@ Zie [Verbindingsvelden](/configuration/shared/dial/) voor meer informatie.
 
 ## Interactieve verificatie [#interactive-authentication]
 
-Gebruik `Tools` > `Endpoints` in het sing-box-dashboard of een grafische sing-box-client om het endpoint te verifiëren en te beheren.
+Gebruik `Hulpmiddelen` > `Eindpunten` in het sing-box-dashboard of een grafische sing-box-client om het eindpunt te verifiëren en te beheren.

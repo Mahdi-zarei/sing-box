@@ -31,7 +31,7 @@ title: Trường thử thách DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Các trường nhà cung cấp
 }
 ```
 
@@ -91,8 +91,6 @@ Nhà cung cấp DNS. Xem bên dưới để biết các trường riêng của t
 
 ##### security_token
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Security Token cho thông tin xác thực STS tạm thời.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Security Token cho thông tin xác thực STS tạm thời.
 
 ##### zone_token
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 API token tùy chọn có quyền `Zone:Read`.
 
 Khi được cung cấp, cho phép giới hạn phạm vi `api_token` trong một vùng duy nhất.
 
 #### ACME-DNS
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 ```json
 {

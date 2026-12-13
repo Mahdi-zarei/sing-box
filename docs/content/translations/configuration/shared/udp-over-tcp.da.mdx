@@ -53,11 +53,11 @@ Klienten anmoder om den magiske adresse hos proxyprotokollen i det øvre lag for
 
 #### Streamformat [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | adresse | port  | længde | data     |
 |------|----------|-------|--------|----------|
 | u8 | variabel | u16be | u16be | variabel |
 
-**ATYP / address / port**: Bruger SOCKS-adresseformatet, men med andre adressetyper:
+**ATYP / adresse / port**: Bruger SOCKS-adresseformatet, men med andre adressetyper:
 
 | ATYP | Adressetype |
 |--------|--------------|
@@ -71,17 +71,17 @@ Protokolversion 2 bruger en ny magisk adresse: `sp.v2.udp-over-tcp.arpa`
 
 ##### Anmodningsformat [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | adresse | port  |
 |-----------|------|----------|-------|
 | u8 | u8 | variabel | u16be |
 
 **isConnect**: Angiv 1 for at angive, at streamen bruger connect-formatet, 0 for at deaktivere.
 
-**ATYP / address / port**: Anmodningens destination, bruger SOCKS-adresseformatet.
+**ATYP / adresse / port**: Anmodningens destination, bruger SOCKS-adresseformatet.
 
 ##### Format for connect-stream [#connect-stream-format]
 
-| length | data     |
+| længde | data     |
 |--------|----------|
 | u16be | variabel |
 

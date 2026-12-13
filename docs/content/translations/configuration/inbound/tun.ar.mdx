@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // حقول UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // مهمل
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ title: Tun
 يتعارض مع `platform`.
 
 #### address
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 بادئة IPv4 وIPv6 لواجهة tun.
 
@@ -330,8 +329,6 @@ title: Tun
 
 </Callout>
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 <Callout type="info">
 
 مدعوم فقط على Linux مع تفعيل `auto_route`.
@@ -364,23 +361,17 @@ title: Tun
 
 #### iproute2_table_index
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 فهرس جدول iproute2 في Linux الذي يولّده `auto_route`.
 
 يُستخدم `2022` افتراضيًا.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 فهرس بداية قواعد iproute2 في Linux الذي يولّده `auto_route`.
 
 يُستخدم `9000` افتراضيًا.
 
 #### auto_redirect
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ title: Tun
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 علامة إدخال الاتصال التي يستخدمها `auto_redirect`.
 
 يُستخدم `0x2023` افتراضيًا (`0x400000` على Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 علامة إخراج الاتصال التي يستخدمها `auto_redirect`.
 
@@ -423,23 +410,17 @@ title: Tun
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 علامة إعادة تعيين الاتصال التي تستخدمها المطابقة المسبقة في `auto_redirect`.
 
 يُستخدم `0x2025` افتراضيًا (`0x600000` على Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 رقم NFQueue الذي تستخدمه المطابقة المسبقة في `auto_redirect`.
 
 يُستخدم `100` افتراضيًا.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="منذ sing-box 1.12.18" />
 
 فهرس قاعدة الاحتياط في iproute2 على Linux الذي يولّده `auto_redirect`.
 
@@ -449,8 +430,6 @@ title: Tun
 يُستخدم `32768` افتراضيًا.
 
 #### exclude_mptcp
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ title: Tun
 عند التفعيل، ستتجاوز اتصالات MPTCP ‏sing-box وتتصل مباشرةً، وإلا فسيتم رفضها افتراضيًا لتجنب الأخطاء.
 
 #### loopback_address
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 تجعل عناوين loopback اتصالات TCP إلى العنوان المحدد تتصل بعنوان المصدر.
 
@@ -496,8 +473,6 @@ title: Tun
 
 #### route_address
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 استخدام مسارات مخصصة بدلًا من المسار الافتراضي عند تفعيل `auto_route`.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ title: Tun
 استخدام مسارات مخصصة بدلًا من المسار الافتراضي عند تفعيل `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 استثناء مسارات مخصصة عند تفعيل `auto_route`.
 
@@ -555,8 +528,6 @@ title: Tun
 <Tabs items={["مع تفعيل auto_redirect", "بدون تفعيل auto_redirect"]}>
 <Tab value="مع تفعيل auto_redirect">
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 <Callout type="info">
 
 مدعوم فقط على Linux ويتطلب تفعيل `auto_route` و`auto_redirect`.
@@ -570,8 +541,6 @@ title: Tun
 
 </Tab>
 <Tab value="بدون تفعيل auto_redirect">
-
-<Callout type="info" title="منذ sing-box 1.11.0" />
 
 إضافة قواعد IP CIDR للوجهة في مجموعات القواعد المحددة إلى المسارات، وهو ما يعادل الإضافة إلى `route_address`.
 ستتجاوز حركة المرور غير المطابقة مسارات sing-box.
@@ -588,8 +557,6 @@ title: Tun
 <Tabs items={["مع تفعيل auto_redirect", "بدون تفعيل auto_redirect"]}>
 <Tab value="مع تفعيل auto_redirect">
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 <Callout type="info">
 
 مدعوم فقط على Linux ويتطلب تفعيل `auto_route` و`auto_redirect`.
@@ -601,8 +568,6 @@ title: Tun
 
 </Tab>
 <Tab value="بدون تفعيل auto_redirect">
-
-<Callout type="info" title="منذ sing-box 1.11.0" />
 
 إضافة قواعد IP CIDR للوجهة في مجموعات القواعد المحددة إلى المسارات، وهو ما يعادل الإضافة إلى `route_exclude_address`.
 ستتجاوز حركة المرور المطابقة مسارات sing-box.
@@ -616,7 +581,7 @@ title: Tun
 
 #### endpoint_independent_nat
 
-لم يعد لهذا الخيار أي تأثير منذ sing-box 1.11.0 ويمكن إزالته من الإعدادات.
+لم يعد لهذا الخيار أي تأثير ويمكن إزالته من الإعدادات.
 
 منذ sing-box 1.14.0، استخدم [حقول UDP NAT](/configuration/shared/udp-nat/)
 لتخصيص سلوك التعيين والتصفية.

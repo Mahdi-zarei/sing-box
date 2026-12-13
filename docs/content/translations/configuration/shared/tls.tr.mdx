@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Kullanımdan kaldırıldı
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Kullanımdan kaldırıldı
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial alanları
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Kullanımdan kaldırıldı
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ Boş bırakılırsa güvenli bir varsayılan liste kullanılır. Varsayılan şi
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 Desteklenen anahtar değişim mekanizmaları kümesi. Listenin sırası yoksayılır ve anahtar değişim mekanizmaları bu listeden Go’nun dâhilî tercih sırasına göre seçilir.
 
 Kullanılabilir değerler (aynı zamanda varsayılan liste):
@@ -351,16 +349,14 @@ Karma değer tüm DER kodlu sertifika üzerinden hesaplanır. Yalnızca genel an
 Bir sertifika için SHA-256 karma değeri oluşturmak üzere aşağıdaki komutları kullanın:
 
 ```bash
-# For a certificate file
+# Sertifika dosyası için
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Uzak sunucudan alınan sertifika için
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 **Yalnızca istemci**
 
@@ -369,16 +365,14 @@ Base64 biçiminde sunucu sertifikası genel anahtarlarının SHA-256 karma değe
 Bir sertifikanın genel anahtarı için SHA-256 karma değeri oluşturmak üzere aşağıdaki komutları kullanın:
 
 ```bash
-# For a certificate file
+# Sertifika dosyası için
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Uzak sunucudan alınan sertifika için
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 **Yalnızca istemci**
 
@@ -386,23 +380,17 @@ PEM biçiminde istemci sertifika zinciri satır dizisi.
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca istemci**
 
 PEM biçiminde istemci sertifika zincirinin yolu.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca istemci**
 
 PEM biçiminde istemci özel anahtarı satır dizisi.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 **Yalnızca istemci**
 
@@ -428,8 +416,6 @@ PEM biçiminde sunucu özel anahtarının yolu.
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca sunucu**
 
 Kullanılacak istemci kimlik doğrulaması türü.
@@ -446,15 +432,11 @@ Bu seçenek `verify-if-given` veya `require-and-verify` olarak ayarlanırsa `cli
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca sunucu**
 
 PEM biçiminde istemci sertifika zinciri satır dizisi.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 **Yalnızca sunucu**
 
@@ -478,8 +460,6 @@ Karma değer tüm DER kodlu sertifika üzerinden hesaplanır; [certificate_sha25
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca sunucu**
 
 Base64 biçiminde istemci sertifikası genel anahtarlarının SHA-256 karma değerlerinin listesi.
@@ -487,16 +467,14 @@ Base64 biçiminde istemci sertifikası genel anahtarlarının SHA-256 karma değ
 Bir sertifikanın genel anahtarı için SHA-256 karma değeri oluşturmak üzere aşağıdaki komutları kullanın:
 
 ```bash
-# For a certificate file
+# Sertifika dosyası için
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Uzak sunucudan alınan sertifika için
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ kTLS TX yalnızca `splice(2)` kullanılabilir olduğunda performansı artırabil
 Çekirdek TLS iletim desteğini etkinleştirir.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ Boş bırakılırsa DNS’den yüklenmeye çalışılır.
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 **Yalnızca istemci**
 
 ECH HTTPS kayıt sorguları için kullanılan alan adını geçersiz kılar.
@@ -688,8 +662,6 @@ ECH HTTPS kayıt sorguları için kullanılan alan adını geçersiz kılar.
 Boş bırakılırsa sorgular için `server_name` kullanılır.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 **Yalnızca istemci**
 
@@ -705,8 +677,6 @@ Ayrıca gerçek bekleme süresi 20ms’den azsa hedefin yerel veya saydam bir pr
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
-
 **Yalnızca istemci**
 
 TLS bölümlemesi bekleme süresini otomatik olarak belirleyemediğinde kullanılan yedek değer.
@@ -714,8 +684,6 @@ TLS bölümlemesi bekleme süresini otomatik olarak belirleyemediğinde kullanı
 Varsayılan olarak `500ms` kullanılır.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 **Yalnızca istemci**
 

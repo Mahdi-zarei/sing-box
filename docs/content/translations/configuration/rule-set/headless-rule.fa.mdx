@@ -1,5 +1,5 @@
 ---
-title: قانون Headless
+title: قانون بدون سرآیند
 ---
 
 <Callout type="info" title="تغییرات در sing-box 1.14.0">
@@ -25,8 +25,6 @@ title: قانون Headless
 </Callout>
 
 ### ساختار [#structure]
-
-<Callout type="info" title="از sing-box 1.8.0" />
 
 ```json
 {
@@ -136,8 +134,9 @@ title: قانون Headless
 قانون پیش‌فرض از منطق تطبیق زیر استفاده می‌کند:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`سایر فیلدها`
 
 </Callout>
 
@@ -161,7 +160,7 @@ title: قانون Headless
 
 #### network
 
-`tcp` or `udp`.
+`tcp` یا `udp`.
 
 #### domain
 
@@ -231,8 +230,6 @@ title: قانون Headless
 
 #### process_path_regex
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 <Callout type="info">
 
 فقط در Linux، Windows و macOS پشتیبانی می‌شود.
@@ -253,8 +250,6 @@ title: قانون Headless
 
 #### network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -267,8 +262,6 @@ title: قانون Headless
 
 #### network_is_expensive
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -280,8 +273,6 @@ title: قانون Headless
 
 #### network_is_constrained
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی سکوهای Apple پشتیبانی می‌شود.
@@ -292,8 +283,6 @@ title: قانون Headless
 
 #### network_interface_address
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -303,8 +292,6 @@ title: قانون Headless
 تطبیق آدرس رابط شبکه (با همان مقادیر `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 

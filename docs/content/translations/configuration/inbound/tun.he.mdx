@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // שדות UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // הוצא משימוש
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ title: Tun
 מתנגש עם `platform`.
 
 #### address
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 קידומת IPv4 ו-IPv6 עבור ממשק ה-tun.
 
@@ -330,8 +329,6 @@ title: Tun
 
 </Callout>
 
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
-
 <Callout type="info">
 
 נתמך רק ב-Linux כאשר `auto_route` מופעל.
@@ -364,23 +361,17 @@ title: Tun
 
 #### iproute2_table_index
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 אינדקס טבלת iproute2 ב-Linux שנוצר על ידי `auto_route`.
 
 כברירת מחדל נעשה שימוש ב-`2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 אינדקס ההתחלה של כללי iproute2 ב-Linux שנוצרים על ידי `auto_route`.
 
 כברירת מחדל נעשה שימוש ב-`9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ title: Tun
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 סימון הקלט של החיבור שבו משתמש `auto_redirect`.
 
 כברירת מחדל נעשה שימוש ב-`0x2023` (ב-Android: ‏`0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 סימון הפלט של החיבור שבו משתמש `auto_redirect`.
 
@@ -423,23 +410,17 @@ title: Tun
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 סימון איפוס החיבור שבו משתמשת ההתאמה המוקדמת של `auto_redirect`.
 
 כברירת מחדל נעשה שימוש ב-`0x2025` (ב-Android: ‏`0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 מספר ה-NFQueue שבו משתמשת ההתאמה המוקדמת של `auto_redirect`.
 
 כברירת מחדל נעשה שימוש ב-`100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="החל מ-sing-box 1.12.18" />
 
 אינדקס כלל ה-fallback של iproute2 ב-Linux שנוצר על ידי `auto_redirect`.
 
@@ -449,8 +430,6 @@ title: Tun
 כברירת מחדל נעשה שימוש ב-`32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ title: Tun
 כאשר האפשרות מופעלת, חיבורי MPTCP יעקפו את sing-box ויתחברו ישירות; אחרת, כברירת מחדל הם יידחו כדי למנוע שגיאות.
 
 #### loopback_address
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 כתובות loopback גורמות לחיבורי TCP לכתובת שצוינה להתחבר לכתובת המקור.
 
@@ -496,8 +473,6 @@ title: Tun
 
 #### route_address
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 שימוש בנתיבים מותאמים אישית במקום בנתיב ברירת המחדל כאשר `auto_route` מופעל.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ title: Tun
 שימוש בנתיבים מותאמים אישית במקום בנתיב ברירת המחדל כאשר `auto_route` מופעל.
 
 #### route_exclude_address
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 החרגת נתיבים מותאמים אישית כאשר `auto_route` מופעל.
 
@@ -555,8 +528,6 @@ title: Tun
 <Tabs items={["כאשר auto_redirect מופעל", "כאשר auto_redirect אינו מופעל"]}>
 <Tab value="כאשר auto_redirect מופעל">
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 <Callout type="info">
 
 נתמך רק ב-Linux, ודורש ש-`auto_route` ו-`auto_redirect` יהיו מופעלים.
@@ -570,8 +541,6 @@ title: Tun
 
 </Tab>
 <Tab value="כאשר auto_redirect אינו מופעל">
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 הוספת כללי IP CIDR של היעד ב-rule-sets שצוינו לנתיבים, בדומה להוספה ל-`route_address`.
 תעבורה שאינה תואמת תעקוף את הנתיבים של sing-box.
@@ -588,8 +557,6 @@ title: Tun
 <Tabs items={["כאשר auto_redirect מופעל", "כאשר auto_redirect אינו מופעל"]}>
 <Tab value="כאשר auto_redirect מופעל">
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 <Callout type="info">
 
 נתמך רק ב-Linux, ודורש ש-`auto_route` ו-`auto_redirect` יהיו מופעלים.
@@ -601,8 +568,6 @@ title: Tun
 
 </Tab>
 <Tab value="כאשר auto_redirect אינו מופעל">
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 הוספת כללי IP CIDR של היעד ב-rule-sets שצוינו לנתיבים, בדומה להוספה ל-`route_exclude_address`.
 תעבורה תואמת תעקוף את הנתיבים של sing-box.
@@ -616,7 +581,7 @@ title: Tun
 
 #### endpoint_independent_nat
 
-לאפשרות זו אין השפעה מאז sing-box 1.11.0, וניתן להסיר אותה מהתצורה.
+לאפשרות זו אין השפעה, וניתן להסיר אותה מהתצורה.
 
 החל מ-sing-box 1.14.0, יש להשתמש ב[שדות UDP NAT](/configuration/shared/udp-nat/)
 כדי להתאים אישית את התנהגות המיפוי והסינון.

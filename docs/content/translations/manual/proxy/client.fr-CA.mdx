@@ -56,7 +56,7 @@ comme méthode la plus raisonnable pour réaliser un proxy transparent.
     packet --> linux[Linux]
     tun[Interface TUN]
     windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    linux -. iproute2 route/règle .-> tun
     tun --> stack[Pile TCP/IP sing-tun]
     assemble([Assemblage de L3 vers L4])
     stack --> assemble
@@ -103,7 +103,7 @@ comme méthode la plus raisonnable pour réaliser un proxy transparent.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Sous Linux
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ comme méthode la plus raisonnable pour réaliser un proxy transparent.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Sous Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ comme méthode la plus raisonnable pour réaliser un proxy transparent.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Sous Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ comme méthode la plus raisonnable pour réaliser un proxy transparent.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // N’importe quelle adresse IP d’un client en Chine
       }
     ]
   },

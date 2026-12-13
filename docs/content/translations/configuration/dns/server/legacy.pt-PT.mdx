@@ -73,12 +73,12 @@ O transporte RCode é frequentemente utilizado para bloquear consultas. Utilize-
 
 | RCode             | Descrição             | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Sem erro`            |
+| `format_error`    | `Erro de formato`        |
+| `server_failure`  | `Falha do servidor`      |
+| `name_error`      | `Domínio inexistente` |
+| `not_implemented` | `Não implementado`     |
+| `refused`         | `Consulta recusada`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Etiqueta de uma saída para estabelecer ligação ao servidor DNS.
 Se estiver vazio, é utilizada a saída predefinida.
 
 #### client_subnet
-
-<Callout type="info" title="Desde o sing-box 1.9.0" />
 
 Acrescenta por predefinição um registo adicional OPT `edns0-subnet` com o prefixo IP especificado a cada consulta.
 

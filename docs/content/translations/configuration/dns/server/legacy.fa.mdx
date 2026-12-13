@@ -73,12 +73,12 @@ tag سرور DNS.
 
 | RCode             | توضیح                 | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `بدون خطا`            |
+| `format_error`    | `خطای قالب`        |
+| `server_failure`  | `خطای سرور`      |
+| `name_error`      | `دامنه وجود ندارد` |
+| `not_implemented` | `پیاده‌سازی نشده`     |
+| `refused`         | `پرس‌وجو رد شد`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ tag یک خروجی برای اتصال به سرور DNS.
 اگر خالی باشد، از خروجی پیش‌فرض استفاده می‌شود.
 
 #### client_subnet
-
-<Callout type="info" title="از sing-box 1.9.0" />
 
 به‌طور پیش‌فرض یک رکورد اضافی OPT از نوع `edns0-subnet` با پیشوند IP مشخص‌شده به هر پرس‌وجو اضافه می‌کند.
 

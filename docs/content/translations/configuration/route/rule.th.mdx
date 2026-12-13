@@ -205,7 +205,7 @@ title: กฎการกำหนดเส้นทาง
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // เลิกใช้แล้ว
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ tag ของ[ขาเข้า](/configuration/inbound/)
 
 #### client
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 ประเภทไคลเอนต์ที่ดักจับได้ ดูรายละเอียดที่[การดักจับโปรโตคอล](/configuration/route/sniff/)
 
 #### network
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.13.0">
 
-ตั้งแต่ sing-box 1.13.0 คุณสามารถจับคู่คำขอ ICMP echo (ping) ผ่านเครือข่าย `icmp` ใหม่ได้
+คุณสามารถจับคู่คำขอ ICMP echo (ping) ผ่านเครือข่าย `icmp` ใหม่ได้
 
 ทราฟฟิกประเภทนี้มาจาก inbound แบบ `TUN`, `WireGuard` และ `Tailscale` และสามารถกำหนดเส้นทางไปยัง outbound แบบ `Direct`, `WireGuard` และ `Tailscale` ได้
 
@@ -337,8 +335,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### ip_is_private
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 จับคู่ IP ที่ไม่ใช่สาธารณะ
 
 #### ip_cidr
@@ -346,8 +342,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่ IP CIDR
 
 #### source_ip_is_private
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
 
 จับคู่ IP ต้นทางที่ไม่ใช่สาธารณะ
 
@@ -388,8 +382,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่พาธโปรเซส
 
 #### process_path_regex
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -449,8 +439,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_is_expensive
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -462,8 +450,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_is_constrained
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Apple
@@ -473,8 +459,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่หากเครือข่ายอยู่ในโหมดข้อมูลน้อย
 
 #### interface_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_interface_address
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -497,8 +479,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่ที่อยู่ของอินเทอร์เฟซเครือข่าย (ค่าเดียวกับ `network_type`)
 
 #### default_interface_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 ดูรายละเอียดที่[สถานะ Wi-Fi](/configuration/shared/wifi-state/)
 
 #### preferred_by
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 จับคู่เส้นทางที่ต้องการของ outbound ที่ระบุ
 
@@ -592,13 +570,9 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### rule_set
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 จับคู่[ชุดกฎ](/configuration/route/#rule_set)
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
 
 <Callout type="error" title="เลิกใช้ใน sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 ทำให้ `ip_cidr` ในชุดกฎจับคู่กับ IP ต้นทาง
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 ทำให้ `ip_cidr` ในชุดกฎจับคู่กับ IP ต้นทาง
 

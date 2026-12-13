@@ -100,6 +100,7 @@ Alleen ondersteund op Linux, Windows en macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -252,8 +253,6 @@ Conflicteert met `platform`.
 
 #### address
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 IPv4- en IPv6-prefix voor de tun-interface.
 
 #### inet4_address
@@ -331,8 +330,6 @@ GSO biedt geen voordelen voor transparante proxyscenario's, is verouderd en werk
 
 </Callout>
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux met `auto_route` ingeschakeld.
@@ -365,23 +362,17 @@ Standaard heeft VPN voorrang op tun. Schakel `route.override_android_vpn` in om 
 
 #### iproute2_table_index
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 Index van de Linux-iproute2-tabel die door `auto_route` wordt gegenereerd.
 
 Standaard wordt `2022` gebruikt.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 Startindex van de Linux-iproute2-regels die door `auto_route` worden gegenereerd.
 
 Standaard wordt `9000` gebruikt.
 
 #### auto_redirect
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -408,15 +399,11 @@ Conflicteert met `route.default_mark` en `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 Invoermarkering voor verbindingen die door `auto_redirect` wordt gebruikt.
 
 Standaard wordt `0x2023` gebruikt (`0x400000` op Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 Uitvoermarkering voor verbindingen die door `auto_redirect` wordt gebruikt.
 
@@ -424,23 +411,17 @@ Standaard wordt `0x2024` gebruikt (`0x200000` op Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 Resetmarkering voor verbindingen die door de pre-matching van `auto_redirect` wordt gebruikt.
 
 Standaard wordt `0x2025` gebruikt (`0x600000` op Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 NFQueue-nummer dat door de pre-matching van `auto_redirect` wordt gebruikt.
 
 Standaard wordt `100` gebruikt.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Sinds sing-box 1.12.18" />
 
 Index van de Linux-iproute2-fallbackregel die door `auto_redirect` wordt gegenereerd.
 
@@ -450,8 +431,6 @@ en routeert verkeer alleen naar de sing-box-tabel als er in de systeemtabellen g
 Standaard wordt `32768` gebruikt.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -466,8 +445,6 @@ Dit verkeer wordt meestal door Apple-systemen aangemaakt.
 Als dit is ingeschakeld, omzeilen MPTCP-verbindingen sing-box en maken ze rechtstreeks verbinding. Anders worden ze standaard geweigerd om fouten te voorkomen.
 
 #### loopback_address
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 Loopbackadressen zorgen ervoor dat TCP-verbindingen naar het opgegeven adres verbinding maken met het bronadres.
 
@@ -497,8 +474,6 @@ Dit kan er in bepaalde situaties voor zorgen dat sommige Windows-apps (zoals Vir
 
 #### route_address
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 Gebruik aangepaste routes in plaats van de standaardroute als `auto_route` is ingeschakeld.
 
 #### inet4_route_address
@@ -522,8 +497,6 @@ Gebruik aangepaste routes in plaats van de standaardroute als `auto_route` is in
 Gebruik aangepaste routes in plaats van de standaardroute als `auto_route` is ingeschakeld.
 
 #### route_exclude_address
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 Sluit aangepaste routes uit als `auto_route` is ingeschakeld.
 
@@ -554,8 +527,6 @@ Sluit aangepaste routes uit als `auto_route` is ingeschakeld.
 <Tabs items={["Met auto_redirect ingeschakeld", "Zonder auto_redirect ingeschakeld"]}>
 <Tab value="Met auto_redirect ingeschakeld">
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux, en vereist dat `auto_route` en `auto_redirect` zijn ingeschakeld.
@@ -569,8 +540,6 @@ Conflicteert met `route.default_mark` en `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Zonder auto_redirect ingeschakeld">
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 Voeg de IP-CIDR-regels voor de bestemming in de opgegeven regelsets toe aan de routes, wat gelijkstaat aan toevoegen aan `route_address`.
 Verkeer dat niet overeenkomt, omzeilt de routes van sing-box.
@@ -587,8 +556,6 @@ Verder werkt het prima in alle opdrachtregelclients en in de grafische clients v
 <Tabs items={["Met auto_redirect ingeschakeld", "Zonder auto_redirect ingeschakeld"]}>
 <Tab value="Met auto_redirect ingeschakeld">
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux, en vereist dat `auto_route` en `auto_redirect` zijn ingeschakeld.
@@ -600,8 +567,6 @@ Verkeer dat overeenkomt, omzeilt de routes van sing-box.
 
 </Tab>
 <Tab value="Zonder auto_redirect ingeschakeld">
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 Voeg de IP-CIDR-regels voor de bestemming in de opgegeven regelsets toe aan de routes, wat gelijkstaat aan toevoegen aan `route_exclude_address`.
 Verkeer dat overeenkomt, omzeilt de routes van sing-box.
@@ -615,7 +580,7 @@ Verder werkt het prima in alle opdrachtregelclients en in de grafische clients v
 
 #### endpoint_independent_nat
 
-Deze optie heeft sinds sing-box 1.11.0 geen effect meer en kan uit de configuratie worden verwijderd.
+Deze optie heeft geen effect meer en kan uit de configuratie worden verwijderd.
 
 Gebruik sinds sing-box 1.14.0 de [UDP-NAT-velden](/configuration/shared/udp-nat/)
 om het toewijzings- en filtergedrag aan te passen.

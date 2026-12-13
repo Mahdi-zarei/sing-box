@@ -53,7 +53,7 @@ title: Polja za poslušanje
   "udp_timeout": "",
   "detour": "",
 
-  // Deprecated
+  // Zastarelo
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -77,13 +77,9 @@ Vrata poslušanja.
 
 #### bind_interface
 
-<Callout type="info" title="Od različice sing-box 1.12.0" />
-
 Omrežni vmesnik za vezavo.
 
 #### routing_mark
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -97,13 +93,9 @@ Podprta so cela števila (na primer `1234`) in šestnajstiški nizi (na primer `
 
 #### reuse_addr
 
-<Callout type="info" title="Od različice sing-box 1.12.0" />
-
 Ponovno uporabi naslov poslušalca.
 
 #### netns
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -131,13 +123,11 @@ Omogoči TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 Onemogoči ohranjanje povezave TCP (keep-alive).
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od različice sing-box 1.13.0">
+<Callout type="info">
 
 Privzeta vrednost spremenjena z `10m` na `5m`.
 
@@ -167,7 +157,7 @@ Privzeto se uporabi `5m`.
 
 Če je nastavljeno, bodo povezave posredovane na navedeno dohodno povezavo.
 
-Zahteva podporo ciljne dohodne povezave, glejte [Injectable](/configuration/inbound/#fields).
+Zahteva podporo ciljne dohodne povezave, glejte [Možnost vstavljanja](/configuration/inbound/#fields).
 
 #### sniff
 

@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // nebo {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Zastaralé
+
+    "independent_cache": false,
+
+    // Odstraněno
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Volba `independent_cache` je zastaralá a bude odstraněna v sing-box 1.16.0, vi
 Zajistí, že mezipaměť každého DNS serveru bude nezávislá pro speciální účely. Povolení mírně sníží výkon.
 
 #### cache_capacity
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 Kapacita mezipaměti LRU.
 
@@ -141,8 +145,6 @@ Protože tento proces spoléhá na to, že aplikace přeloží doménová jména
 problematický v prostředích, jako je macOS, kde systém DNS zprostředkovává a ukládá do mezipaměti.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 Ve výchozím stavu připojí ke každému dotazu doplňkový záznam OPT `edns0-subnet` se zadaným IP prefixem.
 

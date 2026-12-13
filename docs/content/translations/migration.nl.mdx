@@ -742,7 +742,7 @@ DNS-servers zijn opnieuw ontworpen voor betere prestaties en schaalbaarheid.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // andere regels
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ De verouderde outbound-DNS-regels zijn verouderd en kunnen worden vervangen door
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // of "domain_resolver": "local",
     }
   ],
 
-  // or
+  // of
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Velden voor bestemmingsoverschrijving in direct-outbound zijn verouderd en kunne
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // of route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ waardoor bestaande `process_path`-toepassingen in Windows niet meer werken.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // standaardwaarde
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ waardoor bestaande `process_path`-toepassingen in Windows niet meer werken.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // standaardwaarde
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ De opdrachten van `sing-box geoip` helpen je aangepaste GeoIP-bestanden om te ze
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // vereist om de cache van regelsets op te slaan
     }
   }
 }
@@ -1676,7 +1676,7 @@ De opdrachten van `sing-box geosite` helpen je aangepaste Geosite-bestanden om t
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // vereist om de cache van regelsets op te slaan
     }
   }
 }

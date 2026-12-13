@@ -35,10 +35,10 @@ title: Acció de regla
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // per defecte
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Camps de route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Consulta els camps de `route-options` a continuació.
 
 ### bypass
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 <Callout type="info">
 
 Només compatible amb Linux amb `auto_redirect` activat.
@@ -69,7 +67,7 @@ Només compatible amb Linux amb `auto_redirect` activat.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Camps de route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Consulta els camps de `route-options` a continuació.
 
 <Callout type="info" title="Canvis a sing-box 1.13.0">
 
-Des de sing-box 1.13.0, pots rebutjar (o respondre directament) les peticions ICMP echo (ping) mitjançant l’acció `reject`.
+Pots rebutjar (o respondre directament) les peticions ICMP echo (ping) mitjançant l’acció `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // per defecte
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Si no es detecta cap protocol, els ports següents es reconeixeran com a protoco
 
 #### tls_fragment
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 Fragmenta les negociacions TLS per eludir tallafocs.
 
 Aquesta funció està pensada per eludir tallafocs senzills basats en la **coincidència de paquets en text pla**
@@ -238,15 +234,11 @@ perquè la destinació es considera local o darrere d’un servidor intermediari
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 El valor de reserva utilitzat quan la segmentació TLS no pot determinar automàticament el temps d’espera.
 
 Per defecte s’utilitza `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 Fragmenta la negociació TLS en diversos registres TLS per eludir tallafocs.
 
@@ -329,8 +321,6 @@ Per defecte s’utilitza `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 Desactiva l’ús i el desament a la memòria cau per a aquesta consulta.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Desactiva l’ús i el desament a la memòria cau per a aquesta consulta.
 Desactiva la memòria cau DNS optimista per a aquesta consulta.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 Reescriu el TTL a les respostes DNS.
 
@@ -354,8 +342,6 @@ Substitueix el temps d’espera de la consulta DNS per a aquesta resolució.
 Substitueix `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 Afegeix per defecte un registre extra OPT `edns0-subnet` amb el prefix IP especificat a cada consulta.
 

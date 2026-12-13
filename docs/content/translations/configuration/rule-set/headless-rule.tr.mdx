@@ -26,8 +26,6 @@ title: Başlıksız Kural
 
 ### Yapı [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: Başlıksız Kural
 Varsayılan kural aşağıdaki eşleştirme mantığını kullanır:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `diğer alanlar`
 
@@ -225,8 +224,6 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Linux, Windows ve macOS’te desteklenir.
@@ -247,8 +244,6 @@ Düzenli ifade kullanarak Android paket adını eşleştirir.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -261,8 +256,6 @@ Kullanılabilir değerler: `wifi`, `cellular`, `ethernet` ve `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -272,8 +265,6 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ tarifeli (Android’de) veya Hücresel ya da Kişisel Erişim Noktası gibi maliyetli (Apple platformlarında) kabul ediliyorsa eşleşir.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -285,8 +276,6 @@ Ağ Düşük Veri Modu’ndaysa eşleşir.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -296,8 +285,6 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ arabirimi (`network_type` ile aynı değerler) adresini eşleştirir.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 

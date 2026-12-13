@@ -35,7 +35,7 @@ title: Clash API
   "access_control_allow_origin": [],
   "access_control_allow_private_network": false,
 
-  // Deprecated
+  // अप्रचलित
 
   "store_mode": false,
   "store_selected": false,
@@ -47,8 +47,6 @@ title: Clash API
 
 </Tab>
 <Tab value="उदाहरण (ऑनलाइन)">
-
-<Callout type="info" title="sing-box 1.10.0 से" />
 
 ```json
 {
@@ -64,8 +62,6 @@ title: Clash API
 </Tab>
 <Tab value="उदाहरण (डाउनलोड)">
 
-<Callout type="info" title="sing-box 1.10.0 से" />
-
 ```json
 {
   "external_controller": "0.0.0.0:9090",
@@ -79,7 +75,7 @@ title: Clash API
 
 <Callout type="info">
 
-जब कंटेंट में सिर्फ़ एक आइटम हो, तो आप JSON Array [] टैग छोड़ सकते हैं
+अगर सिर्फ़ एक आइटम है, तो आप JSON ऐरे के कोष्ठक [] छोड़ सकते हैं।
 
 </Callout>
 
@@ -121,15 +117,11 @@ clash में डिफ़ॉल्ट मोड, खाली होने �
 
 #### access_control_allow_origin
 
-<Callout type="info" title="sing-box 1.10.0 से" />
-
 CORS अनुमत ऑरिजिन, खाली होने पर `*` इस्तेमाल होगा।
 
 पब्लिक वेबसाइट से प्राइवेट नेटवर्क पर Clash API एक्सेस करने के लिए, `*` इस्तेमाल करने के बजाय आपको इसे `access_control_allow_origin` में स्पष्ट रूप से तय करना होगा।
 
 #### access_control_allow_private_network
-
-<Callout type="info" title="sing-box 1.10.0 से" />
 
 प्राइवेट नेटवर्क से एक्सेस की अनुमति दें।
 

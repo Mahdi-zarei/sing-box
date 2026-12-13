@@ -205,7 +205,7 @@ title: Routeregel
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Verouderd
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Gesnifft protocol, zie [Protocolsniffing](/configuration/route/sniff/) voor deta
 
 #### client
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 Gesnifft clienttype, zie [Protocolsniffing](/configuration/route/sniff/) voor details.
 
 #### network
 
 <Callout type="info" title="Wijzigingen in sing-box 1.13.0">
 
-Sinds sing-box 1.13.0 kun je ICMP-echoverzoeken (ping) matchen via het nieuwe netwerk `icmp`.
+Je kunt ICMP-echoverzoeken (ping) matchen via het nieuwe netwerk `icmp`.
 
 Dergelijk verkeer is afkomstig van `TUN`-, `WireGuard`- en `Tailscale`-inbounds en kan worden gerouteerd naar `Direct`-, `WireGuard`- en `Tailscale`-outbounds.
 
@@ -337,8 +335,6 @@ Komt overeen met bron-IP-CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 Komt overeen met niet-openbaar IP.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Komt overeen met niet-openbaar IP.
 Komt overeen met IP-CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Sinds sing-box 1.8.0" />
 
 Komt overeen met niet-openbaar bron-IP.
 
@@ -388,8 +382,6 @@ Alleen ondersteund op Linux, Windows en macOS.
 Komt overeen met procespad.
 
 #### process_path_regex
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Komt overeen met Clash-modus.
 
 #### network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -449,8 +439,6 @@ Beschikbare waarden: `wifi`, `cellular`, `ethernet` en `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -462,8 +450,6 @@ zoals mobiel netwerk of een persoonlijke hotspot (op Apple-platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Apple-platforms.
@@ -473,8 +459,6 @@ Alleen ondersteund in grafische clients op Apple-platforms.
 Komt overeen als het netwerk zich in de databesparingsmodus bevindt.
 
 #### interface_address
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Komt overeen met interfaceadres.
 
 #### network_interface_address
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -497,8 +479,6 @@ Alleen ondersteund in grafische clients op Android en Apple-platforms.
 Komt overeen met het adres van de netwerkinterface (dezelfde waarden als `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Komt overeen met wifi-BSSID.
 Zie [Wifistatus](/configuration/shared/wifi-state/) voor details.
 
 #### preferred_by
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 Komt overeen met de voorkeursroutes van opgegeven outbounds.
 
@@ -592,13 +570,9 @@ Komt overeen met de hostnaam van het bronapparaat uit DHCP-leases.
 
 #### rule_set
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 Komt overeen met [regelset](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sinds sing-box 1.8.0" />
 
 <Callout type="error" title="Verouderd in sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Komt overeen met [regelset](/configuration/route/#rule_set).
 Laat `ip_cidr` in regelsets overeenkomen met het bron-IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 Laat `ip_cidr` in regelsets overeenkomen met het bron-IP.
 

@@ -41,7 +41,7 @@ title: ACME
   "dns01_challenge": {},
   "key_type": "",
   "profile": "",
-  "http_client": "" // or {}
+  "http_client": "" // หรือ {}
 }
 ```
 
@@ -111,7 +111,7 @@ listener สำหรับ HTTP challenge
 EAB (External Account Binding) มีข้อมูลที่จำเป็นในการผูกหรือแมปบัญชี ACME เข้ากับบัญชีอื่นที่
 CA รู้จัก
 
-External account binding ใช้เพื่อเชื่อมโยงบัญชี ACME กับบัญชีที่มีอยู่ในระบบที่ไม่ใช่ ACME เช่น
+การผูกบัญชีภายนอก ใช้เพื่อเชื่อมโยงบัญชี ACME กับบัญชีที่มีอยู่ในระบบที่ไม่ใช่ ACME เช่น
 ฐานข้อมูลลูกค้าของ CA
 
 หากต้องการเปิดใช้งานการผูกบัญชี ACME CA ที่ให้บริการเซิร์ฟเวอร์ ACME ต้องส่งคีย์ MAC และ

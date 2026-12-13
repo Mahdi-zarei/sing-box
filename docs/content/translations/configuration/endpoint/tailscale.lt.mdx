@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Nuo sing-box 1.12.0" />
-
 ### Struktūra [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // arba {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // Dial laukai
 }
 ```
 
@@ -135,8 +133,6 @@ Nurodo, ar mazgas turi skelbti save kaip išėjimo mazgą.
 
 #### advertise_tags
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Šiam mazgui skelbiamos žymės ACL vykdymo tikslais.
 
 Pavyzdys: `["tag:server"]`
@@ -151,31 +147,21 @@ Pagal numatytuosius nustatymus prievadas parenkamas automatiškai.
 
 #### relay_server_port
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Prievadas, skirtas klausytis gaunamų perdavimo (relay) ryšių iš kitų Tailscale mazgų.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 Statiniai galiniai taškai, skelbiami perdavimo serveriui.
 
 #### system_interface
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Sukurti sistemos TUN sąsają, skirtą Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Pasirinktinis TUN sąsajos pavadinimas. Pagal numatytuosius nustatymus naudojama `tailscale` (arba `utun` macOS sistemoje).
 
 #### system_interface_mtu
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 Perrašyti TUN MTU. Pagal numatytuosius nustatymus naudojamas paties Tailscale MTU.
 
@@ -257,4 +243,4 @@ Išsamiau žr. [Dial laukai](/configuration/shared/dial/).
 
 ### Interaktyvus autentifikavimas [#interactive-authentication]
 
-Norėdami autentifikuoti ir valdyti galinį tašką, naudokite `Tools` > `Endpoints` sing-box valdymo skydelyje arba bet kurioje sing-box grafinėje programoje.
+Norėdami autentifikuoti ir valdyti galinį tašką, naudokite `Įrankiai` > `Galiniai taškai` sing-box valdymo skydelyje arba bet kurioje sing-box grafinėje programoje.

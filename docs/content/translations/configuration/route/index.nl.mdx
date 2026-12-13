@@ -51,13 +51,13 @@ title: Route
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // of {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Verwijderd
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Je kunt de haken [] van de JSON-array weglaten als de inhoud uit één item best
 Lijst van [Routeregel](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="Sinds sing-box 1.8.0" />
 
 Lijst van [Regelset](/configuration/rule-set/)
 
@@ -183,15 +181,11 @@ Indien leeg en `http_clients` is gedefinieerd, wordt de eerste HTTP-client gebru
 
 #### default_domain_resolver
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 Zie [Verbindingsvelden](/configuration/shared/dial/#domain_resolver) voor details.
 
 Kan worden overschreven door `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 Zie [Verbindingsvelden](/configuration/shared/dial/#network_strategy) voor details.
 
@@ -203,18 +197,12 @@ Conflicteert met `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 Zie [Verbindingsvelden](/configuration/shared/dial/#network_type) voor details.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 Zie [Verbindingsvelden](/configuration/shared/dial/#fallback_network_type) voor details.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 Zie [Verbindingsvelden](/configuration/shared/dial/#fallback_delay) voor details.

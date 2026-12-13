@@ -12,20 +12,20 @@ title: Naive
 
 ```json
 {
-"type": "naive",
-"tag": "naive-in",
-"network": "udp",
-...
-// 리슨 필드
+  "type": "naive",
+  "tag": "naive-in",
+  "network": "udp",
 
-"users": [
-{
-"username": "sekai",
-"password": "password"
-}
-],
-"quic_congestion_control": "",
-"tls": {}
+  ... // 리슨 필드
+
+  "users": [
+    {
+      "username": "sekai",
+      "password": "password"
+    }
+  ],
+  "quic_congestion_control": "",
+  "tls": {}
 }
 ```
 
@@ -48,8 +48,6 @@ title: Naive
 Naive 사용자입니다.
 
 #### quic_congestion_control
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 QUIC 혼잡 제어 알고리즘입니다.
 

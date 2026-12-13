@@ -205,7 +205,7 @@ title: Útválasztási szabály
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Elavult
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Felhasználónév; részletekért lásd az egyes inboundokat.
 
 #### client
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 Észlelt klienstípus; részletekért lásd: [Protokollészlelés](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="Változások a sing-box 1.13.0 verziójában">
 
-A sing-box 1.13.0 verziója óta az új `icmp` hálózattal az ICMP echo (ping) kérések is illeszthetők.
+Az új `icmp` hálózattal az ICMP echo (ping) kérések is illeszthetők.
 
 Az ilyen forgalom `TUN`, `WireGuard` és `Tailscale` inboundokból ered, és `Direct`, `WireGuard` és `Tailscale` outboundokra irányítható.
 
@@ -337,8 +335,6 @@ Forrás IP CIDR illesztése.
 
 #### ip_is_private
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 Nem nyilvános IP-cím illesztése.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Nem nyilvános IP-cím illesztése.
 IP CIDR illesztése.
 
 #### source_ip_is_private
-
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
 
 Nem nyilvános forrás IP-cím illesztése.
 
@@ -388,8 +382,6 @@ Csak Linux, Windows és macOS rendszeren támogatott.
 Folyamat elérési útjának illesztése.
 
 #### process_path_regex
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash mód illesztése.
 
 #### network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Android és Apple-platformok grafikus klienseiben támogatott.
@@ -449,8 +439,6 @@ Elérhető értékek: `wifi`, `cellular`, `ethernet` és `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Android és Apple-platformok grafikus klienseiben támogatott.
@@ -462,8 +450,6 @@ például mobilhálózat vagy személyes hotspot (Apple-platformokon).
 
 #### network_is_constrained
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Apple-platformok grafikus klienseiben támogatott.
@@ -473,8 +459,6 @@ Csak az Apple-platformok grafikus klienseiben támogatott.
 Akkor illeszkedik, ha a hálózat Alacsony adatforgalmi módban van.
 
 #### interface_address
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Interfészcím illesztése.
 
 #### network_interface_address
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Android és Apple-platformok grafikus klienseiben támogatott.
@@ -497,8 +479,6 @@ Csak Android és Apple-platformok grafikus klienseiben támogatott.
 A hálózati interfész (a `network_type` értékeivel megegyező) címére illeszkedik.
 
 #### default_interface_address
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Wi-Fi BSSID illesztése.
 Részletekért lásd: [Wi-Fi állapot](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 A megadott outboundok előnyben részesített útvonalainak illesztése.
 
@@ -592,13 +570,9 @@ A forráseszköz DHCP-bérletekből származó állomásnevének illesztése.
 
 #### rule_set
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 [Szabálykészlet](/configuration/route/#rule_set) illesztése.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.10.0 verziójában">
 
@@ -609,8 +583,6 @@ A `rule_set_ipcidr_match_source` átnevezésre került `rule_set_ip_cidr_match_s
 A szabálykészletekben lévő `ip_cidr` a forrás IP-címre illeszkedjen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 A szabálykészletekben lévő `ip_cidr` a forrás IP-címre illeszkedjen.
 

@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Παρωχημένο
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Παρωχημένο
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Πεδία Dial
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Παρωχημένο
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ title: TLS
 
 #### curve_preferences
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Σύνολο υποστηριζόμενων μηχανισμών ανταλλαγής κλειδιών. Η σειρά της λίστας αγνοείται και οι μηχανισμοί ανταλλαγής κλειδιών επιλέγονται από αυτήν τη λίστα βάσει εσωτερικής σειράς προτίμησης της Go.
 
 Διαθέσιμες τιμές, που αποτελούν και την προεπιλεγμένη λίστα:
@@ -351,16 +349,14 @@ title: TLS
 Για τη δημιουργία του κατακερματισμού SHA-256 για ένα πιστοποιητικό, χρησιμοποιήστε τις παρακάτω εντολές:
 
 ```bash
-# For a certificate file
+# Για αρχείο πιστοποιητικού
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Για πιστοποιητικό από απομακρυσμένο διακομιστή
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 **Μόνο για πρόγραμμα-πελάτη**
 
@@ -369,16 +365,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 Για τη δημιουργία του κατακερματισμού SHA-256 για το δημόσιο κλειδί ενός πιστοποιητικού, χρησιμοποιήστε τις παρακάτω εντολές:
 
 ```bash
-# For a certificate file
+# Για αρχείο πιστοποιητικού
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Για πιστοποιητικό από απομακρυσμένο διακομιστή
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 **Μόνο για πρόγραμμα-πελάτη**
 
@@ -386,23 +380,17 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_path
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για πρόγραμμα-πελάτη**
 
 Η διαδρομή προς την αλυσίδα πιστοποιητικού πελάτη, σε μορφή PEM.
 
 #### client_key
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για πρόγραμμα-πελάτη**
 
 Πίνακας γραμμών ιδιωτικού κλειδιού πελάτη, σε μορφή PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 **Μόνο για πρόγραμμα-πελάτη**
 
@@ -428,8 +416,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για διακομιστή**
 
 Ο τύπος ελέγχου ταυτότητας πελάτη προς χρήση.
@@ -446,15 +432,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για διακομιστή**
 
 Πίνακας γραμμών αλυσίδας πιστοποιητικού πελάτη, σε μορφή PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 **Μόνο για διακομιστή**
 
@@ -478,8 +460,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για διακομιστή**
 
 Λίστα κατακερματισμών SHA-256 δημόσιων κλειδιών πιστοποιητικών πελάτη, σε μορφή base64.
@@ -487,16 +467,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 Για τη δημιουργία του κατακερματισμού SHA-256 για το δημόσιο κλειδί ενός πιστοποιητικού, χρησιμοποιήστε τις παρακάτω εντολές:
 
 ```bash
-# For a certificate file
+# Για αρχείο πιστοποιητικού
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Για πιστοποιητικό από απομακρυσμένο διακομιστή
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 Ενεργοποίηση υποστήριξης μετάδοσης kernel TLS.
 
 #### kernel_rx
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### query_server_name
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 **Μόνο για πρόγραμμα-πελάτη**
 
 Παρακάμπτει το όνομα τομέα που χρησιμοποιείται για ερωτήματα εγγραφών HTTPS ECH.
@@ -688,8 +662,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 Αν είναι κενό, χρησιμοποιείται το `server_name` για τα ερωτήματα.
 
 #### fragment
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 **Μόνο για πρόγραμμα-πελάτη**
 
@@ -705,8 +677,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Από το sing-box 1.12.0" />
-
 **Μόνο για πρόγραμμα-πελάτη**
 
 Η εφεδρική τιμή που χρησιμοποιείται όταν ο κατακερματισμός TLS δεν μπορεί να προσδιορίσει αυτόματα τον χρόνο αναμονής.
@@ -714,8 +684,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 Από προεπιλογή χρησιμοποιείται `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 **Μόνο για πρόγραμμα-πελάτη**
 
@@ -787,7 +755,7 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 | Τιμή                     | Πάροχος        |
 |--------------------------|----------------|
-| `letsencrypt (default)`  | Let's Encrypt  |
+| `letsencrypt` (προεπιλογή)  | Let's Encrypt  |
 | `zerossl`                | ZeroSSL        |
 | `https://...`            | Προσαρμοσμένος |
 

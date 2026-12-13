@@ -205,7 +205,7 @@ title: রাউট রুল
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // অপ্রচলিত
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: রাউট রুল
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
-
 স্নিফ করা ক্লায়েন্টের ধরন; বিস্তারিত জানতে [প্রোটোকল স্নিফ](/configuration/route/sniff/) দেখুন।
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0-এ পরিবর্তন">
 
-sing-box 1.13.0 থেকে আপনি নতুন `icmp` নেটওয়ার্কের মাধ্যমে ICMP echo (ping) রিকোয়েস্ট ম্যাচ করতে পারেন।
+আপনি নতুন `icmp` নেটওয়ার্কের মাধ্যমে ICMP echo (ping) রিকোয়েস্ট ম্যাচ করতে পারেন।
 
 এই ধরনের ট্র্যাফিক `TUN`, `WireGuard` ও `Tailscale` ইনবাউন্ড থেকে উৎপন্ন হয় এবং `Direct`, `WireGuard` ও `Tailscale` আউটবাউন্ডে রাউট করা যায়।
 
@@ -337,8 +335,6 @@ geoip ম্যাচ করে।
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
-
 নন-পাবলিক IP ম্যাচ করে।
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip ম্যাচ করে।
 IP CIDR ম্যাচ করে।
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
 
 নন-পাবলিক সোর্স IP ম্যাচ করে।
 
@@ -388,8 +382,6 @@ IP CIDR ম্যাচ করে।
 প্রসেসের পাথ ম্যাচ করে।
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -449,8 +439,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -462,8 +450,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -473,8 +459,6 @@ Clash মোড ম্যাচ করে।
 নেটওয়ার্ক লো ডেটা মোডে থাকলে ম্যাচ করে।
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -497,8 +479,6 @@ Clash মোড ম্যাচ করে।
 নেটওয়ার্ক ইন্টারফেসের (`network_type`-এর মতোই মান) অ্যাড্রেস ম্যাচ করে।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ WiFi BSSID ম্যাচ করে।
 বিস্তারিত জানতে [Wi-Fi স্ট্যাটাস](/configuration/shared/wifi-state/) দেখুন।
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 নির্দিষ্ট আউটবাউন্ডগুলির পছন্দের রাউট ম্যাচ করে।
 
@@ -592,13 +570,9 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
-
 [রুল সেট](/configuration/route/#rule_set) ম্যাচ করে।
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
 
 <Callout type="error" title="sing-box 1.10.0-এ অপ্রচলিত">
 
@@ -609,8 +583,6 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 রুল সেটের `ip_cidr`-কে সোর্স IP-এর সাথে ম্যাচ করায়।
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
 
 রুল সেটের `ip_cidr`-কে সোর্স IP-এর সাথে ম্যাচ করায়।
 

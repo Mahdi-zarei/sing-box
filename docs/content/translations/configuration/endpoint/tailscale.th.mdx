@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
-
 ### โครงสร้าง [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // หรือ {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // ฟิลด์ Dial
 }
 ```
 
@@ -135,8 +133,6 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 #### advertise_tags
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 แท็กที่จะประกาศสำหรับโหนดนี้เพื่อวัตถุประสงค์ในการบังคับใช้ ACL
 
 ตัวอย่าง: `["tag:server"]`
@@ -151,31 +147,21 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 #### relay_server_port
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 พอร์ตสำหรับรับฟังการเชื่อมต่อรีเลย์ขาเข้าจากโหนด Tailscale อื่นๆ
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 ปลายทางแบบคงที่ที่จะประกาศสำหรับเซิร์ฟเวอร์รีเลย์
 
 #### system_interface
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 สร้างอินเทอร์เฟซ TUN ของระบบสำหรับ Tailscale
 
 #### system_interface_name
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 ชื่ออินเทอร์เฟซ TUN แบบกำหนดเอง ค่าเริ่มต้นจะใช้ `tailscale` (หรือ `utun` บน macOS)
 
 #### system_interface_mtu
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 กำหนดทับค่า MTU ของ TUN ค่าเริ่มต้นจะใช้ค่า MTU ของ Tailscale เอง
 
@@ -257,4 +243,4 @@ URL ของเซิร์ฟเวอร์ประสานงาน
 
 ### การยืนยันตัวตนแบบโต้ตอบ [#interactive-authentication]
 
-ใช้ `Tools` > `Endpoints` ในแดชบอร์ด sing-box หรือไคลเอนต์แบบกราฟิกใดก็ได้ของ sing-box เพื่อยืนยันตัวตนและจัดการปลายทาง
+ใช้ `เครื่องมือ` > `เอนด์พอยท์` ในแดชบอร์ด sing-box หรือไคลเอนต์แบบกราฟิกใดก็ได้ของ sing-box เพื่อยืนยันตัวตนและจัดการปลายทาง

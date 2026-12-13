@@ -12,20 +12,20 @@ title: Naive
 
 ```json
 {
-"type": "naive",
-"tag": "naive-in",
-"network": "udp",
-...
-// Listen Fields
+  "type": "naive",
+  "tag": "naive-in",
+  "network": "udp",
 
-"users": [
-{
-"username": "sekai",
-"password": "password"
-}
-],
-"quic_congestion_control": "",
-"tls": {}
+  ... // Trường Listen
+
+  "users": [
+    {
+      "username": "sekai",
+      "password": "password"
+    }
+  ],
+  "quic_congestion_control": "",
+  "tls": {}
 }
 ```
 
@@ -48,8 +48,6 @@ Cả hai nếu để trống.
 Người dùng Naive.
 
 #### quic_congestion_control
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 Thuật toán kiểm soát tắc nghẽn QUIC.
 

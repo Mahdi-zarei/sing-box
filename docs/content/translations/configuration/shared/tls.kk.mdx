@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Ескірген
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Ескірген
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial өрістері
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Ескірген
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ TLS 1.3 шифр жиынтықтары бапталмайтынын ескер�
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 Қолдау көрсетілетін кілт алмасу механизмдерінің жиынтығы. Тізім реті еленбейді, ал кілт алмасу механизмдері осы тізімнен Go-ның ішкі басымдық ретімен таңдалады.
 
 Қолжетімді мәндер (сонымен қатар әдепкі тізім):
@@ -351,16 +349,14 @@ Base64 пішіміндегі сервер сертификаттарының SH
 Сертификат үшін SHA-256 хэшін жасауға мына командаларды пайдаланыңыз:
 
 ```bash
-# For a certificate file
+# Сертификат файлы үшін
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Қашықтағы серверден алынған сертификат үшін
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 **Тек клиент**
 
@@ -369,16 +365,14 @@ Base64 пішіміндегі сервер сертификаты ашық кі�
 Сертификаттың ашық кілті үшін SHA-256 хэшін жасауға мына командаларды пайдаланыңыз:
 
 ```bash
-# For a certificate file
+# Сертификат файлы үшін
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Қашықтағы серверден алынған сертификат үшін
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 **Тек клиент**
 
@@ -386,23 +380,17 @@ PEM пішіміндегі клиент сертификаттар тізбег�
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек клиент**
 
 PEM пішіміндегі клиент сертификаттар тізбегінің жолы.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек клиент**
 
 PEM пішіміндегі клиенттің жеке кілтінің жолдар массиві.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 **Тек клиент**
 
@@ -428,8 +416,6 @@ PEM пішіміндегі сервердің жеке кілтінің жолы
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек сервер**
 
 Пайдаланылатын клиент аутентификациясының түрі.
@@ -446,15 +432,11 @@ PEM пішіміндегі сервердің жеке кілтінің жолы
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек сервер**
 
 PEM пішіміндегі клиент сертификаттар тізбегінің жолдар массиві.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 **Тек сервер**
 
@@ -478,8 +460,6 @@ Base64 пішіміндегі клиент сертификаттарының SH
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек сервер**
 
 Base64 пішіміндегі клиент сертификаты ашық кілттерінің SHA-256 хэштерінің тізімі.
@@ -487,16 +467,14 @@ Base64 пішіміндегі клиент сертификаты ашық кі�
 Сертификаттың ашық кілті үшін SHA-256 хэшін жасауға мына командаларды пайдаланыңыз:
 
 ```bash
-# For a certificate file
+# Сертификат файлы үшін
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Қашықтағы серверден алынған сертификат үшін
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ kTLS TX өнімділікті тек `splice(2)` қолжетімді болғ�
 Ядролық TLS жіберу қолдауын қосу.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ PEM пішіміндегі ECH конфигурациясының жолы.
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 **Тек клиент**
 
 ECH HTTPS жазба сұрауларына пайдаланылатын домен атауын қайта анықтайды.
@@ -688,8 +662,6 @@ ECH HTTPS жазба сұрауларына пайдаланылатын дом�
 Бос болса, сұраулар үшін `server_name` қолданылады.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 **Тек клиент**
 
@@ -705,8 +677,6 @@ Linux, Apple платформалары және (әкімші артықшыл�
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
-
 **Тек клиент**
 
 TLS сегменттеуі күту уақытын автоматты түрде анықтай алмағанда пайдаланылатын қосалқы мән.
@@ -714,8 +684,6 @@ TLS сегменттеуі күту уақытын автоматты түрде
 Әдепкі бойынша `500ms` қолданылады.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 **Тек клиент**
 

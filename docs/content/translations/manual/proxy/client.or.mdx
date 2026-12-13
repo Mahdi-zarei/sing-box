@@ -55,8 +55,8 @@ clash-premium ର TUN ଇନବାଉଣ୍ଡ (L3 ରୁ L4 ରୂପାନ୍�
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN ଇଣ୍ଟରଫେସ୍]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. ରୁଟ୍ .-> tun
+    linux -. iproute2 ରୁଟ୍/ନିୟମ .-> tun
     tun --> stack[sing-tun TCP/IP ଷ୍ଟ୍ୟାକ୍]
     assemble([L3 ରୁ L4 ଆସେମ୍ବଲ୍])
     stack --> assemble
@@ -103,7 +103,7 @@ clash-premium ର TUN ଇନବାଉଣ୍ଡ (L3 ରୁ L4 ରୂପାନ୍�
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ରେ
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ clash-premium ର TUN ଇନବାଉଣ୍ଡ (L3 ରୁ L4 ରୂପାନ୍�
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ରେ
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ clash-premium ର TUN ଇନବାଉଣ୍ଡ (L3 ରୁ L4 ରୂପାନ୍�
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ରେ
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ clash-premium ର TUN ଇନବାଉଣ୍ଡ (L3 ରୁ L4 ରୂପାନ୍�
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // ଚୀନ୍‌ର ଯେକୌଣସି କ୍ଲାଏଣ୍ଟର IP ଠିକଣା
       }
     ]
   },

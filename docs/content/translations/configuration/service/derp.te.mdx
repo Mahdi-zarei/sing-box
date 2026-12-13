@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
-
 DERP సేవ అనేది [derper](https://pkg.go.dev/tailscale.com/cmd/derper) మాదిరిగానే Tailscale DERP సర్వర్.
 
 ### నిర్మాణం [#structure]
@@ -12,7 +10,7 @@ DERP సేవ అనేది [derper](https://pkg.go.dev/tailscale.com/cmd/der
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // లిజెన్ ఫీల్డ్‌లు
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper కాన్ఫిగరేషన్ ఫైల్ మార్గం.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP క్లయింట్ ఫీల్డ్‌లు
 }
 ```
 
@@ -99,7 +97,7 @@ Derper కాన్ఫిగరేషన్ ఫైల్ మార్గం.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // డయల్ ఫీల్డ్‌లు
 }
 ```
 
@@ -109,7 +107,7 @@ Derper కాన్ఫిగరేషన్ ఫైల్ మార్గం.
 - `server_port`: **తప్పనిసరి** DERP సర్వర్ పోర్ట్.
 - `host`: కస్టమ్ DERP హోస్ట్‌నేమ్.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/)
+- `డయల్ ఫీల్డ్‌లు`: [డయల్ ఫీల్డ్‌లు](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN సర్వర్ లిజెన్ ఎంపికలు.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // లిజెన్ ఫీల్డ్‌లు
 }
 ```
 
@@ -138,7 +136,7 @@ STUN సర్వర్ లిజెన్ ఎంపికలు.
 - `enabled`: **తప్పనిసరి** STUN సర్వర్‌ను ప్రారంభించండి.
 - `listen`: **తప్పనిసరి** STUN సర్వర్ లిజెన్ చిరునామా, డిఫాల్ట్‌గా `::`.
 - `listen_port`: **తప్పనిసరి** STUN సర్వర్ లిజెన్ పోర్ట్, డిఫాల్ట్‌గా `3478`.
-- `other Listen Fields`: [లిజెన్ ఫీల్డ్‌లు](/configuration/shared/listen/)
+- `ఇతర లిజెన్ ఫీల్డ్‌లు`: [లిజెన్ ఫీల్డ్‌లు](/configuration/shared/listen/)
 
 `stun` విలువను `__PORT__` సంఖ్యకు సెట్ చేయడం ఈ క్రింది కాన్ఫిగరేషన్‌కు సమానం:
 

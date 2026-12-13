@@ -55,13 +55,13 @@ title: Polia vytáčania
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // alebo {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Zastarané
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Adresa IPv6, ku ktorej sa má viazať.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podporované iba v Linuxe.
@@ -124,8 +122,6 @@ Podporované sú celé čísla (napr. `1234`) a hexadecimálne reťazce (napr. `
 Znovu použije adresu počúvania.
 
 #### netns
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Zapne TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Vypne TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0">
+<Callout type="info">
 
 Predvolená hodnota zmenená z `10m` na `5m`.
 
@@ -180,8 +174,6 @@ Počiatočný interval TCP keep alive.
 Predvolene sa použije `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 Interval TCP keep alive.
 
@@ -218,8 +210,6 @@ Nastavenie tejto voľby priamo na reťazec je ekvivalentné nastaveniu jej poľa
 
 #### network_strategy
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch pre Android a platformy Apple so zapnutým `auto_detect_interface`.
@@ -242,8 +232,6 @@ Konfliktné s `bind_interface`, `inet4_bind_address` a `inet6_bind_address`.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch pre Android a platformy Apple so zapnutým `auto_detect_interface`.
@@ -259,8 +247,6 @@ Predvolene sa používa predvolená sieť zariadenia.
 
 #### fallback_network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch pre Android a platformy Apple so zapnutým `auto_detect_interface`.
@@ -272,8 +258,6 @@ Záložné typy sietí pre sieťovú stratégiu `fallback`, keď sú preferovan�
 Predvolene sa používajú všetky siete okrem preferovaných.
 
 #### fallback_delay
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 <Callout type="info">
 

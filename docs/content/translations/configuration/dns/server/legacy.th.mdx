@@ -73,12 +73,12 @@ tag ของเซิร์ฟเวอร์ DNS
 
 | RCode             | คำอธิบาย           |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `ไม่มีข้อผิดพลาด`            |
+| `format_error`    | `รูปแบบไม่ถูกต้อง`        |
+| `server_failure`  | `เซิร์ฟเวอร์ล้มเหลว`      |
+| `name_error`      | `ไม่มีโดเมนนี้` |
+| `not_implemented` | `ยังไม่ได้ใช้งาน`     |
+| `refused`         | `การสอบถามถูกปฏิเสธ`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ tag ของ outbound สำหรับเชื่อมต่อไปยั
 จะใช้ outbound เริ่มต้นหากว่างเปล่า
 
 #### client_subnet
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.9.0" />
 
 เพิ่มเรคคอร์ดเสริม OPT `edns0-subnet` พร้อมพรีฟิกซ์ IP ที่ระบุในทุกคำขอโดยค่าเริ่มต้น
 

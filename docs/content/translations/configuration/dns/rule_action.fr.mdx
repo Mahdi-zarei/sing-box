@@ -22,8 +22,6 @@ title: Action de règle DNS
 
 </Callout>
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 ### Structure
 
 ```json
@@ -31,7 +29,7 @@ title: Action de règle DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Champs de l’action
 }
 ```
 
@@ -65,7 +63,7 @@ n’a correspondu.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // par défaut
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Lorsque `speculative` est activé, la requête est envoyée dès que la règle c
 règles race en attente ; sa réponse n’est utilisée qu’une fois établi qu’aucune règle race n’a correspondu.
 
 #### strategy
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 <Callout type="error" title="Obsolète depuis sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Si cette option n’est pas activée, `method` est temporairement remplacé par 
 Non disponible lorsque `method` est défini sur drop.
 
 ### predefined
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 ```json
 {

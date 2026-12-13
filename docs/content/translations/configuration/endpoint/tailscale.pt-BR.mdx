@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Desde o sing-box 1.12.0" />
-
 ### Estrutura
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // ou {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -136,8 +134,6 @@ Indica se o nó deve se anunciar como nó de saída.
 
 #### advertise_tags
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 Tags a anunciar para este nó, para fins de aplicação de ACL.
 
 Exemplo: `["tag:server"]`
@@ -152,31 +148,21 @@ Por padrão, uma porta é selecionada automaticamente.
 
 #### relay_server_port
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 A porta para escutar conexões de retransmissão de entrada de outros nós do Tailscale.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 Endpoints estáticos a anunciar para o servidor de retransmissão.
 
 #### system_interface
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 Cria uma interface TUN do sistema para o Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 Nome personalizado da interface TUN. Por padrão, `tailscale` (ou `utun` no macOS) será usado.
 
 #### system_interface_mtu
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 Substitui a MTU do TUN. Por padrão, a própria MTU do Tailscale é usada.
 
@@ -259,4 +245,4 @@ Consulte [Campos de discagem](/configuration/shared/dial/) para mais detalhes.
 
 ### Autenticação interativa
 
-Use `Tools` > `Endpoints` no painel do sing-box ou em qualquer cliente gráfico do sing-box para autenticar e gerenciar o endpoint.
+Use `Ferramentas` > `Endpoints` no painel do sing-box ou em qualquer cliente gráfico do sing-box para autenticar e gerenciar o endpoint.

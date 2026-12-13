@@ -17,18 +17,14 @@ title: Regeluppsättning
 
 </Callout>
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 ### Struktur [#structure]
 
 <Tabs items={["Infogad", "Lokal fil", "Fjärrfil"]}>
 <Tab value="Infogad">
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // valfritt
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Regeluppsättning
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // eller []
+  "format": "source", // eller binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Fjärranslutna regeluppsättningar cachelagras om `experimental.cache_file.enabl
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // eller []
+  "format": "source", // eller binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // eller {}
   "update_interval": "",
 
-  // Deprecated
+  // Föråldrat
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Flera taggar står i konflikt med `type: inline`.
 
 ### Infogade fält [#inline-fields]
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 #### rules
 
 **Obligatoriskt**
@@ -127,7 +121,7 @@ Valfritt när `path` eller `url` använder filändelsen `json` eller `srs`.
 
 <Callout type="info">
 
-Läses in på nytt automatiskt om filen ändras sedan sing-box 1.10.0.
+Läses in på nytt automatiskt om filen ändras.
 
 </Callout>
 

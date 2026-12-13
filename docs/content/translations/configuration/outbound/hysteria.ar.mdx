@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // حقول QUIC
 
-  ... // Dial Fields
+  ... // حقول الاتصال
 
-  // Deprecated
+  // مهمل
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ title: Hysteria
 
 #### server_ports
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 قائمة نطاقات منافذ الخادم.
 
 يتعارض مع `server_port`.
 
 #### hop_interval
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 الفاصل الزمني لتبديل المنافذ.
 
@@ -78,7 +74,7 @@ title: Hysteria
 
 **مطلوب**
 
-التنسيق: `[Integer] [Unit]`، مثل `100 Mbps, 640 KBps, 2 Gbps`
+التنسيق: `[عدد صحيح] [وحدة]`، مثل `100 Mbps, 640 KBps, 2 Gbps`
 
 الوحدات المدعومة (حساسة لحالة الأحرف، b = بت، B = بايت، 8b=1B):
 

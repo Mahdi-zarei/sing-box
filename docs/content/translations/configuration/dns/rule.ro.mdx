@@ -238,7 +238,7 @@ title: Regulă DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Învechit
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Regula implicită folosește următoarea logică de potrivire:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`alte câmpuri`
 
 Când un set de reguli conține o singură regulă implicită fără `invert`, câmpurile acesteia sunt considerate îmbinate în regula exterioară conform logicii de mai sus; altfel, este potrivit ca `other field`; seturile de reguli diferite păstrează întotdeauna semantica SAU.
 
@@ -404,8 +404,6 @@ Potrivește IP CIDR-ul sursei.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 Potrivește IP-ul sursă nepublic.
 
 #### source_port
@@ -445,8 +443,6 @@ Acceptat doar pe Linux, Windows și macOS.
 Potrivește calea procesului.
 
 #### process_path_regex
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Potrivește modul Clash.
 
 #### network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple.
@@ -506,8 +500,6 @@ Valori disponibile: `wifi`, `cellular`, `ethernet` și `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple.
@@ -519,8 +511,6 @@ cum ar fi rețeaua celulară sau un hotspot personal (pe platformele Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe platformele Apple.
@@ -530,8 +520,6 @@ Acceptat doar în clienții grafici de pe platformele Apple.
 Se potrivește dacă rețeaua este în modul de date reduse.
 
 #### interface_address
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Potrivește adresa interfeței.
 
 #### network_interface_address
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple.
@@ -554,8 +540,6 @@ Acceptat doar în clienții grafici de pe Android și platformele Apple.
 Potrivește adresa interfeței de rețea (aceleași valori ca `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Potrivește domeniile preferate ale serverelor DNS specificate.
 | `local`       | Potrivește intrările hosts, gazdele rezolvate prin vecini și domeniile locale mDNS |
 | `mdns`        | Potrivește domeniile locale mDNS (`*.local.` și zonele inverse link-local IPv4/IPv6) |
 | `tailscale`   | Potrivește gazdele MagicDNS și sufixele rutelor DNS                          |
+| `openvpn`     | Potrivește split DNS și domeniile de căutare trimise de serverul VPN         |
 | `openconnect` | Potrivește split DNS și domeniile de căutare trimise de serverul VPN         |
 | `ikev2`       | Potrivește domeniile split DNS trimise de serverul VPN                       |
 | `resolved`    | Potrivește split DNS și domeniile de căutare din legăturile systemd-resolved |
@@ -659,13 +644,9 @@ Potrivește BSSID-ul WiFi.
 
 #### rule_set
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 Potrivește [setul de reguli](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Începând cu sing-box 1.9.0" />
 
 <Callout type="error" title="Depreciat în sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Potrivește [setul de reguli](/configuration/route/#rule_set).
 Face ca elementele de regulă `ip_cidr` din seturile de reguli să se potrivească cu IP-ul sursă.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 Face ca elementele de regulă `ip_cidr` din seturile de reguli să se potrivească cu IP-ul sursă.
 
@@ -699,8 +678,6 @@ Necesar pentru câmpurile de potrivire a răspunsului (`response_rcode`, `respon
 Necesar și pentru `ip_cidr`, `ip_is_private` și `ip_accept_any` când sunt folosite cu `evaluate` sau cu câmpurile de potrivire a răspunsului.
 
 #### ip_accept_any
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 Se potrivește când răspunsul la interogarea DNS conține cel puțin o adresă.
 
@@ -793,8 +770,6 @@ Potrivește GeoIP cu răspunsul la interogare.
 
 #### ip_cidr
 
-<Callout type="info" title="Începând cu sing-box 1.9.0" />
-
 Potrivește IP CIDR cu răspunsul la interogare.
 
 Ca un câmp vechi de filtrare a adreselor, este depreciat. Folosiți-l în schimb cu `match_response`,
@@ -802,16 +777,12 @@ consultați [Migrare](/migration/#migrate-address-filter-fields-to-response-matc
 
 #### ip_is_private
 
-<Callout type="info" title="Începând cu sing-box 1.9.0" />
-
 Potrivește IP-ul privat cu răspunsul la interogare.
 
 Ca un câmp vechi de filtrare a adreselor, este depreciat. Folosiți-l în schimb cu `match_response`,
 consultați [Migrare](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 <Callout type="error" title="Depreciat în sing-box 1.14.0">
 

@@ -205,7 +205,7 @@ title: ルートルール
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // 非推奨
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: ルートルール
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`その他のフィールド`
 
 ルールセットに`invert`のない単一のデフォルトルールのみが含まれる場合、そのフィールドは上記のロジックに従って外側のルールにマージされたものとみなされます。それ以外の場合は`other field`としてマッチングされます。異なるルールセット同士は常にORのセマンティクスを維持します。
 
@@ -267,15 +267,13 @@ title: ルートルール
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 スニッフィングされたクライアントタイプ。詳細は[プロトコルスニッフィング](/configuration/route/sniff/)を参照してください。
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0での変更">
 
-sing-box 1.13.0以降、新しい`icmp`ネットワークでICMPエコー（ping）リクエストをマッチングできます。
+新しい`icmp`ネットワークでICMPエコー（ping）リクエストをマッチングできます。
 
 このトラフィックは`TUN`、`WireGuard`、および`Tailscale`インバウンドから発生し、`Direct`、`WireGuard`、および`Tailscale`アウトバウンドにルーティングできます。
 
@@ -337,8 +335,6 @@ geoipにマッチします。
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0以降" />
-
 非パブリックIPにマッチします。
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoipにマッチします。
 IP CIDRにマッチします。
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0以降" />
 
 非パブリックな送信元IPにマッチします。
 
@@ -388,8 +382,6 @@ Linux、Windows、およびmacOSでのみサポートされています。
 プロセスパスにマッチします。
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clashモードにマッチします。
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -449,8 +439,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -460,8 +448,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 ネットワークが従量制（Android）とみなされる場合、またはモバイル通信やインターネット共有などの高コストなネットワーク（Appleプラットフォーム）とみなされる場合にマッチします。
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0以降" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Appleプラットフォームのグラフィカルクライアントでのみサ
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 <Callout type="info">
 
 Linux、Windows、およびmacOSでのみサポートされています。
@@ -485,8 +469,6 @@ Linux、Windows、およびmacOSでのみサポートされています。
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -496,8 +478,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 ネットワークインターフェイス（値は`network_type`と同じ）のアドレスにマッチします。
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ Wi-Fi BSSIDにマッチします。
 詳細は[Wi-Fiの状態](/configuration/shared/wifi-state/)を参照してください。
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 指定したアウトバウンドの優先ルートにマッチします。
 
@@ -591,13 +569,9 @@ DHCPリースから取得した送信元デバイスのホスト名にマッチ�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0以降" />
-
 [ルールセット](/configuration/route/#rule_set)にマッチします。
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0以降" />
 
 <Callout type="error" title="sing-box 1.10.0で非推奨">
 
@@ -608,8 +582,6 @@ DHCPリースから取得した送信元デバイスのホスト名にマッチ�
 ルールセット内の`ip_cidr`を送信元IPにマッチさせます。
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 ルールセット内の`ip_cidr`を送信元IPにマッチさせます。
 

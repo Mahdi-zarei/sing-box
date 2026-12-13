@@ -4,7 +4,7 @@ title: MASQUE клиенті
 
 <Callout type="info" title="sing-box 1.15.0 нұсқасынан бастап" />
 
-`masque-client` endpoint – HTTP арқылы IP проксилеу ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) клиенті.
+`masque-client` соңғы нүктесі – HTTP арқылы IP проксилеу ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) клиенті.
 
 ## Құрылым [#structure]
 
@@ -32,9 +32,9 @@ title: MASQUE клиенті
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2 өрістері / QUIC өрістері
+  ... // UDP NAT өрістері
+  ... // Dial өрістері
 }
 ```
 
@@ -129,7 +129,7 @@ CIDR жазуындағы статикалық жергілікті туннел
 
 Серверге жарияланатын IP префикстерінің тізімі.
 
-Сервер осы префикстерге арналған трафикті осы endpoint-қа бағыттайды, онда ол кіріс трафигі ретінде өңделеді.
+Сервер осы префикстерге арналған трафикті осы соңғы нүктеге бағыттайды, онда ол кіріс трафигі ретінде өңделеді.
 
 ### system
 
@@ -153,7 +153,7 @@ CIDR жазуындағы статикалық жергілікті туннел
 
 ### on_demand
 
-Қажет болғанда endpoint байланысын үзуге рұқсат беру.
+Қажет болғанда соңғы нүктенің байланысын үзуге рұқсат беру.
 
 ## HTTP2 өрістері [#http2-fields]
 

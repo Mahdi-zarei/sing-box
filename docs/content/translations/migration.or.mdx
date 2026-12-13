@@ -338,8 +338,8 @@ DNS ନିୟମ ଆଇଟମ୍ ସହ ଆଉ ସୁସଙ୍ଗତ ନୁହ�
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ଡୋମେନ୍ ଠିକଣା ଥିବା ସର୍ଭର", "ରଣନୀତି ଥିବା ସର୍ଭର", "କ୍ଲାଏଣ୍ଟ ସବ୍‌ନେଟ୍ ଥିବା ସର୍ଭର"]}>
-<Tab value="Local">
+<Tabs items={["ସ୍ଥାନୀୟ", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ଡୋମେନ୍ ଠିକଣା ଥିବା ସର୍ଭର", "ରଣନୀତି ଥିବା ସର୍ଭର", "କ୍ଲାଏଣ୍ଟ ସବ୍‌ନେଟ୍ ଥିବା ସର୍ଭର"]}>
+<Tab value="ସ୍ଥାନୀୟ">
 
 <Tabs items={["ଅପ୍ରଚଳିତ", "ନୂତନ"]}>
 <Tab value="ଅପ୍ରଚଳିତ">
@@ -738,7 +738,7 @@ DNS ନିୟମ ଆଇଟମ୍ ସହ ଆଉ ସୁସଙ୍ଗତ ନୁହ�
         "domain": [
           "example.com"
         ],
-        // other rules
+        // ଅନ୍ୟ ନିୟମଗୁଡ଼ିକ
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -982,11 +982,11 @@ DNS ନିୟମ ଆଇଟମ୍ ସହ ଆଉ ସୁସଙ୍ଗତ ନୁହ�
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // କିମ୍ବା "domain_resolver": "local",
     }
   ],
 
-  // or
+  // କିମ୍ବା
 
   "route": {
     "default_domain_resolver": {
@@ -1272,7 +1272,7 @@ DNS ନିୟମ ଆଇଟମ୍ ସହ ଆଉ ସୁସଙ୍ଗତ ନୁହ�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // କିମ୍ବା route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1488,7 +1488,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW କୁ ଏକ Win32 ପଥ (ଯେପ�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ଡିଫଲ୍ଟ ମୂଲ୍ୟ
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1506,7 +1506,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW କୁ ଏକ Win32 ପଥ (ଯେପ�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ଡିଫଲ୍ଟ ମୂଲ୍ୟ
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1602,7 +1602,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW କୁ ଏକ Win32 ପଥ (ଯେପ�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // ନିୟମ ସେଟ୍‌ର କ୍ୟାଶ୍ ସେଭ୍ କରିବା ପାଇଁ ଆବଶ୍ୟକ
     }
   }
 }
@@ -1672,7 +1672,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW କୁ ଏକ Win32 ପଥ (ଯେପ�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // ନିୟମ ସେଟ୍‌ର କ୍ୟାଶ୍ ସେଭ୍ କରିବା ପାଇଁ ଆବଶ୍ୟକ
     }
   }
 }

@@ -8,12 +8,12 @@ title: Danh sách tính năng ngừng hỗ trợ
 
 Tùy chọn `stack` của TUN đã ngừng hỗ trợ và sẽ bị xóa trong sing-box 1.17.0.
 
-Kể từ 1.15.0, sing-tun sử dụng stack TCP/IP riêng, với những cải tiến đáng kể so với tất cả các triển khai
+Kể từ 1.15.0, sing-tun sử dụng ngăn xếp TCP/IP riêng, với những cải tiến đáng kể so với tất cả các triển khai
 trước đây về hiệu năng đỉnh, hiệu quả năng lượng và mức sử dụng bộ nhớ.
 Hãy xóa tùy chọn `stack` để sử dụng nó, xem [Di chuyển](/migration/#migrate-tun-stack).
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` không còn được bao gồm theo mặc định;
-cấu hình `gvisor` hoặc `mixed` khi không có nó sẽ kích hoạt cảnh báo ngừng hỗ trợ và chuyển về stack TCP/IP riêng của sing-tun.
+[Thẻ biên dịch](/installation/build-from-source/#build-tags) `with_gvisor` không còn được bao gồm theo mặc định;
+cấu hình `gvisor` hoặc `mixed` khi không có nó sẽ kích hoạt cảnh báo ngừng hỗ trợ và chuyển về ngăn xếp TCP/IP riêng của sing-tun.
 
 #### `fallback_delay` dạng số trong hành động quy tắc định tuyến
 
@@ -22,18 +22,26 @@ hãy dùng chuỗi thời lượng (chẳng hạn `"300ms"`) thay thế.
 
 Định dạng cũ sẽ bị xóa trong sing-box 1.17.0.
 
+## 1.14.10
+
+#### Dịch vụ CCM và OCM
+
+Các dịch vụ CCM và OCM đã bị xóa trong sing-box 1.14.10.
+
+Cách sử dụng này không có giá trị; hãy dùng ADE thay thế. Cả hai dịch vụ từ lâu đã không thể hoạt động bình thường và tiềm ẩn rủi ro.
+
 ## 1.14.0
 
-#### Tùy chọn rule-set từ xa `download_detour` cũ
+#### Tùy chọn bộ quy tắc từ xa `download_detour` cũ [#tùy-chọn-rule-set-từ-xa-download_detour-cũ]
 
-Tùy chọn rule-set từ xa `download_detour` cũ đã ngừng hỗ trợ,
+Tùy chọn bộ quy tắc từ xa `download_detour` cũ đã ngừng hỗ trợ,
 hãy dùng `http_client` thay thế.
 
 Trường cũ sẽ bị xóa trong sing-box 1.16.0.
 
 #### Máy khách HTTP mặc định ngầm định
 
-Máy khách HTTP mặc định ngầm định sử dụng outbound mặc định cho rule-set từ xa đã ngừng hỗ trợ.
+Máy khách HTTP mặc định ngầm định sử dụng đầu ra mặc định cho bộ quy tắc từ xa đã ngừng hỗ trợ.
 Hãy cấu hình `http_clients` và `route.default_http_client` một cách tường minh.
 
 Hành vi cũ sẽ bị xóa trong sing-box 1.16.0.
@@ -109,36 +117,36 @@ Các trường này đã bị xóa trong sing-box 1.13.0.
 
 ## 1.11.0
 
-#### Các outbound đặc biệt cũ
+#### Các đầu ra đặc biệt cũ [#các-outbound-đặc-biệt-cũ]
 
-Các outbound đặc biệt cũ (`block` / `dns`) đã ngừng hỗ trợ
+Các đầu ra đặc biệt cũ (`block` / `dns`) đã ngừng hỗ trợ
 và có thể được thay thế bằng hành động quy tắc,
 xem [Di chuyển](/migration/#migrate-legacy-special-outbounds-to-rule-actions).
 
 Các trường cũ đã bị xóa trong sing-box 1.13.0.
 
-#### Các trường inbound cũ
+#### Các trường đầu vào cũ [#các-trường-inbound-cũ]
 
-Các trường inbound cũ (`inbound.<sniff/domain_strategy/...>`) đã ngừng hỗ trợ
+Các trường đầu vào cũ (`inbound.<sniff/domain_strategy/...>`) đã ngừng hỗ trợ
 và có thể được thay thế bằng hành động quy tắc,
 xem [Di chuyển](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 Các trường cũ đã bị xóa trong sing-box 1.13.0.
 
-#### Các trường ghi đè đích trong outbound direct
+#### Các trường ghi đè đích trong đầu ra direct [#các-trường-ghi-đè-đích-trong-outbound-direct]
 
-Các trường ghi đè đích (`override_address` / `override_port`) trong outbound direct đã ngừng hỗ trợ
+Các trường ghi đè đích (`override_address` / `override_port`) trong đầu ra direct đã ngừng hỗ trợ
 và có thể được thay thế bằng hành động quy tắc,
 xem [Di chuyển](/migration/#migrate-destination-override-fields-to-route-options).
 
 Các trường cũ đã bị xóa trong sing-box 1.13.0.
 
-#### Outbound WireGuard
+#### Đầu ra WireGuard [#outbound-wireguard]
 
-Outbound WireGuard đã ngừng hỗ trợ và có thể được thay thế bằng endpoint,
+Đầu ra WireGuard đã ngừng hỗ trợ và có thể được thay thế bằng điểm cuối,
 xem [Di chuyển](/migration/#migrate-wireguard-outbound-to-endpoint).
 
-Outbound cũ đã bị xóa trong sing-box 1.13.0.
+Đầu ra cũ đã bị xóa trong sing-box 1.13.0.
 
 #### Tùy chọn GSO trong TUN
 
@@ -180,7 +188,7 @@ Cơ sở dữ liệu GeoIP National của maxmind, với vai trò là cơ sở d
 không hoàn toàn phù hợp cho việc bỏ qua lưu lượng,
 và tất cả các triển khai hiện có đều gặp vấn đề sử dụng nhiều bộ nhớ và khó quản lý.
 
-sing-box 1.8.0 giới thiệu [rule-set](/configuration/rule-set/), có thể thay thế hoàn toàn GeoIP,
+sing-box 1.8.0 giới thiệu [bộ quy tắc](/configuration/rule-set/), có thể thay thế hoàn toàn GeoIP,
 xem [Di chuyển](/migration/#migrate-geoip-to-rule-sets).
 
 #### Geosite
@@ -190,7 +198,7 @@ Geosite đã ngừng hỗ trợ và đã bị xóa trong sing-box 1.12.0.
 Geosite, dự án `domain-list-community` do V2Ray duy trì như một giải pháp bỏ qua lưu lượng ban đầu,
 gặp nhiều vấn đề, bao gồm thiếu bảo trì, quy tắc không chính xác và khó quản lý.
 
-sing-box 1.8.0 giới thiệu [rule-set](/configuration/rule-set/), có thể thay thế hoàn toàn Geosite,
+sing-box 1.8.0 giới thiệu [bộ quy tắc](/configuration/rule-set/), có thể thay thế hoàn toàn Geosite,
 xem [Di chuyển](/migration/#migrate-geosite-to-rule-sets).
 
 ## 1.6.0

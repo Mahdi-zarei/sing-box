@@ -35,10 +35,10 @@ title: Dejanje pravila
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // privzeto
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Polja route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Glejte polja `route-options` spodaj.
 
 ### bypass
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podprto samo v sistemu Linux z omogočenim `auto_redirect`.
@@ -69,7 +67,7 @@ Podprto samo v sistemu Linux z omogočenim `auto_redirect`.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Polja route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Glejte polja `route-options` spodaj.
 
 <Callout type="info" title="Spremembe v različici sing-box 1.13.0">
 
-Od različice sing-box 1.13.0 lahko zahteve ICMP echo (ping) zavrnete (ali nanje neposredno odgovorite) z dejanjem `reject`.
+Lahko zahteve ICMP echo (ping) zavrnete (ali nanje neposredno odgovorite) z dejanjem `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // privzeto
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Privzeta vrednost za povezave z zaznanim protokolom:
 
 #### tls_fragment
 
-<Callout type="info" title="Od različice sing-box 1.12.0" />
-
 Razdrobi rokovanja TLS za obhod požarnih zidov.
 
 Ta funkcija je namenjena obhodu preprostih požarnih zidov, ki temeljijo na **ujemanju nešifriranih paketov**,
@@ -238,15 +234,11 @@ ker se cilj šteje za lokalen ali za prosojnim proxyjem.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Od različice sing-box 1.12.0" />
-
 Nadomestna vrednost, ki se uporabi, ko segmentacija TLS ne more samodejno določiti čakalnega časa.
 
 Privzeto se uporablja `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 Razdrobi rokovanje TLS v več zapisov TLS za obhod požarnih zidov.
 
@@ -328,8 +320,6 @@ Privzeto se uporablja `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Od različice sing-box 1.12.0" />
-
 Onemogoči uporabo in shranjevanje predpomnilnika za to poizvedbo.
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ Onemogoči uporabo in shranjevanje predpomnilnika za to poizvedbo.
 Onemogoči optimistično predpomnjenje DNS za to poizvedbo.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 Prepiše TTL v odgovorih DNS.
 
@@ -353,8 +341,6 @@ Preglasi časovno omejitev poizvedbe DNS za to poizvedbo.
 Preglasi `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 Privzeto vsaki poizvedbi doda dodaten zapis OPT `edns0-subnet` z navedeno predpono IP.
 

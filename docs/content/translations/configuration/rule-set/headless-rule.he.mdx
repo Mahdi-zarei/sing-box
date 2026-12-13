@@ -1,5 +1,5 @@
 ---
-title: כלל Headless
+title: כלל ללא כותרת
 ---
 
 <Callout type="info" title="שינויים ב-sing-box 1.14.0">
@@ -25,8 +25,6 @@ title: כלל Headless
 </Callout>
 
 ### מבנה [#structure]
-
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
 
 ```json
 {
@@ -136,8 +134,9 @@ title: כלל Headless
 כלל ברירת המחדל משתמש בלוגיקת ההתאמה הבאה:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`שדות אחרים`
 
 </Callout>
 
@@ -161,7 +160,7 @@ title: כלל Headless
 
 #### network
 
-`tcp` or `udp`.
+`tcp` או `udp`.
 
 #### domain
 
@@ -231,8 +230,6 @@ title: כלל Headless
 
 #### process_path_regex
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 <Callout type="info">
 
 נתמך רק ב-Linux, ‏Windows ו-macOS.
@@ -253,8 +250,6 @@ title: כלל Headless
 
 #### network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -267,8 +262,6 @@ title: כלל Headless
 
 #### network_is_expensive
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -280,8 +273,6 @@ title: כלל Headless
 
 #### network_is_constrained
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים לפלטפורמות Apple.
@@ -292,8 +283,6 @@ title: כלל Headless
 
 #### network_interface_address
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -303,8 +292,6 @@ title: כלל Headless
 התאמה לכתובת של ממשק הרשת (אותם ערכים כמו ב-`network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 <Callout type="info">
 

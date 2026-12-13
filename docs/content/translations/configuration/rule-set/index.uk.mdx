@@ -17,14 +17,10 @@ title: Набір правил
 
 </Callout>
 
-<Callout type="info" title="Починаючи з sing-box 1.8.0" />
-
 ### Структура [#structure]
 
 <Tabs items={["Вбудований", "Локальний файл", "Віддалений файл"]}>
 <Tab value="Вбудований">
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 ```json
 {
@@ -41,7 +37,7 @@ title: Набір правил
 {
   "type": "local",
   "tag": "", // або []
-  "format": "source", // або двійковий
+  "format": "source", // або binary
   "path": ""
 }
 ```
@@ -59,7 +55,7 @@ title: Набір правил
 {
   "type": "remote",
   "tag": "", // або []
-  "format": "source", // або двійковий
+  "format": "source", // або binary
   "url": "",
   "initial_path": "",
   "http_client": "", // або {}
@@ -101,8 +97,6 @@ title: Набір правил
 
 ### Поля вбудованого набору [#inline-fields]
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 #### rules
 
 **Обов’язково**
@@ -127,7 +121,7 @@ title: Набір правил
 
 <Callout type="info">
 
-Починаючи з sing-box 1.10.0, автоматично перезавантажується в разі змінення файлу.
+Автоматично перезавантажується в разі змінення файлу.
 
 </Callout>
 

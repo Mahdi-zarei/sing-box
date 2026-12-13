@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
+<Callout type="error" title="הוסר ב-sing-box 1.14.10">
+
+שירות OCM הוסר ב-sing-box 1.14.10. לשימוש זה אין ערך; יש להשתמש ב-ADE במקום זאת. השירות אינו מסוגל לפעול כראוי מזה זמן רב וטומן בחובו סיכונים.
+
+</Callout>
 
 שירות OCM (‏OpenAI Codex Multiplexer) הוא שירות ריבוב המאפשר גישה מרחוק למנוי OpenAI Codex המקומי באמצעות אסימונים מותאמים אישית.
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // שדות האזנה
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ title: OCM
 יש להוסיף אל `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # הגדרה כפרופיל ברירת המחדל
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # אם המודל החדש ביותר עדיין לא זמין לציבור
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 יש להוסיף אל `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # הגדרה כפרופיל ברירת המחדל
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # אם המודל החדש ביותר עדיין לא זמין לציבור
 # model_reasoning_effort = "xhigh"
 ```
 

@@ -22,8 +22,6 @@ title: DNS നിയമ പ്രവർത്തനം
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 ### ഘടന
 
 ```json
@@ -31,7 +29,7 @@ title: DNS നിയമ പ്രവർത്തനം
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // പ്രവർത്തന ഫീൽഡുകൾ
 }
 ```
 
@@ -65,7 +63,7 @@ title: DNS നിയമ പ്രവർത്തനം
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // ഡിഫോൾട്ട്
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ race നിയമങ്ങളൊന്നും പൊരുത്തപ്പ�
 സമാന്തരമായി; race നിയമങ്ങളൊന്നും പൊരുത്തപ്പെട്ടില്ലെന്ന് ഉറപ്പായ ശേഷം മാത്രമേ അതിന്റെ പ്രതികരണം ഉപയോഗിക്കൂ.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 <Callout type="error" title="sing-box 1.14.0-ൽ ഒഴിവാക്കി">
 
@@ -296,8 +292,6 @@ DNS പ്രതികരണങ്ങളിൽ TTL തിരുത്തിയ�
 `method` drop ആയി സജ്ജമാക്കുമ്പോൾ ലഭ്യമല്ല.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 ```json
 {

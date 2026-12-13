@@ -73,12 +73,12 @@ title: Застарілий
 
 | RCode             | Опис                  | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Немає помилки`            |
+| `format_error`    | `Помилка формату`        |
+| `server_failure`  | `Збій сервера`      |
+| `name_error`      | `Домен не існує` |
+| `not_implemented` | `Не реалізовано`     |
+| `refused`         | `Запит відхилено`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ title: Застарілий
 Якщо не задано, використовується стандартне вихідне.
 
 #### client_subnet
-
-<Callout type="info" title="Починаючи з sing-box 1.9.0" />
 
 За замовчуванням додавати до кожного запиту додатковий запис OPT `edns0-subnet` із вказаним IP-префіксом.
 

@@ -55,8 +55,8 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[Antara muka TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. laluan .-> tun
+    linux -. iproute2 laluan/peraturan .-> tun
     tun --> stack[Tindanan TCP/IP sing-tun]
     assemble([Pemasangan L3 ke L4])
     stack --> assemble
@@ -64,7 +64,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
     conn --> router[Penghala sing-box]
     router --> direct[Outbound terus]
     router --> proxy[Outbound proksi]
-    router -- DNS hijack --> dns_out[Outbound DNS]
+    router -- Perampasan DNS --> dns_out[Outbound DNS]
     dns_out --> dns_router[Penghala DNS]
     dns_router --> router
     direct --> adi([kesan antara muka automatik])
@@ -78,7 +78,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
 
 ### Penggunaan asas TUN untuk pengguna China
 
-<Tabs items={["IPv4 sahaja", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["IPv4 sahaja", "IPv4 dan IPv6", "FakeIP"]}>
 <Tab value="IPv4 sahaja">
 
 ```json
@@ -103,7 +103,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Pada Linux
       "strict_route": true
     }
   ],
@@ -135,7 +135,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 dan IPv6">
 
 ```json
 {
@@ -158,7 +158,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Pada Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Pada Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ sebagai kaedah paling munasabah untuk melaksanakan proksi telus.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Sebarang alamat IP klien di China
       }
     ]
   },

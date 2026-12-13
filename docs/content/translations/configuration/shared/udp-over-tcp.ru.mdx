@@ -47,17 +47,17 @@ title: UDP over TCP
 
 ### Подробности протокола [#protocol-details]
 
-#### Protocol version 1
+#### Версия протокола 1 [#protocol-version-1]
 
 Чтобы обозначить такой запрос, клиент запрашивает у прокси-протокола верхнего уровня специальный адрес: `sp.udp-over-tcp.arpa`
 
-#### Stream format
+#### Формат потока [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | адрес | порт | длина | данные |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | переменная | u16be | u16be  | переменная |
 
-**ATYP / address / port**: используется формат адреса SOCKS, но с другими типами адресов:
+**ATYP / адрес / порт**: используется формат адреса SOCKS, но с другими типами адресов:
 
 | ATYP   | Тип адреса   |
 |--------|--------------|
@@ -65,25 +65,25 @@ title: UDP over TCP
 | `0x01` | Адрес IPv6   |
 | `0x02` | Доменное имя |
 
-#### Protocol version 2
+#### Версия протокола 2 [#protocol-version-2]
 
 Версия протокола 2 использует новый специальный адрес: `sp.v2.udp-over-tcp.arpa`
 
 ##### Формат запроса [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | адрес | порт |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | переменная | u16be |
 
 **isConnect**: значение 1 указывает, что поток использует формат connect, 0 — отключает его.
 
-**ATYP / address / port**: назначение запроса в формате адреса SOCKS.
+**ATYP / адрес / порт**: назначение запроса в формате адреса SOCKS.
 
 ##### Формат потока connect [#connect-stream-format]
 
-| length | data     |
+| длина | данные |
 |--------|----------|
-| u16be  | variable |
+| u16be  | переменная |
 
 ##### Формат потока без connect [#non-connect-stream-format]
 

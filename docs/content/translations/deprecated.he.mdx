@@ -22,18 +22,26 @@ title: רשימת תכונות שהוצאו משימוש
 
 הפורמט הישן יוסר ב-sing-box 1.17.0.
 
+## 1.14.10
+
+#### שירותי CCM ו-OCM
+
+שירותי CCM ו-OCM הוסרו ב-sing-box 1.14.10.
+
+לשימוש זה אין ערך; יש להשתמש ב-ADE במקום זאת. שני השירותים אינם מסוגלים לפעול כראוי מזה זמן רב וטומנים בחובם סיכונים.
+
 ## 1.14.0
 
-#### האפשרות הישנה `download_detour` ב-rule-set מרוחק [#legacy-download_detour-remote-rule-set-option]
+#### האפשרות הישנה `download_detour` בערכת כללים מרוחקת [#legacy-download_detour-remote-rule-set-option]
 
-האפשרות הישנה `download_detour` ב-rule-set מרוחק הוצאה משימוש;
+האפשרות הישנה `download_detour` בערכת כללים מרוחקת הוצאה משימוש;
 יש להשתמש ב-`http_client` במקום זאת.
 
 השדה הישן יוסר ב-sing-box 1.16.0.
 
 #### לקוח HTTP מובלע כברירת מחדל [#implicit-default-http-client]
 
-לקוח ה-HTTP המובלע כברירת מחדל, שמשתמש ב-Outbound המוגדר כברירת מחדל עבור rule-sets מרוחקים, הוצא משימוש.
+לקוח ה-HTTP המובלע כברירת מחדל, שמשתמש בחיבור היוצא המוגדר כברירת מחדל עבור ערכות כללים מרוחקות, הוצא משימוש.
 יש להגדיר במפורש את `http_clients` ואת `route.default_http_client`.
 
 ההתנהגות הישנה תוסר ב-sing-box 1.16.0.
@@ -109,36 +117,36 @@ title: רשימת תכונות שהוצאו משימוש
 
 ## 1.11.0
 
-#### Outbounds מיוחדים ישנים [#legacy-special-outbounds]
+#### חיבורים יוצאים מיוחדים ישנים [#legacy-special-outbounds]
 
-ה-Outbounds המיוחדים הישנים (`block` / `dns`) הוצאו משימוש
+החיבורים היוצאים המיוחדים הישנים (`block` / `dns`) הוצאו משימוש
 וניתן להחליף אותם בפעולות כלל;
 ראו [הגירה](/migration/#migrate-legacy-special-outbounds-to-rule-actions).
 
 השדות הישנים הוסרו ב-sing-box 1.13.0.
 
-#### שדות Inbound ישנים [#legacy-inbound-fields]
+#### שדות חיבור נכנס ישנים [#legacy-inbound-fields]
 
-שדות ה-Inbound הישנים (`inbound.<sniff/domain_strategy/...>`) הוצאו משימוש
+שדות החיבור הנכנס הישנים (`inbound.<sniff/domain_strategy/...>`) הוצאו משימוש
 וניתן להחליף אותם בפעולות כלל;
 ראו [הגירה](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 השדות הישנים הוסרו ב-sing-box 1.13.0.
 
-#### שדות דריסת יעד ב-Outbound מסוג direct [#destination-override-fields-in-direct-outbound]
+#### שדות דריסת יעד בחיבור היוצא מסוג direct [#destination-override-fields-in-direct-outbound]
 
-שדות דריסת היעד (`override_address` / `override_port`) ב-Outbound מסוג direct הוצאו משימוש
+שדות דריסת היעד (`override_address` / `override_port`) בחיבור היוצא מסוג direct הוצאו משימוש
 וניתן להחליף אותם בפעולות כלל;
 ראו [הגירה](/migration/#migrate-destination-override-fields-to-route-options).
 
 השדות הישנים הוסרו ב-sing-box 1.13.0.
 
-#### Outbound מסוג WireGuard [#wireguard-outbound]
+#### חיבור יוצא מסוג WireGuard [#wireguard-outbound]
 
-‏Outbound מסוג WireGuard הוצא משימוש וניתן להחליפו ב-Endpoint;
+‏חיבור יוצא מסוג WireGuard הוצא משימוש וניתן להחליפו בנקודת קצה;
 ראו [הגירה](/migration/#migrate-wireguard-outbound-to-endpoint).
 
-ה-Outbound הישן הוסר ב-sing-box 1.13.0.
+החיבור היוצא הישן הוסר ב-sing-box 1.13.0.
 
 #### האפשרות GSO ב-TUN [#gso-option-in-tun]
 
@@ -180,7 +188,7 @@ title: רשימת תכונות שהוצאו משימוש
 אינו מתאים לחלוטין לעקיפת תעבורה,
 וכל המימושים הקיימים סובלים מצריכת זיכרון גבוהה ומקושי בניהול.
 
-‏sing-box 1.8.0 מציג את [rule-set](/configuration/rule-set/), שיכול להחליף את GeoIP לחלוטין;
+‏sing-box 1.8.0 מציג את [ערכת כללים](/configuration/rule-set/), שיכולה להחליף את GeoIP לחלוטין;
 ראו [הגירה](/migration/#migrate-geoip-to-rule-sets).
 
 #### Geosite
@@ -190,7 +198,7 @@ title: רשימת תכונות שהוצאו משימוש
 ‏Geosite, פרויקט `domain-list-community` שמתוחזק על ידי V2Ray כפתרון מוקדם לעקיפת תעבורה,
 סובל ממספר בעיות, בהן היעדר תחזוקה, כללים לא מדויקים וקושי בניהול.
 
-‏sing-box 1.8.0 מציג את [rule-set](/configuration/rule-set/), שיכול להחליף את Geosite לחלוטין;
+‏sing-box 1.8.0 מציג את [ערכת כללים](/configuration/rule-set/), שיכולה להחליף את Geosite לחלוטין;
 ראו [הגירה](/migration/#migrate-geosite-to-rule-sets).
 
 ## 1.6.0

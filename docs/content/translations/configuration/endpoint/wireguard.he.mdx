@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 ### מבנה [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // שדות UDP NAT
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // שדות חיוג
 }
 ```
 
@@ -145,7 +143,7 @@ echo "private key" | wg pubkey
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
-אפשור ניתוק של ה-Endpoint בעת הצורך.
+אפשור ניתוק נקודת הקצה בעת הצורך.
 
 ### שדות UDP NAT [#udp-nat-fields]
 

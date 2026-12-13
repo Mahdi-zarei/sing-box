@@ -4,7 +4,7 @@ title: MASQUE-kiszolgáló
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-A `masque-server` endpoint egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kiszolgáló.
+A `masque-server` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kiszolgáló.
 
 ## Szerkezet [#structure]
 
@@ -13,7 +13,7 @@ A `masque-server` endpoint egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "version": [],
   "users": [
@@ -30,8 +30,8 @@ A `masque-server` endpoint egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // HTTP2-mezők / QUIC-mezők
+  ... // UDP NAT-mezők
 }
 ```
 

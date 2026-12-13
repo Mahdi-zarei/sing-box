@@ -238,7 +238,7 @@ title: DNS-regel
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Föråldrat
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Standardregeln använder följande matchningslogik:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`övriga fält`
 
 När en regeluppsättning endast innehåller en enda standardregel utan `invert` anses dess fält vara sammanslagna med den yttre regeln enligt logiken ovan; annars matchas den som ett `other field`. Olika regeluppsättningar behåller alltid OR-semantik.
 
@@ -404,8 +404,6 @@ Matcha källans IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 Matcha icke-offentlig käll-IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Stöds endast på Linux, Windows och macOS.
 Matcha processökväg.
 
 #### process_path_regex
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Matcha Clash-läge.
 
 #### network_type
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android- och Apple-plattformar.
@@ -506,8 +500,6 @@ Tillgängliga värden: `wifi`, `cellular`, `ethernet` och `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android- och Apple-plattformar.
@@ -519,8 +511,6 @@ t.ex. mobilnät eller en personlig hotspot (på Apple-plattformar).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Apple-plattformar.
@@ -530,8 +520,6 @@ Stöds endast i grafiska klienter på Apple-plattformar.
 Matcha om nätverket är i läget för låg dataförbrukning.
 
 #### interface_address
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Matcha gränssnittsadress.
 
 #### network_interface_address
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android- och Apple-plattformar.
@@ -554,8 +540,6 @@ Stöds endast i grafiska klienter på Android- och Apple-plattformar.
 Matchar adressen för nätverksgränssnittet (samma värden som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Matcha de angivna DNS-servrarnas föredragna domäner.
 | `local` | Matchar hosts-poster, värdar som slagits upp via grannar och lokala mDNS-domäner |
 | `mdns` | Matchar lokala mDNS-domäner (`*.local.` och omvända zoner för länklokala IPv4-/IPv6-adresser) |
 | `tailscale` | Matchar MagicDNS-värdar och suffix för DNS-vägar |
+| `openvpn`     | Matchar split DNS- och sökdomäner som VPN-servern skickar ut |
 | `openconnect` | Matchar split DNS- och sökdomäner som VPN-servern skickar ut |
 | `ikev2` | Matchar split DNS-domäner som VPN-servern skickar ut |
 | `resolved` | Matchar split DNS- och sökdomäner från systemd-resolved-länkar |
@@ -659,13 +644,9 @@ Matcha Wi-Fi-BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 Matcha [regeluppsättning](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sedan sing-box 1.9.0" />
 
 <Callout type="error" title="Föråldrat i sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Matcha [regeluppsättning](/configuration/route/#rule_set).
 Låt regelposterna `ip_cidr` i regeluppsättningar matcha käll-IP-adressen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 Låt regelposterna `ip_cidr` i regeluppsättningar matcha käll-IP-adressen.
 
@@ -699,8 +678,6 @@ Krävs för fälten för svarsmatchning (`response_rcode`, `response_answer`, `r
 Krävs även för `ip_cidr`, `ip_is_private` och `ip_accept_any` när de används med `evaluate` eller fälten för svarsmatchning.
 
 #### ip_accept_any
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Matcha när svaret på DNS-frågan innehåller minst en adress.
 
@@ -793,8 +770,6 @@ Matcha GeoIP mot frågesvaret.
 
 #### ip_cidr
 
-<Callout type="info" title="Sedan sing-box 1.9.0" />
-
 Matcha IP CIDR mot frågesvaret.
 
 Föråldrat som äldre adressfilterfält. Använd i stället tillsammans med `match_response`,
@@ -802,16 +777,12 @@ se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="Sedan sing-box 1.9.0" />
-
 Matcha privat IP mot frågesvaret.
 
 Föråldrat som äldre adressfilterfält. Använd i stället tillsammans med `match_response`,
 se [Migrering](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 <Callout type="error" title="Föråldrat i sing-box 1.14.0">
 

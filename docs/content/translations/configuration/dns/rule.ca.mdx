@@ -238,7 +238,7 @@ title: Regla DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Obsolets
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -404,8 +404,6 @@ Coincideix amb el CIDR IP d’origen.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 Coincideix amb una IP d’origen no pública.
 
 #### source_port
@@ -445,8 +443,6 @@ Només compatible amb Linux, Windows i macOS.
 Coincideix amb el camí del procés.
 
 #### process_path_regex
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Coincideix amb el mode Clash.
 
 #### network_type
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -506,8 +500,6 @@ Valors disponibles: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -519,8 +511,6 @@ com ara dades mòbils o un punt d’accés personal (a les plataformes d’Apple
 
 #### network_is_constrained
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes d’Apple.
@@ -530,8 +520,6 @@ Només compatible amb clients gràfics en plataformes d’Apple.
 Coincideix si la xarxa està en mode de dades reduïdes.
 
 #### interface_address
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Coincideix amb l’adreça de la interfície.
 
 #### network_interface_address
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -554,8 +540,6 @@ Només compatible amb clients gràfics en plataformes Android i d’Apple.
 Coincideix amb l’adreça de la interfície de xarxa (els mateixos valors que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Coincideix amb els dominis preferits dels servidors DNS especificats.
 | `local`       | Coincideix amb entrades de hosts, amfitrions resolts per veïns i dominis locals mDNS |
 | `mdns`        | Coincideix amb dominis locals mDNS (`*.local.` i zones inverses d’enllaç local IPv4/IPv6) |
 | `tailscale`   | Coincideix amb amfitrions MagicDNS i sufixos de rutes DNS                           |
+| `openvpn`     | Coincideix amb dominis split DNS i de cerca enviats pel servidor VPN                |
 | `openconnect` | Coincideix amb dominis split DNS i de cerca enviats pel servidor VPN                |
 | `ikev2`       | Coincideix amb dominis split DNS enviats pel servidor VPN                           |
 | `resolved`    | Coincideix amb dominis split DNS i de cerca dels enllaços de systemd-resolved       |
@@ -659,13 +644,9 @@ Coincideix amb el BSSID Wi‑Fi.
 
 #### rule_set
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 Coincideix amb el [conjunt de regles](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Des de sing-box 1.9.0" />
 
 <Callout type="error" title="Obsolet a sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Coincideix amb el [conjunt de regles](/configuration/route/#rule_set).
 Fa que els elements de regla `ip_cidr` dels conjunts de regles coincideixin amb la IP d’origen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 Fa que els elements de regla `ip_cidr` dels conjunts de regles coincideixin amb la IP d’origen.
 
@@ -699,8 +678,6 @@ Obligatori per als camps de coincidència de resposta (`response_rcode`, `respon
 També obligatori per a `ip_cidr`, `ip_is_private` i `ip_accept_any` quan s’utilitzen amb `evaluate` o amb els camps de coincidència de resposta.
 
 #### ip_accept_any
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 Coincideix quan la resposta de la consulta DNS conté almenys una adreça.
 
@@ -793,8 +770,6 @@ Coincideix amb GeoIP a la resposta de la consulta.
 
 #### ip_cidr
 
-<Callout type="info" title="Des de sing-box 1.9.0" />
-
 Coincideix amb l’IP CIDR a la resposta de la consulta.
 
 Obsolet com a camp antic de filtre d’adreces. Utilitza’l amb `match_response` en el seu lloc;
@@ -802,16 +777,12 @@ consulta [Migració](/migration/#migrate-address-filter-fields-to-response-match
 
 #### ip_is_private
 
-<Callout type="info" title="Des de sing-box 1.9.0" />
-
 Coincideix amb una IP privada a la resposta de la consulta.
 
 Obsolet com a camp antic de filtre d’adreces. Utilitza’l amb `match_response` en el seu lloc;
 consulta [Migració](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 <Callout type="error" title="Obsolet a sing-box 1.14.0">
 

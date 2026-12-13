@@ -4,7 +4,7 @@ title: לקוח IKEv2
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
-ה-Endpoint ‏`ikev2-client` הוא לקוח IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+נקודת הקצה ‏`ikev2-client` היא לקוח IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## מבנה [#structure]
 
@@ -51,8 +51,8 @@ title: לקוח IKEv2
   "mtu": 0,
   "on_demand": false,
 
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // שדות UDP NAT
+  ... // שדות חיוג
 }
 ```
 
@@ -250,7 +250,7 @@ title: לקוח IKEv2
 
 דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-ה-Endpoint מגדיר את כתובות הממשק ואת ה-MTU, אך אינו מתקין
+נקודת הקצה מגדירה את כתובות הממשק ואת ה-MTU, אך אינה מתקינה
 נתיבי מערכת הפעלה או הגדרות DNS.
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.
@@ -271,7 +271,7 @@ title: לקוח IKEv2
 
 ### on_demand
 
-אפשור ניתוק של ה-Endpoint בעת הצורך.
+אפשור ניתוק נקודת הקצה בעת הצורך.
 
 ## שדות UDP NAT [#udp-nat-fields]
 

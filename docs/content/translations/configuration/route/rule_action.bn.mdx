@@ -35,10 +35,10 @@ title: রুল অ্যাকশন
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ডিফল্ট
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ফিল্ড
 }
 ```
 
@@ -56,8 +56,6 @@ title: রুল অ্যাকশন
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র `auto_redirect` চালু থাকা Linux-এ সমর্থিত।
@@ -69,7 +67,7 @@ title: রুল অ্যাকশন
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ফিল্ড
 }
 ```
 
@@ -94,14 +92,14 @@ title: রুল অ্যাকশন
 
 <Callout type="info" title="sing-box 1.13.0-এ পরিবর্তন">
 
-sing-box 1.13.0 থেকে আপনি `reject` অ্যাকশন ব্যবহার করে ICMP echo (ping) রিকোয়েস্ট প্রত্যাখ্যান করতে (অথবা সরাসরি উত্তর দিতে) পারবেন।
+আপনি `reject` অ্যাকশন ব্যবহার করে ICMP echo (ping) রিকোয়েস্ট প্রত্যাখ্যান করতে (অথবা সরাসরি উত্তর দিতে) পারবেন।
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ডিফল্ট
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP সংযোগের টাইমআউট।
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 ফায়ারওয়াল বাইপাস করতে TLS হ্যান্ডশেক খণ্ডিত করে।
 
 এই ফিচারটি **প্লেইনটেক্সট প্যাকেট ম্যাচিং**-এর ওপর ভিত্তি করে তৈরি সাধারণ ফায়ারওয়াল এড়ানোর জন্য,
@@ -238,15 +234,11 @@ Linux, Apple প্ল্যাটফর্ম ও (অ্যাডমিনি�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 TLS সেগমেন্টেশন স্বয়ংক্রিয়ভাবে অপেক্ষার সময় নির্ধারণ করতে না পারলে ব্যবহৃত ফলব্যাক মান।
 
 ডিফল্টভাবে `500ms` ব্যবহার করা হয়।
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 ফায়ারওয়াল বাইপাস করতে TLS হ্যান্ডশেককে একাধিক TLS রেকর্ডে খণ্ডিত করে।
 
@@ -327,8 +319,6 @@ DNS রিজলিউশন স্ট্র্যাটেজি; উপলব�
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 এই কোয়েরিতে ক্যাশ ব্যবহার ও সংরক্ষণ বন্ধ করে।
 
 #### disable_optimistic_cache
@@ -338,8 +328,6 @@ DNS রিজলিউশন স্ট্র্যাটেজি; উপলব�
 এই কোয়েরিতে অপটিমিস্টিক DNS ক্যাশিং বন্ধ করে।
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 DNS রেসপন্সে TTL পুনরায় লেখে।
 
@@ -352,8 +340,6 @@ DNS রেসপন্সে TTL পুনরায় লেখে।
 `dns.timeout`-কে ওভাররাইড করবে।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 ডিফল্টভাবে প্রতিটি কোয়েরিতে নির্দিষ্ট IP প্রিফিক্সসহ একটি `edns0-subnet` OPT অতিরিক্ত রেকর্ড যুক্ত করে।
 

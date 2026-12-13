@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // QUIC ফিল্ড
 
-  ... // Dial Fields
+  ... // ডায়াল ফিল্ড
 
-  // Deprecated
+  // অপ্রচলিত
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ title: Hysteria
 
 #### server_ports
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 সার্ভার পোর্ট রেঞ্জের তালিকা।
 
 `server_port`-এর সাথে সাংঘর্ষিক।
 
 #### hop_interval
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 পোর্ট হপিংয়ের বিরতি।
 
@@ -78,7 +74,7 @@ title: Hysteria
 
 **আবশ্যক**
 
-ফরম্যাট: `[Integer] [Unit]` যেমন `100 Mbps, 640 KBps, 2 Gbps`
+ফরম্যাট: `[পূর্ণসংখ্যা] [একক]` যেমন `100 Mbps, 640 KBps, 2 Gbps`
 
 সমর্থিত একক (কেস সেনসিটিভ, b = বিট, B = বাইট, 8b=1B):
 

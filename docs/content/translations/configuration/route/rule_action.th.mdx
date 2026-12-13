@@ -35,10 +35,10 @@ title: การดำเนินการของกฎ
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ค่าเริ่มต้น
   "outbound": "",
  
-  ... // route-options Fields
+  ... // ฟิลด์ route-options
 }
 ```
 
@@ -56,8 +56,6 @@ tag ของ outbound เป้าหมาย
 
 ### bypass
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 <Callout type="info">
 
 รองรับบน Linux ที่เปิดใช้งาน `auto_redirect` เท่านั้น
@@ -69,7 +67,7 @@ tag ของ outbound เป้าหมาย
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // ฟิลด์ route-options
 }
 ```
 
@@ -94,14 +92,14 @@ tag ของ outbound เป้าหมาย
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.13.0">
 
-ตั้งแต่ sing-box 1.13.0 คุณสามารถปฏิเสธ (หรือตอบกลับโดยตรงต่อ) คำขอ ICMP echo (ping) โดยใช้การดำเนินการ `reject` ได้
+คุณสามารถปฏิเสธ (หรือตอบกลับโดยตรงต่อ) คำขอ ICMP echo (ping) โดยใช้การดำเนินการ `reject` ได้
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ค่าเริ่มต้น
   "no_drop": false
 }
 ```
@@ -204,7 +202,7 @@ tag ของ outbound เป้าหมาย
 
 ค่าเริ่มต้นสำหรับการเชื่อมต่อที่ดักจับโปรโตคอลได้:
 
-| Timeout | โปรโตคอล             |
+| ระยะหมดเวลา | โปรโตคอล             |
 |---------|----------------------|
 | `10s`   | `dns`, `ntp`, `stun` |
 | `30s`   | `quic`, `dtls`       |
@@ -219,8 +217,6 @@ tag ของ outbound เป้าหมาย
 | 3478 | `stun`   |
 
 #### tls_fragment
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 แบ่งส่วนการจับมือ TLS เพื่อหลีกเลี่ยงไฟร์วอลล์
 
@@ -238,15 +234,11 @@ tag ของ outbound เป้าหมาย
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
-
 ค่าสำรองที่ใช้เมื่อการแบ่งส่วน TLS ไม่สามารถกำหนดเวลารอโดยอัตโนมัติได้
 
 ใช้ `500ms` โดยค่าเริ่มต้น
 
 #### tls_record_fragment
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 แบ่งส่วนการจับมือ TLS ออกเป็นหลายเรคคอร์ด TLS เพื่อหลีกเลี่ยงไฟร์วอลล์
 
@@ -327,8 +319,6 @@ tag ของ outbound เป้าหมาย
 
 #### disable_cache
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
-
 ปิดใช้งานแคชและไม่บันทึกแคชในคำขอนี้
 
 #### disable_optimistic_cache
@@ -338,8 +328,6 @@ tag ของ outbound เป้าหมาย
 ปิดใช้งานแคช DNS แบบ optimistic ในคำขอนี้
 
 #### rewrite_ttl
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 เขียนทับค่า TTL ในการตอบกลับ DNS
 
@@ -352,8 +340,6 @@ tag ของ outbound เป้าหมาย
 จะแทนที่ `dns.timeout`
 
 #### client_subnet
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 เพิ่มเรคคอร์ดเสริม OPT `edns0-subnet` พร้อมพรีฟิกซ์ IP ที่ระบุในทุกคำขอโดยค่าเริ่มต้น
 

@@ -352,7 +352,7 @@ S’accepten noms d’OpenSSL, identificadors d’objecte i els àlies `server` 
 
 Si es defineix, aquest camp substitueix la comprovació per defecte de `tls.remote_certificate_tls`.
 
-Entra en conflicte amb an explicitly configured `tls.remote_certificate_tls`.
+Entra en conflicte amb `tls.remote_certificate_tls` si es configura explícitament.
 
 ### tls.remote_certificate_tls
 
@@ -499,7 +499,7 @@ Mida màxima dels paquets UDP d’OpenVPN que s’utilitza per a la fragmentaci�
 
 Desactivat amb `0`. Un valor diferent de zero ha de ser com a mínim `68`.
 
-Entra en conflicte amb TCP transport.
+Entra en conflicte amb el transport TCP.
 
 ### replay_window
 
@@ -529,7 +529,7 @@ Política per a la compressió que envia el servidor, una de `no`, `asym` o `yes
 
 Per defecte s’utilitza `no`, que només permet l’entramat stub de compressió. `asym` accepta paquets comprimits del servidor però no comprimeix els paquets sortints. `yes` és un àlies antic d’`asym`.
 
-Entra en conflicte amb non-stub compression enabled by `compression` o `compression_lzo` when set to `no`.
+Si s’estableix en `no`, entra en conflicte amb qualsevol compressió que no sigui de tipus stub activada mitjançant `compression` o `compression_lzo`.
 
 ### route_no_pull
 
@@ -704,4 +704,4 @@ Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.
 
 ## Autenticació interactiva [#interactive-authentication]
 
-Utilitza `Tools` > `Endpoints` al tauler de sing-box o a qualsevol client gràfic de sing-box per autenticar i gestionar el punt final.
+Utilitza `Eines` > `Punts finals` al tauler de sing-box o a qualsevol client gràfic de sing-box per autenticar i gestionar el punt final.

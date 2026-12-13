@@ -22,8 +22,6 @@ title: DNS-regelåtgärd
 
 </Callout>
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS-regelåtgärd
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Åtgärdsfält
 }
 ```
 
@@ -65,7 +63,7 @@ har matchat.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // standard
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ När `speculative` är aktiverat skickas frågan så snart regeln matchar, paral
 de väntande race-reglerna; svaret används först när ingen av race-reglerna har matchat.
 
 #### strategy
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 <Callout type="error" title="Föråldrat i sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Om det inte är aktiverat skrivs `method` tillfälligt över till `drop` efter 5
 Inte tillgängligt när `method` är satt till drop.
 
 ### predefined
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 ```json
 {

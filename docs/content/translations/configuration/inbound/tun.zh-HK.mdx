@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -249,8 +250,6 @@ title: Tun
 
 #### address
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 tun 介面的 IPv4 和 IPv6 前綴。
 
 #### inet4_address
@@ -320,8 +319,6 @@ GSO 對透明代理場景沒有優勢，已棄用且不再生效，並將在 sin
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 <Callout type="info">
 
 僅支援 Linux，且需要啟用 `auto_route`。
@@ -354,23 +351,17 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 
 #### iproute2_table_index
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_route` 產生的 Linux iproute2 路由表索引。
 
 預設使用 `2022`。
 
 #### iproute2_rule_index
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_route` 產生的 Linux iproute2 規則起始索引。
 
 預設使用 `9000`。
 
 #### auto_redirect
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="info">
 
@@ -392,15 +383,11 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_redirect` 使用的連線輸入標記。
 
 預設使用 `0x2023`（Android 上為 `0x400000`）。
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 `auto_redirect` 使用的連線輸出標記。
 
@@ -408,23 +395,17 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 `auto_redirect` 預先匹配使用的連線重設標記。
 
 預設使用 `0x2025`（Android 上為 `0x600000`）。
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 `auto_redirect` 預先匹配使用的 NFQueue 編號。
 
 預設使用 `100`。
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="自 sing-box 1.12.18 起" />
 
 `auto_redirect` 產生的 Linux iproute2 後備規則索引。
 
@@ -433,8 +414,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 預設使用 `32768`。
 
 #### exclude_mptcp
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -449,8 +428,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 啟用時，MPTCP 連線將繞過 sing-box 直接連線；否則預設會被拒絕以避免錯誤。
 
 #### loopback_address
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 迴環地址會讓連往指定地址的 TCP 連線連至來源地址。
 
@@ -479,8 +456,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 
 #### route_address
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 啟用 `auto_route` 時使用自訂路由取代預設路由。
 
 #### inet4_route_address
@@ -504,8 +479,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 啟用 `auto_route` 時使用自訂路由取代預設路由。
 
 #### route_exclude_address
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 啟用 `auto_route` 時排除自訂路由。
 
@@ -534,8 +507,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 <Tabs items={["已啟用 auto_redirect", "未啟用 auto_redirect"]}>
 <Tab value="已啟用 auto_redirect">
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 僅支援 Linux，且需要啟用 `auto_route` 和 `auto_redirect`。
@@ -549,8 +520,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 </Tab>
 <Tab value="未啟用 auto_redirect">
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 將指定規則集中的目標 IP CIDR 規則加入路由，等同於加入 `route_address`。未匹配成功的流量將繞過 sing-box 路由。
 
 請注意，它**在 Android 和 Apple 圖形用戶端上無法運作**，因為這些用戶端無法處理大量路由，但除此之外，它在所有命令列用戶端以及 Linux 和 Windows 圖形用戶端上都能正常運作。
@@ -563,8 +532,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 <Tabs items={["已啟用 auto_redirect", "未啟用 auto_redirect"]}>
 <Tab value="已啟用 auto_redirect">
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 僅支援 Linux，且需要啟用 `auto_route` 和 `auto_redirect`。
@@ -576,8 +543,6 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 </Tab>
 <Tab value="未啟用 auto_redirect">
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 將指定規則集中的目標 IP CIDR 規則加入路由，等同於加入 `route_exclude_address`。匹配成功的流量將繞過 sing-box 路由。
 
 請注意，它**在 Android 和 Apple 圖形用戶端上無法運作**，因為這些用戶端無法處理大量路由，但除此之外，它在所有命令列用戶端以及 Linux 和 Windows 圖形用戶端上都能正常運作。
@@ -587,7 +552,7 @@ VPN 預設優先於 tun。如要讓 tun 經過 VPN，請啟用 `route.override_a
 
 #### endpoint_independent_nat
 
-此選項自 sing-box 1.11.0 起已不再生效，可從設定中移除。
+此選項已不再生效，可從設定中移除。
 
 自 sing-box 1.14.0 起，請使用 [UDP NAT 欄位](/configuration/shared/udp-nat/)自訂映射和過濾行為。
 

@@ -73,12 +73,12 @@ RCode transportas dažnai naudojamas užklausoms blokuoti. Naudokite kartu su ta
 
 | RCode             | Aprašas               | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Nėra klaidos`            |
+| `format_error`    | `Formato klaida`        |
+| `server_failure`  | `Serverio klaida`      |
+| `name_error`      | `Domenas neegzistuoja` |
+| `not_implemented` | `Neįgyvendinta`     |
+| `refused`         | `Užklausa atmesta`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Outbound, naudojamo jungiantis prie DNS serverio, žymė.
 Jei tuščia, naudojamas numatytasis outbound.
 
 #### client_subnet
-
-<Callout type="info" title="Nuo sing-box 1.9.0" />
 
 Pagal numatytuosius nustatymus prie kiekvienos užklausos prideda `edns0-subnet` OPT papildomą įrašą su nurodytu IP prefiksu.
 

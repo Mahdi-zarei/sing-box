@@ -17,18 +17,14 @@ title: Nabor pravil
 
 </Callout>
 
-<Callout type="info" title="Od različice sing-box 1.8.0" />
-
 ### Struktura [#structure]
 
 <Tabs items={["Vdelano", "Lokalna datoteka", "Oddaljena datoteka"]}>
 <Tab value="Vdelano">
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // izbirno
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Nabor pravil
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ali []
+  "format": "source", // ali binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Oddaljeni nabor pravil bo predpomnjen, če je omogočeno `experimental.cache_fil
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ali []
+  "format": "source", // ali binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ali {}
   "update_interval": "",
 
-  // Deprecated
+  // Zastarelo
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Več oznak ni združljivih z vrsto `type: inline`.
 
 ### Vdelana polja [#inline-fields]
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 #### rules
 
 **Obvezno**
@@ -127,7 +121,7 @@ Izbirno, kadar `path` ali `url` uporablja končnico `json` ali `srs`.
 
 <Callout type="info">
 
-Od različice sing-box 1.10.0 se samodejno znova naloži, če se datoteka spremeni.
+Datoteka se ob spremembi samodejno znova naloži.
 
 </Callout>
 

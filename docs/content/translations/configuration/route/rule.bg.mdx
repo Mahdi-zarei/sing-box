@@ -205,7 +205,7 @@ title: Правило за маршрутизиране
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Остаряло
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: Правило за маршрутизиране
 
 #### client
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 Разпознат тип клиент; вижте [Разпознаване на протокол](/configuration/route/sniff/) за подробности.
 
 #### network
 
 <Callout type="info" title="Промени в sing-box 1.13.0">
 
-От sing-box 1.13.0 можете да съпоставяте ICMP echo (ping) заявки чрез новата мрежа `icmp`.
+Можете да съпоставяте ICMP echo (ping) заявки чрез новата мрежа `icmp`.
 
 Такъв трафик идва от входящите връзки `TUN`, `WireGuard` и `Tailscale` и може да бъде маршрутизиран към изходящите връзки `Direct`, `WireGuard` и `Tailscale`.
 
@@ -337,8 +335,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### ip_is_private
 
-<Callout type="info" title="От sing-box 1.8.0" />
-
 Съпоставя непубличен IP адрес.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Съпоставя IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="От sing-box 1.8.0" />
 
 Съпоставя непубличен изходен IP адрес.
 
@@ -388,8 +382,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Съпоставя пътя на процеса.
 
 #### process_path_regex
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### network_type
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти на платформите Android и Apple.
@@ -449,8 +439,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### network_is_expensive
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти на платформите Android и Apple.
@@ -462,8 +450,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### network_is_constrained
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти на платформите на Apple.
@@ -473,8 +459,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Съпоставя, ако мрежата е в режим на ниско потребление на данни (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### network_interface_address
 
-<Callout type="info" title="От sing-box 1.13.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти на платформите Android и Apple.
@@ -497,8 +479,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Съпоставя адреса на мрежовия интерфейс (същите стойности като `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Вижте [Състояние на Wi-Fi](/configuration/shared/wifi-state/) за подробности.
 
 #### preferred_by
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 Съпоставя предпочитаните маршрути на посочените изходящи връзки.
 
@@ -592,13 +570,9 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 
 #### rule_set
 
-<Callout type="info" title="От sing-box 1.8.0" />
-
 Съпоставя [набор от правила](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="От sing-box 1.8.0" />
 
 <Callout type="error" title="Остаряло в sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ GeoIP е остаряло и ще бъде премахнато в sing-box 1.12
 Кара `ip_cidr` в наборите от правила да съпоставя изходния IP адрес.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 Кара `ip_cidr` в наборите от правила да съпоставя изходния IP адрес.
 

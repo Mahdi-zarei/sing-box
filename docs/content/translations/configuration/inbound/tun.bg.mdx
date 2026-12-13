@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Полета за UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // Остаряло
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ title: Tun
 В конфликт с `platform`.
 
 #### address
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 IPv4 и IPv6 префикс за tun интерфейса.
 
@@ -330,8 +329,6 @@ GSO няма предимства при сценарии с прозрачно 
 
 </Callout>
 
-<Callout type="info" title="От sing-box 1.8.0" />
-
 <Callout type="info">
 
 Поддържа се само в Linux с активирано `auto_route`.
@@ -364,23 +361,17 @@ GSO няма предимства при сценарии с прозрачно 
 
 #### iproute2_table_index
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 Индекс на Linux iproute2 таблицата, генерирана от `auto_route`.
 
 По подразбиране се използва `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 Начален индекс на Linux iproute2 правилата, генерирани от `auto_route`.
 
 По подразбиране се използва `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ GSO няма предимства при сценарии с прозрачно 
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 Входна маркировка на връзката, използвана от `auto_redirect`.
 
 По подразбиране се използва `0x2023` (`0x400000` в Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 Изходна маркировка на връзката, използвана от `auto_redirect`.
 
@@ -423,23 +410,17 @@ GSO няма предимства при сценарии с прозрачно 
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="От sing-box 1.13.0" />
-
 Маркировка за нулиране на връзката, използвана от предварителното съпоставяне на `auto_redirect`.
 
 По подразбиране се използва `0x2025` (`0x600000` в Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="От sing-box 1.13.0" />
-
 Номер на NFQueue, използван от предварителното съпоставяне на `auto_redirect`.
 
 По подразбиране се използва `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="От sing-box 1.12.18" />
 
 Индекс на резервното Linux iproute2 правило, генерирано от `auto_redirect`.
 
@@ -449,8 +430,6 @@ GSO няма предимства при сценарии с прозрачно 
 По подразбиране се използва `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ MPTCP не може да се проксира прозрачно поради �
 Когато е активирано, MPTCP връзките заобикалят sing-box и се свързват директно; в противен случай по подразбиране се отхвърлят, за да се избегнат грешки.
 
 #### loopback_address
-
-<Callout type="info" title="От sing-box 1.12.0" />
 
 Loopback адресите карат TCP връзките към посочения адрес да се свързват към адреса източник.
 
@@ -496,8 +473,6 @@ Loopback адресите карат TCP връзките към посочен�
 
 #### route_address
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 Използва персонализирани маршрути вместо тези по подразбиране, когато `auto_route` е активирано.
 
 #### inet4_route_address
@@ -521,8 +496,6 @@ Loopback адресите карат TCP връзките към посочен�
 Използва персонализирани маршрути вместо тези по подразбиране, когато `auto_route` е активирано.
 
 #### route_exclude_address
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 Изключва персонализирани маршрути, когато `auto_route` е активирано.
 
@@ -551,8 +524,6 @@ Loopback адресите карат TCP връзките към посочен�
 <Tabs items={["С активирано auto_redirect", "Без активирано auto_redirect"]}>
 <Tab value="С активирано auto_redirect">
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 <Callout type="info">
 
 Поддържа се само в Linux и изисква активирани `auto_route` и `auto_redirect`.
@@ -566,8 +537,6 @@ Loopback адресите карат TCP връзките към посочен�
 
 </Tab>
 <Tab value="Без активирано auto_redirect">
-
-<Callout type="info" title="От sing-box 1.11.0" />
 
 Добавя правилата за целеви IP CIDR в посочените набори от правила към маршрутите, еквивалентно на добавяне в `route_address`.
 Несъвпадналият трафик заобикаля маршрутите на sing-box.
@@ -584,8 +553,6 @@ Loopback адресите карат TCP връзките към посочен�
 <Tabs items={["С активирано auto_redirect", "Без активирано auto_redirect"]}>
 <Tab value="С активирано auto_redirect">
 
-<Callout type="info" title="От sing-box 1.10.0" />
-
 <Callout type="info">
 
 Поддържа се само в Linux и изисква активирани `auto_route` и `auto_redirect`.
@@ -597,8 +564,6 @@ Loopback адресите карат TCP връзките към посочен�
 
 </Tab>
 <Tab value="Без активирано auto_redirect">
-
-<Callout type="info" title="От sing-box 1.11.0" />
 
 Добавя правилата за целеви IP CIDR в посочените набори от правила към маршрутите, еквивалентно на добавяне в `route_exclude_address`.
 Съвпадналият трафик заобикаля маршрутите на sing-box.
@@ -612,7 +577,7 @@ Loopback адресите карат TCP връзките към посочен�
 
 #### endpoint_independent_nat
 
-Тази опция няма ефект от sing-box 1.11.0 и може да бъде премахната от конфигурацията.
+Тази опция няма ефект и може да бъде премахната от конфигурацията.
 
 От sing-box 1.14.0 използвайте [Полета за UDP NAT](/configuration/shared/udp-nat/),
 за да персонализирате поведението на съпоставяне и филтриране.

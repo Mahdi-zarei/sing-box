@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 से" />
-
 DERP सेवा एक Tailscale DERP सर्वर है, जो [derper](https://pkg.go.dev/tailscale.com/cmd/derper) जैसा है।
 
 ### संरचना [#structure]
@@ -12,7 +10,7 @@ DERP सेवा एक Tailscale DERP सर्वर है, जो [derper](
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // लिसन फ़ील्ड
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper कॉन्फ़िगरेशन फ़ाइल पाथ।
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP क्लाइंट फ़ील्ड
 }
 ```
 
@@ -99,7 +97,7 @@ Array मान को स्ट्रिंग `__URL__` सेट करना
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // डायल फ़ील्ड
 }
 ```
 
@@ -109,7 +107,7 @@ Array मान को स्ट्रिंग `__URL__` सेट करना
 - `server_port`: **ज़रूरी** DERP सर्वर पोर्ट।
 - `host`: कस्टम DERP होस्टनेम।
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [डायल फ़ील्ड](/configuration/shared/dial/)
+- `डायल फ़ील्ड`: [डायल फ़ील्ड](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN सर्वर लिसन विकल्प।
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // लिसन फ़ील्ड
 }
 ```
 
@@ -138,7 +136,7 @@ STUN सर्वर लिसन विकल्प।
 - `enabled`: **ज़रूरी** STUN सर्वर चालू करें।
 - `listen`: **ज़रूरी** STUN सर्वर लिसन एड्रेस, डिफ़ॉल्ट `::`।
 - `listen_port`: **ज़रूरी** STUN सर्वर लिसन पोर्ट, डिफ़ॉल्ट `3478`।
-- `other Listen Fields`: [लिसन फ़ील्ड](/configuration/shared/listen/)
+- `अन्य लिसन फ़ील्ड`: [लिसन फ़ील्ड](/configuration/shared/listen/)
 
 `stun` मान को संख्या `__PORT__` सेट करना इस कॉन्फ़िगरेशन के बराबर है :
 

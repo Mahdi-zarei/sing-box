@@ -100,6 +100,7 @@ Només és compatible amb Linux, Windows i macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -252,8 +253,6 @@ Entra en conflicte amb `platform`.
 
 #### address
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Prefix IPv4 i IPv6 per a la interfície tun.
 
 #### inet4_address
@@ -331,8 +330,6 @@ GSO no aporta cap avantatge en escenaris de servidor intermediari transparent, �
 
 </Callout>
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 <Callout type="info">
 
 Només és compatible amb Linux amb `auto_route` activat.
@@ -365,23 +362,17 @@ Per defecte, la VPN té prioritat sobre el tun. Perquè el tun passi per la VPN,
 
 #### iproute2_table_index
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Índex de la taula iproute2 de Linux generada per `auto_route`.
 
 Per defecte s’utilitza `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Índex inicial de les regles iproute2 de Linux generades per `auto_route`.
 
 Per defecte s’utilitza `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -408,15 +399,11 @@ Entra en conflicte amb `route.default_mark` i `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Marca d’entrada de connexions utilitzada per `auto_redirect`.
 
 Per defecte s’utilitza `0x2023` (`0x400000` a Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 Marca de sortida de connexions utilitzada per `auto_redirect`.
 
@@ -424,23 +411,17 @@ Per defecte s’utilitza `0x2024` (`0x200000` a Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Marca de restabliment de connexions utilitzada pel pre-match d’`auto_redirect`.
 
 Per defecte s’utilitza `0x2025` (`0x600000` a Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Número de NFQueue utilitzat pel pre-match d’`auto_redirect`.
 
 Per defecte s’utilitza `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Des de sing-box 1.12.18" />
 
 Índex de la regla iproute2 de reserva de Linux generada per `auto_redirect`.
 
@@ -450,8 +431,6 @@ i encamina el trànsit cap a la taula de sing-box només quan no es troba cap ru
 Per defecte s’utilitza `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -466,8 +445,6 @@ Aquest trànsit normalment el generen els sistemes d’Apple.
 Si s’activa, les connexions MPTCP eviten sing-box i es connecten directament; altrament, per defecte es rebutgen per evitar errors.
 
 #### loopback_address
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 Les adreces de bucle local fan que les connexions TCP a l’adreça especificada es connectin a l’adreça d’origen.
 
@@ -497,8 +474,6 @@ En determinades situacions, pot impedir que algunes aplicacions de Windows (com 
 
 #### route_address
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Utilitza rutes personalitzades en lloc de la ruta per defecte quan `auto_route` està activat.
 
 #### inet4_route_address
@@ -524,8 +499,6 @@ en el seu lloc.
 Utilitza rutes personalitzades en lloc de la ruta per defecte quan `auto_route` està activat.
 
 #### route_exclude_address
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 Exclou rutes personalitzades quan `auto_route` està activat.
 
@@ -556,8 +529,6 @@ Exclou rutes personalitzades quan `auto_route` està activat.
 <Tabs items={["Amb auto_redirect activat", "Sense auto_redirect activat"]}>
 <Tab value="Amb auto_redirect activat">
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 <Callout type="info">
 
 Només és compatible amb Linux, i requereix que `auto_route` i `auto_redirect` estiguin activats.
@@ -571,8 +542,6 @@ Entra en conflicte amb `route.default_mark` i `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Sense auto_redirect activat">
-
-<Callout type="info" title="Des de sing-box 1.11.0" />
 
 Afegeix a les rutes les regles d’IP CIDR de destinació dels conjunts de regles especificats, cosa que equival a afegir-les a `route_address`.
 El trànsit que no coincideix evita les rutes de sing-box.
@@ -589,8 +558,6 @@ però, altrament, funciona correctament a tots els clients de línia d’ordres 
 <Tabs items={["Amb auto_redirect activat", "Sense auto_redirect activat"]}>
 <Tab value="Amb auto_redirect activat">
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 <Callout type="info">
 
 Només és compatible amb Linux, i requereix que `auto_route` i `auto_redirect` estiguin activats.
@@ -602,8 +569,6 @@ El trànsit que coincideix evita les rutes de sing-box.
 
 </Tab>
 <Tab value="Sense auto_redirect activat">
-
-<Callout type="info" title="Des de sing-box 1.11.0" />
 
 Afegeix a les rutes les regles d’IP CIDR de destinació dels conjunts de regles especificats, cosa que equival a afegir-les a `route_exclude_address`.
 El trànsit que coincideix evita les rutes de sing-box.
@@ -617,7 +582,7 @@ però, altrament, funciona correctament a tots els clients de línia d’ordres 
 
 #### endpoint_independent_nat
 
-Aquesta opció no té cap efecte des de sing-box 1.11.0 i es pot eliminar de la configuració.
+Aquesta opció no té cap efecte i es pot eliminar de la configuració.
 
 Des de sing-box 1.14.0, utilitza els [camps de NAT UDP](/configuration/shared/udp-nat/)
 per personalitzar el comportament d’assignació i filtratge.

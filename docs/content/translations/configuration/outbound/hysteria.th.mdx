@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // ฟิลด์ QUIC
 
-  ... // Dial Fields
+  ... // ฟิลด์ Dial
 
-  // Deprecated
+  // เลิกใช้แล้ว
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ title: Hysteria
 
 #### server_ports
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
-
 รายการช่วงพอร์ตเซิร์ฟเวอร์
 
 ขัดแย้งกับ `server_port`
 
 #### hop_interval
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 ช่วงเวลาการเปลี่ยนพอร์ต (port hopping)
 
@@ -78,20 +74,20 @@ title: Hysteria
 
 **จำเป็น**
 
-รูปแบบ: `[Integer] [Unit]` เช่น `100 Mbps, 640 KBps, 2 Gbps`
+รูปแบบ: `[จำนวนเต็ม] [หน่วย]` เช่น `100 Mbps, 640 KBps, 2 Gbps`
 
 หน่วยที่รองรับ (คำนึงถึงตัวพิมพ์เล็ก-ใหญ่, b = บิต, B = ไบต์, 8b=1B):
 
-    bps (bits per second)
-    Bps (bytes per second)
-    Kbps (kilobits per second)
-    KBps (kilobytes per second)
-    Mbps (megabits per second)
-    MBps (megabytes per second)
-    Gbps (gigabits per second)
-    GBps (gigabytes per second)
-    Tbps (terabits per second)
-    TBps (terabytes per second)
+    bps (บิตต่อวินาที)
+    Bps (ไบต์ต่อวินาที)
+    Kbps (กิโลบิตต่อวินาที)
+    KBps (กิโลไบต์ต่อวินาที)
+    Mbps (เมกะบิตต่อวินาที)
+    MBps (เมกะไบต์ต่อวินาที)
+    Gbps (กิกะบิตต่อวินาที)
+    GBps (กิกะไบต์ต่อวินาที)
+    Tbps (เทราบิตต่อวินาที)
+    TBps (เทราไบต์ต่อวินาที)
 
 #### up_mbps, down_mbps
 

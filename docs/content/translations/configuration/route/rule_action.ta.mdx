@@ -35,10 +35,10 @@ title: விதிச் செயல்
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // இயல்புநிலை
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options புலங்கள்
 }
 ```
 
@@ -56,8 +56,6 @@ title: விதிச் செயல்
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 `auto_redirect` இயக்கப்பட்ட Linux இல் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -69,7 +67,7 @@ title: விதிச் செயல்
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options புலங்கள்
 }
 ```
 
@@ -91,14 +89,14 @@ auto-redirect அல்லாத இணைப்புகள் மற்று�
 
 <Callout type="info" title="sing-box 1.13.0 இல் மாற்றங்கள்">
 
-sing-box 1.13.0 முதல், `reject` செயலைப் பயன்படுத்தி ICMP echo (ping) கோரிக்கைகளை நிராகரிக்கலாம் (அல்லது நேரடியாகப் பதிலளிக்கலாம்).
+`reject` செயலைப் பயன்படுத்தி ICMP echo (ping) கோரிக்கைகளை நிராகரிக்கலாம் (அல்லது நேரடியாகப் பதிலளிக்கலாம்).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // இயல்புநிலை
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP இணைப்புகளுக்கான காலாவதி.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
-
 ஃபயர்வால்களைத் தவிர்க்க TLS கைகுலுக்கல்களைத் துண்டாக்கு.
 
 இந்த அம்சம் **எளிய உரை பாக்கெட் பொருத்தம்** அடிப்படையிலான எளிய ஃபயர்வால்களைத் தவிர்ப்பதற்காக மட்டுமே உருவாக்கப்பட்டது; உண்மையான தணிக்கையைத் தவிர்க்க இதைப் பயன்படுத்தக் கூடாது.
@@ -228,15 +224,11 @@ Linux, Apple இயங்குதளங்கள், (நிர்வாகி 
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
-
 TLS பிரித்தல் தானாகக் காத்திருப்பு நேரத்தைத் தீர்மானிக்க முடியாதபோது பயன்படுத்தப்படும் மாற்று மதிப்பு.
 
 இயல்புநிலையாக `500ms` பயன்படுத்தப்படும்.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 ஃபயர்வால்களைத் தவிர்க்க TLS கைகுலுக்கலைப் பல TLS பதிவுகளாகத் துண்டாக்கு.
 
@@ -315,8 +307,6 @@ DNS தீர்வு உத்தி; கிடைக்கும் மதி
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
-
 இந்த வினவலில் தற்காலிகச் சேமிப்பையும் சேமிப்பதையும் முடக்கு.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS தீர்வு உத்தி; கிடைக்கும் மதி
 இந்த வினவலில் நம்பிக்கை DNS தற்காலிகச் சேமிப்பை (optimistic DNS caching) முடக்கு.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 DNS பதில்களில் TTL ஐ மாற்றி எழுது.
 
@@ -340,8 +328,6 @@ DNS பதில்களில் TTL ஐ மாற்றி எழுது.
 `dns.timeout` ஐ மேலெழுதும்.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 இயல்புநிலையாக ஒவ்வொரு வினவலிலும் குறிப்பிடப்பட்ட IP முன்னொட்டுடன் கூடிய `edns0-subnet` OPT கூடுதல் பதிவைச் சேர்.
 

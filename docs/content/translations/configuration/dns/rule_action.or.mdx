@@ -22,8 +22,6 @@ title: DNS ନିୟମ କାର୍ଯ୍ୟ
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
-
 ### ଗଠନ
 
 ```json
@@ -31,7 +29,7 @@ title: DNS ନିୟମ କାର୍ଯ୍ୟ
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // କାର୍ଯ୍ୟ ଫିଲ୍ଡଗୁଡ଼ିକ
 }
 ```
 
@@ -65,7 +63,7 @@ title: DNS ନିୟମ କାର୍ଯ୍ୟ
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // ଡିଫଲ୍ଟ
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ title: DNS ନିୟମ କାର୍ଯ୍ୟ
 ସମାନ୍ତରାଳ ଭାବରେ; ଏହାର ଉତ୍ତର କେବଳ କୌଣସି race ନିୟମ ମେଳ ନଖାଇବା ପରେ ବ୍ୟବହୃତ ହୁଏ।
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 <Callout type="error" title="sing-box 1.14.0 ରେ ଅପ୍ରଚଳିତ">
 
@@ -296,8 +292,6 @@ DNS ଉତ୍ତରରେ TTL ପୁନର୍ଲିଖନ କରନ୍ତୁ।
 `method` drop ରେ ସେଟ୍ ଥିଲେ ଉପଲବ୍ଧ ନୁହେଁ।
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 ```json
 {

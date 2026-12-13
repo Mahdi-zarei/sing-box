@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // فیلدهای UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // منسوخ‌شده
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ title: Tun
 با `platform` تداخل دارد.
 
 #### address
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 پیشوند IPv4 و IPv6 برای رابط tun.
 
@@ -330,8 +329,6 @@ GSO هیچ مزیتی برای سناریوهای پراکسی شفاف ندار
 
 </Callout>
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
 <Callout type="info">
 
 فقط در Linux با `auto_route` فعال پشتیبانی می‌شود.
@@ -364,23 +361,17 @@ GSO هیچ مزیتی برای سناریوهای پراکسی شفاف ندار
 
 #### iproute2_table_index
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 شاخص جدول iproute2 در Linux که توسط `auto_route` تولید می‌شود.
 
 به‌طور پیش‌فرض از `2022` استفاده می‌شود.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 شاخص شروع قوانین iproute2 در Linux که توسط `auto_route` تولید می‌شود.
 
 به‌طور پیش‌فرض از `9000` استفاده می‌شود.
 
 #### auto_redirect
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ GSO هیچ مزیتی برای سناریوهای پراکسی شفاف ندار
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 علامت ورودی اتصال مورد استفادهٔ `auto_redirect`.
 
 به‌طور پیش‌فرض از `0x2023` استفاده می‌شود (در Android ‏`0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 علامت خروجی اتصال مورد استفادهٔ `auto_redirect`.
 
@@ -423,23 +410,17 @@ GSO هیچ مزیتی برای سناریوهای پراکسی شفاف ندار
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 علامت بازنشانی اتصال مورد استفادهٔ پیش‌تطبیق `auto_redirect`.
 
 به‌طور پیش‌فرض از `0x2025` استفاده می‌شود (در Android ‏`0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 شمارهٔ NFQueue مورد استفادهٔ پیش‌تطبیق `auto_redirect`.
 
 به‌طور پیش‌فرض از `100` استفاده می‌شود.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="از sing-box 1.12.18" />
 
 شاخص قانون fallback در iproute2 لینوکس که توسط `auto_redirect` تولید می‌شود.
 
@@ -449,8 +430,6 @@ GSO هیچ مزیتی برای سناریوهای پراکسی شفاف ندار
 به‌طور پیش‌فرض از `32768` استفاده می‌شود.
 
 #### exclude_mptcp
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 اگر فعال باشد، اتصال‌های MPTCP از sing-box عبور نکرده و مستقیماً متصل می‌شوند؛ در غیر این صورت، به‌طور پیش‌فرض برای جلوگیری از خطا رد می‌شوند.
 
 #### loopback_address
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 نشانی‌های loopback باعث می‌شوند اتصال‌های TCP به نشانی مشخص‌شده به نشانی مبدأ متصل شوند.
 
@@ -496,8 +473,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 
 #### route_address
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 وقتی `auto_route` فعال است، به‌جای مسیر پیش‌فرض از مسیرهای سفارشی استفاده می‌کند.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 وقتی `auto_route` فعال است، به‌جای مسیر پیش‌فرض از مسیرهای سفارشی استفاده می‌کند.
 
 #### route_exclude_address
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 وقتی `auto_route` فعال است، مسیرهای سفارشی را مستثنا می‌کند.
 
@@ -555,8 +528,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 <Tabs items={["با فعال بودن auto_redirect", "بدون فعال بودن auto_redirect"]}>
 <Tab value="با فعال بودن auto_redirect">
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 <Callout type="info">
 
 فقط در Linux پشتیبانی می‌شود و نیازمند فعال بودن `auto_route` و `auto_redirect` است.
@@ -570,8 +541,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 
 </Tab>
 <Tab value="بدون فعال بودن auto_redirect">
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 قوانین IP CIDR مقصد در rule-setهای مشخص‌شده را به مسیرها اضافه می‌کند؛ معادل افزودن به `route_address`.
 ترافیک تطبیق‌نیافته از مسیرهای sing-box عبور نمی‌کند.
@@ -588,8 +557,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 <Tabs items={["با فعال بودن auto_redirect", "بدون فعال بودن auto_redirect"]}>
 <Tab value="با فعال بودن auto_redirect">
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 <Callout type="info">
 
 فقط در Linux پشتیبانی می‌شود و نیازمند فعال بودن `auto_route` و `auto_redirect` است.
@@ -601,8 +568,6 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 
 </Tab>
 <Tab value="بدون فعال بودن auto_redirect">
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 قوانین IP CIDR مقصد در rule-setهای مشخص‌شده را به مسیرها اضافه می‌کند؛ معادل افزودن به `route_exclude_address`.
 ترافیک تطبیق‌یافته از مسیرهای sing-box عبور نمی‌کند.
@@ -616,7 +581,7 @@ MPTCP به دلیل محدودیت‌های پروتکل نمی‌تواند ب�
 
 #### endpoint_independent_nat
 
-این گزینه از sing-box 1.11.0 هیچ اثری ندارد و می‌توان آن را از پیکربندی حذف کرد.
+این گزینه هیچ اثری ندارد و می‌توان آن را از پیکربندی حذف کرد.
 
 از sing-box 1.14.0، برای سفارشی‌سازی رفتار نگاشت و فیلترینگ از
 [فیلدهای UDP NAT](/configuration/shared/udp-nat/) استفاده کنید.

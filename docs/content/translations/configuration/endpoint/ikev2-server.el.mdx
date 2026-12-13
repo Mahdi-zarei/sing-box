@@ -4,7 +4,7 @@ title: Διακομιστής IKEv2
 
 <Callout type="info" title="Από το sing-box 1.15.0" />
 
-Το endpoint `ikev2-server` είναι ένας διακομιστής IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+Το τελικό σημείο `ikev2-server` είναι ένας διακομιστής IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## Δομή [#structure]
 
@@ -13,7 +13,7 @@ title: Διακομιστής IKEv2
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // Πεδία Listen
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ title: Διακομιστής IKEv2
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // Πεδία UDP NAT
 }
 ```
 
@@ -244,7 +244,7 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 Απαιτεί αυξημένα δικαιώματα και δεν μπορεί να έρχεται σε διένεξη με υπάρχουσες διεπαφές συστήματος.
 
-Το endpoint διαμορφώνει τις διευθύνσεις και το MTU της διεπαφής, αλλά δεν εγκαθιστά διαδρομές ή ρυθμίσεις DNS του λειτουργικού συστήματος.
+Το τελικό σημείο διαμορφώνει τις διευθύνσεις και το MTU της διεπαφής, αλλά δεν εγκαθιστά διαδρομές ή ρυθμίσεις DNS του λειτουργικού συστήματος.
 
 Αν είναι απενεργοποιημένο, το sing-box χρησιμοποιεί την εσωτερική στοίβα δικτύου.
 

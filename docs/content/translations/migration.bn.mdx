@@ -222,7 +222,7 @@ sing-box 1.14.0-এ, DNS রেসপন্স আনতে [`evaluate`](/config
 </Tab>
 </Tabs>
 
-### independent DNS ক্যাশ মাইগ্রেট করুন [#migrate-independent-dns-cache]
+### স্বতন্ত্র DNS ক্যাশ মাইগ্রেট করুন [#migrate-independent-dns-cache]
 
 `independent_cache` অপ্রচলিত, এই ফিল্ডটি সরিয়ে দিন।
 
@@ -737,7 +737,7 @@ DNS রুল আইটেমের সাথে সামঞ্জস্যপ�
         "domain": [
           "example.com"
         ],
-        // other rules
+        // অন্যান্য রুল
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -981,11 +981,11 @@ DNS রুল আইটেমের সাথে সামঞ্জস্যপ�
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // অথবা "domain_resolver": "local",
     }
   ],
 
-  // or
+  // অথবা
 
   "route": {
     "default_domain_resolver": {
@@ -1271,7 +1271,7 @@ DNS রুল আইটেমের সাথে সামঞ্জস্যপ�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // অথবা route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1487,7 +1487,7 @@ sing-box 1.9.0-এ QueryFullProcessImageNameW থেকে একটি Win32 �
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ডিফল্ট মান
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1505,7 +1505,7 @@ sing-box 1.9.0-এ QueryFullProcessImageNameW থেকে একটি Win32 �
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ডিফল্ট মান
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1601,7 +1601,7 @@ sing-box 1.9.0-এ QueryFullProcessImageNameW থেকে একটি Win32 �
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // রুল সেটের ক্যাশ সংরক্ষণের জন্য প্রয়োজন
     }
   }
 }
@@ -1671,7 +1671,7 @@ sing-box 1.9.0-এ QueryFullProcessImageNameW থেকে একটি Win32 �
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // রুল সেটের ক্যাশ সংরক্ষণের জন্য প্রয়োজন
     }
   }
 }

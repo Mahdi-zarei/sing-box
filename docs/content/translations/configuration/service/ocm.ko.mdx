@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0부터" />
+<Callout type="error" title="sing-box 1.14.10에서 제거됨">
+
+OCM 서비스는 sing-box 1.14.10에서 제거되었습니다. 이러한 사용 방식은 가치가 없으므로 대신 ADE를 사용하십시오. 해당 서비스는 오랫동안 정상적으로 작동하지 못했으며 위험이 따릅니다.
+
+</Callout>
 
 OCM(OpenAI Codex Multiplexer) 서비스는 사용자 지정 토큰을 통해 로컬 OpenAI Codex 구독에 원격으로 접근할 수 있게 해 주는 다중화 서비스입니다.
 
@@ -14,7 +18,7 @@ OCM(OpenAI Codex Multiplexer) 서비스는 사용자 지정 토큰을 통해 로
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // 수신 대기 필드
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS 설정입니다. [TLS](/configuration/shared/tls/#인바운드)를 참조하
 `~/.codex/config.toml`에 다음을 추가합니다.
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # 기본 프로필로 설정
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # 최신 모델이 아직 일반에 공개되지 않은 경우
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 `~/.codex/config.toml`에 다음을 추가합니다.
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # 기본 프로필로 설정
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # 최신 모델이 아직 일반에 공개되지 않은 경우
 # model_reasoning_effort = "xhigh"
 ```
 

@@ -53,11 +53,11 @@ title: UDP over TCP
 
 #### قالب جریان [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | نشانی | درگاه | طول | داده‌ها |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | متغیر | u16be | u16be  | متغیر |
 
-**ATYP / address / port**: از قالب نشانی SOCKS استفاده می‌کند، اما با انواع نشانی متفاوت:
+**ATYP / نشانی / درگاه**: از قالب نشانی SOCKS استفاده می‌کند، اما با انواع نشانی متفاوت:
 
 | ATYP   | نوع نشانی   |
 |--------|-------------|
@@ -71,19 +71,19 @@ title: UDP over TCP
 
 ##### قالب درخواست [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | نشانی | درگاه |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | متغیر | u16be |
 
 **isConnect**: برای نشان دادن اینکه جریان از قالب connect استفاده می‌کند روی 1 و برای غیرفعال کردن آن روی 0 تنظیم شود.
 
-**ATYP / address / port**: مقصد درخواست، با استفاده از قالب نشانی SOCKS.
+**ATYP / نشانی / درگاه**: مقصد درخواست، با استفاده از قالب نشانی SOCKS.
 
 ##### قالب جریان Connect [#connect-stream-format]
 
-| length | data     |
+| طول | داده‌ها |
 |--------|----------|
-| u16be  | variable |
+| u16be  | متغیر |
 
 ##### قالب جریان Non-connect [#non-connect-stream-format]
 

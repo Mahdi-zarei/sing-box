@@ -73,12 +73,12 @@ RCode 전송은 쿼리를 차단하는 데 자주 사용됩니다. 규칙 및 `d
 
 | RCode             | 설명                  |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `오류 없음`            |
+| `format_error`    | `형식 오류`        |
+| `server_failure`  | `서버 오류`      |
+| `name_error`      | `존재하지 않는 도메인` |
+| `not_implemented` | `구현되지 않음`     |
+| `refused`         | `쿼리 거부됨`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS 서버에 연결할 때 사용할 아웃바운드의 태그입니다.
 비어 있으면 기본 아웃바운드가 사용됩니다.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0부터" />
 
 기본적으로 지정된 IP 접두사를 포함한 `edns0-subnet` OPT 추가 레코드를 모든 쿼리에 덧붙입니다.
 

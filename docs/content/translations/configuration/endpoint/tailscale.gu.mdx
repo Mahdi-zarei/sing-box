@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 થી" />
-
 ### માળખું [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // અથવા {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // ડાયલ ફીલ્ડ
 }
 ```
 
@@ -75,11 +73,11 @@ Tailscaleની સ્થિતિ સંગ્રહિત કરાતી ડ�
 
 <Callout type="info">
 
-Auth key આવશ્યક નથી. ડિફૉલ્ટ રૂપે, sing-box લૉગિન URL લૉગ કરશે.
+પ્રમાણીકરણ કી આવશ્યક નથી. ડિફૉલ્ટ રૂપે, sing-box લૉગિન URL લૉગ કરશે.
 
 </Callout>
 
-નોડ બનાવવા માટે auth key. જો નોડ પહેલાંથી બનેલો હોય (અગાઉ સંગ્રહિત સ્થિતિમાંથી), તો આ ફીલ્ડ
+નોડ બનાવવા માટે પ્રમાણીકરણ કી. જો નોડ પહેલાંથી બનેલો હોય (અગાઉ સંગ્રહિત સ્થિતિમાંથી), તો આ ફીલ્ડ
 વપરાતું નથી.
 
 #### control_url
@@ -136,8 +134,6 @@ iOS, tvOS અને Android પર, ડિફૉલ્ટ રૂપે ડિવ
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 ACL અમલીકરણ માટે આ નોડ માટે જાહેર કરવાના ટૅગ.
 
 ઉદાહરણ : `["tag:server"]`
@@ -152,31 +148,21 @@ WireGuard અને પીઅર-ટુ-પીઅર ટ્રૅફિક મ�
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 અન્ય Tailscale નોડ તરફથી આવતા રિલે કનેક્શન માટે લિસન કરવાનો પોર્ટ.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 રિલે સર્વર માટે જાહેર કરવાના સ્ટૅટિક એન્ડપોઇન્ટ.
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 Tailscale માટે સિસ્ટમ TUN ઇન્ટરફેસ બનાવો.
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 કસ્ટમ TUN ઇન્ટરફેસ નામ. ડિફૉલ્ટ રૂપે `tailscale` (અથવા macOS પર `utun`) વપરાશે.
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 TUN MTU ઓવરરાઇડ કરો. ડિફૉલ્ટ રૂપે Tailscaleનું પોતાનું MTU વપરાય છે.
 
@@ -259,4 +245,4 @@ Tailscale એન્ડપોઇન્ટમાં ડાયલ ફીલ્ડ �
 
 ### ઇન્ટરઍક્ટિવ પ્રમાણીકરણ [#interactive-authentication]
 
-એન્ડપોઇન્ટને પ્રમાણિત અને સંચાલિત કરવા માટે sing-box ડૅશબોર્ડ અથવા કોઈપણ sing-box ગ્રાફિકલ ક્લાયન્ટમાં `Tools` > `Endpoints` વાપરો.
+એન્ડપોઇન્ટને પ્રમાણિત અને સંચાલિત કરવા માટે sing-box ડૅશબોર્ડ અથવા કોઈપણ sing-box ગ્રાફિકલ ક્લાયન્ટમાં `સાધનો` > `એન્ડપૉઇન્ટ` વાપરો.

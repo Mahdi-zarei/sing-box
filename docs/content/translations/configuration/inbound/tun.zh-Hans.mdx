@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -251,10 +252,6 @@ title: Tun
 
 #### address
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
-**必填**
-
 tun 接口的 IPv4 和 IPv6 前缀。
 
 #### inet4_address
@@ -264,8 +261,6 @@ tun 接口的 IPv4 和 IPv6 前缀。
 `inet4_address` 已合并到 `address` 且将在 sing-box 1.12.0 中被移除。
 
 </Callout>
-
-**必填**
 
 tun 接口的 IPv4 前缀。
 
@@ -327,11 +322,9 @@ GSO 对于透明代理场景没有优势，已废弃和不再生效，且将在 
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 <Callout type="info">
 
-仅支持 Linux。
+仅支持已启用 `auto_route` 的 Linux 系统。
 
 </Callout>
 
@@ -361,23 +354,17 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### iproute2_table_index
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_route` 生成的 iproute2 路由表索引。
 
 默认使用 `2022`。
 
 #### iproute2_rule_index
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_route` 生成的 iproute2 规则起始索引。
 
 默认使用 `9000`。
 
 #### auto_redirect
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="info">
 
@@ -399,15 +386,11 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 `auto_redirect` 使用的连接输入标记。
 
 默认使用 `0x2023`（Android 上为 `0x400000`）。
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 `auto_redirect` 使用的连接输出标记。
 
@@ -415,23 +398,17 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 `auto_redirect` 预匹配使用的连接重置标记。
 
 默认使用 `0x2025`（Android 上为 `0x600000`）。
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 `auto_redirect` 预匹配使用的 NFQueue 编号。
 
 默认使用 `100`。
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="自 sing-box 1.12.18 起" />
 
 `auto_redirect` 生成的 iproute2 回退规则索引。
 
@@ -441,8 +418,6 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 默认使用 `32768`。
 
 #### exclude_mptcp
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -458,8 +433,6 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### loopback_address
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 环回地址是用于使指向指定地址的 TCP 连接连接到来源地址的。
 
 将选项值设置为 `10.7.0.1` 可实现与 SideStore/StosVPN 相同的行为。
@@ -473,7 +446,7 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 *在 Linux 中*：
 
 * 使不支持的网络不可达。
-* 出于历史遗留原因，当未启用 `strict_route` 或 `auto_redirect` 时，所有 ICMP 流量将不会通过 TUN。
+* 出于历史遗留原因，当 `strict_route` 和 `auto_redirect` 均未启用时，所有 ICMP 流量将不会通过 TUN。
 * 当启用 `auto_redirect` 时，`strict_route` 也影响 `SO_BINDTODEVICE` 流量：
     * 启用：`SO_BINDTODEVICE` 流量被重定向通过 sing-box。
     * 禁用：`SO_BINDTODEVICE` 流量绕过 sing-box。
@@ -487,15 +460,13 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### route_address
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
-设置到 Tun 的自定义路由。
+启用 `auto_route` 时，使用自定义路由替代默认路由。
 
 #### inet4_route_address
 
 <Callout type="error" title="已在 sing-box 1.10.0 废弃">
 
-`inet4_route_address` 已合并到 `route_address` 且将在 sing-box 1.12.0 中被移除。
+`inet4_route_address` 已废弃，将在 sing-box 1.12.0 中移除。请改用 [route_address](#route_address)。
 
 </Callout>
 
@@ -505,7 +476,7 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 <Callout type="error" title="已在 sing-box 1.10.0 废弃">
 
-`inet6_route_address` 已合并到 `route_address` 且将在 sing-box 1.12.0 中被移除。
+`inet6_route_address` 已废弃，将在 sing-box 1.12.0 中移除。请改用 [route_address](#route_address)。
 
 </Callout>
 
@@ -513,15 +484,13 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### route_exclude_address
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
-设置到 Tun 的排除自定义路由。
+启用 `auto_route` 时，排除自定义路由。
 
 #### inet4_route_exclude_address
 
 <Callout type="error" title="已在 sing-box 1.10.0 废弃">
 
-`inet4_route_exclude_address` 已合并到 `route_exclude_address` 且将在 sing-box 1.12.0 中被移除。
+`inet4_route_exclude_address` 已废弃，将在 sing-box 1.12.0 中移除。请改用 [route_exclude_address](#route_exclude_address)。
 
 </Callout>
 
@@ -531,7 +500,7 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 <Callout type="error" title="已在 sing-box 1.10.0 废弃">
 
-`inet6_route_exclude_address` 已合并到 `route_exclude_address` 且将在 sing-box 1.12.0 中被移除。
+`inet6_route_exclude_address` 已废弃，将在 sing-box 1.12.0 中移除。请改用 [route_exclude_address](#route_exclude_address)。
 
 </Callout>
 
@@ -542,8 +511,6 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 <Tabs items={["auto_redirect 已启用", "auto_redirect 未启用"]}>
 <Tab value="auto_redirect 已启用">
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 仅支持 Linux，且需要 `auto_route` 和 `auto_redirect` 已启用。
@@ -553,10 +520,10 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 在预匹配中匹配指定规则集中的目标 IP CIDR 规则。
 不匹配的流量将绕过 sing-box 路由。
 
+与 `route.default_mark` 和 `[dialOptions].routing_mark` 冲突。
+
 </Tab>
 <Tab value="auto_redirect 未启用">
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 将指定规则集中的目标 IP CIDR 规则添加到路由，相当于添加到 `route_address`。
 不匹配的流量将绕过 sing-box 路由。
@@ -572,8 +539,6 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 <Tabs items={["auto_redirect 已启用", "auto_redirect 未启用"]}>
 <Tab value="auto_redirect 已启用">
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 仅支持 Linux，且需要 `auto_route` 和 `auto_redirect` 已启用。
@@ -583,12 +548,8 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 在预匹配中匹配指定规则集中的目标 IP CIDR 规则。
 匹配的流量将绕过 sing-box 路由。
 
-与 `route.default_mark` 和 `[dialOptions].routing_mark` 冲突。
-
 </Tab>
 <Tab value="auto_redirect 未启用">
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 将指定规则集中的目标 IP CIDR 规则添加到路由，相当于添加到 `route_exclude_address`。
 匹配的流量将绕过 sing-box 路由。
@@ -601,7 +562,7 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 
 #### endpoint_independent_nat
 
-此选项自 sing-box 1.11.0 起不再生效，可从配置中移除。
+此选项不再生效，可从配置中移除。
 
 自 sing-box 1.14.0 起，可使用 [UDP NAT 字段](/configuration/shared/udp-nat/)自定义映射和过滤行为。
 
@@ -610,17 +571,17 @@ VPN 默认优先于 tun。要使 tun 经过 VPN，启用 `route.override_android
 <Callout type="error" title="已在 sing-box 1.15.0 废弃">
 
 `stack` 已废弃，并将在 sing-box 1.17.0 中被移除。
-移除 `stack` 参数以使用 sing-tun 自有的 TCP/IP stack。
+移除 `stack` 参数以使用 sing-tun 自有的 TCP/IP 协议栈。
 参阅[迁移指南](/migration/#迁移-tun-stack)。
 
 </Callout>
 
 <Callout type="info" title="sing-box 1.15.0 中的更改">
 
-自 1.15.0 起，sing-tun 使用自有 TCP/IP stack，极限性能、能效以及内存占用均大幅领先于所有旧实现。
+自 1.15.0 起，sing-tun 使用自有 TCP/IP 协议栈，极限性能、能效以及内存占用均大幅领先于所有旧实现。
 
 ⚠️ `with_gvisor` [构建标记](/installation/build-from-source/#构建标记)已不再默认启用；
-未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP stack。
+未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP 协议栈。
 
 </Callout>
 
@@ -642,7 +603,7 @@ TCP/IP 栈。
 
 <Callout type="info">
 
-仅在 Linux 下被支持，且需要使用 sing-tun 自有的 TCP/IP stack。
+仅在 Linux 下被支持，且需要使用 sing-tun 自有的 TCP/IP 协议栈。
 
 </Callout>
 
@@ -706,7 +667,7 @@ Android 用户和应用规则仅在 Android 下被支持，并且需要 `auto_ro
 
 | 常用用户 | ID |
 |------|----|
-| 您    | 0  |
+| 主用户 | 0  |
 | 工作资料 | 10 |
 
 #### include_package
@@ -773,11 +734,11 @@ Android 用户和应用规则仅在 Android 下被支持，并且需要 `auto_ro
 
 <Callout type="info">
 
-在 Apple 平台，`bypass_domain` 项匹配主机名 **后缀**.
+在 Apple 平台上，`bypass_domain` 中的条目匹配主机名的**后缀**。
 
 </Callout>
 
-绕过代理的主机名列表。
+绕过 HTTP 代理的主机名列表。
 
 ##### platform.http_proxy.match_domain
 
@@ -787,7 +748,7 @@ Android 用户和应用规则仅在 Android 下被支持，并且需要 `auto_ro
 
 </Callout>
 
-代理的主机名列表。
+使用 HTTP 代理的主机名列表。
 
 ### UDP NAT 字段
 

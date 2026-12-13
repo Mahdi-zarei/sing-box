@@ -99,6 +99,7 @@ Hanya disokong pada Linux, Windows dan macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Hanya disokong pada Linux, Windows dan macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Medan UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Hanya disokong pada Linux, Windows dan macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Tidak lagi disarankan
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ diperlukan jika ruang nama dimiliki oleh pengguna semasa.
 Bercanggah dengan `platform`.
 
 #### address
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Awalan IPv4 dan IPv6 untuk antara muka tun.
 
@@ -330,8 +329,6 @@ GSO tidak memberi kelebihan bagi senario proksi telus, telah ditamatkan dan tida
 
 </Callout>
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux dengan `auto_route` didayakan.
@@ -364,23 +361,17 @@ Secara lalai, VPN mengambil keutamaan berbanding tun. Untuk menjadikan tun melal
 
 #### iproute2_table_index
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 Indeks jadual iproute2 Linux yang dijana oleh `auto_route`.
 
 `2022` digunakan secara lalai.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 Indeks mula peraturan iproute2 Linux yang dijana oleh `auto_route`.
 
 `9000` digunakan secara lalai.
 
 #### auto_redirect
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ Bercanggah dengan `route.default_mark` dan `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 Tanda input sambungan yang digunakan oleh `auto_redirect`.
 
 `0x2023` digunakan secara lalai (`0x400000` pada Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Tanda output sambungan yang digunakan oleh `auto_redirect`.
 
@@ -423,23 +410,17 @@ Tanda output sambungan yang digunakan oleh `auto_redirect`.
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Tanda tetapan semula sambungan yang digunakan oleh pra-padanan `auto_redirect`.
 
 `0x2025` digunakan secara lalai (`0x600000` pada Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Nombor NFQueue yang digunakan oleh pra-padanan `auto_redirect`.
 
 `100` digunakan secara lalai.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Sejak sing-box 1.12.18" />
 
 Indeks peraturan sandaran iproute2 Linux yang dijana oleh `auto_redirect`.
 
@@ -449,8 +430,6 @@ dan menghalakan trafik ke jadual sing-box hanya apabila tiada laluan ditemui dal
 `32768` digunakan secara lalai.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Trafik sedemikian biasanya dicipta oleh sistem Apple.
 Apabila didayakan, sambungan MPTCP akan memintas sing-box dan menyambung secara terus; jika tidak, ia akan ditolak secara lalai untuk mengelakkan ralat.
 
 #### loopback_address
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Alamat gelung balik menjadikan sambungan TCP ke alamat yang ditentukan menyambung ke alamat sumber.
 
@@ -496,8 +473,6 @@ Ia mungkin menghalang sesetengah aplikasi Windows (seperti VirtualBox) daripada 
 
 #### route_address
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 Gunakan laluan tersuai sebagai ganti lalai apabila `auto_route` didayakan.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ sebaliknya.
 Gunakan laluan tersuai sebagai ganti lalai apabila `auto_route` didayakan.
 
 #### route_exclude_address
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Kecualikan laluan tersuai apabila `auto_route` didayakan.
 
@@ -555,8 +528,6 @@ Kecualikan laluan tersuai apabila `auto_route` didayakan.
 <Tabs items={["Dengan auto_redirect didayakan", "Tanpa auto_redirect didayakan"]}>
 <Tab value="Dengan auto_redirect didayakan">
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux dan memerlukan `auto_route` dan `auto_redirect` didayakan.
@@ -570,8 +541,6 @@ Bercanggah dengan `route.default_mark` dan `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Tanpa auto_redirect didayakan">
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 Tambahkan peraturan CIDR IP destinasi dalam set peraturan yang ditentukan ke laluan, bersamaan dengan menambah kepada `route_address`.
 Trafik yang tidak sepadan akan memintas laluan sing-box.
@@ -588,8 +557,6 @@ tetapi berfungsi dengan baik pada semua klien baris perintah serta klien grafik 
 <Tabs items={["Dengan auto_redirect didayakan", "Tanpa auto_redirect didayakan"]}>
 <Tab value="Dengan auto_redirect didayakan">
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux dan memerlukan `auto_route` dan `auto_redirect` didayakan.
@@ -601,8 +568,6 @@ Trafik yang sepadan akan memintas laluan sing-box.
 
 </Tab>
 <Tab value="Tanpa auto_redirect didayakan">
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 Tambahkan peraturan CIDR IP destinasi dalam set peraturan yang ditentukan ke laluan, bersamaan dengan menambah kepada `route_exclude_address`.
 Trafik yang sepadan akan memintas laluan sing-box.
@@ -616,7 +581,7 @@ tetapi berfungsi dengan baik pada semua klien baris perintah serta klien grafik 
 
 #### endpoint_independent_nat
 
-Pilihan ini tidak mempunyai sebarang kesan sejak sing-box 1.11.0 dan boleh dialih keluar daripada konfigurasi.
+Pilihan ini tidak mempunyai sebarang kesan dan boleh dialih keluar daripada konfigurasi.
 
 Sejak sing-box 1.14.0, gunakan [Medan UDP NAT](/configuration/shared/udp-nat/)
 untuk menyesuaikan tingkah laku pemetaan dan penapisan.

@@ -55,13 +55,13 @@ title: ਡਾਇਲ ਫ਼ੀਲਡ
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // ਜਾਂ {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ਡਾਇਲ ਫ਼ੀਲਡ
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Linux 'ਤੇ ਸਮਰਥਿਤ।
@@ -124,8 +122,6 @@ netfilter ਰੂਟਿੰਗ ਮਾਰਕ ਸੈੱਟ ਕਰੋ।
 ਲਿਸਨਰ ਪਤੇ ਦੀ ਮੁੜ ਵਰਤੋਂ ਕਰੋ।
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ TCP Multi Path ਸਮਰੱਥ ਕਰੋ।
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
-
 TCP ਕੀਪ-ਅਲਾਈਵ ਅਸਮਰੱਥ ਕਰੋ।
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ">
+<Callout type="info">
 
 ਡਿਫ਼ੌਲਟ ਮੁੱਲ `10m` ਤੋਂ ਬਦਲ ਕੇ `5m` ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।
 
@@ -180,8 +174,6 @@ TCP ਕੀਪ-ਅਲਾਈਵ ਸ਼ੁਰੂਆਤੀ ਮਿਆਦ।
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `5m` ਵਰਤਿਆ ਜਾਵੇਗਾ।
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
 
 TCP ਕੀਪ-ਅਲਾਈਵ ਅੰਤਰਾਲ।
 
@@ -218,8 +210,6 @@ UDP ਫ਼ਰੈਗਮੈਂਟੇਸ਼ਨ ਸਮਰੱਥ ਕਰੋ।
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ `auto_detect_interface` ਸਮਰੱਥ ਵਾਲੇ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -242,8 +232,6 @@ UDP ਫ਼ਰੈਗਮੈਂਟੇਸ਼ਨ ਸਮਰੱਥ ਕਰੋ।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ `auto_detect_interface` ਸਮਰੱਥ ਵਾਲੇ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -259,8 +247,6 @@ UDP ਫ਼ਰੈਗਮੈਂਟੇਸ਼ਨ ਸਮਰੱਥ ਕਰੋ।
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ `auto_detect_interface` ਸਮਰੱਥ ਵਾਲੇ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -272,8 +258,6 @@ UDP ਫ਼ਰੈਗਮੈਂਟੇਸ਼ਨ ਸਮਰੱਥ ਕਰੋ।
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਤਰਜੀਹੀ ਨੂੰ ਛੱਡ ਕੇ ਹੋਰ ਸਾਰੇ ਨੈੱਟਵਰਕ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
 
 <Callout type="info">
 

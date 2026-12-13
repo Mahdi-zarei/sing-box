@@ -73,12 +73,12 @@ RCode ਟਰਾਂਸਪੋਰਟ ਅਕਸਰ ਪੁੱਛਗਿੱਛਾਂ �
 
 | RCode             | ਵੇਰਵਾ                  | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `ਕੋਈ ਤਰੁੱਟੀ ਨਹੀਂ`            |
+| `format_error`    | `ਫ਼ਾਰਮੈਟ ਵਿੱਚ ਤਰੁੱਟੀ`        |
+| `server_failure`  | `ਸਰਵਰ ਅਸਫਲਤਾ`      |
+| `name_error`      | `ਡੋਮੇਨ ਮੌਜੂਦ ਨਹੀਂ ਹੈ` |
+| `not_implemented` | `ਇੰਪਲੀਮੈਂਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ`     |
+| `refused`         | `ਪੁੱਛਗਿੱਛ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ dns ਸਰਵਰ ਨਾਲ ਕਨੈਕਟ ਕਰਨ ਲਈ ਆਊਟਬਾਊ�
 ਜੇ ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਡਿਫ਼ੌਲਟ ਆਊਟਬਾਊਂਡ ਵਰਤਿਆ ਜਾਵੇਗਾ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ਤੋਂ" />
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਹਰੇਕ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਨਿਰਧਾਰਤ IP ਪ੍ਰੀਫ਼ਿਕਸ ਨਾਲ ਇੱਕ `edns0-subnet` OPT ਵਾਧੂ ਰਿਕਾਰਡ ਜੋੜੋ।
 

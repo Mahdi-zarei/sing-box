@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
     "optimistic": false, // или {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Устарело
+
+    "independent_cache": false,
+
+    // Удалено
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ title: DNS
 Сделать кеш каждого DNS-сервера независимым для особых целей. Если включено, производительность немного снижается.
 
 #### cache_capacity
-
-<Callout type="info" title="Начиная с sing-box 1.11.0" />
 
 Емкость LRU-кеша.
 
@@ -141,8 +145,6 @@ title: DNS
 работать некорректно в таких средах, как macOS, где DNS проксируется и кешируется системой.
 
 #### client_subnet
-
-<Callout type="info" title="Начиная с sing-box 1.9.0" />
 
 По умолчанию добавлять к каждому запросу дополнительную запись OPT `edns0-subnet` с указанным IP-префиксом.
 

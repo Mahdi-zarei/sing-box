@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Pola QUIC
 
-  ... // Dial Fields
+  ... // Pola wybierania
 
-  // Deprecated
+  // Przestarzałe
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,38 +60,34 @@ Port serwera.
 
 #### server_ports
 
-<Callout type="info" title="Od sing-box 1.12.0" />
+Lista zakresów portów serwera.
 
-Koliduje z
-
-Interwał przeskakiwania portów. `server_port`.
+Koliduje z `server_port`.
 
 #### hop_interval
 
-<Callout type="info" title="Od sing-box 1.12.0" />
+Interwał przeskakiwania portów.
 
 Domyślnie używane jest `30s`.
-
-
 
 #### up, down
 
 **Wymagane**
 
-Format: `[Integer] [Unit]` np. `100 Mbps, 640 KBps, 2 Gbps`
+Format: `[Liczba całkowita] [Jednostka]` np. `100 Mbps, 640 KBps, 2 Gbps`
 
 Obsługiwane jednostki (wielkość liter ma znaczenie, b = bity, B = bajty, 8b=1B):
 
-    bps (bits per second)
-    Bps (bytes per second)
-    Kbps (kilobits per second)
-    KBps (kilobytes per second)
-    Mbps (megabits per second)
-    MBps (megabytes per second)
-    Gbps (gigabits per second)
-    GBps (gigabytes per second)
-    Tbps (terabits per second)
-    TBps (terabytes per second)
+    bps (bitów na sekundę)
+    Bps (bajtów na sekundę)
+    Kbps (kilobitów na sekundę)
+    KBps (kilobajtów na sekundę)
+    Mbps (megabitów na sekundę)
+    MBps (megabajtów na sekundę)
+    Gbps (gigabitów na sekundę)
+    GBps (gigabajtów na sekundę)
+    Tbps (terabitów na sekundę)
+    TBps (terabajtów na sekundę)
 
 #### up_mbps, down_mbps
 
@@ -133,13 +129,13 @@ Szczegóły w sekcji [Pola QUIC](/configuration/shared/quic/).
 
 Szczegóły w sekcji [Pola wybierania](/configuration/shared/dial/).
 
-### Zamiast tego użyj pola QUIC [#deprecated-fields]
+### Przestarzałe pola [#deprecated-fields]
 
 #### recv_window_conn
 
 <Callout type="error" title="Przestarzałe w sing-box 1.14.0">
 
-. `stream_receive_window`Lista zakresów portów serwera.
+Zamiast tego użyj pola QUIC `stream_receive_window`.
 
 </Callout>
 
@@ -147,7 +143,7 @@ Szczegóły w sekcji [Pola wybierania](/configuration/shared/dial/).
 
 <Callout type="error" title="Przestarzałe w sing-box 1.14.0">
 
-. `connection_receive_window`Lista zakresów portów serwera.
+Zamiast tego użyj pola QUIC `connection_receive_window`.
 
 </Callout>
 
@@ -155,6 +151,6 @@ Szczegóły w sekcji [Pola wybierania](/configuration/shared/dial/).
 
 <Callout type="error" title="Przestarzałe w sing-box 1.14.0">
 
-. `disable_path_mtu_discovery`Lista zakresów portów serwera.
+Zamiast tego użyj pola QUIC `disable_path_mtu_discovery`.
 
 </Callout>

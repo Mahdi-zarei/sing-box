@@ -12,20 +12,20 @@ title: Naive
 
 ```json
 {
-"type": "naive",
-"tag": "naive-in",
-"network": "udp",
-...
-// Listen Fields
+  "type": "naive",
+  "tag": "naive-in",
+  "network": "udp",
 
-"users": [
-{
-"username": "sekai",
-"password": "password"
-}
-],
-"quic_congestion_control": "",
-"tls": {}
+  ... // Listen-Felder
+
+  "users": [
+    {
+      "username": "sekai",
+      "password": "password"
+    }
+  ],
+  "quic_congestion_control": "",
+  "tls": {}
 }
 ```
 
@@ -48,8 +48,6 @@ Wenn leer, beide.
 Naive-Benutzer:innen.
 
 #### quic_congestion_control
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 QUIC-Algorithmus zur Überlastkontrolle.
 

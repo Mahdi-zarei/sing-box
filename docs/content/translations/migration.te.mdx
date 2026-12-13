@@ -318,8 +318,8 @@ sing-box 1.14.0 లో, DNS నియమాలలోని [`ip_version`](/confi
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "డొమైన్ చిరునామా ఉన్న సర్వర్‌లు", "వ్యూహం ఉన్న సర్వర్‌లు", "క్లయింట్ సబ్‌నెట్ ఉన్న సర్వర్‌లు"]}>
-<Tab value="Local">
+<Tabs items={["స్థానిక", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "డొమైన్ చిరునామా ఉన్న సర్వర్‌లు", "వ్యూహం ఉన్న సర్వర్‌లు", "క్లయింట్ సబ్‌నెట్ ఉన్న సర్వర్‌లు"]}>
+<Tab value="స్థానిక">
 
 <Tabs items={["నిలిపివేయబడింది", "కొత్తది"]}>
 <Tab value="నిలిపివేయబడింది">
@@ -718,7 +718,7 @@ sing-box 1.14.0 లో, DNS నియమాలలోని [`ip_version`](/confi
         "domain": [
           "example.com"
         ],
-        // other rules
+        // ఇతర రూల్స్
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -962,11 +962,11 @@ sing-box 1.14.0 లో, DNS నియమాలలోని [`ip_version`](/confi
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // లేదా "domain_resolver": "local",
     }
   ],
 
-  // or
+  // లేదా
 
   "route": {
     "default_domain_resolver": {
@@ -1048,13 +1048,13 @@ sing-box 1.12 లో పరిచయం చేయబడిన కొన్ని
 <Callout type="info" title="సూచనలు">
 
 [నియమ చర్య](/configuration/route/rule_action/) / 
-[Block](/configuration/outbound/block/) / 
+[బ్లాక్](/configuration/outbound/block/) /
 [DNS](/configuration/outbound/dns/)
 
 </Callout>
 
-<Tabs items={["Block", "DNS"]}>
-<Tab value="Block">
+<Tabs items={["బ్లాక్", "DNS"]}>
+<Tab value="బ్లాక్">
 
 <Tabs items={["నిలిపివేయబడింది", "కొత్తది"]}>
 <Tab value="నిలిపివేయబడింది">
@@ -1251,7 +1251,7 @@ sing-box 1.12 లో పరిచయం చేయబడిన కొన్ని
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // లేదా route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1461,7 +1461,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ను Win32 మార్గాన్�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // డిఫాల్ట్ విలువ
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1479,7 +1479,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ను Win32 మార్గాన్�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // డిఫాల్ట్ విలువ
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1575,7 +1575,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ను Win32 మార్గాన్�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // రూల్ సెట్ క్యాష్‌ను సేవ్ చేయడానికి అవసరం
     }
   }
 }
@@ -1645,7 +1645,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ను Win32 మార్గాన్�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // రూల్ సెట్ క్యాష్‌ను సేవ్ చేయడానికి అవసరం
     }
   }
 }

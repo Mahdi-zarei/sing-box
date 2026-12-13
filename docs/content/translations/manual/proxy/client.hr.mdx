@@ -55,8 +55,8 @@ kao najrazumniju metodu za izvođenje transparentnog proxiranja.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN sučelje]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. ruta .-> tun
+    linux -. iproute2 ruta/pravilo .-> tun
     tun --> stack[TCP/IP stog sing-tun]
     assemble([Sastavljanje L3 u L4])
     stack --> assemble
@@ -103,7 +103,7 @@ kao najrazumniju metodu za izvođenje transparentnog proxiranja.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Na Linuxu
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ kao najrazumniju metodu za izvođenje transparentnog proxiranja.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Na Linuxu
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ kao najrazumniju metodu za izvođenje transparentnog proxiranja.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Na Linuxu
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ kao najrazumniju metodu za izvođenje transparentnog proxiranja.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Bilo koja IP adresa klijenta u Kini
       }
     ]
   },

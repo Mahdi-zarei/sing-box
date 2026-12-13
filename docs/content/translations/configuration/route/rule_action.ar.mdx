@@ -35,10 +35,10 @@ title: إجراء القاعدة
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // افتراضي
   "outbound": "",
  
-  ... // route-options Fields
+  ... // حقول route-options
 }
 ```
 
@@ -56,8 +56,6 @@ title: إجراء القاعدة
 
 ### bypass
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 <Callout type="info">
 
 مدعوم على Linux فقط مع تمكين `auto_redirect`.
@@ -69,7 +67,7 @@ title: إجراء القاعدة
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // حقول route-options
 }
 ```
 
@@ -94,14 +92,14 @@ title: إجراء القاعدة
 
 <Callout type="info" title="التغييرات في sing-box 1.13.0">
 
-منذ sing-box 1.13.0، يمكنك رفض طلبات ICMP echo ‏(ping) (أو الرد عليها مباشرةً) باستخدام الإجراء `reject`.
+يمكنك رفض طلبات ICMP echo ‏(ping) (أو الرد عليها مباشرةً) باستخدام الإجراء `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // افتراضي
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ title: إجراء القاعدة
 
 #### tls_fragment
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 تجزئة مصافحات TLS لتجاوز جدران الحماية.
 
 صُممت هذه الميزة للتحايل على جدران الحماية البسيطة المعتمدة على **مطابقة الحزم ذات النص الصريح**،
@@ -238,15 +234,11 @@ title: إجراء القاعدة
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 القيمة البديلة المستخدمة عندما يتعذر على تجزئة TLS تحديد وقت الانتظار تلقائيًا.
 
 يُستخدم `500ms` افتراضيًا.
 
 #### tls_record_fragment
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 تجزئة مصافحة TLS إلى عدة سجلات TLS لتجاوز جدران الحماية.
 
@@ -329,8 +321,6 @@ title: إجراء القاعدة
 
 #### disable_cache
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 تعطيل ذاكرة التخزين المؤقت وحفظها في هذا الاستعلام.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ title: إجراء القاعدة
 تعطيل التخزين المؤقت المتفائل لـ DNS في هذا الاستعلام.
 
 #### rewrite_ttl
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 إعادة كتابة TTL في استجابات DNS.
 
@@ -354,8 +342,6 @@ title: إجراء القاعدة
 سيتجاوز `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 إلحاق سجل OPT إضافي من نوع `edns0-subnet` بالبادئة المحددة لعنوان IP بكل استعلام افتراضيًا.
 

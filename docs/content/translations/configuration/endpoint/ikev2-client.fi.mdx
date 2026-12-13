@@ -4,7 +4,7 @@ title: IKEv2-asiakas
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-`ikev2-client`-endpoint on IKEv2/IPsec-asiakas ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+`ikev2-client`-päätepiste on IKEv2/IPsec-asiakas ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## Rakenne [#structure]
 
@@ -51,8 +51,8 @@ title: IKEv2-asiakas
   "mtu": 0,
   "on_demand": false,
 
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // UDP NAT -kentät
+  ... // Dial-kentät
 }
 ```
 
@@ -250,7 +250,7 @@ Käytä järjestelmän liitäntää.
 
 Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järjestelmäliitäntöjen kanssa.
 
-Endpoint määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
+Päätepiste määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
 käyttöjärjestelmän reittejä tai DNS-asetuksia.
 
 Jos tämä ei ole käytössä, sing-box käyttää sisäistä verkkopinoa.
@@ -271,7 +271,7 @@ Oletuksena käytetään suurinta MTU:ta, joka mahtuu 1500 tavun polulle, ja sit�
 
 ### on_demand
 
-Salli endpointin yhteyden katkaiseminen tarvittaessa.
+Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
 
 ## UDP NAT -kentät [#udp-nat-fields]
 

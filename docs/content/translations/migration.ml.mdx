@@ -318,8 +318,8 @@ sing-box 1.14.0-ൽ, DNS നിയമങ്ങളിലെ [`ip_version`](/confi
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ഡൊമെയ്ൻ വിലാസമുള്ള സെർവറുകൾ", "തന്ത്രമുള്ള സെർവറുകൾ", "ക്ലയന്റ് സബ്നെറ്റുള്ള സെർവറുകൾ"]}>
-<Tab value="Local">
+<Tabs items={["ലോക്കൽ", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ഡൊമെയ്ൻ വിലാസമുള്ള സെർവറുകൾ", "തന്ത്രമുള്ള സെർവറുകൾ", "ക്ലയന്റ് സബ്നെറ്റുള്ള സെർവറുകൾ"]}>
+<Tab value="ലോക്കൽ">
 
 <Tabs items={["ഒഴിവാക്കിയത്", "പുതിയത്"]}>
 <Tab value="ഒഴിവാക്കിയത്">
@@ -718,7 +718,7 @@ sing-box 1.14.0-ൽ, DNS നിയമങ്ങളിലെ [`ip_version`](/confi
         "domain": [
           "example.com"
         ],
-        // other rules
+        // മറ്റ് റൂളുകൾ
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -962,11 +962,11 @@ sing-box 1.14.0-ൽ, DNS നിയമങ്ങളിലെ [`ip_version`](/confi
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // അല്ലെങ്കിൽ "domain_resolver": "local",
     }
   ],
 
-  // or
+  // അല്ലെങ്കിൽ
 
   "route": {
     "default_domain_resolver": {
@@ -1251,7 +1251,7 @@ sing-box 1.12-ൽ അവതരിപ്പിച്ച ചില പുതിയ
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // അല്ലെങ്കിൽ route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1461,7 +1461,7 @@ sing-box 1.9.0, QueryFullProcessImageNameW ഒരു Win32 പാത (`C:\folder
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ഡിഫോൾട്ട് മൂല്യം
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1479,7 +1479,7 @@ sing-box 1.9.0, QueryFullProcessImageNameW ഒരു Win32 പാത (`C:\folder
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ഡിഫോൾട്ട് മൂല്യം
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1575,7 +1575,7 @@ sing-box 1.9.0, QueryFullProcessImageNameW ഒരു Win32 പാത (`C:\folder
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // റൂൾ സെറ്റിന്റെ കാഷെ സംരക്ഷിക്കാൻ ആവശ്യമാണ്
     }
   }
 }
@@ -1645,7 +1645,7 @@ sing-box 1.9.0, QueryFullProcessImageNameW ഒരു Win32 പാത (`C:\folder
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // റൂൾ സെറ്റിന്റെ കാഷെ സംരക്ഷിക്കാൻ ആവശ്യമാണ്
     }
   }
 }

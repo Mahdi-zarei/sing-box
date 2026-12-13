@@ -17,18 +17,14 @@ title: नियम संच
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 पासून" />
-
 ### रचना [#structure]
 
 <Tabs items={["इनलाइन", "लोकल फाइल", "रिमोट फाइल"]}>
 <Tab value="इनलाइन">
 
-<Callout type="info" title="sing-box 1.10.0 पासून" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // पर्यायी
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: नियम संच
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // किंवा []
+  "format": "source", // किंवा binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: नियम संच
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // किंवा []
+  "format": "source", // किंवा binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // किंवा {}
   "update_interval": "",
 
-  // Deprecated
+  // कालबाह्य
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: नियम संच
 
 ### इनलाइन फील्ड [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 पासून" />
-
 #### rules
 
 **आवश्यक**
@@ -127,7 +121,7 @@ title: नियम संच
 
 <Callout type="info">
 
-sing-box 1.10.0 पासून फाइल बदलल्यास आपोआप रीलोड होईल.
+फाइल बदलल्यास आपोआप रीलोड होईल.
 
 </Callout>
 

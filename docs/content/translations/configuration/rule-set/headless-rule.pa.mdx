@@ -26,8 +26,6 @@ title: ਹੈੱਡਲੈੱਸ ਨਿਯਮ
 
 ### ਢਾਂਚਾ [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 ਤੋਂ" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: ਹੈੱਡਲੈੱਸ ਨਿਯਮ
 ਡਿਫ਼ੌਲਟ ਨਿਯਮ ਹੇਠ ਲਿਖੇ ਮੇਲ ਤਰਕ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `ਹੋਰ ਫ਼ੀਲਡ`
 
@@ -230,8 +229,6 @@ IP CIDR ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Linux, Windows ਅਤੇ macOS 'ਤੇ ਸਮਰਥਿਤ।
@@ -252,8 +249,6 @@ Android ਪੈਕੇਜ ਨਾਮ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -266,8 +261,6 @@ Android ਪੈਕੇਜ ਨਾਮ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -279,8 +272,6 @@ Android ਪੈਕੇਜ ਨਾਮ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -291,8 +282,6 @@ Android ਪੈਕੇਜ ਨਾਮ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ 'ਤੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -302,8 +291,6 @@ Android ਪੈਕੇਜ ਨਾਮ ਨਾਲ ਮੇਲ ਕਰੋ।
 ਨੈੱਟਵਰਕ ਇੰਟਰਫ਼ੇਸ (`network_type` ਵਰਗੇ ਮੁੱਲ) ਪਤੇ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
 
 <Callout type="info">
 

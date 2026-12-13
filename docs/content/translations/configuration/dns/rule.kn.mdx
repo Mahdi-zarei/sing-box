@@ -238,7 +238,7 @@ title: DNS ನಿಯಮ
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -386,8 +386,6 @@ GeoIP ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ ಮತ್ತು sing-b
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 ಸಾರ್ವಜನಿಕವಲ್ಲದ ಮೂಲ IP ಹೊಂದಿಸಿ.
 
 #### source_port
@@ -427,8 +425,6 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
 ಪ್ರಕ್ರಿಯೆಯ ಮಾರ್ಗ ಹೊಂದಿಸಿ.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -474,8 +470,6 @@ Clash ಮೋಡ್ ಹೊಂದಿಸಿ.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -488,8 +482,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -499,8 +491,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಮೀಟರ್ ಮಾಡಲಾಗಿದೆ ಎಂದು ಪರಿಗಣಿಸಿದರೆ (Android ನಲ್ಲಿ) ಅಥವಾ ದುಬಾರಿ ಎಂದು ಪರಿಗಣಿಸಿದರೆ, ಉದಾಹರಣೆಗೆ Cellular ಅಥವಾ Personal Hotspot (Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ) ಹೊಂದಿಸಿ.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -512,8 +502,6 @@ Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರ�
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -524,8 +512,6 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -535,8 +521,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 ನೆಟ್‌ವರ್ಕ್ ಇಂಟರ್‌ಫೇಸ್ (`network_type` ನಂತೆಯೇ ಮೌಲ್ಯಗಳು) ವಿಳಾಸವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -582,6 +566,7 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 | `local` | hosts ನಮೂದುಗಳು, ನೇಬರ್-ರೆಸಾಲ್ವ್ ಮಾಡಿದ ಹೋಸ್ಟ್‌ಗಳು ಮತ್ತು mDNS ಸ್ಥಳೀಯ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `mdns` | mDNS ಸ್ಥಳೀಯ ಡೊಮೇನ್‌ಗಳನ್ನು (`*.local.` ಮತ್ತು IPv4/IPv6 ಲಿಂಕ್-ಲೋಕಲ್ ರಿವರ್ಸ್ ವಲಯಗಳು) ಹೊಂದಿಸಿ |
 | `tailscale` | MagicDNS ಹೋಸ್ಟ್‌ಗಳು ಮತ್ತು DNS ರೂಟ್ ಪ್ರತ್ಯಯಗಳನ್ನು ಹೊಂದಿಸಿ |
+| `openvpn`     | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `openconnect` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `ikev2` | VPN ಸರ್ವರ್ ಪುಶ್ ಮಾಡಿದ ಸ್ಪ್ಲಿಟ್ DNS ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
 | `resolved` | systemd-resolved ಲಿಂಕ್‌ಗಳಿಂದ ಸ್ಪ್ಲಿಟ್ DNS ಮತ್ತು ಹುಡುಕಾಟ ಡೊಮೇನ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ |
@@ -640,13 +625,9 @@ WiFi BSSID ಹೊಂದಿಸಿ.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 [ನಿಯಮ ಸೆಟ್](/configuration/route/#rule_set) ಹೊಂದಿಸಿ.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 ರಿಂದ" />
 
 <Callout type="error" title="sing-box 1.10.0 ನಲ್ಲಿ ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ">
 
@@ -657,8 +638,6 @@ WiFi BSSID ಹೊಂದಿಸಿ.
 ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ `ip_cidr` ನಿಯಮ ಐಟಂಗಳು ಮೂಲ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡಿ.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ `ip_cidr` ನಿಯಮ ಐಟಂಗಳು ಮೂಲ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡಿ.
 
@@ -675,8 +654,6 @@ WiFi BSSID ಹೊಂದಿಸಿ.
 ಪ್ರತಿಕ್ರಿಯೆ ಹೊಂದಾಣಿಕೆ ಕ್ಷೇತ್ರಗಳಿಗೆ (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) ಅಗತ್ಯವಿದೆ. `evaluate` ಅಥವಾ ಪ್ರತಿಕ್ರಿಯೆ ಹೊಂದಾಣಿಕೆ ಕ್ಷೇತ್ರಗಳೊಂದಿಗೆ ಬಳಸಿದಾಗ `ip_cidr`, `ip_is_private` ಮತ್ತು `ip_accept_any` ಗೂ ಸಹ ಅಗತ್ಯವಿದೆ.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 DNS ಪ್ರಶ್ನೆ ಪ್ರತಿಕ್ರಿಯೆಯು ಕನಿಷ್ಠ ಒಂದು ವಿಳಾಸವನ್ನು ಒಳಗೊಂಡಿರುವಾಗ ಹೊಂದಿಸಿ.
 
@@ -768,23 +745,17 @@ GeoIP ಅನ್ನು sing-box 1.8.0 ನಲ್ಲಿ ಅಸಮ್ಮತಗೊಳ
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 ರಿಂದ" />
-
 ಪ್ರಶ್ನೆ ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ IP CIDR ಹೊಂದಿಸಿ.
 
 ಲೆಗಸಿ ವಿಳಾಸ ಫಿಲ್ಟರ್ ಕ್ಷೇತ್ರವಾಗಿ ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ. ಬದಲಿಗೆ `match_response` ಜೊತೆಗೆ ಬಳಸಿ, [ವಲಸೆ](/migration/#migrate-address-filter-fields-to-response-matching) ನೋಡಿ.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 ರಿಂದ" />
-
 ಪ್ರಶ್ನೆ ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ ಖಾಸಗಿ IP ಹೊಂದಿಸಿ.
 
 ಲೆಗಸಿ ವಿಳಾಸ ಫಿಲ್ಟರ್ ಕ್ಷೇತ್ರವಾಗಿ ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ. ಬದಲಿಗೆ `match_response` ಜೊತೆಗೆ ಬಳಸಿ, [ವಲಸೆ](/migration/#migrate-address-filter-fields-to-response-matching) ನೋಡಿ.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 <Callout type="error" title="sing-box 1.14.0 ನಲ್ಲಿ ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ">
 

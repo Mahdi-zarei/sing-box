@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // କିମ୍ବା {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // ଅପ୍ରଚଳିତ
+
+    "independent_cache": false,
+
+    // ଅପସାରିତ
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS କ୍ୟାଶ୍ ମିଆଦ ଶେଷ ଅକ୍ଷମ କରନ୍ତୁ
 ବିଶେଷ ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରତ୍ୟେକ DNS ସର୍ଭରର କ୍ୟାଶ୍ ସ୍ୱାଧୀନ କରନ୍ତୁ। ସକ୍ଷମ ହେଲେ, କାର୍ଯ୍ୟଦକ୍ଷତା ସାମାନ୍ୟ କମିଯିବ।
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
 
 LRU କ୍ୟାଶ୍ କ୍ଷମତା।
 
@@ -141,8 +145,6 @@ LRU କ୍ୟାଶ୍ କ୍ଷମତା।
 macOS ପରି ପରିବେଶରେ ସମସ୍ୟାଜନକ ହୋଇପାରେ, ଯେଉଁଠାରେ DNS ସିଷ୍ଟମ୍ ଦ୍ୱାରା ପ୍ରକ୍ସି ଏବଂ କ୍ୟାଶ୍ କରାଯାଏ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ଠାରୁ" />
 
 ଡିଫଲ୍ଟ ଭାବରେ ପ୍ରତ୍ୟେକ କ୍ୱେରୀରେ ନିର୍ଦ୍ଦିଷ୍ଟ IP ପ୍ରିଫିକ୍ସ ସହ ଏକ `edns0-subnet` OPT ଅତିରିକ୍ତ ରେକର୍ଡ ଯୋଡ଼ନ୍ତୁ।
 

@@ -17,18 +17,14 @@ title: Set Aturan
 
 </Callout>
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 ### Struktur [#structure]
 
 <Tabs items={["Inline", "Berkas Lokal", "Berkas Jarak Jauh"]}>
 <Tab value="Inline">
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // opsional
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Set Aturan
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // atau []
+  "format": "source", // atau binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Set aturan jarak jauh akan disimpan di cache jika `experimental.cache_file.enabl
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // atau []
+  "format": "source", // atau binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // atau {}
   "update_interval": "",
 
-  // Deprecated
+  // Usang
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Beberapa tag bertentangan dengan `type: inline`.
 
 ### Field Inline [#inline-fields]
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 #### rules
 
 **Wajib**
@@ -127,7 +121,7 @@ Opsional ketika `path` atau `url` menggunakan ekstensi `json` atau `srs`.
 
 <Callout type="info">
 
-Akan dimuat ulang secara otomatis jika berkas dimodifikasi sejak sing-box 1.10.0.
+Akan dimuat ulang secara otomatis jika berkas dimodifikasi.
 
 </Callout>
 

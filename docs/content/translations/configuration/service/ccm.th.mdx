@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
+<Callout type="error" title="ถูกลบใน sing-box 1.14.10">
+
+บริการ CCM ถูกลบออกแล้วใน sing-box 1.14.10 การใช้งานลักษณะนี้ไม่มีคุณค่า ให้ใช้ ADE แทน บริการนี้ไม่สามารถทำงานได้อย่างถูกต้องมานานแล้วและมีความเสี่ยง
+
+</Callout>
 
 บริการ CCM (Claude Code Multiplexer) เป็นบริการมัลติเพล็กซ์ที่ช่วยให้คุณเข้าถึงการสมัครใช้งาน Claude Code ในเครื่องของคุณจากระยะไกลผ่านโทเคนแบบกำหนดเอง
 
@@ -14,7 +18,7 @@ title: CCM
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // ฟิลด์ Listen
 
   "credential_path": "",
   "usages_path": "",

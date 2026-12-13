@@ -22,8 +22,6 @@ title: Acțiune de regulă DNS
 
 </Callout>
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 ### Structură
 
 ```json
@@ -31,7 +29,7 @@ title: Acțiune de regulă DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Câmpuri pentru acțiune
 }
 ```
 
@@ -65,7 +63,7 @@ nu s-a potrivit.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // implicit
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Când `speculative` este activat, interogarea este trimisă imediat ce regula se
 regulile race în așteptare; răspunsul ei este folosit doar după ce nicio regulă race nu s-a potrivit.
 
 #### strategy
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 <Callout type="error" title="Depreciat în sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Dacă nu este activat, `method` va fi suprascris temporar la `drop` după 50 de 
 Nu este disponibil când `method` este setat la drop.
 
 ### predefined
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 ```json
 {

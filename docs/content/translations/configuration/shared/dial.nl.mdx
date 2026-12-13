@@ -95,8 +95,6 @@ Het IPv6-adres waaraan wordt gebonden.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux.
@@ -124,8 +122,6 @@ Gehele getallen (bijvoorbeeld `1234`) en hexadecimale tekenreeksen (bijvoorbeeld
 Hergebruik het adres van de listener.
 
 #### netns
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Schakel TCP Multi Path in.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 Schakel TCP-keepalive uit.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Sinds sing-box 1.13.0">
+<Callout type="info">
 
 Standaardwaarde gewijzigd van `10m` naar `5m`.
 
@@ -180,8 +174,6 @@ Initiële periode van TCP-keepalive.
 Standaard wordt `5m` gebruikt.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 Interval van TCP-keepalive.
 
@@ -211,14 +203,12 @@ Deze optie gebruikt dezelfde indeling als de [route-actie van DNS-regels](/confi
 
 Deze optie rechtstreeks op een tekenreeks instellen staat gelijk aan het instellen van `server` van deze opties.
 
-| Outbound/endpoints | Betrokken domeinen       |
+| Uitgaande verbindingen/eindpunten | Betrokken domeinen       |
 |--------------------|--------------------------|
 | `direct`           | Domein in het verzoek    | 
 | overige            | Domein in het serveradres, domein van de ECH-configuratiequery |
 
 #### network_strategy
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Conflicteert met `bind_interface`, `inet4_bind_address` en `inet6_bind_address`.
 
 #### network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms met `auto_detect_interface` ingeschakeld.
@@ -259,8 +247,6 @@ Standaard wordt het standaardnetwerk van het apparaat gebruikt.
 
 #### fallback_network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms met `auto_detect_interface` ingeschakeld.
@@ -272,8 +258,6 @@ Terugvalnetwerktypen als voorkeursnetwerken niet beschikbaar zijn of een time-ou
 Standaard worden alle netwerken behalve de voorkeursnetwerken gebruikt.
 
 #### fallback_delay
-
-<Callout type="info" title="Sinds sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Beschikbare waarden: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Indien ingesteld, wordt de gevraagde domeinnaam vóór het verbinden omgezet naar een IP-adres.
 
-| Outbound | Betrokken domeinen       |
+| Uitgaande verbinding | Betrokken domeinen       |
 |----------|--------------------------|
 | `direct` | Domein in het verzoek    |
 | overige  | Domein in het serveradres |

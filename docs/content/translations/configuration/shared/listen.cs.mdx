@@ -53,7 +53,7 @@ title: Pole naslouchání
   "udp_timeout": "",
   "detour": "",
 
-  // Deprecated
+  // Zastaralé
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -77,13 +77,9 @@ Port pro naslouchání.
 
 #### bind_interface
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Síťové rozhraní, ke kterému se má vázat.
 
 #### routing_mark
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -97,13 +93,9 @@ Podporována jsou celá čísla (např. `1234`) a hexadecimální řetězce (nap
 
 #### reuse_addr
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Znovu použije adresu naslouchání.
 
 #### netns
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -131,13 +123,11 @@ Povolí TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Zakáže TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0">
+<Callout type="info">
 
 Výchozí hodnota změněna z `10m` na `5m`.
 
@@ -167,7 +157,7 @@ Ve výchozím stavu se použije `5m`.
 
 Pokud je nastaveno, spojení budou přeposlána do zadaného příchozího spojení.
 
-Vyžaduje podporu cílového příchozího spojení, viz [Injectable](/configuration/inbound/#fields).
+Vyžaduje podporu cílového příchozího spojení, viz [Lze vkládat](/configuration/inbound/#fields).
 
 #### sniff
 

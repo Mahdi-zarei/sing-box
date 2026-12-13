@@ -238,7 +238,7 @@ title: DNS नियम
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // कालबाह्य
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS नियम
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`इतर फील्ड`
 
 रूल-सेटमध्ये `invert` शिवाय फक्त एकच डिफॉल्ट नियम असल्यास, वरील लॉजिकनुसार त्याची फील्ड बाहेरील नियमात विलीन मानली जातात; अन्यथा, तो `other field` म्हणून जुळवला जातो; वेगवेगळे रूल-सेट नेहमी OR अर्थ राखतात.
 
@@ -398,8 +398,6 @@ GeoIP कालबाह्य आहे आणि sing-box 1.12.0 मध्य�
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 पासून" />
-
 नॉन-पब्लिक सोर्स IP जुळवा.
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP कालबाह्य आहे आणि sing-box 1.12.0 मध्य�
 प्रोसेस पाथ जुळवा.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 पासून" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ Clash मोड जुळवा.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 पासून" />
-
 <Callout type="info">
 
 फक्त Android आणि Apple प्लॅटफॉर्मवरील ग्राफिकल क्लायंटमध्ये समर्थित.
@@ -500,8 +494,6 @@ Clash मोड जुळवा.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 पासून" />
-
 <Callout type="info">
 
 फक्त Android आणि Apple प्लॅटफॉर्मवरील ग्राफिकल क्लायंटमध्ये समर्थित.
@@ -513,8 +505,6 @@ Clash मोड जुळवा.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 पासून" />
-
 <Callout type="info">
 
 फक्त Apple प्लॅटफॉर्मवरील ग्राफिकल क्लायंटमध्ये समर्थित.
@@ -524,8 +514,6 @@ Clash मोड जुळवा.
 नेटवर्क लो डेटा मोडमध्ये असल्यास जुळवा.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 पासून" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Clash मोड जुळवा.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 पासून" />
-
 <Callout type="info">
 
 फक्त Android आणि Apple प्लॅटफॉर्मवरील ग्राफिकल क्लायंटमध्ये समर्थित.
@@ -548,8 +534,6 @@ Clash मोड जुळवा.
 नेटवर्क इंटरफेसचा (मूल्ये `network_type` प्रमाणेच) ॲड्रेस जुळवा.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 पासून" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ DHCP लीजमधून सोर्स डिव्हाइसचे हो
 | `local`       | hosts एंट्री, नेबर-रिझॉल्व्ह होस्ट आणि mDNS लोकल डोमेन जुळवा |
 | `mdns`        | mDNS लोकल डोमेन (`*.local.` आणि IPv4/IPv6 link-local रिव्हर्स झोन) जुळवा |
 | `tailscale`   | MagicDNS होस्ट आणि DNS रूट सफिक्स जुळवा |
+| `openvpn`     | VPN सर्व्हरने पुश केलेले split DNS आणि सर्च डोमेन जुळवा |
 | `openconnect` | VPN सर्व्हरने पुश केलेले split DNS आणि सर्च डोमेन जुळवा |
 | `ikev2`       | VPN सर्व्हरने पुश केलेले split DNS डोमेन जुळवा |
 | `resolved`    | systemd-resolved लिंकमधील split DNS आणि सर्च डोमेन जुळवा |
@@ -653,13 +638,9 @@ WiFi BSSID जुळवा.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 पासून" />
-
 [रूल-सेट](/configuration/route/#rule_set) जुळवा.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 पासून" />
 
 <Callout type="error" title="sing-box 1.10.0 मध्ये कालबाह्य">
 
@@ -670,8 +651,6 @@ WiFi BSSID जुळवा.
 रूल-सेटमधील `ip_cidr` नियम आयटम सोर्स IP शी जुळवा.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 पासून" />
 
 रूल-सेटमधील `ip_cidr` नियम आयटम सोर्स IP शी जुळवा.
 
@@ -692,8 +671,6 @@ WiFi BSSID जुळवा.
 `evaluate` किंवा प्रतिसाद मॅच फील्डसोबत वापरताना `ip_cidr`, `ip_is_private` आणि `ip_accept_any` साठीही आवश्यक.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 पासून" />
 
 DNS क्वेरी प्रतिसादात किमान एक ॲड्रेस असल्यास जुळवा.
 
@@ -786,8 +763,6 @@ GeoIP sing-box 1.8.0 मध्ये कालबाह्य झाले आ�
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 पासून" />
-
 क्वेरी प्रतिसादासह IP CIDR जुळवा.
 
 लेगसी ॲड्रेस फिल्टर फील्ड म्हणून कालबाह्य. त्याऐवजी `match_response` सोबत वापरा,
@@ -795,16 +770,12 @@ GeoIP sing-box 1.8.0 मध्ये कालबाह्य झाले आ�
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 पासून" />
-
 क्वेरी प्रतिसादासह प्रायव्हेट IP जुळवा.
 
 लेगसी ॲड्रेस फिल्टर फील्ड म्हणून कालबाह्य. त्याऐवजी `match_response` सोबत वापरा,
 [मायग्रेशन](/migration/#migrate-address-filter-fields-to-response-matching) पहा.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 पासून" />
 
 <Callout type="error" title="sing-box 1.14.0 मध्ये कालबाह्य">
 

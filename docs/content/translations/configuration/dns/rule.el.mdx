@@ -238,7 +238,7 @@ title: Κανόνας DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Παρωχημένο
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: Κανόνας DNS
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`άλλα πεδία`
 
 Όταν ένα rule-set περιέχει μόνο έναν προεπιλεγμένο κανόνα χωρίς `invert`, τα πεδία του θεωρούνται συγχωνευμένα στον εξωτερικό κανόνα σύμφωνα με την παραπάνω λογική· διαφορετικά, αντιστοιχίζεται ως `other field`. Διαφορετικά rule-sets διατηρούν πάντα σημασιολογία OR.
 
@@ -288,7 +288,7 @@ title: Κανόνας DNS
 
 #### inbound
 
-Tags των [Inbound](/configuration/inbound/).
+Tags των [εισερχόμενων συνδέσεων](/configuration/inbound/).
 
 #### ip_version
 
@@ -360,7 +360,7 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### protocol
 
-Πρωτόκολλο που εντοπίστηκε μέσω sniffing· για λεπτομέρειες δείτε το [Sniff](/configuration/route/sniff/).
+Πρωτόκολλο που εντοπίστηκε μέσω sniffing· για λεπτομέρειες δείτε την ενότητα [Ανίχνευση πρωτοκόλλου](/configuration/route/sniff/).
 
 #### domain
 
@@ -404,8 +404,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### source_ip_is_private
 
-<Callout type="info" title="Από το sing-box 1.8.0" />
-
 Αντιστοίχιση μη δημόσιας IP προέλευσης.
 
 #### source_port
@@ -445,8 +443,6 @@ Tags των [Inbound](/configuration/inbound/).
 Αντιστοίχιση διαδρομής διεργασίας.
 
 #### process_path_regex
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### network_type
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -506,8 +500,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### network_is_expensive
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -519,8 +511,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### network_is_constrained
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε πλατφόρμες Apple.
@@ -530,8 +520,6 @@ Tags των [Inbound](/configuration/inbound/).
 Ταιριάζει αν το δίκτυο βρίσκεται σε λειτουργία χαμηλής κατανάλωσης δεδομένων.
 
 #### interface_address
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### network_interface_address
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -554,8 +540,6 @@ Tags των [Inbound](/configuration/inbound/).
 Αντιστοιχίζει τη διεύθυνση της διεπαφής δικτύου (ίδιες τιμές με το `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Tags των [Inbound](/configuration/inbound/).
 | `local`       | Αντιστοιχίζει καταχωρίσεις hosts, hosts από επίλυση γειτόνων και τοπικούς τομείς mDNS |
 | `mdns`        | Αντιστοιχίζει τοπικούς τομείς mDNS (`*.local.` και ζώνες αντίστροφης αναζήτησης link-local IPv4/IPv6) |
 | `tailscale`   | Αντιστοιχίζει hosts MagicDNS και επιθέματα δρομολόγησης DNS                  |
+| `openvpn`     | Αντιστοιχίζει split DNS και τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `openconnect` | Αντιστοιχίζει split DNS και τομείς αναζήτησης που προωθούνται από τον διακομιστή VPN |
 | `ikev2`       | Αντιστοιχίζει τομείς split DNS που προωθούνται από τον διακομιστή VPN        |
 | `resolved`    | Αντιστοιχίζει split DNS και τομείς αναζήτησης από συνδέσμους του systemd-resolved |
@@ -659,13 +644,9 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### rule_set
 
-<Callout type="info" title="Από το sing-box 1.8.0" />
-
-Αντιστοίχιση [rule-set](/configuration/route/#rule_set).
+Αντιστοίχιση [συνόλου κανόνων](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Από το sing-box 1.9.0" />
 
 <Callout type="error" title="Παρωχημένο στο sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Tags των [Inbound](/configuration/inbound/).
 Κάνει τα στοιχεία κανόνων `ip_cidr` των rule-sets να αντιστοιχίζουν την IP προέλευσης.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 Κάνει τα στοιχεία κανόνων `ip_cidr` των rule-sets να αντιστοιχίζουν την IP προέλευσης.
 
@@ -699,8 +678,6 @@ Tags των [Inbound](/configuration/inbound/).
 Απαιτείται επίσης για τα `ip_cidr`, `ip_is_private` και `ip_accept_any` όταν χρησιμοποιούνται με `evaluate` ή με πεδία αντιστοίχισης απόκρισης.
 
 #### ip_accept_any
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 Ταιριάζει όταν η απόκριση του ερωτήματος DNS περιέχει τουλάχιστον μία διεύθυνση.
 
@@ -793,8 +770,6 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### ip_cidr
 
-<Callout type="info" title="Από το sing-box 1.9.0" />
-
 Αντιστοίχιση IP CIDR με την απόκριση του ερωτήματος.
 
 Ως παλαιού τύπου πεδίο φιλτραρίσματος διευθύνσεων είναι παρωχημένο. Χρησιμοποιήστε το αντ’ αυτού μαζί με το `match_response`·
@@ -802,16 +777,12 @@ Tags των [Inbound](/configuration/inbound/).
 
 #### ip_is_private
 
-<Callout type="info" title="Από το sing-box 1.9.0" />
-
 Αντιστοίχιση ιδιωτικής IP με την απόκριση του ερωτήματος.
 
 Ως παλαιού τύπου πεδίο φιλτραρίσματος διευθύνσεων είναι παρωχημένο. Χρησιμοποιήστε το αντ’ αυτού μαζί με το `match_response`·
 δείτε τη [Μετάβαση](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 <Callout type="error" title="Παρωχημένο στο sing-box 1.14.0">
 

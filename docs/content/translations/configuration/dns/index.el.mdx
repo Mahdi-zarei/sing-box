@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // ή {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Παρωχημένο
+
+    "independent_cache": false,
+
+    // Καταργήθηκαν
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Tag του προεπιλεγμένου διακομιστή DNS.
 Κάνει την κρυφή μνήμη κάθε διακομιστή DNS ανεξάρτητη για ειδικούς σκοπούς. Αν ενεργοποιηθεί, μειώνει ελαφρώς την απόδοση.
 
 #### cache_capacity
-
-<Callout type="info" title="Από το sing-box 1.11.0" />
 
 Χωρητικότητα της κρυφής μνήμης LRU.
 
@@ -141,8 +145,6 @@ Tag του προεπιλεγμένου διακομιστή DNS.
 προβλήματα σε περιβάλλοντα όπως το macOS, όπου το DNS διοχετεύεται μέσω διακομιστή μεσολάβησης και αποθηκεύεται προσωρινά από το σύστημα.
 
 #### client_subnet
-
-<Callout type="info" title="Από το sing-box 1.9.0" />
 
 Προσθέτει από προεπιλογή σε κάθε ερώτημα μια πρόσθετη εγγραφή OPT `edns0-subnet` με το καθορισμένο πρόθεμα IP.
 

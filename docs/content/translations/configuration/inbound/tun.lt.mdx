@@ -99,6 +99,7 @@ Palaikoma tik Linux, Windows ir macOS sistemose.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Palaikoma tik Linux, Windows ir macOS sistemose.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT laukai
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Palaikoma tik Linux, Windows ir macOS sistemose.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Pasenę
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -249,8 +250,6 @@ Nustačius, `auto_route` ir `auto_redirect` veikia vardų srities viduje, o jei 
 Nesuderinama su `platform`.
 
 #### address
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 Tun sąsajos IPv4 ir IPv6 prefiksas.
 
@@ -325,8 +324,6 @@ GSO nesuteikia jokių pranašumų skaidraus tarpinio serverio scenarijuose, yra 
 
 </Callout>
 
-<Callout type="info" title="Nuo sing-box 1.8.0" />
-
 <Callout type="info">
 
 Palaikoma tik Linux sistemoje su įjungtu `auto_route`.
@@ -359,23 +356,17 @@ Linux sistemoje `auto_redirect` visada rekomenduojamas: jis užtikrina geresnį 
 
 #### iproute2_table_index
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 `auto_route` sugeneruotas Linux iproute2 lentelės indeksas.
 
 Numatytoji reikšmė – `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 `auto_route` sugeneruotas pradinis Linux iproute2 taisyklės indeksas.
 
 Numatytoji reikšmė – `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -402,15 +393,11 @@ Nesuderinama su `route.default_mark` ir `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 Įeinančio ryšio žymė (mark), kurią naudoja `auto_redirect`.
 
 Numatytoji reikšmė – `0x2023` (`0x400000` Android sistemoje).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 Išeinančio ryšio žymė (mark), kurią naudoja `auto_redirect`.
 
@@ -418,23 +405,17 @@ Numatytoji reikšmė – `0x2024` (`0x200000` Android sistemoje).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Ryšio atstatymo žymė (reset mark), kurią naudoja `auto_redirect` išankstinis atitikimas.
 
 Numatytoji reikšmė – `0x2025` (`0x600000` Android sistemoje).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 NFQueue numeris, kurį naudoja `auto_redirect` išankstinis atitikimas.
 
 Numatytoji reikšmė – `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Nuo sing-box 1.12.18" />
 
 `auto_redirect` sugeneruotas atsarginis Linux iproute2 taisyklės indeksas.
 
@@ -444,8 +425,6 @@ nukreipiant srautą į sing-box lentelę tik tada, kai sistemos lentelėse neran
 Numatytoji reikšmė – `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -460,8 +439,6 @@ Tokį srautą paprastai sukuria „Apple” sistemos.
 Įjungus, MPTCP ryšiai aplenks sing-box ir jungsis tiesiogiai; kitu atveju, siekiant išvengti klaidų, pagal numatytuosius nustatymus jie bus atmesti.
 
 #### loopback_address
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 Grįžtamojo ryšio (loopback) adresai priverčia TCP ryšius į nurodytą adresą prisijungti prie šaltinio adreso.
 
@@ -491,8 +468,6 @@ Tam tikrose situacijose tai gali trukdyti tinkamai veikti kai kurioms Windows pr
 
 #### route_address
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 Naudoti pasirinktinius maršrutus vietoj numatytųjų, kai įjungtas `auto_route`.
 
 #### inet4_route_address
@@ -516,8 +491,6 @@ Naudoti pasirinktinius maršrutus vietoj numatytųjų, kai įjungtas `auto_route
 Naudoti pasirinktinius maršrutus vietoj numatytųjų, kai įjungtas `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 Išskirti pasirinktinius maršrutus, kai įjungtas `auto_route`.
 
@@ -546,8 +519,6 @@ Išskirti pasirinktinius maršrutus, kai įjungtas `auto_route`.
 <Tabs items={["Su įjungtu auto_redirect", "Be įjungto auto_redirect"]}>
 <Tab value="Su įjungtu auto_redirect">
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 <Callout type="info">
 
 Palaikoma tik Linux sistemoje ir reikalauja įjungtų `auto_route` bei `auto_redirect`.
@@ -561,8 +532,6 @@ Nesuderinama su `route.default_mark` ir `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Be įjungto auto_redirect">
-
-<Callout type="info" title="Nuo sing-box 1.11.0" />
 
 Pridėti paskirties IP CIDR taisykles iš nurodytų taisyklių rinkinių prie maršrutų; tai atitinka pridėjimą prie `route_address`.
 Neatitinkantis srautas aplenks sing-box maršrutus.
@@ -579,8 +548,6 @@ tačiau puikiai veikia visuose komandinės eilutės klientuose bei Linux ir Wind
 <Tabs items={["Su įjungtu auto_redirect", "Be įjungto auto_redirect"]}>
 <Tab value="Su įjungtu auto_redirect">
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 <Callout type="info">
 
 Palaikoma tik Linux sistemoje ir reikalauja įjungtų `auto_route` bei `auto_redirect`.
@@ -592,8 +559,6 @@ Atitinkantis srautas aplenks sing-box maršrutus.
 
 </Tab>
 <Tab value="Be įjungto auto_redirect">
-
-<Callout type="info" title="Nuo sing-box 1.11.0" />
 
 Pridėti paskirties IP CIDR taisykles iš nurodytų taisyklių rinkinių prie maršrutų; tai atitinka pridėjimą prie `route_exclude_address`.
 Atitinkantis srautas aplenks sing-box maršrutus.
@@ -607,7 +572,7 @@ tačiau puikiai veikia visuose komandinės eilutės klientuose bei Linux ir Wind
 
 #### endpoint_independent_nat
 
-Ši parinktis neturi poveikio nuo sing-box 1.11.0 ir gali būti pašalinta iš konfigūracijos.
+Ši parinktis neturi poveikio ir gali būti pašalinta iš konfigūracijos.
 
 Nuo sing-box 1.14.0 naudokite [UDP NAT laukus](/configuration/shared/udp-nat/),
 kad pritaikytumėte susiejimo ir filtravimo veikimą.

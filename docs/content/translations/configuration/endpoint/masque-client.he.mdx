@@ -4,7 +4,7 @@ title: לקוח MASQUE
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
-ה-Endpoint ‏`masque-client` הוא לקוח Proxy ל-IP מעל HTTP (‏[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
+נקודת הקצה ‏`masque-client` היא לקוח פרוקסי ל-IP מעל HTTP (‏[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## מבנה [#structure]
 
@@ -32,9 +32,9 @@ title: לקוח MASQUE
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // שדות HTTP2 / שדות QUIC
+  ... // שדות UDP NAT
+  ... // שדות חיוג
 }
 ```
 
@@ -74,7 +74,7 @@ title: לקוח MASQUE
 
 ### path
 
-נתיב תבנית URI של משאב ה-IP proxying, עשוי להכיל את המשתנים `target` ו-`ipproto`.
+הנתיב בתבנית ה-URI של משאב הפרוקסי ל-IP. הנתיב עשוי להכיל את המשתנים `target` ו-`ipproto`.
 
 כברירת מחדל נעשה שימוש ב-`/.well-known/masque/ip/{target}/{ipproto}/`.
 
@@ -129,7 +129,7 @@ title: לקוח MASQUE
 
 רשימת קידומות IP לפרסום לשרת.
 
-השרת ינתב תעבורה עבור קידומות אלו אל תוך ה-Endpoint הזה, שם היא תטופל כתעבורת Inbound.
+השרת ינתב תעבורה עבור קידומות אלו אל נקודת קצה זו, שם היא תטופל כתעבורה נכנסת.
 
 ### system
 
@@ -153,7 +153,7 @@ title: לקוח MASQUE
 
 ### on_demand
 
-אפשור ניתוק של ה-Endpoint בעת הצורך.
+אפשור ניתוק נקודת הקצה בעת הצורך.
 
 ## שדות HTTP2 [#http2-fields]
 

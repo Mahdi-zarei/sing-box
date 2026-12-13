@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Sedan sing-box 1.12.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // eller {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // Dial-fält
 }
 ```
 
@@ -135,8 +133,6 @@ Anger om noden ska annonsera sig själv som en utgångsnod.
 
 #### advertise_tags
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Taggar som ska annonseras för noden, för tillämpning av ACL-regler.
 
 Exempel: `["tag:server"]`
@@ -151,31 +147,21 @@ En port väljs automatiskt som standard.
 
 #### relay_server_port
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Porten att lyssna på för inkommande reläanslutningar från andra Tailscale-noder.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 Statiska slutpunkter som ska annonseras för reläservern.
 
 #### system_interface
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Skapa ett TUN-systemgränssnitt för Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Anpassat namn på TUN-gränssnittet. Som standard används `tailscale` (eller `utun` på macOS).
 
 #### system_interface_mtu
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 Åsidosätt TUN MTU. Som standard används Tailscales egen MTU.
 
@@ -257,4 +243,4 @@ Se [Dial-fält](/configuration/shared/dial/) för mer information.
 
 ### Interaktiv autentisering [#interactive-authentication]
 
-Använd `Tools` > `Endpoints` i sing-box dashboard eller valfri grafisk sing-box-klient för att autentisera och hantera slutpunkten.
+Använd `Verktyg` > `Slutpunkter` i sing-box-panelen eller någon grafisk sing-box-klient för att autentisera och hantera slutpunkten.

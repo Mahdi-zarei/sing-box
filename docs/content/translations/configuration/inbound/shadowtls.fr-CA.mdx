@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Champs d’écoute
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Champs de connexion
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Champs de connexion
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ Mode strict de ShadowTLS.
 Disponible uniquement avec la version 3 du protocole ShadowTLS.
 
 #### wildcard_sni
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Mode SNI générique de ShadowTLS.
 

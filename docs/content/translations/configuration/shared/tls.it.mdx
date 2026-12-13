@@ -52,7 +52,7 @@ title: TLS
 
 </Callout>
 
-### Inbound
+### In entrata [#inbound]
 
 ```json
 {
@@ -122,7 +122,7 @@ title: TLS
 }
 ```
 
-### Outbound
+### In uscita [#outbound]
 
 ```json
 {
@@ -313,8 +313,6 @@ Se vuoto, viene usato un elenco predefinito sicuro. Le suite di cifratura predef
 
 #### curve_preferences
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 Insieme dei meccanismi di scambio delle chiavi supportati. L’ordine dell’elenco viene ignorato e i meccanismi di scambio delle chiavi vengono scelti
 da questo elenco secondo un ordine di preferenza interno di Golang.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo client**
 
 Elenco degli hash SHA-256 delle chiavi pubbliche dei certificati del server, in formato base64.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo client**
 
 Array di righe della catena di certificati del client, in formato PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 **Solo client**
 
@@ -396,15 +388,11 @@ Il percorso della catena di certificati del client, in formato PEM.
 
 #### client_key
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo client**
 
 Array di righe della chiave privata del client, in formato PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 **Solo client**
 
@@ -430,8 +418,6 @@ Il percorso della chiave privata del server, in formato PEM.
 
 #### client_authentication
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo server**
 
 Il tipo di autenticazione del client da usare.
@@ -449,15 +435,11 @@ Se questa opzione è impostata su `verify-if-given` o `require-and-verify`, è n
 
 #### client_certificate
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo server**
 
 Array di righe della catena di certificati del client, in formato PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 **Solo server**
 
@@ -481,8 +463,6 @@ L’hash viene calcolato sull’intero certificato codificato in DER, vedi [cert
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo server**
 
 Elenco degli hash SHA-256 delle chiavi pubbliche dei certificati del client, in formato base64.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX può migliorare le prestazioni solo quando `splice(2)` è disponibile (e
 Abilita il supporto della trasmissione TLS nel kernel.
 
 #### kernel_rx
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ Se vuoto, si tenta di caricarla dal DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 **Solo client**
 
 Sostituisce il nome di dominio usato per le query dei record HTTPS di ECH.
@@ -696,8 +670,6 @@ Sostituisce il nome di dominio usato per le query dei record HTTPS di ECH.
 Se vuoto, per le query viene usato `server_name`.
 
 #### fragment
-
-<Callout type="info" title="Da sing-box 1.12.0" />
 
 **Solo client**
 
@@ -717,8 +689,6 @@ perché si presume che la destinazione sia locale o dietro un proxy trasparente.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 **Solo client**
 
 Il valore di ripiego usato quando la segmentazione TLS non riesce a determinare automaticamente il tempo di attesa.
@@ -726,8 +696,6 @@ Il valore di ripiego usato quando la segmentazione TLS non riesce a determinare 
 Per impostazione predefinita viene usato `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Da sing-box 1.12.0" />
 
 **Solo client**
 
@@ -801,7 +769,7 @@ Il provider CA ACME da usare.
 
 | Valore                  | Provider      |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (predefinito) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Personalizzato |
 

@@ -4,7 +4,7 @@ title: IKEv2 客户端
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-`ikev2-client` endpoint 是一个 IKEv2/IPsec（[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)）客户端。
+`ikev2-client` 端点是一个 IKEv2/IPsec（[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)）客户端。
 
 ## 结构
 
@@ -219,7 +219,7 @@ strongSwan 格式的 IKE SA 提案列表。
 
 ### esp_proposals
 
-strongSwan 格式的 ESP（Child SA）提案列表。提案中的密钥交换方式在 Child SA 换钥时生效。
+strongSwan 格式的 ESP（子 SA）提案列表。提案中的密钥交换方式在子 SA 更新密钥时生效。
 
 ### post_quantum
 
@@ -242,7 +242,7 @@ IKE SA 的最长寿命，默认为 `4h`。
 
 ### child_lifetime
 
-Child SA 的最长寿命，默认为 `2h`。
+子 SA 的最长寿命，默认为 `2h`。
 
 ### system
 
@@ -250,7 +250,7 @@ Child SA 的最长寿命，默认为 `2h`。
 
 需要特权且不能与已有系统接口冲突。
 
-endpoint 会配置接口地址和 MTU，但不会安装操作系统路由或 DNS 设置。
+端点会配置接口地址和 MTU，但不会安装操作系统路由或 DNS 设置。
 
 如果禁用，sing-box 将使用内部网络栈。
 
@@ -270,7 +270,7 @@ endpoint 会配置接口地址和 MTU，但不会安装操作系统路由或 DNS
 
 ### on_demand
 
-允许该 endpoint 在需要时断开连接。
+允许该端点在需要时断开连接。
 
 ## UDP NAT 字段
 

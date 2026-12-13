@@ -73,12 +73,12 @@ RCode ట్రాన్స్‌పోర్ట్ తరచుగా ప్ర
 
 | RCode             | వివరణ           | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `లోపం లేదు`            |
+| `format_error`    | `ఫార్మాట్ లోపం`        |
+| `server_failure`  | `సర్వర్ వైఫల్యం`      |
+| `name_error`      | `డొమైన్ ఉనికిలో లేదు` |
+| `not_implemented` | `అమలు చేయబడలేదు`     |
+| `refused`         | `క్వెరీ తిరస్కరించబడింది`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS సర్వర్‌కు కనెక్ట్ కావడానిక�
 ఖాళీగా ఉంటే డిఫాల్ట్ అవుట్‌బౌండ్ ఉపయోగించబడుతుంది.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 నుండి" />
 
 డిఫాల్ట్‌గా ప్రతి ప్రశ్నకు పేర్కొన్న IP ప్రిఫిక్స్‌తో `edns0-subnet` OPT అదనపు రికార్డ్‌ను జోడించండి.
 

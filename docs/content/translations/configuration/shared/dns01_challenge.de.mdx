@@ -31,7 +31,7 @@ title: DNS01-Challenge-Felder
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Anbieterfelder
 }
 ```
 
@@ -91,8 +91,6 @@ Der DNS-Anbieter. Anbieterspezifische Felder siehe unten.
 
 ##### security_token
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Security Token für temporäre STS-Anmeldedaten.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Security Token für temporäre STS-Anmeldedaten.
 
 ##### zone_token
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Optionales API-Token mit der Berechtigung `Zone:Read`.
 
 Ist es angegeben, kann `api_token` auf eine einzelne Zone beschränkt werden.
 
 #### ACME-DNS
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 ```json
 {

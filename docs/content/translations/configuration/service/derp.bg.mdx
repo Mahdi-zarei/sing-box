@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="От версия sing-box 1.12.0" />
-
 Услугата DERP представлява Tailscale DERP сървър, подобен на [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Структура [#structure]
@@ -12,7 +10,7 @@ title: DERP
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Полета за слушане
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ URL адрес за проверка на клиенти.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Полета за HTTP клиент
 }
 ```
 
@@ -99,7 +97,7 @@ URL адрес за проверка на клиенти.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Полета за свързване
 }
 ```
 
@@ -129,7 +127,7 @@ URL адрес за проверка на клиенти.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Полета за слушане
 }
 ```
 

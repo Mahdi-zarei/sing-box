@@ -238,7 +238,7 @@ title: Pravidlo DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Zastarané
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -358,7 +358,7 @@ Používateľské meno, podrobnosti pozrite pri jednotlivých prichádzajúcich 
 
 #### protocol
 
-Detegovaný protokol, podrobnosti pozrite v [Sniff](/configuration/route/sniff/).
+Detegovaný protokol, podrobnosti pozrite v časti [Detekcia protokolu](/configuration/route/sniff/).
 
 #### domain
 
@@ -402,8 +402,6 @@ Porovnáva zdrojový IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Porovnáva neverejnú zdrojovú IP adresu.
 
 #### source_port
@@ -443,8 +441,6 @@ Podporované iba v Linuxe, Windows a macOS.
 Porovnáva cestu k procesu.
 
 #### process_path_regex
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -490,8 +486,6 @@ Porovnáva režim Clash.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -504,8 +498,6 @@ Dostupné hodnoty: `wifi`, `cellular`, `ethernet` a `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -517,8 +509,6 @@ napríklad mobilná sieť či Osobný hotspot (na platformách Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Apple.
@@ -528,8 +518,6 @@ Podporované iba v grafických klientoch na platformách Apple.
 Vyhovuje, ak je sieť v režime nízkych dát (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -541,8 +529,6 @@ Porovnáva adresu rozhrania.
 
 #### network_interface_address
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -552,8 +538,6 @@ Podporované iba v grafických klientoch na platformách Android a Apple.
 Porovnáva adresu sieťového rozhrania (rovnaké hodnoty ako `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -599,6 +583,7 @@ Porovnáva preferované domény zadaných serverov DNS.
 | `local` | Porovnáva záznamy hosts, hostiteľov preložených cez susedov a lokálne domény mDNS |
 | `mdns` | Porovnáva lokálne domény mDNS (`*.local.` a reverzné link-local zóny IPv4/IPv6) |
 | `tailscale` | Porovnáva hostiteľov MagicDNS a prípony trás DNS |
+| `openvpn`     | Porovnáva domény split DNS a vyhľadávacie domény poskytnuté serverom VPN |
 | `openconnect` | Porovnáva domény split DNS a vyhľadávacie domény poskytnuté serverom VPN |
 | `ikev2` | Porovnáva domény split DNS poskytnuté serverom VPN |
 | `resolved` | Porovnáva domény split DNS a vyhľadávacie domény z liniek systemd-resolved |
@@ -657,13 +642,9 @@ Porovnáva BSSID siete Wi‑Fi.
 
 #### rule_set
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Porovnáva [sadu pravidiel](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 <Callout type="error" title="Zastarané v sing-box 1.10.0">
 
@@ -674,8 +655,6 @@ Voľba `rule_set_ipcidr_match_source` bola premenovaná na `rule_set_ip_cidr_mat
 Spôsobí, že položky pravidiel `ip_cidr` v sadách pravidiel porovnávajú zdrojovú IP adresu.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Spôsobí, že položky pravidiel `ip_cidr` v sadách pravidiel porovnávajú zdrojovú IP adresu.
 
@@ -697,8 +676,6 @@ Povinné pre polia porovnania odpovede (`response_rcode`, `response_answer`, `re
 Povinné aj pre `ip_cidr`, `ip_is_private` a `ip_accept_any` pri použití s `evaluate` alebo poľami porovnania odpovede.
 
 #### ip_accept_any
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Vyhovuje, ak odpoveď na dopyt DNS obsahuje aspoň jednu adresu.
 
@@ -791,8 +768,6 @@ Porovnáva GeoIP s odpoveďou na dopyt.
 
 #### ip_cidr
 
-<Callout type="info" title="Od sing-box 1.9.0" />
-
 Porovnáva IP CIDR s odpoveďou na dopyt.
 
 Ako staršie pole filtrovania adries je zastarané. Použite namiesto toho s `match_response`,
@@ -800,16 +775,12 @@ pozrite [Migrácia](/migration/#migrate-address-filter-fields-to-response-matchi
 
 #### ip_is_private
 
-<Callout type="info" title="Od sing-box 1.9.0" />
-
 Porovnáva privátnu IP adresu s odpoveďou na dopyt.
 
 Ako staršie pole filtrovania adries je zastarané. Použite namiesto toho s `match_response`,
 pozrite [Migrácia](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="error" title="Zastarané v sing-box 1.14.0">
 

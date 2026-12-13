@@ -51,13 +51,13 @@ title: Định tuyến
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // hoặc {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Đã loại bỏ
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Bạn có thể bỏ qua dấu mảng JSON `[]` khi nội dung chỉ có một m
 Danh sách [Quy tắc định tuyến](/configuration/route/rule/).
 
 #### rule_set
-
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
 
 Danh sách [bộ quy tắc](/configuration/rule-set/).
 
@@ -183,15 +181,11 @@ Nếu để trống và `http_clients` được định nghĩa, ứng dụng kh�
 
 #### default_domain_resolver
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 Xem [Trường Dial](/configuration/shared/dial/#domain_resolver) để biết chi tiết.
 
 Có thể bị ghi đè bởi `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 Xem [Trường Dial](/configuration/shared/dial/#network_strategy) để biết chi tiết.
 
@@ -203,18 +197,12 @@ Xung đột với `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 Xem [Trường Dial](/configuration/shared/dial/#network_type) để biết chi tiết.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 Xem [Trường Dial](/configuration/shared/dial/#fallback_network_type) để biết chi tiết.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 Xem [Trường Dial](/configuration/shared/dial/#fallback_delay) để biết chi tiết.

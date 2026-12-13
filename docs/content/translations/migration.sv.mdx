@@ -742,7 +742,7 @@ DNS-servrar har omarbetats för bättre prestanda och skalbarhet.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // andra regler
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ De äldre utgående DNS-reglerna är föråldrade och kan ersättas med nya alte
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // eller "domain_resolver": "local",
     }
   ],
 
-  // or
+  // eller
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Fält för åsidosättande av mål i direct-outbound är föråldrade och kan er
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // eller route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ vilket påverkar befintlig användning av `process_path` i Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // standardvärde
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ vilket påverkar befintlig användning av `process_path` i Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // standardvärde
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Kommandon i `sing-box geoip` hjälper dig att konvertera anpassade GeoIP-filer t
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // krävs för att spara cachen för regeluppsättningar
     }
   }
 }
@@ -1676,7 +1676,7 @@ Kommandon i `sing-box geosite` hjälper dig att konvertera anpassade Geosite-fil
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // krävs för att spara cachen för regeluppsättningar
     }
   }
 }

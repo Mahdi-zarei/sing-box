@@ -35,10 +35,10 @@ title: Regelåtgärd
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // standard
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Fält för route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Se fälten för `route-options` nedan.
 
 ### bypass
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux när `auto_redirect` är aktiverat.
@@ -69,7 +67,7 @@ Stöds endast på Linux när `auto_redirect` är aktiverat.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Fält för route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Se fälten för `route-options` nedan.
 
 <Callout type="info" title="Ändringar i sing-box 1.13.0">
 
-Sedan sing-box 1.13.0 kan du avvisa (eller svara direkt på) ICMP-ekobegäranden (ping) med åtgärden `reject`.
+Du kan avvisa (eller svara direkt på) ICMP-ekobegäranden (ping) med åtgärden `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // standard
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Om inget protokoll har avlyssnats identifieras följande portar som protokoll so
 
 #### tls_fragment
 
-<Callout type="info" title="Sedan sing-box 1.12.0" />
-
 Fragmentera TLS-handskakningar för att kringgå brandväggar.
 
 Den här funktionen är avsedd att kringgå enkla brandväggar baserade på **paketmatchning i klartext**
@@ -238,15 +234,11 @@ eftersom målet då antas vara lokalt eller bakom en transparent proxy.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Sedan sing-box 1.12.0" />
-
 Reservvärde som används när TLS-segmentering inte kan avgöra väntetiden automatiskt.
 
 `500ms` används som standard.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Fragmentera TLS-handskakningen i flera TLS-poster för att kringgå brandväggar.
 
@@ -329,8 +321,6 @@ DNS-uppslagningsstrategi; tillgängliga värden är `prefer_ipv4`, `prefer_ipv6`
 
 #### disable_cache
 
-<Callout type="info" title="Sedan sing-box 1.12.0" />
-
 Inaktivera cache och spara inte i cache för denna förfrågan.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Inaktivera cache och spara inte i cache för denna förfrågan.
 Inaktivera optimistisk DNS-cachelagring för denna förfrågan.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Skriv om TTL i DNS-svar.
 
@@ -354,8 +342,6 @@ Skriv om TTL i DNS-svar.
 Åsidosätter `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Lägg till en extra `edns0-subnet` OPT-post med angivet IP-prefix i varje förfrågan som standard.
 

@@ -26,8 +26,6 @@ title: Regla sense capçalera
 
 ### Estructura [#structure]
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Pots ometre els claudàtors [] de la matriu JSON quan el contingut és un sol el
 La regla per defecte utilitza la lògica de coincidència següent:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `altres camps`
 
@@ -231,8 +230,6 @@ Coincideix amb el camí del procés.
 
 #### process_path_regex
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 <Callout type="info">
 
 Només compatible amb Linux, Windows i macOS.
@@ -253,8 +250,6 @@ Coincideix amb el nom del paquet d’Android mitjançant una expressió regular.
 
 #### network_type
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -267,8 +262,6 @@ Valors disponibles: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -280,8 +273,6 @@ com ara dades mòbils o un punt d’accés personal (a les plataformes d’Apple
 
 #### network_is_constrained
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes d’Apple.
@@ -292,8 +283,6 @@ Coincideix si la xarxa està en mode de dades reduïdes.
 
 #### network_interface_address
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -303,8 +292,6 @@ Només compatible amb clients gràfics en plataformes Android i d’Apple.
 Coincideix amb l’adreça de la interfície de xarxa (els mateixos valors que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 

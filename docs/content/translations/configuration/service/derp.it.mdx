@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 Il servizio DERP è un server Tailscale DERP, simile a [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Struttura [#structure]
@@ -12,7 +10,7 @@ Il servizio DERP è un server Tailscale DERP, simile a [derper](https://pkg.go.d
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Campi di ascolto
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Formato dell’oggetto:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Campi del client HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ Formato dell’oggetto:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Campi di connessione
 }
 ```
 
@@ -109,7 +107,7 @@ Campi dell’oggetto:
 - `server_port`: **Obbligatorio** Porta del server DERP.
 - `host`: Nome host DERP personalizzato.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [Campi di connessione](/configuration/shared/dial/)
+- `Campi di connessione`: [Campi di connessione](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Formato dell’oggetto:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Campi di ascolto
 }
 ```
 

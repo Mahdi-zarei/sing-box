@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // שדות האזנה
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // שדות חיוג
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // שדות חיוג
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ title: ShadowTLS
 זמין רק בגרסה 3 של פרוטוקול ShadowTLS.
 
 #### wildcard_sni
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 מצב SNI כללי (wildcard) של ShadowTLS.
 

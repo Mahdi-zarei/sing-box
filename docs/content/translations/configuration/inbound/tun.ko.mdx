@@ -99,6 +99,7 @@ Linux, Windows 및 macOS에서만 지원됩니다.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -250,8 +251,6 @@ Linux에서만 지원됩니다.
 
 #### address
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 tun 인터페이스의 IPv4 및 IPv6 프리픽스입니다.
 
 #### inet4_address
@@ -328,8 +327,6 @@ GSO는 투명 프록시 시나리오에서 이점이 없어 사용 중단되었�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0부터" />
-
 <Callout type="info">
 
 `auto_route`가 활성화된 Linux에서만 지원됩니다.
@@ -362,23 +359,17 @@ Linux에서는 항상 `auto_redirect` 사용을 권장합니다. 더 나은 라�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 `auto_route`가 생성하는 Linux iproute2 테이블 인덱스입니다.
 
 기본값은 `2022`입니다.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 `auto_route`가 생성하는 Linux iproute2 규칙 시작 인덱스입니다.
 
 기본값은 `9000`입니다.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0부터" />
 
 <Callout type="info">
 
@@ -404,15 +395,11 @@ Android에서는 그래픽 클라이언트의 root 서비스 또는 root 셸을 
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 `auto_redirect`가 사용하는 연결 입력 마크입니다.
 
 기본값은 `0x2023`입니다(Android에서는 `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0부터" />
 
 `auto_redirect`가 사용하는 연결 출력 마크입니다.
 
@@ -420,23 +407,17 @@ Android에서는 그래픽 클라이언트의 root 서비스 또는 root 셸을 
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 `auto_redirect` 사전 매칭에서 사용하는 연결 재설정 마크입니다.
 
 기본값은 `0x2025`입니다(Android에서는 `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 `auto_redirect` 사전 매칭에서 사용하는 NFQueue 번호입니다.
 
 기본값은 `100`입니다.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18부터" />
 
 `auto_redirect`가 생성하는 Linux iproute2 폴백 규칙 인덱스입니다.
 
@@ -446,8 +427,6 @@ Android에서는 그래픽 클라이언트의 root 서비스 또는 root 셸을 
 기본값은 `32768`입니다.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 <Callout type="info">
 
@@ -462,8 +441,6 @@ MPTCP는 프로토콜의 제약으로 인해 투명하게 프록시할 수 없�
 활성화하면 MPTCP 연결이 sing-box를 우회하여 직접 연결되며, 그렇지 않으면 오류를 방지하기 위해 기본적으로 거부됩니다.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 루프백 주소는 지정한 주소로의 TCP 연결을 소스 주소로 연결합니다.
 
@@ -493,8 +470,6 @@ MPTCP는 프로토콜의 제약으로 인해 투명하게 프록시할 수 없�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 `auto_route`가 활성화된 경우 기본값 대신 사용자 지정 라우트를 사용합니다.
 
 #### inet4_route_address
@@ -520,8 +495,6 @@ MPTCP는 프로토콜의 제약으로 인해 투명하게 프록시할 수 없�
 `auto_route`가 활성화된 경우 기본값 대신 사용자 지정 라우트를 사용합니다.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0부터" />
 
 `auto_route`가 활성화된 경우 사용자 지정 라우트를 제외합니다.
 
@@ -552,8 +525,6 @@ MPTCP는 프로토콜의 제약으로 인해 투명하게 프록시할 수 없�
 <Tabs items={["auto_redirect 활성화 시", "auto_redirect 비활성화 시"]}>
 <Tab value="auto_redirect 활성화 시">
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 <Callout type="info">
 
 Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 있어야 합니다.
@@ -567,8 +538,6 @@ Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 
 
 </Tab>
 <Tab value="auto_redirect 비활성화 시">
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 지정한 규칙 집합의 대상 IP CIDR 규칙을 라우트에 추가하며, 이는 `route_address`에 추가하는 것과 같습니다.
 일치하지 않는 트래픽은 sing-box 라우트를 우회합니다.
@@ -584,8 +553,6 @@ Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 
 <Tabs items={["auto_redirect 활성화 시", "auto_redirect 비활성화 시"]}>
 <Tab value="auto_redirect 활성화 시">
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 <Callout type="info">
 
 Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 있어야 합니다.
@@ -598,8 +565,6 @@ Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 
 </Tab>
 <Tab value="auto_redirect 비활성화 시">
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 지정한 규칙 집합의 대상 IP CIDR 규칙을 라우트에 추가하며, 이는 `route_exclude_address`에 추가하는 것과 같습니다.
 일치하는 트래픽은 sing-box 라우트를 우회합니다.
 
@@ -611,7 +576,7 @@ Linux에서만 지원되며, `auto_route`와 `auto_redirect`가 활성화되어 
 
 #### endpoint_independent_nat
 
-이 옵션은 sing-box 1.11.0부터 효과가 없으므로 구성에서 제거해도 됩니다.
+이 옵션은 효과가 없으므로 구성에서 제거해도 됩니다.
 
 sing-box 1.14.0부터는 [UDP NAT 필드](/configuration/shared/udp-nat/)를 사용하여
 매핑 및 필터링 동작을 사용자 지정하세요.

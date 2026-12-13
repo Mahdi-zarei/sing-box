@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0以降" />
+<Callout type="error" title="sing-box 1.14.10で削除">
+
+CCMサービスはsing-box 1.14.10で削除されました。この用法には価値がないため、代わりにADEを使用してください。このサービスは長期間正常に動作しておらず、リスクを伴います。
+
+</Callout>
 
 CCM（Claude Code Multiplexer）サービスは、カスタムトークンを使用してローカルのClaude Codeサブスクリプションにリモートからアクセスできるようにする多重化サービスです。
 
@@ -14,7 +18,7 @@ CCM（Claude Code Multiplexer）サービスは、カスタムトークンを使
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // リッスンフィールド
 
   "credential_path": "",
   "usages_path": "",

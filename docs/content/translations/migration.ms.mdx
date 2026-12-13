@@ -12,7 +12,7 @@ Alih keluar pilihan `stack` untuk menggunakannya.
 
 Pilihan `stack` telah ditamatkan dalam sing-box 1.15.0 dan akan dialih keluar dalam sing-box 1.17.0.
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara lalai;
+[Tag binaan](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara lalai;
 mengkonfigurasi `gvisor` atau `mixed` tanpanya akan mencetuskan amaran penamatan dan beralih kepada tindanan TCP/IP sing-tun sendiri.
 
 <Tabs items={["Ditamatkan", "Selepas migrasi"]}>
@@ -158,8 +158,8 @@ Lihat [ACME](/configuration/shared/certificate-provider/acme/) untuk medan yang 
 ### Pindahkan medan penapis alamat kepada pemadanan respons [#migrate-address-filter-fields-to-response-matching]
 
 Medan Penapis Alamat lama (`ip_cidr`, `ip_is_private` tanpa `match_response`) dalam peraturan DNS telah ditamatkan,
-bersama-sama item peraturan DNS `rule_set_ip_cidr_accept_empty` lama. Peraturan DNS yang merujuk rule-set
-yang hanya mengandungi item `ip_cidr` (contohnya, rule-set GeoIP) tanpa `match_response` juga ditolak
+bersama-sama item peraturan DNS `rule_set_ip_cidr_accept_empty` lama. Peraturan DNS yang merujuk set peraturan
+yang hanya mengandungi item `ip_cidr` (contohnya, set peraturan GeoIP) tanpa `match_response` juga ditolak
 semasa permulaan apabila peraturan DNS menggunakan ciri yang ditambah dalam sing-box 1.14.0, seperti `evaluate`, `match_response`
 atau `ip_version`.
 
@@ -304,7 +304,7 @@ Dalam sing-box 1.14.0, tingkah laku
 [`ip_version`](/configuration/dns/rule/#ip_version) dan
 [`query_type`](/configuration/dns/rule/#query_type) dalam peraturan DNS, bersama-sama
 [`query_type`](/configuration/rule-set/headless-rule/#query_type) dalam
-rule-set yang dirujuk, berubah dalam dua cara.
+set peraturan yang dirujuk, berubah dalam dua cara.
 
 Pertama, medan-medan ini kini turut berkuat kuasa apabila peraturan DNS dipadankan daripada
 resolusi domain dalaman yang tidak menyasarkan pelayan DNS tertentu, seperti
@@ -312,7 +312,7 @@ tindakan peraturan penghalaan [`resolve`](/configuration/route/rule_action/#reso
 tanpa `server` ditetapkan.
 
 Kedua, menetapkan `ip_version` atau `query_type` dalam peraturan DNS, atau merujuk
-rule-set yang mengandungi `query_type`, tidak lagi serasi dalam konfigurasi DNS
+set peraturan yang mengandungi `query_type`, tidak lagi serasi dalam konfigurasi DNS
 yang sama dengan Medan Penapis Alamat lama dalam peraturan DNS, pilihan tindakan peraturan DNS
 `strategy` lama, atau item peraturan DNS `rule_set_ip_cidr_accept_empty`
 lama. Konfigurasi sedemikian akan ditolak semasa permulaan. Untuk menggabungkan
@@ -324,7 +324,7 @@ tindakan [`evaluate`](/configuration/dns/rule_action/#evaluate) dan
 <Callout type="info" title="Rujukan">
 
 [Peraturan DNS](/configuration/dns/rule/) /
-[Peraturan Headless](/configuration/rule-set/headless-rule/) /
+[Peraturan Tanpa Kepala](/configuration/rule-set/headless-rule/) /
 [Tindakan Peraturan Penghalaan](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -342,7 +342,7 @@ Pelayan DNS telah difaktor semula untuk prestasi dan kebolehskalaan yang lebih b
 
 </Callout>
 
-<Tabs items={["Setempat", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Pelayan dengan alamat domain", "Pelayan dengan strategi", "Pelayan dengan client subnet"]}>
+<Tabs items={["Setempat", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Pelayan dengan alamat domain", "Pelayan dengan strategi", "Pelayan dengan subnet klien"]}>
 <Tab value="Setempat">
 
 <Tabs items={["Ditamatkan", "Baharu"]}>
@@ -742,7 +742,7 @@ Pelayan DNS telah difaktor semula untuk prestasi dan kebolehskalaan yang lebih b
         "domain": [
           "example.com"
         ],
-        // other rules
+        // peraturan lain
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -866,7 +866,7 @@ Pelayan DNS telah difaktor semula untuk prestasi dan kebolehskalaan yang lebih b
 </Tabs>
 
 </Tab>
-<Tab value="Pelayan dengan client subnet">
+<Tab value="Pelayan dengan subnet klien">
 
 <Tabs items={["Ditamatkan", "Baharu"]}>
 <Tab value="Ditamatkan">
@@ -922,9 +922,9 @@ Pelayan DNS telah difaktor semula untuk prestasi dan kebolehskalaan yang lebih b
 </Tab>
 </Tabs>
 
-### Pindahkan item peraturan DNS outbound kepada domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### Pindahkan item peraturan DNS `outbound` kepada penyelesai nama domain [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-Peraturan DNS outbound lama telah ditamatkan dan boleh digantikan dengan pilihan domain resolver baharu.
+Peraturan DNS `outbound` lama telah ditamatkan dan boleh digantikan dengan pilihan penyelesai nama domain baharu.
 
 <Callout type="info" title="Rujukan">
 
@@ -986,11 +986,11 @@ Peraturan DNS outbound lama telah ditamatkan dan boleh digantikan dengan pilihan
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // atau "domain_resolver": "local",
     }
   ],
 
-  // or
+  // atau
 
   "route": {
     "default_domain_resolver": {
@@ -1005,7 +1005,7 @@ Peraturan DNS outbound lama telah ditamatkan dan boleh digantikan dengan pilihan
 </Tab>
 </Tabs>
 
-### Pindahkan pilihan domain strategy outbound kepada domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### Pindahkan pilihan strategi domain sambungan keluar kepada penyelesai nama domain [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="Rujukan">
 
@@ -1013,7 +1013,7 @@ Peraturan DNS outbound lama telah ditamatkan dan boleh digantikan dengan pilihan
 
 </Callout>
 
-Pilihan `domain_strategy` dalam Medan Dail telah ditamatkan dan boleh digantikan dengan pilihan domain resolver baharu.
+Pilihan `domain_strategy` dalam Medan Dail telah ditamatkan dan boleh digantikan dengan pilihan penyelesai nama domain baharu.
 
 Ambil perhatian bahawa disebabkan penggunaan Medan Dail oleh sesetengah pelayan DNS baharu yang diperkenalkan dalam sing-box 1.12,
 sesetengah orang tersilap menganggap `domain_strategy` adalah ciri yang sama seperti dalam pelayan DNS lama.
@@ -1066,9 +1066,9 @@ sesetengah orang tersilap menganggap `domain_strategy` adalah ciri yang sama sep
 
 ## 1.11.0
 
-### Pindahkan outbound khas lama kepada tindakan peraturan [#migrate-legacy-special-outbounds-to-rule-actions]
+### Pindahkan sambungan keluar khas lama kepada tindakan peraturan [#migrate-legacy-special-outbounds-to-rule-actions]
 
-Outbound khas lama telah ditamatkan dan boleh digantikan dengan tindakan peraturan.
+Sambungan keluar khas lama telah ditamatkan dan boleh digantikan dengan tindakan peraturan.
 
 <Callout type="info" title="Rujukan">
 
@@ -1181,9 +1181,9 @@ Outbound khas lama telah ditamatkan dan boleh digantikan dengan tindakan peratur
 </Tab>
 </Tabs>
 
-### Pindahkan medan inbound lama kepada tindakan peraturan [#migrate-legacy-inbound-fields-to-rule-actions]
+### Pindahkan medan sambungan masuk lama kepada tindakan peraturan [#migrate-legacy-inbound-fields-to-rule-actions]
 
-Medan inbound telah ditamatkan dan boleh digantikan dengan tindakan peraturan.
+Medan sambungan masuk telah ditamatkan dan boleh digantikan dengan tindakan peraturan.
 
 <Callout type="info" title="Rujukan">
 
@@ -1244,7 +1244,7 @@ Medan inbound telah ditamatkan dan boleh digantikan dengan tindakan peraturan.
 
 ### Pindahkan medan penggantian destinasi kepada pilihan penghalaan [#migrate-destination-override-fields-to-route-options]
 
-Medan penggantian destinasi dalam outbound direct telah ditamatkan dan boleh digantikan dengan pilihan penghalaan.
+Medan penggantian destinasi dalam sambungan keluar direct telah ditamatkan dan boleh digantikan dengan pilihan penghalaan.
 
 <Callout type="info" title="Rujukan">
 
@@ -1276,7 +1276,7 @@ Medan penggantian destinasi dalam outbound direct telah ditamatkan dan boleh dig
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // atau route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1288,15 +1288,15 @@ Medan penggantian destinasi dalam outbound direct telah ditamatkan dan boleh dig
 </Tab>
 </Tabs>
 
-### Pindahkan outbound WireGuard kepada titik akhir [#migrate-wireguard-outbound-to-endpoint]
+### Pindahkan sambungan keluar WireGuard kepada titik akhir [#migrate-wireguard-outbound-to-endpoint]
 
-Outbound WireGuard telah ditamatkan dan boleh digantikan dengan titik akhir.
+Sambungan keluar WireGuard telah ditamatkan dan boleh digantikan dengan titik akhir.
 
 <Callout type="info" title="Rujukan">
 
 [Titik Akhir](/configuration/endpoint/) /
 [Titik Akhir WireGuard](/configuration/endpoint/wireguard/) /
-[Outbound WireGuard](/configuration/outbound/wireguard/)
+[Sambungan keluar WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
 
@@ -1492,7 +1492,7 @@ yang akan mengganggu kes penggunaan `process_path` sedia ada pada Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // nilai lalai
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ yang akan mengganggu kes penggunaan `process_path` sedia ada pada Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // nilai lalai
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1521,7 +1521,7 @@ yang akan mengganggu kes penggunaan `process_path` sedia ada pada Windows.
 </Tab>
 </Tabs>
 
-### Pindahkan GeoIP kepada rule-set [#migrate-geoip-to-rule-sets]
+### Pindahkan GeoIP kepada set peraturan [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="Rujukan">
 
@@ -1529,13 +1529,13 @@ yang akan mengganggu kes penggunaan `process_path` sedia ada pada Windows.
 [Penghalaan](/configuration/route/) /
 [Peraturan Penghalaan](/configuration/route/rule/) /
 [Peraturan DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[set peraturan](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Arahan `sing-box geoip` boleh membantu anda menukar GeoIP tersuai kepada rule-set.
+Arahan `sing-box geoip` boleh membantu anda menukar GeoIP tersuai kepada set peraturan.
 
 </Callout>
 
@@ -1606,7 +1606,7 @@ Arahan `sing-box geoip` boleh membantu anda menukar GeoIP tersuai kepada rule-se
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // diperlukan untuk menyimpan cache set peraturan
     }
   }
 }
@@ -1615,7 +1615,7 @@ Arahan `sing-box geoip` boleh membantu anda menukar GeoIP tersuai kepada rule-se
 </Tab>
 </Tabs>
 
-### Pindahkan Geosite kepada rule-set [#migrate-geosite-to-rule-sets]
+### Pindahkan Geosite kepada set peraturan [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="Rujukan">
 
@@ -1623,13 +1623,13 @@ Arahan `sing-box geoip` boleh membantu anda menukar GeoIP tersuai kepada rule-se
 [Penghalaan](/configuration/route/) /
 [Peraturan Penghalaan](/configuration/route/rule/) /
 [Peraturan DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[set peraturan](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Arahan `sing-box geosite` boleh membantu anda menukar Geosite tersuai kepada rule-set.
+Arahan `sing-box geosite` boleh membantu anda menukar Geosite tersuai kepada set peraturan.
 
 </Callout>
 
@@ -1676,7 +1676,7 @@ Arahan `sing-box geosite` boleh membantu anda menukar Geosite tersuai kepada rul
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // diperlukan untuk menyimpan cache set peraturan
     }
   }
 }

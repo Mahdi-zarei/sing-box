@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Der DERP-Dienst ist ein Tailscale-DERP-Server, ähnlich wie [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Struktur [#structure]
@@ -12,7 +10,7 @@ Der DERP-Dienst ist ein Tailscale-DERP-Server, ähnlich wie [derper](https://pkg
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Listen-Felder
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Objektformat:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP-Client-Felder
 }
 ```
 
@@ -99,7 +97,7 @@ Objektformat:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Dial-Felder
 }
 ```
 
@@ -109,7 +107,7 @@ Objektfelder:
 - `server_port`: **Erforderlich** Port des DERP-Servers.
 - `host`: Benutzerdefinierter DERP-Hostname.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [Dial-Felder](/configuration/shared/dial/)
+- `Dial-Felder`: [Dial-Felder](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Objektformat:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Listen-Felder
 }
 ```
 
@@ -138,7 +136,7 @@ Objektfelder:
 - `enabled`: **Erforderlich** Aktiviert den STUN-Server.
 - `listen`: **Erforderlich** Listen-Adresse des STUN-Servers, standardmäßig `::`.
 - `listen_port`: **Erforderlich** Listen-Port des STUN-Servers, standardmäßig `3478`.
-- `other Listen Fields`: [Listen-Felder](/configuration/shared/listen/)
+- `Weitere Listen-Felder`: [Listen-Felder](/configuration/shared/listen/)
 
 Den Wert von `stun` auf eine Zahl `__PORT__` zu setzen, entspricht folgender Konfiguration:
 

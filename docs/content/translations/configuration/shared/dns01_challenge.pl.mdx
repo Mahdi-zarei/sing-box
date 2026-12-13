@@ -31,7 +31,7 @@ title: Pola wyzwania DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Pola dostawców
 }
 ```
 
@@ -91,8 +91,6 @@ Dostawca DNS. Pola specyficzne dla dostawców opisano poniżej.
 
 ##### security_token
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Token bezpieczeństwa (Security Token) dla tymczasowych poświadczeń STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Token bezpieczeństwa (Security Token) dla tymczasowych poświadczeń STS.
 
 ##### zone_token
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Opcjonalny token API z uprawnieniem `Zone:Read`.
 
 Jeśli zostanie podany, pozwala ograniczyć zakres `api_token` do jednej strefy.
 
 #### ACME-DNS
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 ```json
 {

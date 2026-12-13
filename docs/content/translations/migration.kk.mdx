@@ -717,7 +717,7 @@ DNS серверлері жоғарырақ өнімділік пен масшт
         "domain": [
           "example.com"
         ],
-        // other rules
+        // басқа ережелер
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -961,11 +961,11 @@ DNS серверлері жоғарырақ өнімділік пен масшт
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // немесе "domain_resolver": "local",
     }
   ],
 
-  // or
+  // немесе
 
   "route": {
     "default_domain_resolver": {
@@ -1250,7 +1250,7 @@ sing-box 1.12 нұсқасында енгізілген кейбір жаңа DN
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // немесе route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1460,7 +1460,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW функциясының Win32 жол�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // әдепкі мән
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1478,7 +1478,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW функциясының Win32 жол�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // әдепкі мән
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1574,7 +1574,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW функциясының Win32 жол�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // ережелер жинағының кэшін сақтау үшін қажет
     }
   }
 }
@@ -1644,7 +1644,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW функциясының Win32 жол�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // ережелер жинағының кэшін сақтау үшін қажет
     }
   }
 }

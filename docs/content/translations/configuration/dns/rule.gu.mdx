@@ -238,7 +238,7 @@ title: DNS નિયમ
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // અપ્રચલિત
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS નિયમ
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`અન્ય ફીલ્ડ`
 
 જ્યારે કોઈ રૂલ-સેટમાં `invert` વિના ફક્ત એક જ ડિફૉલ્ટ નિયમ હોય, ત્યારે ઉપરના લૉજિક મુજબ તેના ફીલ્ડ બહારના નિયમમાં ભળી ગયેલા ગણાય છે; નહીંતર, તેને `other field` તરીકે મૅચ કરવામાં આવે છે; અલગ અલગ રૂલ-સેટ હંમેશા OR અર્થ જાળવે છે.
 
@@ -398,8 +398,6 @@ GeoIP અપ્રચલિત છે અને sing-box 1.12.0 માં દૂ
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 નૉન-પબ્લિક સોર્સ IP મૅચ કરો.
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP અપ્રચલિત છે અને sing-box 1.12.0 માં દૂ
 પ્રોસેસ પાથ મૅચ કરો.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 થી" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફૉર્મ પરના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -500,8 +494,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફૉર્મ પરના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -513,8 +505,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Apple પ્લેટફૉર્મ પરના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -524,8 +514,6 @@ Clash મોડ મૅચ કરો.
 જો નેટવર્ક લો ડેટા મોડમાં હોય તો મૅચ કરો.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફૉર્મ પરના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -548,8 +534,6 @@ Clash મોડ મૅચ કરો.
 નેટવર્ક ઇન્ટરફેસ (મૂલ્યો `network_type` જેવાં જ)નો ઍડ્રેસ મૅચ કરો.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ DHCP લીઝમાંથી સોર્સ ડિવાઇસનું હો
 | `local`       | hosts એન્ટ્રી, નેબર-રિઝૉલ્વ્ડ હોસ્ટ અને mDNS લોકલ ડોમેન મૅચ કરો |
 | `mdns`        | mDNS લોકલ ડોમેન (`*.local.` અને IPv4/IPv6 link-local રિવર્સ ઝોન) મૅચ કરો |
 | `tailscale`   | MagicDNS હોસ્ટ અને DNS રૂટ સફિક્સ મૅચ કરો |
+| `openvpn`     | VPN સર્વર દ્વારા પુશ કરાયેલા split DNS અને સર્ચ ડોમેન મૅચ કરો |
 | `openconnect` | VPN સર્વર દ્વારા પુશ કરાયેલા split DNS અને સર્ચ ડોમેન મૅચ કરો |
 | `ikev2`       | VPN સર્વર દ્વારા પુશ કરાયેલા split DNS ડોમેન મૅચ કરો |
 | `resolved`    | systemd-resolved લિંકના split DNS અને સર્ચ ડોમેન મૅચ કરો |
@@ -653,13 +638,9 @@ WiFi BSSID મૅચ કરો.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 [રૂલ-સેટ](/configuration/route/#rule_set) મૅચ કરો.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 થી" />
 
 <Callout type="error" title="sing-box 1.10.0 માં અપ્રચલિત">
 
@@ -670,8 +651,6 @@ WiFi BSSID મૅચ કરો.
 રૂલ-સેટમાંની `ip_cidr` નિયમ આઇટમને સોર્સ IP સાથે મૅચ કરાવો.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 થી" />
 
 રૂલ-સેટમાંની `ip_cidr` નિયમ આઇટમને સોર્સ IP સાથે મૅચ કરાવો.
 
@@ -692,8 +671,6 @@ WiFi BSSID મૅચ કરો.
 `evaluate` અથવા રિસ્પૉન્સ મૅચ ફીલ્ડ સાથે વપરાય ત્યારે `ip_cidr`, `ip_is_private` અને `ip_accept_any` માટે પણ આવશ્યક.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 થી" />
 
 જ્યારે DNS ક્વેરી રિસ્પૉન્સમાં ઓછામાં ઓછો એક ઍડ્રેસ હોય ત્યારે મૅચ કરો.
 
@@ -786,8 +763,6 @@ GeoIP sing-box 1.8.0 માં અપ્રચલિત થયું અને s
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 થી" />
-
 ક્વેરી રિસ્પૉન્સ સાથે IP CIDR મૅચ કરો.
 
 લેગસી ઍડ્રેસ ફિલ્ટર ફીલ્ડ તરીકે અપ્રચલિત. તેના બદલે `match_response` સાથે વાપરો,
@@ -795,16 +770,12 @@ GeoIP sing-box 1.8.0 માં અપ્રચલિત થયું અને s
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 થી" />
-
 ક્વેરી રિસ્પૉન્સ સાથે પ્રાઇવેટ IP મૅચ કરો.
 
 લેગસી ઍડ્રેસ ફિલ્ટર ફીલ્ડ તરીકે અપ્રચલિત. તેના બદલે `match_response` સાથે વાપરો,
 [માઇગ્રેશન](/migration/#migrate-address-filter-fields-to-response-matching) જુઓ.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 થી" />
 
 <Callout type="error" title="sing-box 1.14.0 માં અપ્રચલિત">
 

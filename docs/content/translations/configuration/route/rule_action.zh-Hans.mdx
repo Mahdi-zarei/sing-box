@@ -56,8 +56,6 @@ title: 规则动作
 
 ### bypass
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 仅支持 Linux，且需要启用 `auto_redirect`。
@@ -91,7 +89,7 @@ title: 规则动作
 
 <Callout type="info" title="sing-box 1.13.0 中的更改">
 
-自 sing-box 1.13.0 起，您可以通过 `reject` 动作拒绝（或直接回复）ICMP 回显（ping）请求。
+您可以通过 `reject` 动作拒绝（或直接回复）ICMP 回显（ping）请求。
 
 </Callout>
 
@@ -215,8 +213,6 @@ UDP 连接超时时间。
 
 #### tls_fragment
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 通过分段 TLS 握手数据包来绕过防火墙检测。
 
 此功能旨在规避基于**明文数据包匹配**的简单防火墙，不应该用于规避真的审查。
@@ -230,15 +226,11 @@ UDP 连接超时时间。
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 当 TLS 分片功能无法自动判定等待时间时使用的回退值。
 
 默认使用 `500ms`。
 
 #### tls_record_fragment
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 通过分段 TLS 握手数据包到多个 TLS 记录来绕过防火墙检测。
 
@@ -319,8 +311,6 @@ DNS 解析策略，可用值有：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 
 #### disable_cache
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 在此查询中禁用缓存。
 
 #### disable_optimistic_cache
@@ -330,8 +320,6 @@ DNS 解析策略，可用值有：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 在此查询中禁用乐观 DNS 缓存。
 
 #### rewrite_ttl
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 重写 DNS 回应中的 TTL。
 
@@ -344,8 +332,6 @@ DNS 解析策略，可用值有：`prefer_ipv4`、`prefer_ipv6`、`ipv4_only`、
 将覆盖 `dns.timeout`。
 
 #### client_subnet
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 默认情况下，将带有指定 IP 前缀的 `edns0-subnet` OPT 附加记录附加到每个查询。
 

@@ -26,8 +26,6 @@ title: Headless Rule
 
 ### Structure
 
-<Callout type="info" title="Since sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ You can ignore the JSON Array [] tag when the content is only one item
 The default rule uses the following matching logic:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `other fields`
 
@@ -231,8 +230,6 @@ Match process path.
 
 #### process_path_regex
 
-<Callout type="info" title="Since sing-box 1.10.0" />
-
 <Callout type="info">
 
 Only supported on Linux, Windows, and macOS.
@@ -253,8 +250,6 @@ Match android package name using regular expression.
 
 #### network_type
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -267,8 +262,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -280,8 +273,6 @@ such as Cellular or a Personal Hotspot (on Apple platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Apple platforms.
@@ -292,8 +283,6 @@ Match if network is in Low Data Mode.
 
 #### network_interface_address
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -303,8 +292,6 @@ Only supported in graphical clients on Android and Apple platforms.
 Matches network interface (same values as `network_type`) address.
 
 #### default_interface_address
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 

@@ -338,8 +338,8 @@ DNSルール項目と併用できなくなりました。このような設定�
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ドメインアドレスを使用するサーバ", "strategyを使用するサーバ", "クライアントサブネットを使用するサーバ"]}>
-<Tab value="Local">
+<Tabs items={["ローカル", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "ドメインアドレスを使用するサーバ", "strategyを使用するサーバ", "クライアントサブネットを使用するサーバ"]}>
+<Tab value="ローカル">
 
 <Tabs items={["非推奨", "新しい形式"]}>
 <Tab value="非推奨">
@@ -1456,7 +1456,7 @@ cd ~/Library/Group\ Containers && \
 
 ### `domain_suffix`の動作の更新
 
-歴史的な理由により、sing-boxの`domain_suffix`ルールは、ほかのプロジェクトとは異なり、文字どおりのプレフィックスにマッチしていました。
+sing-box 1.9.0より前のバージョンでは、`domain_suffix`は指定した文字列をそのままサフィックスとして照合していました。
 
 sing-box 1.9.0では`domain_suffix`の動作が変更されました。ルールの値が`.`で始まる場合、
 動作は変わりません。それ以外の場合は、代わりに`(domain|.+\.domain)`にマッチします。

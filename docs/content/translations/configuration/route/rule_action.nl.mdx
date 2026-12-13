@@ -35,10 +35,10 @@ title: Regelactie
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // standaard
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options-velden
 }
 ```
 
@@ -56,8 +56,6 @@ Zie de velden van `route-options` hieronder.
 
 ### bypass
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux wanneer `auto_redirect` is ingeschakeld.
@@ -69,7 +67,7 @@ Alleen ondersteund op Linux wanneer `auto_redirect` is ingeschakeld.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options-velden
 }
 ```
 
@@ -94,14 +92,14 @@ Zie de velden van `route-options` hieronder.
 
 <Callout type="info" title="Wijzigingen in sing-box 1.13.0">
 
-Sinds sing-box 1.13.0 kun je ICMP-echoverzoeken (ping) weigeren (of er direct op antwoorden) met de actie `reject`.
+Je kunt ICMP-echoverzoeken (ping) weigeren (of er direct op antwoorden) met de actie `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // standaard
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Als er geen protocol is gesnifft, worden de volgende poorten standaard als proto
 
 #### tls_fragment
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 Fragmenteert TLS-handshakes om firewalls te omzeilen.
 
 Deze functie is bedoeld om eenvoudige firewalls op basis van **pakketmatching in leesbare tekst** te omzeilen
@@ -238,15 +234,11 @@ omdat het doel dan als lokaal of achter een transparante proxy wordt beschouwd.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 De terugvalwaarde die wordt gebruikt wanneer TLS-segmentatie de wachttijd niet automatisch kan bepalen.
 
 Standaard wordt `500ms` gebruikt.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 Fragmenteert de TLS-handshake in meerdere TLS-records om firewalls te omzeilen.
 
@@ -329,8 +321,6 @@ Standaard wordt `dns.strategy` gebruikt.
 
 #### disable_cache
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 Schakelt het lezen en opslaan van cache voor deze aanvraag uit.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Schakelt het lezen en opslaan van cache voor deze aanvraag uit.
 Schakelt optimistische DNS-caching voor deze aanvraag uit.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 Herschrijft de TTL in DNS-antwoorden.
 
@@ -354,8 +342,6 @@ Overschrijft de DNS-aanvraagtime-out voor deze opzoeking.
 Overschrijft `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 Voegt standaard een extra OPT-record `edns0-subnet` met het opgegeven IP-voorvoegsel toe aan elke aanvraag.
 

@@ -55,13 +55,13 @@ title: डायल फ़ील्ड
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // या {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // अप्रचलित
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: डायल फ़ील्ड
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 <Callout type="info">
 
 केवल Linux पर समर्थित।
@@ -124,8 +122,6 @@ netfilter रूटिंग मार्क सेट करें।
 लिसनर एड्रेस का पुनः उपयोग करें।
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ TCP Multi Path चालू करें।
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 TCP keep alive बंद करें।
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 से">
+<Callout type="info">
 
 डिफ़ॉल्ट मान `10m` से बदलकर `5m` किया गया।
 
@@ -180,8 +174,6 @@ TCP keep alive शुरुआती अवधि।
 डिफ़ॉल्ट रूप से `5m` इस्तेमाल होगा।
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 TCP keep alive अंतराल।
 
@@ -218,8 +210,6 @@ UDP फ़्रैगमेंटेशन चालू करें।
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल `auto_detect_interface` चालू होने पर Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -242,8 +232,6 @@ fallback के लिए, जब पसंदीदा इंटरफ़ेस
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल `auto_detect_interface` चालू होने पर Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -259,8 +247,6 @@ fallback के लिए, जब पसंदीदा इंटरफ़ेस
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल `auto_detect_interface` चालू होने पर Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -272,8 +258,6 @@ fallback के लिए, जब पसंदीदा इंटरफ़ेस
 डिफ़ॉल्ट रूप से पसंदीदा को छोड़कर अन्य सभी नेटवर्क इस्तेमाल होते हैं।
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 से" />
 
 <Callout type="info">
 

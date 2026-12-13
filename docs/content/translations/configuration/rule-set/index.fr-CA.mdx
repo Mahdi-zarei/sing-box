@@ -17,18 +17,14 @@ title: Ensemble de règles
 
 </Callout>
 
-<Callout type="info" title="Depuis sing-box 1.8.0" />
-
 ### Structure
 
 <Tabs items={["En ligne", "Fichier local", "Fichier distant"]}>
 <Tab value="En ligne">
 
-<Callout type="info" title="Depuis sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // facultatif
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Ensemble de règles
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ou []
+  "format": "source", // ou binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Un ensemble de règles distant est mis en cache si `experimental.cache_file.enab
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ou []
+  "format": "source", // ou binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ou {}
   "update_interval": "",
 
-  // Deprecated
+  // Obsolète
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Plusieurs étiquettes sont incompatibles avec `type: inline`.
 
 ### Champs en ligne [#inline-fields]
 
-<Callout type="info" title="Depuis sing-box 1.10.0" />
-
 #### rules
 
 **Obligatoire**
@@ -127,7 +121,7 @@ Facultatif lorsque `path` ou `url` a pour extension `json` ou `srs`.
 
 <Callout type="info">
 
-Depuis sing-box 1.10.0, le fichier est rechargé automatiquement s’il est modifié.
+Le fichier est rechargé automatiquement s’il est modifié.
 
 </Callout>
 

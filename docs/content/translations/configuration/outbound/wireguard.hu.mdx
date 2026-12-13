@@ -54,11 +54,11 @@ A WireGuard outbound elavult, és a sing-box 1.13.0 verziójában eltávolítás
   "mtu": 1408,
   "network": "tcp",
 
-  // Deprecated
+  // Elavult
   
   "gso": false,
 
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -90,11 +90,9 @@ Egyéni interfésznév a rendszerinterfészhez.
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.11.0 verziójában">
 
-A GSO a sing-box 1.11.0 verziója óta automatikusan engedélyezésre kerül, ha elérhető.
+A GSO automatikusan engedélyezésre kerül, ha elérhető.
 
 </Callout>
-
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
 
 <Callout type="info">
 
@@ -159,7 +157,7 @@ Alapértelmezés szerint a CPU-magok száma.
 
 #### mtu
 
-WireGuard MTU.
+A WireGuard MTU-értéke.
 
 Üres érték esetén 1408.
 

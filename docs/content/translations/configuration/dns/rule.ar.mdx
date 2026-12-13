@@ -238,7 +238,7 @@ title: قاعدة DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // مهمل
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: قاعدة DNS
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`الحقول الأخرى`
 
 عندما تحتوي مجموعة القواعد على قاعدة افتراضية واحدة فقط بدون `invert`، تُعتبر حقولها مدمجة في القاعدة الخارجية وفقًا للمنطق أعلاه؛ وإلا فتتم مطابقتها كـ `other field`؛ وتحتفظ مجموعات القواعد المختلفة دائمًا بدلالة OR.
 
@@ -352,7 +352,7 @@ title: قاعدة DNS
 
 #### network
 
-`tcp` or `udp`.
+`tcp` أو `udp`.
 
 #### auth_user
 
@@ -404,8 +404,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### source_ip_is_private
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 مطابقة عناوين IP المصدر غير العامة.
 
 #### source_port
@@ -445,8 +443,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطابقة مسار العملية.
 
 #### process_path_regex
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_type
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -506,8 +500,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_is_expensive
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -519,8 +511,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_is_constrained
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على منصات Apple.
@@ -530,8 +520,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 المطابقة إذا كانت الشبكة في وضع البيانات المنخفضة (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_interface_address
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -554,8 +540,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطابقة عنوان واجهة الشبكة (بالقيم نفسها المستخدمة في `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -571,7 +555,7 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 <Callout type="info">
 
-مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [Neighbor Resolution](/configuration/shared/neighbor/) للإعداد.
+مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [تحليل الجيران](/configuration/shared/neighbor/) للإعداد.
 
 </Callout>
 
@@ -583,7 +567,7 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 <Callout type="info">
 
-مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [Neighbor Resolution](/configuration/shared/neighbor/) للإعداد.
+مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [تحليل الجيران](/configuration/shared/neighbor/) للإعداد.
 
 </Callout>
 
@@ -601,6 +585,7 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 | `local`       | مطابقة إدخالات hosts والمضيفين المحلولين عبر الجوار ونطاقات mDNS المحلية         |
 | `mdns`        | مطابقة نطاقات mDNS المحلية (`*.local.` ومناطق link-local العكسية لـ IPv4/IPv6) |
 | `tailscale`   | مطابقة مضيفي MagicDNS ولواحق مسارات DNS                                  |
+| `openvpn`     | مطابقة نطاقات split DNS ونطاقات البحث التي يدفعها خادم VPN                  |
 | `openconnect` | مطابقة نطاقات split DNS ونطاقات البحث التي يدفعها خادم VPN                  |
 | `ikev2`       | مطابقة نطاقات split DNS التي يدفعها خادم VPN                             |
 | `resolved`    | مطابقة نطاقات split DNS ونطاقات البحث من روابط systemd-resolved               |
@@ -659,13 +644,9 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### rule_set
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 مطابقة [مجموعة القواعد](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="منذ sing-box 1.9.0" />
 
 <Callout type="error" title="مُهمَل في sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 جعل عناصر قاعدة `ip_cidr` في مجموعات القواعد تطابق عنوان IP المصدر.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 جعل عناصر قاعدة `ip_cidr` في مجموعات القواعد تطابق عنوان IP المصدر.
 
@@ -699,8 +678,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطلوب أيضًا لـ `ip_cidr` و`ip_is_private` و`ip_accept_any` عند استخدامها مع `evaluate` أو حقول مطابقة الاستجابة.
 
 #### ip_accept_any
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 المطابقة عندما تحتوي استجابة استعلام DNS على عنوان واحد على الأقل.
 
@@ -793,8 +770,6 @@ GeoIP مُهمَل في sing-box 1.8.0 وأُزيل في sing-box 1.12.0، ير�
 
 #### ip_cidr
 
-<Callout type="info" title="منذ sing-box 1.9.0" />
-
 مطابقة IP CIDR مع استجابة الاستعلام.
 
 مُهمَل بوصفه حقلًا قديمًا لتصفية العناوين. استخدمه مع `match_response` بدلًا من ذلك،
@@ -802,16 +777,12 @@ GeoIP مُهمَل في sing-box 1.8.0 وأُزيل في sing-box 1.12.0، ير�
 
 #### ip_is_private
 
-<Callout type="info" title="منذ sing-box 1.9.0" />
-
 مطابقة عناوين IP الخاصة مع استجابة الاستعلام.
 
 مُهمَل بوصفه حقلًا قديمًا لتصفية العناوين. استخدمه مع `match_response` بدلًا من ذلك،
 راجع [الترحيل](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 <Callout type="error" title="مُهمَل في sing-box 1.14.0">
 

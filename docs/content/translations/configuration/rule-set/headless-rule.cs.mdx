@@ -26,8 +26,6 @@ title: Pravidlo bez hlavičky
 
 ### Struktura [#structure]
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Závorky pole JSON `[]` lze vynechat, pokud obsah tvoří pouze jedna položka
 Výchozí pravidlo používá následující logiku porovnávání:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `ostatní pole`
 
@@ -231,8 +230,6 @@ Porovnává cestu k procesu.
 
 #### process_path_regex
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podporováno pouze v Linuxu, Windows a macOS.
@@ -253,8 +250,6 @@ Porovnává název balíčku v Androidu pomocí regulárního výrazu.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporováno pouze v grafických klientech na platformách Android a Apple.
@@ -267,8 +262,6 @@ Dostupné hodnoty: `wifi`, `cellular`, `ethernet` a `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporováno pouze v grafických klientech na platformách Android a Apple.
@@ -280,8 +273,6 @@ například mobilní síť či Osobní hotspot (na platformách Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporováno pouze v grafických klientech na platformách Apple.
@@ -292,8 +283,6 @@ Vyhovuje, pokud je síť v režimu nízkých dat (Low Data Mode).
 
 #### network_interface_address
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podporováno pouze v grafických klientech na platformách Android a Apple.
@@ -303,8 +292,6 @@ Podporováno pouze v grafických klientech na platformách Android a Apple.
 Porovnává adresu síťového rozhraní (stejné hodnoty jako `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 

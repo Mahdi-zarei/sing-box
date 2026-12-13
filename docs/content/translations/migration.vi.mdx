@@ -4,16 +4,16 @@ title: Di chuyển
 
 ## 1.15.0
 
-### Di chuyển stack TUN [#migrate-tun-stack]
+### Di chuyển ngăn xếp TUN [#migrate-tun-stack]
 
-Kể từ 1.15.0, sing-tun sử dụng stack TCP/IP riêng, với những cải tiến đáng kể so với tất cả các triển khai
+Kể từ 1.15.0, sing-tun sử dụng ngăn xếp TCP/IP riêng, với những cải tiến đáng kể so với tất cả các triển khai
 trước đây về hiệu năng đỉnh, hiệu quả năng lượng và mức sử dụng bộ nhớ.
 Hãy xóa tùy chọn `stack` để sử dụng nó.
 
 Tùy chọn `stack` đã ngừng hỗ trợ trong sing-box 1.15.0 và sẽ bị xóa trong sing-box 1.17.0.
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` không còn được bao gồm theo mặc định;
-cấu hình `gvisor` hoặc `mixed` khi không có nó sẽ kích hoạt cảnh báo ngừng hỗ trợ và chuyển về stack TCP/IP riêng của sing-tun.
+[Thẻ biên dịch](/installation/build-from-source/#build-tags) `with_gvisor` không còn được bao gồm theo mặc định;
+cấu hình `gvisor` hoặc `mixed` khi không có nó sẽ kích hoạt cảnh báo ngừng hỗ trợ và chuyển về ngăn xếp TCP/IP riêng của sing-tun.
 
 <Tabs items={["Đã ngừng hỗ trợ", "Sau khi di chuyển"]}>
 <Tab value="Đã ngừng hỗ trợ">
@@ -158,8 +158,8 @@ Xem [ACME](/configuration/shared/certificate-provider/acme/) để biết các t
 ### Di chuyển các trường bộ lọc địa chỉ sang khớp phản hồi [#migrate-address-filter-fields-to-response-matching]
 
 Các trường bộ lọc địa chỉ cũ (`ip_cidr`, `ip_is_private` khi không có `match_response`) trong quy tắc DNS đã ngừng hỗ trợ,
-cùng với mục quy tắc DNS `rule_set_ip_cidr_accept_empty` cũ. Một quy tắc DNS tham chiếu đến rule-set
-chỉ chứa các mục `ip_cidr` (ví dụ: rule-set GeoIP) mà không có `match_response` cũng sẽ bị từ chối
+cùng với mục quy tắc DNS `rule_set_ip_cidr_accept_empty` cũ. Một quy tắc DNS tham chiếu đến bộ quy tắc
+chỉ chứa các mục `ip_cidr` (ví dụ: bộ quy tắc GeoIP) mà không có `match_response` cũng sẽ bị từ chối
 khi khởi động nếu các quy tắc DNS sử dụng những tính năng được thêm trong sing-box 1.14.0, như `evaluate`, `match_response`
 hoặc `ip_version`.
 
@@ -304,7 +304,7 @@ Trong sing-box 1.14.0, hành vi của
 [`ip_version`](/configuration/dns/rule/#ip_version) và
 [`query_type`](/configuration/dns/rule/#query_type) trong quy tắc DNS, cùng với
 [`query_type`](/configuration/rule-set/headless-rule/#query_type) trong các
-rule-set được tham chiếu, thay đổi theo hai cách.
+bộ quy tắc được tham chiếu, thay đổi theo hai cách.
 
 Thứ nhất, các trường này giờ cũng có hiệu lực khi một quy tắc DNS được khớp từ
 một lần phân giải tên miền nội bộ không nhắm đến máy chủ DNS cụ thể nào, chẳng hạn như
@@ -312,7 +312,7 @@ hành động quy tắc định tuyến [`resolve`](/configuration/route/rule_ac
 khi không đặt `server`.
 
 Thứ hai, việc đặt `ip_version` hoặc `query_type` trong quy tắc DNS, hoặc tham chiếu đến
-rule-set chứa `query_type`, không còn tương thích trong cùng một cấu hình
+bộ quy tắc chứa `query_type`, không còn tương thích trong cùng một cấu hình
 DNS với các trường bộ lọc địa chỉ cũ trong quy tắc DNS, tùy chọn hành động quy tắc DNS
 `strategy` cũ, hoặc mục quy tắc DNS `rule_set_ip_cidr_accept_empty`
 cũ. Cấu hình như vậy sẽ bị từ chối khi khởi động. Để kết hợp
@@ -324,7 +324,7 @@ hành động [`evaluate`](/configuration/dns/rule_action/#evaluate) và
 <Callout type="info" title="Tham khảo">
 
 [Quy tắc DNS](/configuration/dns/rule/) /
-[Quy tắc Headless](/configuration/rule-set/headless-rule/) /
+[Quy tắc không đầu](/configuration/rule-set/headless-rule/) /
 [Hành động quy tắc định tuyến](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -342,7 +342,7 @@ Máy chủ DNS đã được tái cấu trúc để có hiệu năng và khả n
 
 </Callout>
 
-<Tabs items={["Cục bộ", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Máy chủ có địa chỉ tên miền", "Máy chủ có chiến lược", "Máy chủ có client subnet"]}>
+<Tabs items={["Cục bộ", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Máy chủ có địa chỉ tên miền", "Máy chủ có chiến lược", "Máy chủ có mạng con của máy khách"]}>
 <Tab value="Cục bộ">
 
 <Tabs items={["Đã ngừng hỗ trợ", "Mới"]}>
@@ -742,7 +742,7 @@ Máy chủ DNS đã được tái cấu trúc để có hiệu năng và khả n
         "domain": [
           "example.com"
         ],
-        // other rules
+        // các quy tắc khác
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -866,7 +866,7 @@ Máy chủ DNS đã được tái cấu trúc để có hiệu năng và khả n
 </Tabs>
 
 </Tab>
-<Tab value="Máy chủ có client subnet">
+<Tab value="Máy chủ có mạng con của máy khách">
 
 <Tabs items={["Đã ngừng hỗ trợ", "Mới"]}>
 <Tab value="Đã ngừng hỗ trợ">
@@ -922,9 +922,9 @@ Máy chủ DNS đã được tái cấu trúc để có hiệu năng và khả n
 </Tab>
 </Tabs>
 
-### Di chuyển các mục quy tắc DNS outbound sang domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### Di chuyển các mục quy tắc DNS `outbound` sang trình phân giải tên miền [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-Các quy tắc DNS outbound cũ đã ngừng hỗ trợ và có thể được thay thế bằng các tùy chọn domain resolver mới.
+Các quy tắc DNS `outbound` cũ đã ngừng hỗ trợ và có thể được thay thế bằng các tùy chọn trình phân giải tên miền mới.
 
 <Callout type="info" title="Tham khảo">
 
@@ -986,11 +986,11 @@ Các quy tắc DNS outbound cũ đã ngừng hỗ trợ và có thể được t
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // hoặc "domain_resolver": "local",
     }
   ],
 
-  // or
+  // hoặc
 
   "route": {
     "default_domain_resolver": {
@@ -1005,7 +1005,7 @@ Các quy tắc DNS outbound cũ đã ngừng hỗ trợ và có thể được t
 </Tab>
 </Tabs>
 
-### Di chuyển tùy chọn domain strategy của outbound sang domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### Di chuyển tùy chọn chiến lược phân giải tên miền của đầu ra sang trình phân giải tên miền [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="Tham khảo">
 
@@ -1013,7 +1013,7 @@ Các quy tắc DNS outbound cũ đã ngừng hỗ trợ và có thể được t
 
 </Callout>
 
-Tùy chọn `domain_strategy` trong Trường Dial đã ngừng hỗ trợ và có thể được thay thế bằng tùy chọn domain resolver mới.
+Tùy chọn `domain_strategy` trong Trường Dial đã ngừng hỗ trợ và có thể được thay thế bằng tùy chọn trình phân giải tên miền mới.
 
 Lưu ý rằng do một số máy chủ DNS mới được giới thiệu trong sing-box 1.12 sử dụng Trường Dial,
 một số người nhầm tưởng rằng `domain_strategy` là cùng một tính năng như trong các máy chủ DNS cũ.
@@ -1066,9 +1066,9 @@ một số người nhầm tưởng rằng `domain_strategy` là cùng một tí
 
 ## 1.11.0
 
-### Di chuyển các outbound đặc biệt cũ sang hành động quy tắc [#migrate-legacy-special-outbounds-to-rule-actions]
+### Di chuyển các đầu ra đặc biệt cũ sang hành động quy tắc [#migrate-legacy-special-outbounds-to-rule-actions]
 
-Các outbound đặc biệt cũ đã ngừng hỗ trợ và có thể được thay thế bằng hành động quy tắc.
+Các đầu ra đặc biệt cũ đã ngừng hỗ trợ và có thể được thay thế bằng hành động quy tắc.
 
 <Callout type="info" title="Tham khảo">
 
@@ -1181,9 +1181,9 @@ Các outbound đặc biệt cũ đã ngừng hỗ trợ và có thể được t
 </Tab>
 </Tabs>
 
-### Di chuyển các trường inbound cũ sang hành động quy tắc [#migrate-legacy-inbound-fields-to-rule-actions]
+### Di chuyển các trường đầu vào cũ sang hành động quy tắc [#migrate-legacy-inbound-fields-to-rule-actions]
 
-Các trường inbound đã ngừng hỗ trợ và có thể được thay thế bằng hành động quy tắc.
+Các trường đầu vào đã ngừng hỗ trợ và có thể được thay thế bằng hành động quy tắc.
 
 <Callout type="info" title="Tham khảo">
 
@@ -1244,7 +1244,7 @@ Các trường inbound đã ngừng hỗ trợ và có thể được thay thế
 
 ### Di chuyển các trường ghi đè đích sang tùy chọn định tuyến [#migrate-destination-override-fields-to-route-options]
 
-Các trường ghi đè đích trong outbound direct đã ngừng hỗ trợ và có thể được thay thế bằng tùy chọn định tuyến.
+Các trường ghi đè đích trong đầu ra direct đã ngừng hỗ trợ và có thể được thay thế bằng tùy chọn định tuyến.
 
 <Callout type="info" title="Tham khảo">
 
@@ -1276,7 +1276,7 @@ Các trường ghi đè đích trong outbound direct đã ngừng hỗ trợ và
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // hoặc route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1288,15 +1288,15 @@ Các trường ghi đè đích trong outbound direct đã ngừng hỗ trợ và
 </Tab>
 </Tabs>
 
-### Di chuyển outbound WireGuard sang endpoint [#migrate-wireguard-outbound-to-endpoint]
+### Di chuyển đầu ra WireGuard sang điểm cuối [#migrate-wireguard-outbound-to-endpoint]
 
-Outbound WireGuard đã ngừng hỗ trợ và có thể được thay thế bằng endpoint.
+Đầu ra WireGuard đã ngừng hỗ trợ và có thể được thay thế bằng điểm cuối.
 
 <Callout type="info" title="Tham khảo">
 
 [Điểm cuối](/configuration/endpoint/) /
 [Điểm cuối WireGuard](/configuration/endpoint/wireguard/) /
-[Outbound WireGuard](/configuration/outbound/wireguard/)
+[Đầu ra WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
 
@@ -1492,7 +1492,7 @@ sing-box 1.9.0 khiến QueryFullProcessImageNameW xuất ra đường dẫn Win3
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // giá trị mặc định
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ sing-box 1.9.0 khiến QueryFullProcessImageNameW xuất ra đường dẫn Win3
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // giá trị mặc định
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1521,7 +1521,7 @@ sing-box 1.9.0 khiến QueryFullProcessImageNameW xuất ra đường dẫn Win3
 </Tab>
 </Tabs>
 
-### Di chuyển GeoIP sang rule-set [#migrate-geoip-to-rule-sets]
+### Di chuyển GeoIP sang bộ quy tắc [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="Tham khảo">
 
@@ -1529,13 +1529,13 @@ sing-box 1.9.0 khiến QueryFullProcessImageNameW xuất ra đường dẫn Win3
 [Định tuyến](/configuration/route/) /
 [Quy tắc định tuyến](/configuration/route/rule/) /
 [Quy tắc DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[bộ quy tắc](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Các lệnh `sing-box geoip` có thể giúp bạn chuyển đổi GeoIP tùy chỉnh thành rule-set.
+Các lệnh `sing-box geoip` có thể giúp bạn chuyển đổi GeoIP tùy chỉnh thành bộ quy tắc.
 
 </Callout>
 
@@ -1606,7 +1606,7 @@ Các lệnh `sing-box geoip` có thể giúp bạn chuyển đổi GeoIP tùy ch
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // cần thiết để lưu bộ nhớ đệm của bộ quy tắc
     }
   }
 }
@@ -1615,7 +1615,7 @@ Các lệnh `sing-box geoip` có thể giúp bạn chuyển đổi GeoIP tùy ch
 </Tab>
 </Tabs>
 
-### Di chuyển Geosite sang rule-set [#migrate-geosite-to-rule-sets]
+### Di chuyển Geosite sang bộ quy tắc [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="Tham khảo">
 
@@ -1623,13 +1623,13 @@ Các lệnh `sing-box geoip` có thể giúp bạn chuyển đổi GeoIP tùy ch
 [Định tuyến](/configuration/route/) /
 [Quy tắc định tuyến](/configuration/route/rule/) /
 [Quy tắc DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[bộ quy tắc](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Các lệnh `sing-box geosite` có thể giúp bạn chuyển đổi Geosite tùy chỉnh thành rule-set.
+Các lệnh `sing-box geosite` có thể giúp bạn chuyển đổi Geosite tùy chỉnh thành bộ quy tắc.
 
 </Callout>
 
@@ -1676,7 +1676,7 @@ Các lệnh `sing-box geosite` có thể giúp bạn chuyển đổi Geosite tù
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // cần thiết để lưu bộ nhớ đệm của bộ quy tắc
     }
   }
 }

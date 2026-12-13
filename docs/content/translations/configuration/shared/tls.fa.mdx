@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // منسوخ‌شده
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // منسوخ‌شده
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // فیلدهای Dial
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // منسوخ‌شده
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ TLS 1.3 فقط در Windows 11 یا Windows Server 2022 و نسخه‌های ج�
 
 #### curve_preferences
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 مجموعه‌ای از سازوکارهای تبادل کلید پشتیبانی‌شده. ترتیب فهرست نادیده گرفته می‌شود و سازوکارهای تبادل کلید
 از این فهرست بر اساس ترتیب اولویت داخلی Golang انتخاب می‌شوند.
 
@@ -353,16 +351,14 @@ TLS 1.3 فقط در Windows 11 یا Windows Server 2022 و نسخه‌های ج�
 برای تولید درهم‌ساز SHA-256 یک گواهی، از دستورهای زیر استفاده کنید:
 
 ```bash
-# For a certificate file
+# برای فایل گواهی
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# برای گواهی دریافت‌شده از یک سرور راه دور
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 **فقط کلاینت**
 
@@ -371,16 +367,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 برای تولید درهم‌ساز SHA-256 کلید عمومی یک گواهی، از دستورهای زیر استفاده کنید:
 
 ```bash
-# For a certificate file
+# برای فایل گواهی
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# برای گواهی دریافت‌شده از یک سرور راه دور
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 **فقط کلاینت**
 
@@ -388,23 +382,17 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_path
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط کلاینت**
 
 مسیر زنجیرهٔ گواهی کلاینت، در قالب PEM.
 
 #### client_key
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط کلاینت**
 
 آرایهٔ خطوط کلید خصوصی کلاینت، در قالب PEM.
 
 #### client_key_path
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 **فقط کلاینت**
 
@@ -430,8 +418,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط سرور**
 
 نوع احراز هویت کلاینت مورد استفاده.
@@ -449,15 +435,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط سرور**
 
 آرایهٔ خطوط زنجیرهٔ گواهی کلاینت، در قالب PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 **فقط سرور**
 
@@ -481,8 +463,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط سرور**
 
 فهرست درهم‌سازهای SHA-256 کلیدهای عمومی گواهی کلاینت، در قالب base64.
@@ -490,16 +470,14 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 برای تولید درهم‌ساز SHA-256 کلید عمومی یک گواهی، از دستورهای زیر استفاده کنید:
 
 ```bash
-# For a certificate file
+# برای فایل گواهی
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# برای گواهی دریافت‌شده از یک سرور راه دور
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 فعال کردن پشتیبانی ارسال TLS در هسته (kernel TLS TX).
 
 #### kernel_rx
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### query_server_name
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 **فقط کلاینت**
 
 نام دامنهٔ مورد استفاده برای پرس‌وجوهای رکورد HTTPS مربوط به ECH را جایگزین می‌کند.
@@ -696,8 +670,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 در صورت خالی بودن، از `server_name` برای پرس‌وجوها استفاده می‌شود.
 
 #### fragment
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 **فقط کلاینت**
 
@@ -717,8 +689,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 **فقط کلاینت**
 
 مقدار جایگزینی که وقتی قطعه‌بندی TLS نتواند زمان انتظار را به‌طور خودکار تعیین کند، استفاده می‌شود.
@@ -726,8 +696,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 به‌طور پیش‌فرض از `500ms` استفاده می‌شود.
 
 #### record_fragment
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 **فقط کلاینت**
 

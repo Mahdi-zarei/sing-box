@@ -7,7 +7,7 @@ title: sing-box API
 שירות sing-box API הוא שרת gRPC לצפייה ושליטה במופע הפעיל של sing-box.
 
 ניתן לגשת אליו באמצעות [הלקוחות הגרפיים של sing-box](/clients/) עבור iOS, macOS
-ו-Android (דרך תכונת Remote Control), או באמצעות
+ו-Android (דרך תכונת שליטה מרחוק), או באמצעות
 [לוח הבקרה של sing-box](https://github.com/SagerNet/sing-box-dashboard).
 
 השרת מקבל גם בקשות [gRPC-Web](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md).
@@ -18,7 +18,7 @@ title: sing-box API
 {
   "type": "api",
   
-  ... // Listen Fields
+  ... // שדות האזנה
   
   "secret": "",
   "access_control_allow_origin": [],
@@ -27,7 +27,7 @@ title: sing-box API
     "enabled": true,
     "path": "",
     "download_url": "",
-    "http_client": "", // or {}
+    "http_client": "", // או {}
     "update_interval": ""
   },
   "tls": {}

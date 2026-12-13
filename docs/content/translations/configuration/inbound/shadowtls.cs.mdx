@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Pole naslouchání
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Pole vytáčení
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Pole vytáčení
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ Striktní režim ShadowTLS.
 K dispozici pouze v protokolu ShadowTLS 3.
 
 #### wildcard_sni
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Režim zástupného SNI ShadowTLS.
 

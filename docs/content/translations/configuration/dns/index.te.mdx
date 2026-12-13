@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // లేదా {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // వాడుకలో లేదు
+
+    "independent_cache": false,
+
+    // తీసివేయబడినవి
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS కాష్ గడువు ముగియడాన్ని నిలి�
 ప్రత్యేక ప్రయోజనాల కోసం ప్రతి DNS సర్వర్ కాష్‌ను స్వతంత్రంగా చేయండి. ప్రారంభిస్తే, పనితీరు కొంచెం తగ్గుతుంది.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
 
 LRU కాష్ సామర్థ్యం.
 
@@ -141,8 +145,6 @@ boolean లేదా object ను అంగీకరిస్తుంది. `
 సిస్టమ్ ప్రాక్సీ చేసి కాష్ చేసే macOS వంటి వాతావరణాలలో ఇది సమస్యాత్మకం కావచ్చు.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 నుండి" />
 
 డిఫాల్ట్‌గా ప్రతి ప్రశ్నకు పేర్కొన్న IP ప్రిఫిక్స్‌తో `edns0-subnet` OPT అదనపు రికార్డ్‌ను జోడించండి.
 

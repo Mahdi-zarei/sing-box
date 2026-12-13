@@ -55,13 +55,13 @@ title: Dial-mezők
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // vagy {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Elavult
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Az IPv6-cím, amelyhez a kapcsolat kötődik.
 
 #### bind_address_no_port
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Linux rendszeren támogatott.
@@ -124,8 +122,6 @@ Egész számok (pl. `1234`) és hexadecimális karakterláncok (pl. `"0x1234"`) 
 Figyelési cím újrafelhasználása.
 
 #### netns
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 <Callout type="info">
 
@@ -162,13 +158,11 @@ TCP Multi Path engedélyezése.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 TCP keep-alive letiltása.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta">
+<Callout type="info">
 
 Az alapértelmezett érték `10m`-ről `5m`-re változott.
 
@@ -179,8 +173,6 @@ TCP keep-alive kezdeti időszak.
 Alapértelmezés szerint `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 TCP keep-alive időköz.
 
@@ -210,14 +202,12 @@ Ez a beállítás ugyanazt a formátumot használja, mint a [route DNS-szabálym
 
 Ha az értéket közvetlenül karakterláncra állítja, az megegyezik a beállítás `server` mezőjének megadásával.
 
-| Outbound/Endpoint | Érintett tartományok                                          |
+| Kimenő kapcsolatok/végpontok | Érintett tartományok                                          |
 |-------------------|---------------------------------------------------------------|
 | `direct`          | A kérésben szereplő tartomány                                 |
 | egyéb             | A szervercímben szereplő tartomány, az ECH konfigurációs lekérdezés tartománya |
 
 #### network_strategy
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 <Callout type="info">
 
@@ -241,8 +231,6 @@ a rendszer 15 másodperces gyors tartalék (fast fallback) állapotba lép (pár
 
 #### network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Android és Apple-platformok grafikus klienseiben támogatott, engedélyezett `auto_detect_interface` mellett.
@@ -258,8 +246,6 @@ Alapértelmezés szerint az eszköz alapértelmezett hálózata kerül felhaszn�
 
 #### fallback_network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Android és Apple-platformok grafikus klienseiben támogatott, engedélyezett `auto_detect_interface` mellett.
@@ -271,8 +257,6 @@ Tartalék hálózattípusok arra az esetre, ha a `fallback` hálózati stratégi
 Alapértelmezés szerint az előnyben részesítetteken kívüli összes többi hálózat.
 
 #### fallback_delay
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 <Callout type="info">
 
@@ -303,7 +287,7 @@ Elérhető értékek: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Ha be van állítva, a kért tartománynév csatlakozás előtt IP-címre lesz feloldva.
 
-| Outbound | Érintett tartományok             |
+| Kimenő kapcsolat | Érintett tartományok             |
 |----------|----------------------------------|
 | `direct` | A kérésben szereplő tartomány    |
 | egyéb    | A szervercímben szereplő tartomány |

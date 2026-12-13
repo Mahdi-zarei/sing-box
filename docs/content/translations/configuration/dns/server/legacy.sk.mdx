@@ -73,12 +73,12 @@ Prenos RCode sa často používa na blokovanie dopytov. Používajte ho spolu s 
 
 | RCode | Popis |
 |---|---|
-| `success` | `No error` |
-| `format_error` | `Format error` |
-| `server_failure` | `Server failure` |
-| `name_error` | `Non-existent domain` |
-| `not_implemented` | `Not implemented` |
-| `refused` | `Query refused` |
+| `success` | `Bez chyby` |
+| `format_error` | `Chyba formátu` |
+| `server_failure` | `Chyba servera` |
+| `name_error` | `Neexistujúca doména` |
+| `not_implemented` | `Neimplementované` |
+| `refused` | `Dopyt odmietnutý` |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Značka odchádzajúceho spojenia na pripojenie k serveru DNS.
 Ak je prázdna, použije sa predvolené odchádzajúce spojenie.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 Predvolene pripojí ku každému dopytu doplnkový záznam OPT `edns0-subnet` so zadaným IP prefixom.
 

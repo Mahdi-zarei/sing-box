@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-fält
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // Dial-fält
 }
 ```
 
@@ -72,7 +70,7 @@ Anpassat gränssnittsnamn för systemgränssnitt.
 
 #### mtu
 
-WireGuard MTU.
+MTU för WireGuard-gränssnittet.
 
 `1408` används som standard.
 

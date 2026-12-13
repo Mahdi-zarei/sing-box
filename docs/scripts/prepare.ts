@@ -8,13 +8,10 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { join } from "node:path";
-import { zhCN } from "@fumadocs/language/zh-cn";
-import { zhTW } from "@fumadocs/language/zh-tw";
 import { getSlugs } from "fumadocs-core/source";
-import { uiTranslations } from "fumadocs-ui/i18n";
 import { i18n } from "../lib/i18n";
 import labelsData from "../lib/labels.json";
-import uiStrings from "../lib/translations.json";
+import { translations } from "./translations";
 
 await mkdir("content/docs", { recursive: true });
 await copyFile("changelog.md", "content/docs/changelog.md");
@@ -103,12 +100,6 @@ for (const file of translatedFiles) {
   if (base === "index") languagesWithHome.add(lang);
   else languagesWithArticles.add(lang);
 }
-
-const translations = i18n
-  .translations()
-  .extend(uiTranslations())
-  .add(uiStrings)
-  .add({ "zh-Hans": zhCN().value, "zh-Hant": zhTW().value });
 
 const defaultUi = translations.get(i18n.defaultLanguage) ?? {};
 const localesDir = ".source/locales";

@@ -4,7 +4,7 @@ title: IKEv2-palvelin
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-`ikev2-server`-endpoint on IKEv2/IPsec-palvelin ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+`ikev2-server`-päätepiste on IKEv2/IPsec-palvelin ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## Rakenne [#structure]
 
@@ -13,7 +13,7 @@ title: IKEv2-palvelin
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // Listen-kentät
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ title: IKEv2-palvelin
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT -kentät
 }
 ```
 
@@ -245,7 +245,7 @@ Käytä järjestelmän liitäntää.
 
 Vaatii käyttöoikeudet, eikä se saa olla ristiriidassa olemassa olevien järjestelmäliitäntöjen kanssa.
 
-Endpoint määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
+Päätepiste määrittää liitännän osoitteet ja MTU:n, mutta ei asenna
 käyttöjärjestelmän reittejä tai DNS-asetuksia.
 
 Jos tämä ei ole käytössä, sing-box käyttää sisäistä verkkopinoa.

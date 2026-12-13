@@ -205,7 +205,7 @@ title: Regola di instradamento
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Deprecati
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Protocollo rilevato, vedi [Sniffing dei protocolli](/configuration/route/sniff/)
 
 #### client
 
-<Callout type="info" title="Da sing-box 1.10.0" />
-
 Tipo di client rilevato, vedi [Sniffing dei protocolli](/configuration/route/sniff/) per i dettagli.
 
 #### network
 
 <Callout type="info" title="Modifiche in sing-box 1.13.0">
 
-Da sing-box 1.13.0, puoi intercettare le richieste ICMP echo (ping) tramite la nuova rete `icmp`.
+Puoi intercettare le richieste ICMP echo (ping) tramite la nuova rete `icmp`.
 
 Questo traffico ha origine dagli inbound `TUN`, `WireGuard` e `Tailscale` e può essere instradato agli outbound `Direct`, `WireGuard` e `Tailscale`.
 
@@ -337,8 +335,6 @@ Corrisponde al CIDR IP di origine.
 
 #### ip_is_private
 
-<Callout type="info" title="Da sing-box 1.8.0" />
-
 Corrisponde a un IP non pubblico.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Corrisponde a un IP non pubblico.
 Corrisponde all’IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Da sing-box 1.8.0" />
 
 Corrisponde a un IP di origine non pubblico.
 
@@ -388,8 +382,6 @@ Supportato solo su Linux, Windows e macOS.
 Corrisponde al percorso del processo.
 
 #### process_path_regex
-
-<Callout type="info" title="Da sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Corrisponde alla modalità Clash.
 
 #### network_type
 
-<Callout type="info" title="Da sing-box 1.11.0" />
-
 <Callout type="info">
 
 Supportato solo nei client grafici su Android e piattaforme Apple.
@@ -449,8 +439,6 @@ Valori disponibili: `wifi`, `cellular`, `ethernet` e `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Da sing-box 1.11.0" />
-
 <Callout type="info">
 
 Supportato solo nei client grafici su Android e piattaforme Apple.
@@ -462,8 +450,6 @@ come la rete cellulare o un Hotspot personale (su piattaforme Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Da sing-box 1.11.0" />
-
 <Callout type="info">
 
 Supportato solo nei client grafici su piattaforme Apple.
@@ -473,8 +459,6 @@ Supportato solo nei client grafici su piattaforme Apple.
 Corrisponde se la rete è in modalità Consumo ridotto dati.
 
 #### interface_address
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Corrisponde all’indirizzo dell’interfaccia.
 
 #### network_interface_address
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 <Callout type="info">
 
 Supportato solo nei client grafici su Android e piattaforme Apple.
@@ -497,8 +479,6 @@ Supportato solo nei client grafici su Android e piattaforme Apple.
 Corrisponde all’indirizzo dell’interfaccia di rete (stessi valori di `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Corrisponde al BSSID Wi‑Fi.
 Vedi [Stato Wi‑Fi](/configuration/shared/wifi-state/) per i dettagli.
 
 #### preferred_by
-
-<Callout type="info" title="Da sing-box 1.13.0" />
 
 Corrisponde alle rotte preferite degli outbound specificati.
 
@@ -592,13 +570,9 @@ Corrisponde al nome host del dispositivo sorgente dai lease DHCP.
 
 #### rule_set
 
-<Callout type="info" title="Da sing-box 1.8.0" />
-
 Corrisponde a [set di regole](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Da sing-box 1.8.0" />
 
 <Callout type="error" title="Deprecato in sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Corrisponde a [set di regole](/configuration/route/#rule_set).
 Fa sì che `ip_cidr` nei set di regole corrisponda all’IP di origine.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Da sing-box 1.10.0" />
 
 Fa sì che `ip_cidr` nei set di regole corrisponda all’IP di origine.
 

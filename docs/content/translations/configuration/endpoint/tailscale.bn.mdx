@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 ### গঠন [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // অথবা {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // ডায়াল ফিল্ড
 }
 ```
 
@@ -135,8 +133,6 @@ iOS, tvOS ও Android-এ ডিফল্টভাবে ডিভাইসে�
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 ACL প্রয়োগের উদ্দেশ্যে এই নোডের জন্য বিজ্ঞাপন করার ট্যাগ।
 
 উদাহরণ: `["tag:server"]`
@@ -151,31 +147,21 @@ WireGuard ও পিয়ার-টু-পিয়ার ট্র্যাফ
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 অন্যান্য Tailscale নোড থেকে আসা রিলে সংযোগের জন্য লিসেন করার পোর্ট।
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 রিলে সার্ভারের জন্য বিজ্ঞাপন করার স্ট্যাটিক এন্ডপয়েন্ট।
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 Tailscale-এর জন্য একটি সিস্টেম TUN ইন্টারফেস তৈরি করে।
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 কাস্টম TUN ইন্টারফেসের নাম। ডিফল্টভাবে `tailscale` (অথবা macOS-এ `utun`) ব্যবহৃত হবে।
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 TUN MTU ওভাররাইড করে। ডিফল্টভাবে Tailscale-এর নিজস্ব MTU ব্যবহৃত হয়।
 
@@ -257,4 +243,4 @@ Tailscale এন্ডপয়েন্টের ডায়াল ফিল�
 
 ### ইন্টার‍্যাক্টিভ অথেনটিকেশন [#interactive-authentication]
 
-এন্ডপয়েন্ট অথেনটিকেট ও পরিচালনা করতে sing-box ড্যাশবোর্ড বা যেকোনো sing-box গ্রাফিক্যাল ক্লায়েন্টে `Tools` > `Endpoints` ব্যবহার করুন।
+এন্ডপয়েন্ট অথেনটিকেট ও পরিচালনা করতে sing-box ড্যাশবোর্ড বা যেকোনো sing-box গ্রাফিক্যাল ক্লায়েন্টে `টুল` > `এন্ডপয়েন্ট` ব্যবহার করুন।

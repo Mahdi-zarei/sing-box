@@ -99,6 +99,7 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT புலங்கள்
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
       "match_domain": []
     }
   },
-  // Deprecated
+  // வழக்கொழிந்தது
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Linux இல் மட்டுமே ஆதரிக்கப்படுகி
 `platform` உடன் முரண்படுகிறது.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 tun இடைமுகத்திற்கான IPv4 மற்றும் IPv6 முன்னொட்டு.
 
@@ -318,8 +317,6 @@ TUN இடைமுகத்தில் DNS எவ்வாறு கையா�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 <Callout type="info">
 
 `auto_route` இயக்கப்பட்ட Linux இல் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -352,23 +349,17 @@ Linux இல் `auto_redirect` எப்போதும் பரிந்த�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 `auto_route` உருவாக்கும் Linux iproute2 அட்டவணை எண்.
 
 இயல்புநிலையாக `2022` பயன்படுத்தப்படும்.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 `auto_route` உருவாக்கும் Linux iproute2 விதி தொடக்க எண்.
 
 இயல்புநிலையாக `9000` பயன்படுத்தப்படும்.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux இல் `auto_redirect` எப்போதும் பரிந்த�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 `auto_redirect` பயன்படுத்தும் இணைப்பு உள்ளீட்டுக் குறி (input mark).
 
 இயல்புநிலையாக `0x2023` பயன்படுத்தப்படும் (Android இல் `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 `auto_redirect` பயன்படுத்தும் இணைப்பு வெளியீட்டுக் குறி (output mark).
 
@@ -406,23 +393,17 @@ Linux இல் `auto_redirect` எப்போதும் பரிந்த�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 `auto_redirect` முன்-பொருத்தத்தில் பயன்படுத்தப்படும் இணைப்பு மீட்டமைப்புக் குறி (reset mark).
 
 இயல்புநிலையாக `0x2025` பயன்படுத்தப்படும் (Android இல் `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 `auto_redirect` முன்-பொருத்தத்தில் பயன்படுத்தப்படும் NFQueue எண்.
 
 இயல்புநிலையாக `100` பயன்படுத்தப்படும்.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 முதல்" />
 
 `auto_redirect` உருவாக்கும் Linux iproute2 மாற்று விதி எண்.
 
@@ -431,8 +412,6 @@ Linux இல் `auto_redirect` எப்போதும் பரிந்த�
 இயல்புநிலையாக `32768` பயன்படுத்தப்படும்.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ nftables கொண்ட Linux இல் மட்டுமே ஆதரிக�
 இயக்கப்படும்போது, MPTCP இணைப்புகள் sing-box ஐத் தவிர்த்து நேரடியாக இணையும்; இல்லையெனில் பிழைகளைத் தவிர்க்க இயல்புநிலையாக நிராகரிக்கப்படும்.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 லூப்பேக் முகவரிகள் குறிப்பிடப்பட்ட முகவரிக்கான TCP இணைப்புகளை மூல முகவரியுடன் இணைக்கச் செய்யும்.
 
@@ -477,8 +454,6 @@ nftables கொண்ட Linux இல் மட்டுமே ஆதரிக�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 `auto_route` இயக்கப்பட்டிருக்கும்போது இயல்புநிலைக்குப் பதிலாக தனிப்பயன் வழித்தடங்களைப் பயன்படுத்து.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ nftables கொண்ட Linux இல் மட்டுமே ஆதரிக�
 `auto_route` இயக்கப்பட்டிருக்கும்போது இயல்புநிலைக்குப் பதிலாக தனிப்பயன் வழித்தடங்களைப் பயன்படுத்து.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 `auto_route` இயக்கப்பட்டிருக்கும்போது தனிப்பயன் வழித்தடங்களை விலக்கு.
 
@@ -532,8 +505,6 @@ nftables கொண்ட Linux இல் மட்டுமே ஆதரிக�
 <Tabs items={["auto_redirect இயக்கப்பட்டதுடன்", "auto_redirect இயக்கப்படாமல்"]}>
 <Tab value="auto_redirect இயக்கப்பட்டதுடன்">
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 <Callout type="info">
 
 Linux இல் மட்டுமே ஆதரிக்கப்படுகிறது, மேலும் `auto_route` மற்றும் `auto_redirect` இயக்கப்பட வேண்டும்.
@@ -547,8 +518,6 @@ Linux இல் மட்டுமே ஆதரிக்கப்படுகி
 </Tab>
 <Tab value="auto_redirect இயக்கப்படாமல்">
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 குறிப்பிடப்பட்ட விதித் தொகுப்புகளில் உள்ள இலக்கு IP CIDR விதிகளை வழித்தடங்களில் சேர்; இது `route_address` இல் சேர்ப்பதற்குச் சமம். பொருந்தாத போக்குவரத்து sing-box வழித்தடங்களைத் தவிர்த்துச் செல்லும்.
 
 அதிக எண்ணிக்கையிலான வழித்தடங்களைக் கையாள முடியாததால் இது **Android மற்றும் Apple வரைகலை கிளையன்ட்களில் வேலை செய்யாது** என்பதைக் கவனத்தில் கொள்ளவும்; ஆனால் மற்றபடி அனைத்து கட்டளை வரி கிளையன்ட்களிலும் Linux மற்றும் Windows வரைகலை கிளையன்ட்களிலும் நன்றாக வேலை செய்யும்.
@@ -561,8 +530,6 @@ Linux இல் மட்டுமே ஆதரிக்கப்படுகி
 <Tabs items={["auto_redirect இயக்கப்பட்டதுடன்", "auto_redirect இயக்கப்படாமல்"]}>
 <Tab value="auto_redirect இயக்கப்பட்டதுடன்">
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 <Callout type="info">
 
 Linux இல் மட்டுமே ஆதரிக்கப்படுகிறது, மேலும் `auto_route` மற்றும் `auto_redirect` இயக்கப்பட வேண்டும்.
@@ -574,8 +541,6 @@ Linux இல் மட்டுமே ஆதரிக்கப்படுகி
 </Tab>
 <Tab value="auto_redirect இயக்கப்படாமல்">
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 குறிப்பிடப்பட்ட விதித் தொகுப்புகளில் உள்ள இலக்கு IP CIDR விதிகளை வழித்தடங்களில் சேர்; இது `route_exclude_address` இல் சேர்ப்பதற்குச் சமம். பொருந்திய போக்குவரத்து sing-box வழித்தடங்களைத் தவிர்த்துச் செல்லும்.
 
 அதிக எண்ணிக்கையிலான வழித்தடங்களைக் கையாள முடியாததால் இது **Android மற்றும் Apple வரைகலை கிளையன்ட்களில் வேலை செய்யாது** என்பதைக் கவனத்தில் கொள்ளவும்; ஆனால் மற்றபடி அனைத்து கட்டளை வரி கிளையன்ட்களிலும் Linux மற்றும் Windows வரைகலை கிளையன்ட்களிலும் நன்றாக வேலை செய்யும்.
@@ -585,7 +550,7 @@ Linux இல் மட்டுமே ஆதரிக்கப்படுகி
 
 #### endpoint_independent_nat
 
-இந்த விருப்பம் sing-box 1.11.0 முதல் எந்த விளைவையும் ஏற்படுத்தவில்லை, உள்ளமைவிலிருந்து அகற்றப்படலாம்.
+இந்த விருப்பம் எந்த விளைவையும் ஏற்படுத்தாது. இதை உள்ளமைவிலிருந்து அகற்றலாம்.
 
 sing-box 1.14.0 முதல், மேப்பிங் மற்றும் வடிகட்டல் நடத்தையைத் தனிப்பயனாக்க [UDP NAT புலங்கள்](/configuration/shared/udp-nat/) ஐப் பயன்படுத்தவும்.
 

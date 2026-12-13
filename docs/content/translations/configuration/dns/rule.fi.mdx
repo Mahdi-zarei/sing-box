@@ -238,7 +238,7 @@ title: DNS-sääntö
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Vanhentunut
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Oletussääntö käyttää seuraavaa täsmäyslogiikkaa:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`muut kentät`
 
 Kun sääntöjoukko sisältää vain yhden oletussäännön ilman `invert`-kenttää, sen kenttien katsotaan yhdistyvän ulompaan sääntöön yllä kuvatun logiikan mukaisesti; muussa tapauksessa se täsmätään `other field` -kenttänä. Eri sääntöjoukot säilyttävät aina OR-semantiikan.
 
@@ -404,8 +404,6 @@ Täsmää lähteen IP CIDR -alueeseen.
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0:sta alkaen" />
-
 Täsmää muuhun kuin julkiseen lähde-IP:hen.
 
 #### source_port
@@ -445,8 +443,6 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
 Täsmää prosessin polkuun.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Täsmää Clash-tilaan.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
@@ -506,8 +500,6 @@ Käytettävissä olevat arvot: `wifi`, `cellular`, `ethernet` ja `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
@@ -519,8 +511,6 @@ kuten mobiiliverkko tai oma yhteyspiste (Apple-alustoilla).
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Apple-alustojen graafisissa asiakasohjelmissa.
@@ -530,8 +520,6 @@ Tuettu vain Apple-alustojen graafisissa asiakasohjelmissa.
 Täsmää, jos verkko on vähäisen datan tilassa.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Täsmää liitännän osoitteeseen.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
@@ -554,8 +540,6 @@ Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa.
 Täsmää verkkoliitännän (samat arvot kuin `network_type`) osoitteeseen.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Täsmää määritettyjen DNS-palvelimien ensisijaisiin verkkotunnuksiin.
 | `local` | Täsmää hosts-merkintöihin, naapureiden kautta selvitettyihin isäntiin ja paikallisiin mDNS-verkkotunnuksiin |
 | `mdns` | Täsmää paikallisiin mDNS-verkkotunnuksiin (`*.local.` sekä IPv4-/IPv6-linkkikohtaisten osoitteiden käänteisvyöhykkeet) |
 | `tailscale` | Täsmää MagicDNS-isäntiin ja DNS-reittien jälkiliitteisiin |
+| `openvpn`     | Täsmää VPN-palvelimen välittämiin split DNS- ja hakuverkkotunnuksiin |
 | `openconnect` | Täsmää VPN-palvelimen välittämiin split DNS- ja hakuverkkotunnuksiin |
 | `ikev2` | Täsmää VPN-palvelimen välittämiin split DNS -verkkotunnuksiin |
 | `resolved` | Täsmää systemd-resolved-linkkien split DNS- ja hakuverkkotunnuksiin |
@@ -659,13 +644,9 @@ Täsmää Wi-Fi-verkon BSSID:hen.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0:sta alkaen" />
-
 Täsmää [sääntöjoukkoon](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0:sta alkaen" />
 
 <Callout type="error" title="Vanhentunut sing-box 1.10.0:ssa">
 
@@ -676,8 +657,6 @@ Täsmää [sääntöjoukkoon](/configuration/route/#rule_set).
 Saa sääntöjoukkojen `ip_cidr`-sääntökohteet täsmäämään lähde-IP-osoitteeseen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 Saa sääntöjoukkojen `ip_cidr`-sääntökohteet täsmäämään lähde-IP-osoitteeseen.
 
@@ -699,8 +678,6 @@ Vaaditaan vastauksen täsmäyskentille (`response_rcode`, `response_answer`, `re
 Vaaditaan myös kentille `ip_cidr`, `ip_is_private` ja `ip_accept_any`, kun niitä käytetään `evaluate`-toiminnon tai vastauksen täsmäyskenttien kanssa.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 Täsmää, kun DNS-kyselyn vastaus sisältää vähintään yhden osoitteen.
 
@@ -793,8 +770,6 @@ Täsmää GeoIP kyselyn vastaukseen.
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0:sta alkaen" />
-
 Täsmää IP CIDR kyselyn vastaukseen.
 
 Vanhentunut vanhana osoitesuodatinkenttänä. Käytä sen sijaan yhdessä `match_response`-kentän kanssa,
@@ -802,16 +777,12 @@ katso [Siirtyminen](/migration/#migrate-address-filter-fields-to-response-matchi
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0:sta alkaen" />
-
 Täsmää yksityinen IP kyselyn vastaukseen.
 
 Vanhentunut vanhana osoitesuodatinkenttänä. Käytä sen sijaan yhdessä `match_response`-kentän kanssa,
 katso [Siirtyminen](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 <Callout type="error" title="Vanhentunut sing-box 1.14.0:ssa">
 

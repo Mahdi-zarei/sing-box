@@ -35,10 +35,10 @@ title: Szabályművelet
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // alapértelmezett
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options mezők
 }
 ```
 
@@ -56,8 +56,6 @@ Lásd az alábbi `route-options` mezőket.
 
 ### bypass
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Linux rendszeren támogatott, engedélyezett `auto_redirect` mellett.
@@ -69,7 +67,7 @@ Csak Linux rendszeren támogatott, engedélyezett `auto_redirect` mellett.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options mezők
 }
 ```
 
@@ -93,14 +91,14 @@ Lásd az alábbi `route-options` mezőket.
 
 <Callout type="info" title="Változások a sing-box 1.13.0 verziójában">
 
-A sing-box 1.13.0 verziója óta a `reject` művelettel elutasíthatók (vagy közvetlenül megválaszolhatók) az ICMP echo (ping) kérések.
+A `reject` művelettel elutasíthatók (vagy közvetlenül megválaszolhatók) az ICMP echo (ping) kérések.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // alapértelmezett
   "no_drop": false
 }
 ```
@@ -219,8 +217,6 @@ Ha nem történt protokollészlelés, az alábbi portok alapértelmezés szerint
 
 #### tls_fragment
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 TLS kézfogások darabolása a tűzfalak megkerüléséhez.
 
 Ez a funkció az egyszerű, **egyszerű szöveges csomagillesztésen** alapuló tűzfalak megkerülésére szolgál,
@@ -237,15 +233,11 @@ mivel a cél helyinek vagy transzparens proxy mögöttinek minősül.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 A tartalék érték, amely akkor használatos, ha a TLS-darabolás nem tudja automatikusan meghatározni a várakozási időt.
 
 Alapértelmezés szerint `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 A TLS kézfogás több TLS rekordba való darabolása a tűzfalak megkerüléséhez.
 
@@ -326,8 +318,6 @@ Alapértelmezés szerint a `dns.strategy` kerül felhasználásra.
 
 #### disable_cache
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 A gyorsítótár használatának és mentésének letiltása ebben a lekérdezésben.
 
 #### disable_optimistic_cache
@@ -337,8 +327,6 @@ A gyorsítótár használatának és mentésének letiltása ebben a lekérdezé
 Az optimista DNS-gyorsítótárazás letiltása ebben a lekérdezésben.
 
 #### rewrite_ttl
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 A TTL átírása a DNS-válaszokban.
 
@@ -351,8 +339,6 @@ A DNS-lekérdezés időkorlátjának felülbírálása ennél a feloldásnál.
 Felülírja a `dns.timeout` beállítást.
 
 #### client_subnet
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 Alapértelmezés szerint minden lekérdezéshez hozzáfűz egy `edns0-subnet` OPT kiegészítő rekordot a megadott IP-előtaggal.
 

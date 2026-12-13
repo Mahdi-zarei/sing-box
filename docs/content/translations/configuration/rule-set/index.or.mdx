@@ -17,18 +17,14 @@ title: ନିୟମ ସେଟ୍
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
-
 ### ଗଠନ
 
 <Tabs items={["ଇନଲାଇନ୍", "ସ୍ଥାନୀୟ ଫାଇଲ୍", "ରିମୋଟ୍ ଫାଇଲ୍"]}>
 <Tab value="ଇନଲାଇନ୍">
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ଇଚ୍ଛାଧୀନ
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: ନିୟମ ସେଟ୍
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // କିମ୍ବା []
+  "format": "source", // କିମ୍ବା binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: ନିୟମ ସେଟ୍
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // କିମ୍ବା []
+  "format": "source", // କିମ୍ବା binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // କିମ୍ବା {}
   "update_interval": "",
 
-  // Deprecated
+  // ଅପ୍ରଚଳିତ
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: ନିୟମ ସେଟ୍
 
 ### ଇନଲାଇନ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 #### rules
 
 **ଆବଶ୍ୟକ**
@@ -127,7 +121,7 @@ title: ନିୟମ ସେଟ୍
 
 <Callout type="info">
 
-sing-box 1.10.0 ଠାରୁ ଫାଇଲ୍ ପରିବର୍ତ୍ତିତ ହେଲେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନଃଲୋଡ୍ ହେବ।
+ଫାଇଲ୍ ପରିବର୍ତ୍ତିତ ହେଲେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପୁନଃଲୋଡ୍ ହେବ।
 
 </Callout>
 

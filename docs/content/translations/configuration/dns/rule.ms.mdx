@@ -238,7 +238,7 @@ title: Peraturan DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Tidak lagi disarankan
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -288,7 +288,7 @@ Apabila set peraturan hanya mengandungi satu peraturan lalai tanpa `invert`, med
 
 #### inbound
 
-Tag bagi [Inbound](/configuration/inbound/).
+Tag bagi [Sambungan Masuk](/configuration/inbound/).
 
 #### ip_version
 
@@ -356,7 +356,7 @@ Nama pengguna, lihat setiap inbound untuk butiran.
 
 #### protocol
 
-Protokol yang dihidu, lihat [Sniff](/configuration/route/sniff/) untuk butiran.
+Protokol yang dihidu, lihat [Hidu Protokol](/configuration/route/sniff/) untuk butiran.
 
 #### domain
 
@@ -400,8 +400,6 @@ Padankan CIDR IP sumber.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Padankan IP sumber bukan awam.
 
 #### source_port
@@ -441,8 +439,6 @@ Hanya disokong pada Linux, Windows dan macOS.
 Padankan laluan proses.
 
 #### process_path_regex
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ Padankan mod Clash.
 
 #### network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -502,8 +496,6 @@ Nilai yang tersedia: `wifi`, `cellular`, `ethernet` dan `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -515,8 +507,6 @@ seperti Selular atau Hotspot Peribadi (pada platform Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada platform Apple.
@@ -526,8 +516,6 @@ Hanya disokong dalam klien grafik pada platform Apple.
 Padan jika rangkaian berada dalam Mod Data Rendah.
 
 #### interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ Padankan alamat antara muka.
 
 #### network_interface_address
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -550,8 +536,6 @@ Hanya disokong dalam klien grafik pada Android dan platform Apple.
 Memadankan alamat antara muka rangkaian (nilai yang sama seperti `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ Padankan domain pilihan pelayan DNS yang ditentukan.
 | `local`       | Padankan entri hosts, hos yang diselesaikan jiran dan domain setempat mDNS           |
 | `mdns`        | Padankan domain setempat mDNS (`*.local.` dan zon balikan link-local IPv4/IPv6)      |
 | `tailscale`   | Padankan hos MagicDNS dan akhiran laluan DNS                                         |
+| `openvpn`     | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
 | `openconnect` | Padankan split DNS dan domain carian yang ditolak oleh pelayan VPN                   |
 | `ikev2`       | Padankan domain split DNS yang ditolak oleh pelayan VPN                              |
 | `resolved`    | Padankan split DNS dan domain carian daripada pautan systemd-resolved                |
@@ -655,13 +640,9 @@ Padankan BSSID Wi-Fi.
 
 #### rule_set
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Padankan [set peraturan](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.9.0" />
 
 <Callout type="error" title="Lapuk dalam sing-box 1.10.0">
 
@@ -672,8 +653,6 @@ Padankan [set peraturan](/configuration/route/#rule_set).
 Jadikan item peraturan `ip_cidr` dalam set peraturan memadankan IP sumber.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Jadikan item peraturan `ip_cidr` dalam set peraturan memadankan IP sumber.
 
@@ -695,8 +674,6 @@ Wajib untuk Medan Pemadanan Respons (`response_rcode`, `response_answer`, `respo
 Juga wajib untuk `ip_cidr`, `ip_is_private` dan `ip_accept_any` apabila digunakan dengan `evaluate` atau Medan Pemadanan Respons.
 
 #### ip_accept_any
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Padan apabila respons pertanyaan DNS mengandungi sekurang-kurangnya satu alamat.
 
@@ -789,8 +766,6 @@ Padankan GeoIP dengan respons pertanyaan.
 
 #### ip_cidr
 
-<Callout type="info" title="Sejak sing-box 1.9.0" />
-
 Padankan CIDR IP dengan respons pertanyaan.
 
 Sebagai Medan Penapis Alamat Legasi, pilihan ini telah lapuk. Gunakan bersama `match_response` sebagai ganti,
@@ -798,16 +773,12 @@ semak [Migrasi](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="Sejak sing-box 1.9.0" />
-
 Padankan IP peribadi dengan respons pertanyaan.
 
 Sebagai Medan Penapis Alamat Legasi, pilihan ini telah lapuk. Gunakan bersama `match_response` sebagai ganti,
 semak [Migrasi](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="error" title="Lapuk dalam sing-box 1.14.0">
 

@@ -55,8 +55,8 @@ jako nejrozumnější metodu pro transparentní proxy.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[Rozhraní TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. trasa .-> tun
+    linux -. iproute2 trasa/pravidlo .-> tun
     tun --> stack[Zásobník TCP/IP sing-tun]
     assemble([Sestavení L3 na L4])
     stack --> assemble
@@ -103,7 +103,7 @@ jako nejrozumnější metodu pro transparentní proxy.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // V Linuxu
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ jako nejrozumnější metodu pro transparentní proxy.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // V Linuxu
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ jako nejrozumnější metodu pro transparentní proxy.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // V Linuxu
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ jako nejrozumnější metodu pro transparentní proxy.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Libovolná IP adresa klienta v Číně
       }
     ]
   },

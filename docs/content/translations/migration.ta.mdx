@@ -315,8 +315,8 @@ sing-box 1.14.0 இல், DNS விதிகளில் உள்ள [`ip_ver
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "டொமைன் முகவரி கொண்ட சர்வர்கள்", "உத்தி கொண்ட சர்வர்கள்", "கிளையன்ட் சப்நெட் கொண்ட சர்வர்கள்"]}>
-<Tab value="Local">
+<Tabs items={["உள்ளூர்", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "டொமைன் முகவரி கொண்ட சர்வர்கள்", "உத்தி கொண்ட சர்வர்கள்", "கிளையன்ட் சப்நெட் கொண்ட சர்வர்கள்"]}>
+<Tab value="உள்ளூர்">
 
 <Tabs items={["வழக்கொழிந்தது", "புதியது"]}>
 <Tab value="வழக்கொழிந்தது">
@@ -715,7 +715,7 @@ sing-box 1.14.0 இல், DNS விதிகளில் உள்ள [`ip_ver
         "domain": [
           "example.com"
         ],
-        // other rules
+        // பிற விதிகள்
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -959,11 +959,11 @@ sing-box 1.14.0 இல், DNS விதிகளில் உள்ள [`ip_ver
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // அல்லது "domain_resolver": "local",
     }
   ],
 
-  // or
+  // அல்லது
 
   "route": {
     "default_domain_resolver": {
@@ -1045,13 +1045,13 @@ sing-box 1.12 இல் அறிமுகப்படுத்தப்பட�
 <Callout type="info" title="குறிப்புகள்">
 
 [விதிச் செயல்](/configuration/route/rule_action/) / 
-[Block](/configuration/outbound/block/) / 
+[தடை](/configuration/outbound/block/) /
 [DNS](/configuration/outbound/dns/)
 
 </Callout>
 
-<Tabs items={["Block", "DNS"]}>
-<Tab value="Block">
+<Tabs items={["தடை", "DNS"]}>
+<Tab value="தடை">
 
 <Tabs items={["வழக்கொழிந்தது", "புதியது"]}>
 <Tab value="வழக்கொழிந்தது">
@@ -1248,7 +1248,7 @@ direct வெளிச்செல்லும் அமைப்பில் �
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // அல்லது route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1458,7 +1458,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ஐ Win32 பாதையை (எட�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // இயல்புநிலை மதிப்பு
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1476,7 +1476,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ஐ Win32 பாதையை (எட�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // இயல்புநிலை மதிப்பு
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1572,7 +1572,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ஐ Win32 பாதையை (எட�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // விதித் தொகுப்புகளின் தற்காலிகச் சேமிப்பைச் சேமிக்கத் தேவை
     }
   }
 }
@@ -1642,7 +1642,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW ஐ Win32 பாதையை (எட�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // விதித் தொகுப்புகளின் தற்காலிகச் சேமிப்பைச் சேமிக்கத் தேவை
     }
   }
 }

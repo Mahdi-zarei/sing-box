@@ -55,13 +55,13 @@ title: العميل
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[واجهة TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. مسار .-> tun
+    linux -. iproute2 مسار/قاعدة .-> tun
     tun --> stack[مكدس TCP/IP في sing-tun]
     assemble([تجميع L3 إلى L4])
     stack --> assemble
     assemble --> conn[اتصالات TCP وUDP]
-    conn --> router[sing-box Router]
+    conn --> router[موجّه sing-box]
     router --> direct[الصادر المباشر]
     router --> proxy[صادرات الوكيل]
     router -- اختطاف DNS --> dns_out[صادر DNS]
@@ -103,7 +103,7 @@ title: العميل
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // على Linux
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ title: العميل
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // على Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ title: العميل
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // على Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ title: العميل
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // أي عنوان IP لعميل في الصين
       }
     ]
   },

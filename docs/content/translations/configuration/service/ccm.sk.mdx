@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="Od sing-box 1.13.0" />
+<Callout type="error" title="Odstránené v sing-box 1.14.10">
+
+Služba CCM bola odstránená v sing-box 1.14.10. Toto použitie nemá žiadnu hodnotu; namiesto neho použite ADE. Služba už dlhší čas nedokáže správne fungovať a prináša riziká.
+
+</Callout>
 
 Služba CCM (Claude Code Multiplexer) je multiplexovacia služba, ktorá umožňuje vzdialene pristupovať k lokálnemu predplatnému Claude Code pomocou vlastných tokenov.
 
@@ -14,7 +18,7 @@ Zabezpečuje OAuth overovanie voči rozhraniu Claude API na lokálnom počítač
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Polia počúvania
 
   "credential_path": "",
   "usages_path": "",

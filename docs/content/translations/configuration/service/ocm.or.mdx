@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
+<Callout type="error" title="sing-box 1.14.10 ରେ ହଟାଯାଇଛି">
+
+OCM ସେବା sing-box 1.14.10 ରେ ହଟାଯାଇଛି। ଏହି ବ୍ୟବହାରର କୌଣସି ମୂଲ୍ୟ ନାହିଁ; ଏହା ବଦଳରେ ADE ବ୍ୟବହାର କରନ୍ତୁ। ଏହି ସେବା ଦୀର୍ଘ ସମୟ ଧରି ସଠିକ୍ ଭାବରେ କାମ କରିପାରୁନାହିଁ ଏବଂ ଏଥିରେ ବିପଦ ରହିଛି।
+
+</Callout>
 
 OCM (OpenAI Codex Multiplexer) ସେବା ହେଉଛି ଏକ ମଲ୍ଟିପ୍ଲେକ୍ସିଂ ସେବା ଯାହା ଆପଣଙ୍କୁ କଷ୍ଟମ୍ ଟୋକେନ୍ ମାଧ୍ୟମରେ ଆପଣଙ୍କ ସ୍ଥାନୀୟ OpenAI Codex ସବସ୍କ୍ରିପସନ୍‌କୁ ଦୂରରୁ ଆକ୍ସେସ୍ କରିବାକୁ ଅନୁମତି ଦିଏ।
 
@@ -14,7 +18,7 @@ OCM (OpenAI Codex Multiplexer) ସେବା ହେଉଛି ଏକ ମଲ୍ଟ�
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS କନଫିଗରେସନ୍, [TLS](/configuration/shared/tls/#ଇନବ�
 `~/.codex/config.toml` ରେ ଯୋଡ଼ନ୍ତୁ:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ଡିଫଲ୍ଟ ପ୍ରୋଫାଇଲ୍ ଭାବରେ ସେଟ୍ କରନ୍ତୁ
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ଯଦି ସବୁଠାରୁ ନୂଆ ମଡେଲ୍ ଏପର୍ଯ୍ୟନ୍ତ ସର୍ବସାଧାରଣଙ୍କ ପାଇଁ ଉପଲବ୍ଧ ହୋଇନାହିଁ
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 `~/.codex/config.toml` ରେ ଯୋଡ଼ନ୍ତୁ:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ଡିଫଲ୍ଟ ପ୍ରୋଫାଇଲ୍ ଭାବରେ ସେଟ୍ କରନ୍ତୁ
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ଯଦି ସବୁଠାରୁ ନୂଆ ମଡେଲ୍ ଏପର୍ଯ୍ୟନ୍ତ ସର୍ବସାଧାରଣଙ୍କ ପାଇଁ ଉପଲବ୍ଧ ହୋଇନାହିଁ
 # model_reasoning_effort = "xhigh"
 ```
 

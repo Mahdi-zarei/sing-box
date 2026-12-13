@@ -22,8 +22,6 @@ title: DNSルールアクション
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 ### 構造
 
 ```json
@@ -31,7 +29,7 @@ title: DNSルールアクション
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // アクションフィールド
 }
 ```
 
@@ -63,7 +61,7 @@ raceルールのマッチングは、ほかのraceルールおよび後続のル
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // デフォルト
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ raceルールのマッチングは、ほかのraceルールおよび後続のル
 その応答は、どのraceルールもマッチしなかったことが確定した後にのみ使用されます。
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 <Callout type="error" title="sing-box 1.14.0で非推奨">
 
@@ -294,8 +290,6 @@ DNS応答のTTLを書き換えます。
 `method`が`drop`に設定されている場合は使用できません。
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 ```json
 {

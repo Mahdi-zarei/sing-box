@@ -238,7 +238,7 @@ title: DNS taisyklė
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Pasenę
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Numatytoji taisyklė naudoja šią atitikimo logiką:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`kiti laukai`
 
 Kai rule-set turi tik vieną numatytąją taisyklę be `invert`, jos laukai laikomi sujungtais su išorine taisykle pagal aukščiau pateiktą logiką; kitu atveju ji tikrinama kaip `other field`. Skirtingi rule-set visada išlaiko ARBA semantiką.
 
@@ -288,7 +288,7 @@ Kai rule-set turi tik vieną numatytąją taisyklę be `invert`, jos laukai laik
 
 #### inbound
 
-[Inbound](/configuration/inbound/) žymės.
+[Įeinančių ryšių](/configuration/inbound/) žymės.
 
 #### ip_version
 
@@ -360,7 +360,7 @@ Naudotojo vardas; išsamiau žr. kiekvieno inbound aprašą.
 
 #### protocol
 
-Uostymo (sniff) būdu nustatytas protokolas; išsamiau žr. [Sniff](/configuration/route/sniff/).
+Uostymo (sniff) būdu nustatytas protokolas; išsamiau žr. [Protokolų atpažinimas](/configuration/route/sniff/).
 
 #### domain
 
@@ -404,8 +404,6 @@ Tikrinti šaltinio IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Nuo sing-box 1.8.0" />
-
 Tikrinti neviešąjį šaltinio IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Palaikoma tik Linux, Windows ir macOS.
 Tikrinti proceso kelią.
 
 #### process_path_regex
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Tikrinti Clash režimą.
 
 #### network_type
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
@@ -506,8 +500,6 @@ Galimos reikšmės: `wifi`, `cellular`, `ethernet` ir `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
@@ -519,8 +511,6 @@ pvz., mobilusis ryšys ar asmeninis interneto prieigos taškas (Apple platformos
 
 #### network_is_constrained
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik grafiniuose klientuose Apple platformose.
@@ -530,8 +520,6 @@ Palaikoma tik grafiniuose klientuose Apple platformose.
 Atitinka, jei tinklas veikia mažo duomenų kiekio režimu.
 
 #### interface_address
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Tikrinti sąsajos adresą.
 
 #### network_interface_address
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 <Callout type="info">
 
 Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
@@ -554,8 +540,6 @@ Palaikoma tik grafiniuose klientuose Android ir Apple platformose.
 Tikrina tinklo sąsajos (tos pačios reikšmės kaip `network_type`) adresą.
 
 #### default_interface_address
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Tikrina nurodytų DNS serverių pageidaujamus domenus.
 | `local`       | hosts įrašai, kaimynų nustatymo būdu rasti kompiuteriai ir mDNS vietiniai domenai |
 | `mdns`        | mDNS vietiniai domenai (`*.local.` ir IPv4/IPv6 link-local atvirkštinės zonos) |
 | `tailscale`   | MagicDNS kompiuteriai ir DNS maršrutų priesagos                              |
+| `openvpn`     | VPN serverio perduoti split DNS ir paieškos domenai                          |
 | `openconnect` | VPN serverio perduoti split DNS ir paieškos domenai                          |
 | `ikev2`       | VPN serverio perduoti split DNS domenai                                      |
 | `resolved`    | split DNS ir paieškos domenai iš systemd-resolved sąsajų                     |
@@ -659,13 +644,9 @@ Tikrinti „WiFi” BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Nuo sing-box 1.8.0" />
-
-Tikrinti [rule-set](/configuration/route/#rule_set).
+Tikrinti [taisyklių rinkinį](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Nuo sing-box 1.9.0" />
 
 <Callout type="error" title="Nenaudotina nuo sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Tikrinti [rule-set](/configuration/route/#rule_set).
 rule-set esantys `ip_cidr` taisyklių elementai tikrina šaltinio IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 rule-set esantys `ip_cidr` taisyklių elementai tikrina šaltinio IP.
 
@@ -699,8 +678,6 @@ Privaloma atsakymo atitikimo laukams (`response_rcode`, `response_answer`, `resp
 Taip pat privaloma `ip_cidr`, `ip_is_private` ir `ip_accept_any`, kai jie naudojami su `evaluate` arba atsakymo atitikimo laukais.
 
 #### ip_accept_any
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 Atitinka, kai DNS užklausos atsakyme yra bent vienas adresas.
 
@@ -793,8 +770,6 @@ Tikrinti GeoIP pagal užklausos atsakymą.
 
 #### ip_cidr
 
-<Callout type="info" title="Nuo sing-box 1.9.0" />
-
 Tikrinti IP CIDR pagal užklausos atsakymą.
 
 Kaip senasis adresų filtravimo laukas – nenaudotinas. Vietoj to naudokite kartu su `match_response`;
@@ -802,16 +777,12 @@ Kaip senasis adresų filtravimo laukas – nenaudotinas. Vietoj to naudokite kar
 
 #### ip_is_private
 
-<Callout type="info" title="Nuo sing-box 1.9.0" />
-
 Tikrinti privatųjį IP pagal užklausos atsakymą.
 
 Kaip senasis adresų filtravimo laukas – nenaudotinas. Vietoj to naudokite kartu su `match_response`;
 žr. [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Nuo sing-box 1.10.0" />
 
 <Callout type="error" title="Nenaudotina nuo sing-box 1.14.0">
 

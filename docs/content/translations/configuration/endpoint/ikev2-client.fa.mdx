@@ -4,7 +4,7 @@ title: کلاینت IKEv2
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
-endpoint از نوع `ikev2-client` یک کلاینت IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) است.
+نقطهٔ پایانی از نوع `ikev2-client` یک کلاینت IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) است.
 
 ## ساختار [#structure]
 
@@ -51,8 +51,8 @@ endpoint از نوع `ikev2-client` یک کلاینت IKEv2/IPsec ([RFC 7296](ht
   "mtu": 0,
   "on_demand": false,
 
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // فیلدهای UDP NAT
+  ... // فیلدهای Dial
 }
 ```
 
@@ -250,7 +250,7 @@ endpoint از نوع `ikev2-client` یک کلاینت IKEv2/IPsec ([RFC 7296](ht
 
 نیازمند دسترسی سطح بالا است و نباید با رابط‌های سیستمی موجود تداخل داشته باشد.
 
-این endpoint نشانی‌های رابط و MTU را پیکربندی می‌کند اما مسیرها یا تنظیمات DNS سیستم‌عامل را نصب نمی‌کند.
+این نقطهٔ پایانی نشانی‌های رابط و MTU را پیکربندی می‌کند اما مسیرها یا تنظیمات DNS سیستم‌عامل را نصب نمی‌کند.
 
 در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
 
@@ -270,7 +270,7 @@ MTU تونل.
 
 ### on_demand
 
-اجازه می‌دهد endpoint در صورت لزوم قطع شود.
+اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
 
 ## فیلدهای UDP NAT [#udp-nat-fields]
 

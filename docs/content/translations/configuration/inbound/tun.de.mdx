@@ -99,6 +99,7 @@ Nur unter Linux, Windows und macOS unterstützt.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Nur unter Linux, Windows und macOS unterstützt.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-Felder
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Nur unter Linux, Windows und macOS unterstützt.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Veraltet
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ erforderlich, wenn der Namespace dem aktuellen Benutzer gehört.
 Nicht kombinierbar mit `platform`.
 
 #### address
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 IPv4- und IPv6-Präfix für die tun-Schnittstelle.
 
@@ -325,8 +324,6 @@ GSO bietet in Szenarien mit transparentem Proxy keine Vorteile, ist veraltet, fu
 
 </Callout>
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 <Callout type="info">
 
 Nur unter Linux mit aktiviertem `auto_route` unterstützt.
@@ -359,23 +356,17 @@ Standardmäßig hat das VPN Vorrang vor tun. Damit tun über das VPN läuft, akt
 
 #### iproute2_table_index
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 Von `auto_route` generierter Linux-iproute2-Tabellenindex.
 
 Standardmäßig wird `2022` verwendet.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 Von `auto_route` generierter Linux-iproute2-Startindex für Regeln.
 
 Standardmäßig wird `9000` verwendet.
 
 #### auto_redirect
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -401,15 +392,11 @@ Nicht kombinierbar mit `route.default_mark` und `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 Von `auto_redirect` verwendete Eingangsmarkierung für Verbindungen.
 
 Standardmäßig wird `0x2023` verwendet (`0x400000` unter Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 Von `auto_redirect` verwendete Ausgangsmarkierung für Verbindungen.
 
@@ -417,23 +404,17 @@ Standardmäßig wird `0x2024` verwendet (`0x200000` unter Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Vom Pre-Matching von `auto_redirect` verwendete Reset-Markierung für Verbindungen.
 
 Standardmäßig wird `0x2025` verwendet (`0x600000` unter Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Vom Pre-Matching von `auto_redirect` verwendete NFQueue-Nummer.
 
 Standardmäßig wird `100` verwendet.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Seit sing-box 1.12.18" />
 
 Von `auto_redirect` generierter Linux-iproute2-Index der Fallback-Regel.
 
@@ -443,8 +424,6 @@ und leitet Datenverkehr nur dann an die sing-box-Tabelle, wenn in den Systemtabe
 Standardmäßig wird `32768` verwendet.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -459,8 +438,6 @@ Solcher Datenverkehr wird in der Regel von Apple-Systemen erzeugt.
 Wenn aktiviert, umgehen MPTCP-Verbindungen sing-box und verbinden sich direkt; andernfalls werden sie standardmäßig abgelehnt, um Fehler zu vermeiden.
 
 #### loopback_address
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Loopback-Adressen bewirken, dass TCP-Verbindungen zur angegebenen Adresse mit der Quelladresse verbunden werden.
 
@@ -489,8 +466,6 @@ In bestimmten Situationen kann dies verhindern, dass einige Windows-Anwendungen 
 
 #### route_address
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 Verwendet benutzerdefinierte Routen statt der Standardroute, wenn `auto_route` aktiviert ist.
 
 #### inet4_route_address
@@ -514,8 +489,6 @@ Verwendet benutzerdefinierte Routen statt der Standardroute, wenn `auto_route` a
 Verwendet benutzerdefinierte Routen statt der Standardroute, wenn `auto_route` aktiviert ist.
 
 #### route_exclude_address
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 Schließt benutzerdefinierte Routen aus, wenn `auto_route` aktiviert ist.
 
@@ -546,8 +519,6 @@ Schließt benutzerdefinierte Routen aus, wenn `auto_route` aktiviert ist.
 <Tabs items={["Mit aktiviertem auto_redirect", "Ohne aktiviertes auto_redirect"]}>
 <Tab value="Mit aktiviertem auto_redirect">
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 <Callout type="info">
 
 Nur unter Linux unterstützt; erfordert aktiviertes `auto_route` und `auto_redirect`.
@@ -561,8 +532,6 @@ Nicht kombinierbar mit `route.default_mark` und `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Ohne aktiviertes auto_redirect">
-
-<Callout type="info" title="Seit sing-box 1.11.0" />
 
 Fügt die Ziel-IP-CIDR-Regeln in den angegebenen Regelsätzen zu den Routen hinzu; entspricht dem Hinzufügen zu `route_address`.
 Nicht übereinstimmender Datenverkehr umgeht die sing-box-Routen.
@@ -579,8 +548,6 @@ Auf allen Befehlszeilen-Clients sowie auf den grafischen Clients für Linux und 
 <Tabs items={["Mit aktiviertem auto_redirect", "Ohne aktiviertes auto_redirect"]}>
 <Tab value="Mit aktiviertem auto_redirect">
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 <Callout type="info">
 
 Nur unter Linux unterstützt; erfordert aktiviertes `auto_route` und `auto_redirect`.
@@ -592,8 +559,6 @@ Gleicht beim Pre-Matching die Ziel-IP-CIDR-Regeln in den angegebenen Regelsätze
 
 </Tab>
 <Tab value="Ohne aktiviertes auto_redirect">
-
-<Callout type="info" title="Seit sing-box 1.11.0" />
 
 Fügt die Ziel-IP-CIDR-Regeln in den angegebenen Regelsätzen zu den Routen hinzu; entspricht dem Hinzufügen zu `route_exclude_address`.
 Übereinstimmender Datenverkehr umgeht die sing-box-Routen.
@@ -607,7 +572,7 @@ Auf allen Befehlszeilen-Clients sowie auf den grafischen Clients für Linux und 
 
 #### endpoint_independent_nat
 
-Diese Option hat seit sing-box 1.11.0 keine Wirkung mehr und kann aus der Konfiguration entfernt werden.
+Diese Option hat keine Wirkung mehr und kann aus der Konfiguration entfernt werden.
 
 Verwende seit sing-box 1.14.0 die [UDP-NAT-Felder](/configuration/shared/udp-nat/),
 um das Zuordnungs- und Filterverhalten anzupassen.

@@ -51,13 +51,13 @@ title: การกำหนดเส้นทาง
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // หรือ {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // นำออกแล้ว
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ title: การกำหนดเส้นทาง
 รายการของ[กฎการกำหนดเส้นทาง](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
 
 รายการของ[ชุดกฎ](/configuration/rule-set/)
 
@@ -183,15 +181,11 @@ tag ของ[ไคลเอนต์ HTTP](/configuration/shared/http-client/)
 
 #### default_domain_resolver
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
-
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/#domain_resolver)
 
 สามารถแทนที่ได้ด้วย `outbound.domain_resolver`
 
 #### default_network_strategy
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/#network_strategy)
 
@@ -203,18 +197,12 @@ tag ของ[ไคลเอนต์ HTTP](/configuration/shared/http-client/)
 
 #### default_network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/#network_type)
 
 #### default_fallback_network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/#fallback_network_type)
 
 #### default_fallback_delay
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
 
 ดูรายละเอียดที่[ฟิลด์ Dial](/configuration/shared/dial/#fallback_delay)

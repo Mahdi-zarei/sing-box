@@ -73,12 +73,12 @@ title: Наследен
 
 | RCode             | Описание              | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Няма грешка`            |
+| `format_error`    | `Грешка във формата`        |
+| `server_failure`  | `Грешка на сървъра`      |
+| `name_error`      | `Несъществуващ домейн` |
+| `not_implemented` | `Не е реализирано`     |
+| `refused`         | `Заявката е отказана`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ title: Наследен
 Ако е празно, се използва изходящата връзка по подразбиране.
 
 #### client_subnet
-
-<Callout type="info" title="От sing-box 1.9.0" />
 
 По подразбиране добавя към всяка заявка допълнителен OPT запис `edns0-subnet` с посочения IP префикс.
 

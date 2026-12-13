@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // שדות QUIC
 
-  ... // Dial Fields
+  ... // שדות חיוג
 
-  // Deprecated
+  // הוצא משימוש
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ title: Hysteria
 
 #### server_ports
 
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
-
 רשימת טווחי הפורטים של השרת.
 
 מתנגש עם `server_port`.
 
 #### hop_interval
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 מרווח הזמן של קפיצת הפורטים.
 
@@ -78,7 +74,7 @@ title: Hysteria
 
 **חובה**
 
-פורמט: `[Integer] [Unit]`, לדוגמה `100 Mbps, 640 KBps, 2 Gbps`
+פורמט: `[מספר שלם] [יחידה]`, לדוגמה `100 Mbps, 640 KBps, 2 Gbps`
 
 יחידות נתמכות (תלוי רישיות, ‏b = ביטים, ‏B = בתים, ‏8b=1B):
 

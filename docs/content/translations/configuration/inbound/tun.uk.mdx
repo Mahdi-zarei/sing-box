@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -251,8 +252,6 @@ title: Tun
 
 #### address
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 Префікси IPv4 та IPv6 для інтерфейсу tun.
 
 #### inet4_address
@@ -330,8 +329,6 @@ GSO не дає переваг у сценаріях прозорого прок
 
 </Callout>
 
-<Callout type="info" title="Починаючи з sing-box 1.8.0" />
-
 <Callout type="info">
 
 Підтримується лише в Linux з увімкненим `auto_route`.
@@ -364,23 +361,17 @@ GSO не дає переваг у сценаріях прозорого прок
 
 #### iproute2_table_index
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 Індекс таблиці iproute2 у Linux, яку створює `auto_route`.
 
 За замовчуванням використовується `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 Початковий індекс правил iproute2 у Linux, які створює `auto_route`.
 
 За замовчуванням використовується `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ GSO не дає переваг у сценаріях прозорого прок
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 Вхідна мітка зʼєднань, що використовується `auto_redirect`.
 
 За замовчуванням використовується `0x2023` (`0x400000` на Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 Вихідна мітка зʼєднань, що використовується `auto_redirect`.
 
@@ -423,23 +410,17 @@ GSO не дає переваг у сценаріях прозорого прок
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 Мітка скидання зʼєднань, що використовується під час попереднього зіставлення `auto_redirect`.
 
 За замовчуванням використовується `0x2025` (`0x600000` на Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 Номер NFQueue, що використовується під час попереднього зіставлення `auto_redirect`.
 
 За замовчуванням використовується `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Починаючи з sing-box 1.12.18" />
 
 Індекс резервного правила iproute2 у Linux, яке створює `auto_redirect`.
 
@@ -449,8 +430,6 @@ GSO не дає переваг у сценаріях прозорого прок
 За замовчуванням використовується `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ MPTCP неможливо прозоро проксіювати через обм
 Якщо ввімкнено, зʼєднання MPTCP оминають sing-box і підключаються безпосередньо; за замовчуванням вони відхиляються, щоб уникнути помилок.
 
 #### loopback_address
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 Адреси зворотної петлі: TCP-зʼєднання з указаною адресою підключаються до адреси джерела.
 
@@ -496,8 +473,6 @@ MPTCP неможливо прозоро проксіювати через обм
 
 #### route_address
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 Використовувати користувацькі маршрути замість маршруту за замовчуванням, коли ввімкнено `auto_route`.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ MPTCP неможливо прозоро проксіювати через обм
 Використовувати користувацькі маршрути замість маршруту за замовчуванням, коли ввімкнено `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 Виключати користувацькі маршрути, коли ввімкнено `auto_route`.
 
@@ -555,8 +528,6 @@ MPTCP неможливо прозоро проксіювати через обм
 <Tabs items={["З увімкненим auto_redirect", "Без увімкненого auto_redirect"]}>
 <Tab value="З увімкненим auto_redirect">
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 <Callout type="info">
 
 Підтримується лише в Linux; потрібні ввімкнені `auto_route` і `auto_redirect`.
@@ -570,8 +541,6 @@ MPTCP неможливо прозоро проксіювати через обм
 
 </Tab>
 <Tab value="Без увімкненого auto_redirect">
-
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
 
 Додати правила IP CIDR призначення з указаних наборів правил до маршрутів; еквівалентно додаванню до `route_address`.
 Трафік без збігу оминає маршрути sing-box.
@@ -588,8 +557,6 @@ MPTCP неможливо прозоро проксіювати через обм
 <Tabs items={["З увімкненим auto_redirect", "Без увімкненого auto_redirect"]}>
 <Tab value="З увімкненим auto_redirect">
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 <Callout type="info">
 
 Підтримується лише в Linux; потрібні ввімкнені `auto_route` і `auto_redirect`.
@@ -601,8 +568,6 @@ MPTCP неможливо прозоро проксіювати через обм
 
 </Tab>
 <Tab value="Без увімкненого auto_redirect">
-
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
 
 Додати правила IP CIDR призначення з указаних наборів правил до маршрутів; еквівалентно додаванню до `route_exclude_address`.
 Трафік зі збігом оминає маршрути sing-box.
@@ -616,7 +581,7 @@ MPTCP неможливо прозоро проксіювати через обм
 
 #### endpoint_independent_nat
 
-Починаючи з sing-box 1.11.0 цей параметр ні на що не впливає й може бути видалений з конфігурації.
+Цей параметр ні на що не впливає й може бути видалений з конфігурації.
 
 Починаючи з sing-box 1.14.0, для налаштування поведінки зіставлення та фільтрації використовуйте
 [поля UDP NAT](/configuration/shared/udp-nat/).

@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Învechit
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Învechit
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Câmpuri de conectare
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Învechit
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ Dacă este goală, se utilizează o listă implicită sigură. Suitele implicite
 
 #### curve_preferences
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Set de mecanisme de schimb de chei acceptate. Ordinea listei este ignorată, iar mecanismele de schimb de chei sunt alese
 din această listă folosind o ordine internă de preferință din Go.
 
@@ -353,16 +351,14 @@ Hash-ul este calculat pe întregul certificat codificat DER. Utilizați `certifi
 Pentru a genera hash-ul SHA-256 pentru un certificat, utilizați următoarele comenzi:
 
 ```bash
-# For a certificate file
+# Pentru un fișier de certificat
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Pentru un certificat de pe un server la distanță
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 **Doar client**
 
@@ -371,16 +367,14 @@ Listă de hash-uri SHA-256 ale cheilor publice ale certificatelor serverului, î
 Pentru a genera hash-ul SHA-256 pentru cheia publică a unui certificat, utilizați următoarele comenzi:
 
 ```bash
-# For a certificate file
+# Pentru un fișier de certificat
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Pentru un certificat de pe un server la distanță
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 **Doar client**
 
@@ -388,23 +382,17 @@ Matrice de linii a lanțului de certificate ale clientului, în format PEM.
 
 #### client_certificate_path
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar client**
 
 Calea către lanțul de certificate ale clientului, în format PEM.
 
 #### client_key
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar client**
 
 Matrice de linii a cheii private a clientului, în format PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 **Doar client**
 
@@ -430,8 +418,6 @@ Calea către cheia privată a serverului, în format PEM.
 
 #### client_authentication
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar server**
 
 Tipul de autentificare a clientului utilizat.
@@ -449,15 +435,11 @@ dacă această opțiune este setată la `verify-if-given` sau `require-and-verif
 
 #### client_certificate
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar server**
 
 Matrice de linii a lanțului de certificate ale clientului, în format PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 **Doar server**
 
@@ -481,8 +463,6 @@ Hash-ul este calculat pe întregul certificat codificat DER; consultați [certif
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar server**
 
 Listă de hash-uri SHA-256 ale cheilor publice ale certificatelor clienților, în format base64.
@@ -490,16 +470,14 @@ Listă de hash-uri SHA-256 ale cheilor publice ale certificatelor clienților, �
 Pentru a genera hash-ul SHA-256 pentru cheia publică a unui certificat, utilizați următoarele comenzi:
 
 ```bash
-# For a certificate file
+# Pentru un fișier de certificat
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Pentru un certificat de pe un server la distanță
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX poate îmbunătăți performanța doar atunci când este disponibil `spl
 Activează suportul kernel TLS pentru transmisie.
 
 #### kernel_rx
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -686,8 +662,6 @@ Dacă este goală, se va încerca încărcarea prin DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 **Doar client**
 
 Suprascrie numele de domeniu utilizat pentru interogările de înregistrări HTTPS ECH.
@@ -695,8 +669,6 @@ Suprascrie numele de domeniu utilizat pentru interogările de înregistrări HTT
 Dacă este gol, pentru interogări se utilizează `server_name`.
 
 #### fragment
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 **Doar client**
 
@@ -716,8 +688,6 @@ deoarece ținta este considerată locală sau în spatele unui proxy transparent
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
-
 **Doar client**
 
 Valoarea de rezervă utilizată atunci când segmentarea TLS nu poate determina automat timpul de așteptare.
@@ -725,8 +695,6 @@ Valoarea de rezervă utilizată atunci când segmentarea TLS nu poate determina 
 Implicit se utilizează `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 **Doar client**
 

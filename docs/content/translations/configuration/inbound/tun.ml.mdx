@@ -99,6 +99,7 @@ Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന�
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന�
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ഫീൽഡുകൾ
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന�
       "match_domain": []
     }
   },
-  // Deprecated
+  // കാലഹരണപ്പെട്ടത്
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു
 `platform`-മായി വൈരുദ്ധ്യമുണ്ട്.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 tun ഇന്റർഫേസിനുള്ള IPv4, IPv6 പ്രിഫിക്സ്.
 
@@ -318,8 +317,6 @@ TUN ഇന്റർഫേസിൽ DNS എങ്ങനെ കൈകാര്യ�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
-
 <Callout type="info">
 
 `auto_route` പ്രവർത്തനക്ഷമമാക്കിയ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -352,23 +349,17 @@ Linux-ൽ `auto_redirect` എല്ലായ്പ്പോഴും ശുപ�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 `auto_route` സൃഷ്ടിക്കുന്ന Linux iproute2 ടേബിൾ ഇൻഡെക്സ്.
 
 ഡിഫോൾട്ടായി `2022` ഉപയോഗിക്കുന്നു.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 `auto_route` സൃഷ്ടിക്കുന്ന Linux iproute2 റൂൾ സ്റ്റാർട്ട് ഇൻഡെക്സ്.
 
 ഡിഫോൾട്ടായി `9000` ഉപയോഗിക്കുന്നു.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux-ൽ `auto_redirect` എല്ലായ്പ്പോഴും ശുപ�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 `auto_redirect` ഉപയോഗിക്കുന്ന കണക്ഷൻ ഇൻപുട്ട് മാർക്ക്.
 
 ഡിഫോൾട്ടായി `0x2023` ഉപയോഗിക്കുന്നു (Android-ൽ `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 `auto_redirect` ഉപയോഗിക്കുന്ന കണക്ഷൻ ഔട്ട്പുട്ട് മാർക്ക്.
 
@@ -406,23 +393,17 @@ Linux-ൽ `auto_redirect` എല്ലായ്പ്പോഴും ശുപ�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 `auto_redirect` പ്രീ-മാച്ചിംഗ് ഉപയോഗിക്കുന്ന കണക്ഷൻ റീസെറ്റ് മാർക്ക്.
 
 ഡിഫോൾട്ടായി `0x2025` ഉപയോഗിക്കുന്നു (Android-ൽ `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 `auto_redirect` പ്രീ-മാച്ചിംഗ് ഉപയോഗിക്കുന്ന NFQueue നമ്പർ.
 
 ഡിഫോൾട്ടായി `100` ഉപയോഗിക്കുന്നു.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 മുതൽ" />
 
 `auto_redirect` സൃഷ്ടിക്കുന്ന Linux iproute2 ഫോൾബാക്ക് റൂൾ ഇൻഡെക്സ്.
 
@@ -431,8 +412,6 @@ Linux-ൽ `auto_redirect` എല്ലായ്പ്പോഴും ശുപ�
 ഡിഫോൾട്ടായി `32768` ഉപയോഗിക്കുന്നു.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ nftables ഉള്ള Linux-ൽ മാത്രം പിന്തുണയ്�
 പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ, MPTCP കണക്ഷനുകൾ sing-box ബൈപാസ് ചെയ്ത് നേരിട്ട് കണക്റ്റ് ചെയ്യും; അല്ലാത്തപക്ഷം പിശകുകൾ ഒഴിവാക്കാൻ ഡിഫോൾട്ടായി നിരസിക്കപ്പെടും.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 ലൂപ്പ്ബാക്ക് വിലാസങ്ങൾ നിർദ്ദിഷ്ട വിലാസത്തിലേക്കുള്ള TCP കണക്ഷനുകളെ സോഴ്സ് വിലാസത്തിലേക്ക് കണക്റ്റ് ചെയ്യിക്കുന്നു.
 
@@ -477,8 +454,6 @@ nftables ഉള്ള Linux-ൽ മാത്രം പിന്തുണയ്�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 `auto_route` പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ ഡിഫോൾട്ടിന് പകരം ഇഷ്ടാനുസൃത റൂട്ടുകൾ ഉപയോഗിക്കുക.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ nftables ഉള്ള Linux-ൽ മാത്രം പിന്തുണയ്�
 `auto_route` പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ ഡിഫോൾട്ടിന് പകരം ഇഷ്ടാനുസൃത റൂട്ടുകൾ ഉപയോഗിക്കുക.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 `auto_route` പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ ഇഷ്ടാനുസൃത റൂട്ടുകൾ ഒഴിവാക്കുക.
 
@@ -532,8 +505,6 @@ nftables ഉള്ള Linux-ൽ മാത്രം പിന്തുണയ്�
 <Tabs items={["auto_redirect പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ", "auto_redirect പ്രവർത്തനക്ഷമമാക്കാതെ"]}>
 <Tab value="auto_redirect പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ">
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 <Callout type="info">
 
 Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു, കൂടാതെ `auto_route`, `auto_redirect` എന്നിവ പ്രവർത്തനക്ഷമമാക്കേണ്ടതുണ്ട്.
@@ -547,8 +518,6 @@ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു
 </Tab>
 <Tab value="auto_redirect പ്രവർത്തനക്ഷമമാക്കാതെ">
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 നിർദ്ദിഷ്ട റൂൾ സെറ്റുകളിലെ ലക്ഷ്യസ്ഥാന IP CIDR നിയമങ്ങൾ റൂട്ടുകളിലേക്ക് ചേർക്കുക, ഇത് `route_address`-ലേക്ക് ചേർക്കുന്നതിന് തുല്യമാണ്. പൊരുത്തപ്പെടാത്ത ട്രാഫിക് sing-box റൂട്ടുകൾ ബൈപാസ് ചെയ്യും.
 
 വലിയ എണ്ണം റൂട്ടുകൾ കൈകാര്യം ചെയ്യാൻ കഴിയാത്തതിനാൽ ഇത് **Android, Apple ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ പ്രവർത്തിക്കില്ല** എന്ന് ശ്രദ്ധിക്കുക, എന്നാൽ എല്ലാ കമാൻഡ് ലൈൻ ക്ലയന്റുകളിലും Linux, Windows ഗ്രാഫിക്കൽ ക്ലയന്റുകളിലും ഇത് നന്നായി പ്രവർത്തിക്കുന്നു.
@@ -561,8 +530,6 @@ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു
 <Tabs items={["auto_redirect പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ", "auto_redirect പ്രവർത്തനക്ഷമമാക്കാതെ"]}>
 <Tab value="auto_redirect പ്രവർത്തനക്ഷമമാക്കുമ്പോൾ">
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 <Callout type="info">
 
 Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു, കൂടാതെ `auto_route`, `auto_redirect` എന്നിവ പ്രവർത്തനക്ഷമമാക്കേണ്ടതുണ്ട്.
@@ -574,8 +541,6 @@ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു
 </Tab>
 <Tab value="auto_redirect പ്രവർത്തനക്ഷമമാക്കാതെ">
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 നിർദ്ദിഷ്ട റൂൾ സെറ്റുകളിലെ ലക്ഷ്യസ്ഥാന IP CIDR നിയമങ്ങൾ റൂട്ടുകളിലേക്ക് ചേർക്കുക, ഇത് `route_exclude_address`-ലേക്ക് ചേർക്കുന്നതിന് തുല്യമാണ്. പൊരുത്തപ്പെടുന്ന ട്രാഫിക് sing-box റൂട്ടുകൾ ബൈപാസ് ചെയ്യും.
 
 വലിയ എണ്ണം റൂട്ടുകൾ കൈകാര്യം ചെയ്യാൻ കഴിയാത്തതിനാൽ ഇത് **Android, Apple ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ പ്രവർത്തിക്കില്ല** എന്ന് ശ്രദ്ധിക്കുക, എന്നാൽ എല്ലാ കമാൻഡ് ലൈൻ ക്ലയന്റുകളിലും Linux, Windows ഗ്രാഫിക്കൽ ക്ലയന്റുകളിലും ഇത് നന്നായി പ്രവർത്തിക്കുന്നു.
@@ -585,7 +550,7 @@ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു
 
 #### endpoint_independent_nat
 
-sing-box 1.11.0 മുതൽ ഈ ഓപ്ഷന് ഫലമൊന്നുമില്ല, കോൺഫിഗറേഷനിൽ നിന്ന് നീക്കം ചെയ്യാവുന്നതാണ്.
+ഈ ഓപ്ഷന് ഫലമൊന്നുമില്ല, കോൺഫിഗറേഷനിൽ നിന്ന് നീക്കം ചെയ്യാവുന്നതാണ്.
 
 sing-box 1.14.0 മുതൽ, മാപ്പിംഗ്, ഫിൽട്ടറിംഗ് സ്വഭാവം ഇഷ്ടാനുസൃതമാക്കാൻ [UDP NAT ഫീൽഡുകൾ](/configuration/shared/udp-nat/) ഉപയോഗിക്കുക.
 

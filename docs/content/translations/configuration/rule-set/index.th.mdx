@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: ชุดกฎ
 ---
 
 <Callout type="info" title="การเปลี่ยนแปลงใน sing-box 1.14.0">
@@ -17,18 +17,14 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 ### โครงสร้าง [#structure]
 
 <Tabs items={["อินไลน์", "ไฟล์ในเครื่อง", "ไฟล์ระยะไกล"]}>
 <Tab value="อินไลน์">
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ไม่บังคับ
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: rule-set
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // หรือ []
+  "format": "source", // หรือ binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // หรือ []
+  "format": "source", // หรือ binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // หรือ {}
   "update_interval": "",
 
-  // Deprecated
+  // เลิกใช้แล้ว
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ tag ของชุดกฎ
 
 ### ฟิลด์แบบอินไลน์ [#inline-fields]
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 #### rules
 
 **จำเป็น**
@@ -127,7 +121,7 @@ tag ของชุดกฎ
 
 <Callout type="info">
 
-จะโหลดซ้ำโดยอัตโนมัติหากไฟล์มีการเปลี่ยนแปลงตั้งแต่ sing-box 1.10.0
+จะโหลดซ้ำโดยอัตโนมัติหากไฟล์มีการเปลี่ยนแปลง
 
 </Callout>
 

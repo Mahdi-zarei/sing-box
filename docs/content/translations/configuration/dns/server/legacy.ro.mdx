@@ -73,12 +73,12 @@ Transportul RCode este folosit adesea pentru a bloca interogări. Folosiți-l cu
 
 | RCode             | Descriere             | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Fără erori`            |
+| `format_error`    | `Eroare de format`        |
+| `server_failure`  | `Eroare de server`      |
+| `name_error`      | `Domeniu inexistent` |
+| `not_implemented` | `Neimplementat`     |
+| `refused`         | `Interogare refuzată`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Eticheta ieșirii pentru conectarea la serverul DNS.
 Dacă este gol, se folosește ieșirea implicită.
 
 #### client_subnet
-
-<Callout type="info" title="Începând cu sing-box 1.9.0" />
 
 Adaugă implicit fiecărei interogări o înregistrare suplimentară OPT `edns0-subnet` cu prefixul IP specificat.
 

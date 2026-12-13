@@ -404,8 +404,6 @@ Corresponde ao CIDR do IP de origem.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Desde o sing-box 1.8.0" />
-
 Corresponde a um IP de origem não público.
 
 #### source_port
@@ -445,8 +443,6 @@ Suportado apenas em Linux, Windows e macOS.
 Corresponde ao caminho do processo.
 
 #### process_path_regex
-
-<Callout type="info" title="Desde o sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Corresponde ao modo do Clash.
 
 #### network_type
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -506,8 +500,6 @@ Valores disponíveis: `wifi`, `cellular`, `ethernet` e `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -519,8 +511,6 @@ como os dados móveis ou um hotspot pessoal (nas plataformas Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para plataformas Apple.
@@ -530,8 +520,6 @@ Suportado apenas nos clientes gráficos para plataformas Apple.
 Corresponde se a rede estiver no modo de poucos dados.
 
 #### interface_address
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Corresponde ao endereço da interface.
 
 #### network_interface_address
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -554,8 +540,6 @@ Suportado apenas nos clientes gráficos para Android e plataformas Apple.
 Corresponde ao endereço da interface de rede (mesmos valores de `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Corresponde aos domínios preferidos dos servidores DNS especificados.
 | `local`       | Corresponde às entradas de hosts, aos anfitriões resolvidos por vizinhos e aos domínios locais mDNS         |
 | `mdns`        | Corresponde aos domínios locais mDNS (`*.local.` e zonas inversas de ligação local IPv4/IPv6) |
 | `tailscale`   | Corresponde aos anfitriões do MagicDNS e aos sufixos de rotas DNS                                  |
+| `openvpn`     | Corresponde ao DNS dividido e aos domínios de pesquisa enviados pelo servidor VPN                  |
 | `openconnect` | Corresponde ao DNS dividido e aos domínios de pesquisa enviados pelo servidor VPN                  |
 | `ikev2`       | Corresponde aos domínios de DNS dividido enviados pelo servidor VPN                             |
 | `resolved`    | Corresponde ao DNS dividido e aos domínios de pesquisa das ligações do systemd-resolved               |
@@ -659,13 +644,9 @@ Corresponde ao BSSID da rede Wi-Fi.
 
 #### rule_set
 
-<Callout type="info" title="Desde o sing-box 1.8.0" />
-
 Corresponde a um [conjunto de regras](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Desde o sing-box 1.9.0" />
 
 <Callout type="error" title="Obsoleto no sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Corresponde a um [conjunto de regras](/configuration/route/#rule_set).
 Faz com que os itens de regra `ip_cidr` dos conjuntos de regras correspondam ao IP de origem.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Desde o sing-box 1.10.0" />
 
 Faz com que os itens de regra `ip_cidr` dos conjuntos de regras correspondam ao IP de origem.
 
@@ -699,8 +678,6 @@ Obrigatório para os campos de correspondência de resposta (`response_rcode`, `
 Também é obrigatório para `ip_cidr`, `ip_is_private` e `ip_accept_any` quando utilizados com `evaluate` ou com os campos de correspondência de resposta.
 
 #### ip_accept_any
-
-<Callout type="info" title="Desde o sing-box 1.12.0" />
 
 Corresponde quando a resposta à consulta DNS contém pelo menos um endereço.
 
@@ -793,8 +770,6 @@ Corresponde ao GeoIP com base na resposta da consulta.
 
 #### ip_cidr
 
-<Callout type="info" title="Desde o sing-box 1.9.0" />
-
 Corresponde ao CIDR do IP com base na resposta da consulta.
 
 Enquanto campo antigo de filtragem de endereços, está obsoleto. Em alternativa, utilize-o com `match_response`;
@@ -802,16 +777,12 @@ consulte [Migração](/migration/#migrate-address-filter-fields-to-response-matc
 
 #### ip_is_private
 
-<Callout type="info" title="Desde o sing-box 1.9.0" />
-
 Corresponde a um IP privado com base na resposta da consulta.
 
 Enquanto campo antigo de filtragem de endereços, está obsoleto. Em alternativa, utilize-o com `match_response`;
 consulte [Migração](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Desde o sing-box 1.10.0" />
 
 <Callout type="error" title="Obsoleto no sing-box 1.14.0">
 

@@ -26,8 +26,6 @@ title: Ακέφαλος κανόνας
 
 ### Δομή [#structure]
 
-<Callout type="info" title="Από το sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: Ακέφαλος κανόνας
 Ο προεπιλεγμένος κανόνας χρησιμοποιεί την ακόλουθη λογική αντιστοίχισης:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `άλλα πεδία`
 
@@ -225,8 +224,6 @@ title: Ακέφαλος κανόνας
 
 #### process_path_regex
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux, Windows και macOS.
@@ -247,8 +244,6 @@ title: Ακέφαλος κανόνας
 
 #### network_type
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -261,8 +256,6 @@ title: Ακέφαλος κανόνας
 
 #### network_is_expensive
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -272,8 +265,6 @@ title: Ακέφαλος κανόνας
 Αντιστοίχιση αν το δίκτυο θεωρείται με ογκοχρέωση (σε Android) ή ακριβό, όπως κινητό δίκτυο ή Προσωπικό hotspot (σε πλατφόρμες Apple).
 
 #### network_is_constrained
-
-<Callout type="info" title="Από το sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -285,8 +276,6 @@ title: Ακέφαλος κανόνας
 
 #### network_interface_address
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple.
@@ -296,8 +285,6 @@ title: Ακέφαλος κανόνας
 Αντιστοίχιση διεύθυνσης διεπαφής δικτύου (ίδιες τιμές με το `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 

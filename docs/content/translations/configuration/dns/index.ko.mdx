@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // 또는 {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // 사용 중단됨
+
+    "independent_cache": false,
+
+    // 삭제됨
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS 캐시 만료를 비활성화합니다.
 특수한 목적을 위해 각 DNS 서버의 캐시를 독립적으로 만듭니다. 활성화하면 성능이 약간 저하됩니다.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 LRU 캐시 용량입니다.
 
@@ -141,8 +145,6 @@ LRU 캐시 용량입니다.
 macOS처럼 시스템이 DNS를 프록시하고 캐시하는 환경에서는 문제가 발생할 수 있습니다.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0부터" />
 
 기본적으로 지정된 IP 접두사를 포함한 `edns0-subnet` OPT 추가 레코드를 모든 쿼리에 덧붙입니다.
 

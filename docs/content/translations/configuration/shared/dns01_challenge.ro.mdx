@@ -31,7 +31,7 @@ title: Câmpuri provocare DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Câmpuri furnizor
 }
 ```
 
@@ -91,8 +91,6 @@ Furnizorul DNS. Consultați mai jos câmpurile specifice furnizorului.
 
 ##### security_token
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Jetonul de securitate pentru acreditările temporare STS.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ Jetonul de securitate pentru acreditările temporare STS.
 
 ##### zone_token
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Jeton API opțional cu permisiunea `Zone:Read`.
 
 Când este furnizat, permite limitarea câmpului `api_token` la o singură zonă.
 
 #### ACME-DNS [#acme-dns]
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 ```json
 {

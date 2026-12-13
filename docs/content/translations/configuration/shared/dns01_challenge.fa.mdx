@@ -31,7 +31,7 @@ title: فیلدهای چالش DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // فیلدهای ارائه‌دهنده
 }
 ```
 
@@ -91,8 +91,6 @@ title: فیلدهای چالش DNS01
 
 ##### security_token
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 Security Token برای اطلاعات احراز هویت موقت STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Security Token برای اطلاعات احراز هویت موقت STS.
 
 ##### zone_token
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 توکن API اختیاری با مجوز `Zone:Read`.
 
 در صورت ارائه، اجازه می‌دهد دامنهٔ `api_token` به یک zone واحد محدود شود.
 
 #### ACME-DNS
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 ```json
 {

@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -43,18 +41,18 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // Field UDP NAT
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // Field Dial
 }
 ```
 
 <Callout type="info">
 
-Anda dapat mengabaikan tanda JSON Array `[]` apabila isinya hanya satu item.
+Jika hanya ada satu item, tanda kurung siku `[]` pada larik JSON dapat dihilangkan.
 
 </Callout>
 

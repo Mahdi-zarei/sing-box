@@ -741,7 +741,7 @@ DNS-palvelimet on uudistettu suorituskyvyn ja skaalautuvuuden parantamiseksi.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // muut säännöt
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -985,11 +985,11 @@ Vanhat outboundin DNS-säännöt ovat vanhentuneita ja ne voidaan korvata uusill
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // tai "domain_resolver": "local",
     }
   ],
 
-  // or
+  // tai
 
   "route": {
     "default_domain_resolver": {
@@ -1275,7 +1275,7 @@ Direct-outboundin kohteen ohituskentät ovat vanhentuneita ja ne voidaan korvata
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // tai route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1491,7 +1491,7 @@ mikä vaikuttaa olemassa oleviin `process_path`-käyttötapauksiin Windowsissa.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // oletusarvo
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1509,7 +1509,7 @@ mikä vaikuttaa olemassa oleviin `process_path`-käyttötapauksiin Windowsissa.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // oletusarvo
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1605,7 +1605,7 @@ mikä vaikuttaa olemassa oleviin `process_path`-käyttötapauksiin Windowsissa.
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // tarvitaan sääntöjoukkojen välimuistin tallentamiseen
     }
   }
 }
@@ -1675,7 +1675,7 @@ mikä vaikuttaa olemassa oleviin `process_path`-käyttötapauksiin Windowsissa.
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // tarvitaan sääntöjoukkojen välimuistin tallentamiseen
     }
   }
 }

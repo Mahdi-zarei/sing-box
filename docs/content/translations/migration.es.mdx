@@ -742,7 +742,7 @@ Los servidores DNS se han refactorizado para ofrecer un mejor rendimiento y esca
         "domain": [
           "example.com"
         ],
-        // other rules
+        // otras reglas
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ Las reglas DNS heredadas `outbound` están obsoletas y pueden sustituirse por la
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // o "domain_resolver": "local",
     }
   ],
 
-  // or
+  // o
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Los campos de sustitución de destino en el saliente direct están obsoletos y p
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // o route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ lo que afectará a los usos existentes de `process_path` en Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // valor predeterminado
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ lo que afectará a los usos existentes de `process_path` en Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // valor predeterminado
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Los comandos `sing-box geoip` pueden ayudarte a convertir archivos GeoIP persona
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necesario para guardar la caché de los conjuntos de reglas
     }
   }
 }
@@ -1676,7 +1676,7 @@ Los comandos `sing-box geosite` pueden ayudarte a convertir archivos Geosite per
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necesario para guardar la caché de los conjuntos de reglas
     }
   }
 }

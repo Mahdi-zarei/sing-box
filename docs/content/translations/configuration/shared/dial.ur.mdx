@@ -55,13 +55,13 @@ title: ڈائل فیلڈز
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // یا {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // متروک
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ڈائل فیلڈز
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 <Callout type="info">
 
 صرف Linux پر حمایت یافتہ۔
@@ -124,8 +122,6 @@ netfilter روٹنگ مارک سیٹ کریں۔
 لسنر پتے کا دوبارہ استعمال کریں۔
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ TCP Multi Path فعال کریں۔
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 TCP کیپ الائیو غیر فعال کریں۔
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 سے">
+<Callout type="info">
 
 ڈیفالٹ قدر `10m` سے بدل کر `5m` ہو گئی ہے۔
 
@@ -180,8 +174,6 @@ TCP کیپ الائیو ابتدائی مدت۔
 ڈیفالٹ طور پر `5m` استعمال ہوگا۔
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 TCP کیپ الائیو وقفہ۔
 
@@ -218,8 +210,6 @@ UDP فریگمنٹیشن فعال کریں۔
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف `auto_detect_interface` فعال والے Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -242,8 +232,6 @@ UDP فریگمنٹیشن فعال کریں۔
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف `auto_detect_interface` فعال والے Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -259,8 +247,6 @@ UDP فریگمنٹیشن فعال کریں۔
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف `auto_detect_interface` فعال والے Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -272,8 +258,6 @@ UDP فریگمنٹیشن فعال کریں۔
 ڈیفالٹ طور پر ترجیحی کے علاوہ باقی تمام نیٹ ورکس استعمال ہوتے ہیں۔
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 سے" />
 
 <Callout type="info">
 

@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // lub {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Przestarzałe
+
+    "independent_cache": false,
+
+    // Usunięte
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Opcja `independent_cache` jest przestarzała i zostanie usunięta w sing-box 1.1
 Sprawia, że pamięć podręczna każdego serwera DNS jest niezależna na potrzeby specjalnych zastosowań. Włączenie tej opcji nieznacznie obniża wydajność.
 
 #### cache_capacity
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 Pojemność pamięci podręcznej LRU.
 
@@ -141,8 +145,6 @@ Ponieważ proces ten zależy od rozwiązania nazwy domeny przez aplikację przed
 problematyczny w środowiskach takich jak macOS, gdzie DNS jest przekazywany przez proxy i buforowany przez system.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 Domyślnie dołącza do każdego zapytania dodatkowy rekord OPT `edns0-subnet` z określonym prefiksem IP.
 

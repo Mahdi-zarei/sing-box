@@ -99,6 +99,7 @@ Csak Linux, Windows és macOS rendszeren támogatott.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Csak Linux, Windows és macOS rendszeren támogatott.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-mezők
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Csak Linux, Windows és macOS rendszeren támogatott.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Elavult
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Beállítása esetén az `auto_route` és az `auto_redirect` a névtéren belül
 Ütközik a `platform` mezővel.
 
 #### address
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 IPv4 és IPv6 előtag a tun interfészhez.
 
@@ -318,8 +317,6 @@ A GSO-nak nincs előnye transzparens proxy környezetben, elavult, már nem műk
 
 </Callout>
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Linux rendszeren támogatott, engedélyezett `auto_route` mellett.
@@ -352,23 +349,17 @@ Linuxon az `auto_redirect` mindig ajánlott: jobb útválasztást, magasabb telj
 
 #### iproute2_table_index
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 Az `auto_route` által generált Linux iproute2 táblaindex.
 
 Alapértelmezés szerint `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 Az `auto_route` által generált Linux iproute2 szabály kezdőindexe.
 
 Alapértelmezés szerint `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Az `auto_redirect` automatikusan kompatibilitási szabályokat is beszúr az Ope
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 Az `auto_redirect` által használt bejövő kapcsolatjelölés (mark).
 
 Alapértelmezés szerint `0x2023` (Androidon `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 Az `auto_redirect` által használt kimenő kapcsolatjelölés (mark).
 
@@ -406,23 +393,17 @@ Alapértelmezés szerint `0x2024` (Androidon `0x200000`).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Az `auto_redirect` előillesztése által használt kapcsolat-visszaállítási jelölés (reset mark).
 
 Alapértelmezés szerint `0x2025` (Androidon `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Az `auto_redirect` előillesztése által használt NFQueue-szám.
 
 Alapértelmezés szerint `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="A sing-box 1.12.18 verziója óta" />
 
 Az `auto_redirect` által generált Linux iproute2 tartalék szabályindex.
 
@@ -431,8 +412,6 @@ Ezt a szabályt a rendszer alapértelmezett szabályai (32766: main, 32767: defa
 Alapértelmezés szerint `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ Ilyen forgalmat általában Apple-rendszerek hoznak létre.
 Ha engedélyezve van, az MPTCP-kapcsolatok megkerülik a sing-boxot és közvetlenül csatlakoznak; egyébként a hibák elkerülése érdekében alapértelmezés szerint elutasításra kerülnek.
 
 #### loopback_address
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 A visszacsatolási (loopback) címek a megadott címre irányuló TCP-kapcsolatokat a forráscímhez csatlakoztatják.
 
@@ -477,8 +454,6 @@ Bizonyos helyzetekben megakadályozhatja egyes Windows-alkalmazások (például 
 
 #### route_address
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 Egyéni útvonalak használata az alapértelmezett helyett, ha az `auto_route` engedélyezve van.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ Az `inet6_route_address` elavult, és a sing-box 1.12.0 verziójában eltávolí
 Egyéni útvonalak használata az alapértelmezett helyett, ha az `auto_route` engedélyezve van.
 
 #### route_exclude_address
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 Egyéni útvonalak kizárása, ha az `auto_route` engedélyezve van.
 
@@ -532,8 +505,6 @@ Egyéni útvonalak kizárása, ha az `auto_route` engedélyezve van.
 <Tabs items={["Engedélyezett auto_redirect mellett", "Letiltott auto_redirect mellett"]}>
 <Tab value="Engedélyezett auto_redirect mellett">
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Linux rendszeren támogatott, engedélyezett `auto_route` és `auto_redirect` mellett.
@@ -547,8 +518,6 @@ A nem illeszkedő forgalom megkerüli a sing-box útvonalait.
 
 </Tab>
 <Tab value="Letiltott auto_redirect mellett">
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 A megadott szabálykészletekben szereplő cél IP CIDR-szabályok hozzáadása az útvonalakhoz, ami egyenértékű a `route_address` mezőhöz való hozzáadással.
 A nem illeszkedő forgalom megkerüli a sing-box útvonalait.
@@ -565,8 +534,6 @@ de minden parancssori kliensben, valamint a Linux és Windows grafikus kliensekb
 <Tabs items={["Engedélyezett auto_redirect mellett", "Letiltott auto_redirect mellett"]}>
 <Tab value="Engedélyezett auto_redirect mellett">
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 <Callout type="info">
 
 Csak Linux rendszeren támogatott, engedélyezett `auto_route` és `auto_redirect` mellett.
@@ -578,8 +545,6 @@ Az illeszkedő forgalom megkerüli a sing-box útvonalait.
 
 </Tab>
 <Tab value="Letiltott auto_redirect mellett">
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 A megadott szabálykészletekben szereplő cél IP CIDR-szabályok hozzáadása az útvonalakhoz, ami egyenértékű a `route_exclude_address` mezőhöz való hozzáadással.
 Az illeszkedő forgalom megkerüli a sing-box útvonalait.
@@ -593,7 +558,7 @@ de minden parancssori kliensben, valamint a Linux és Windows grafikus kliensekb
 
 #### endpoint_independent_nat
 
-Ez a beállítás a sing-box 1.11.0 verziója óta nincs hatással a működésre, és eltávolítható a konfigurációból.
+Ez a beállítás nincs hatással a működésre, és eltávolítható a konfigurációból.
 
 A sing-box 1.14.0 verziója óta használja az [UDP NAT-mezőket](/configuration/shared/udp-nat/) a leképezési és szűrési viselkedés testreszabásához.
 

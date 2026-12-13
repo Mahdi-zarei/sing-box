@@ -35,10 +35,10 @@ title: Akcija pravila
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // zadano
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Polja za route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Pogledajte polja `route-options` u nastavku.
 
 ### bypass
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podržano samo na Linuxu s omogućenim `auto_redirect`.
@@ -69,7 +67,7 @@ Podržano samo na Linuxu s omogućenim `auto_redirect`.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Polja za route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Pogledajte polja `route-options` u nastavku.
 
 <Callout type="info" title="Promjene u verziji sing-box 1.13.0">
 
-Od verzije sing-box 1.13.0 možete odbiti (ili izravno odgovoriti na) ICMP echo (ping) zahtjeve pomoću akcije `reject`.
+Možete odbiti (ili izravno odgovoriti na) ICMP echo (ping) zahtjeve pomoću akcije `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // zadano
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Ako protokol nije otkriven, sljedeći će se portovi zadano prepoznati kao proto
 
 #### tls_fragment
 
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
-
 Fragmentira TLS rukovanja radi zaobilaženja vatrozida.
 
 Ova je značajka namijenjena zaobilaženju jednostavnih vatrozida temeljenih na **podudaranju nekriptiranih paketa**
@@ -238,15 +234,11 @@ jer se cilj smatra lokalnim ili iza transparentnog proxyja.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
-
 Zamjenska vrijednost koja se koristi kada TLS segmentacija ne može automatski odrediti vrijeme čekanja.
 
 Zadano se koristi `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 Fragmentira TLS rukovanje u više TLS zapisa radi zaobilaženja vatrozida.
 
@@ -328,8 +320,6 @@ Zadano se koristi `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
-
 Onemogućuje korištenje i spremanje predmemorije za ovaj upit.
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ Onemogućuje korištenje i spremanje predmemorije za ovaj upit.
 Onemogućuje optimistično DNS predmemoriranje za ovaj upit.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 Prepisuje TTL u DNS odgovorima.
 
@@ -353,8 +341,6 @@ Nadjačava vremensko ograničenje DNS upita za ovo razrješavanje.
 Nadjačava `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 Zadano dodaje dodatni `edns0-subnet` OPT zapis s navedenim IP prefiksom svakom upitu.
 

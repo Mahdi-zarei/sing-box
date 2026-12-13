@@ -22,8 +22,6 @@ title: DNS ережесінің әрекеті
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 ### Құрылым [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS ережесінің әрекеті
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Әрекет өрістері
 }
 ```
 
@@ -63,7 +61,7 @@ title: DNS ережесінің әрекеті
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // әдепкі
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ title: DNS ережесінің әрекеті
 ережелерінің ешқайсысы сәйкес келмегені анықталғаннан кейін пайдаланылады.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 <Callout type="error" title="sing-box 1.14.0 нұсқасында ескірді">
 
@@ -294,8 +290,6 @@ DNS жауаптарындағы TTL мәнін қайта жазу.
 `method` мәні drop болса, қолжетімсіз.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 ```json
 {

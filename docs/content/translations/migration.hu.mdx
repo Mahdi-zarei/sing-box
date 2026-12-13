@@ -339,8 +339,8 @@ A DNS-kiszolgálók a jobb teljesítmény és skálázhatóság érdekében áta
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Tartománycímű szerverek", "Stratégiával rendelkező szerverek", "Kliens-alhálózattal rendelkező szerverek"]}>
-<Tab value="Local">
+<Tabs items={["Helyi", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Tartománycímű szerverek", "Stratégiával rendelkező szerverek", "Kliens-alhálózattal rendelkező szerverek"]}>
+<Tab value="Helyi">
 
 <Tabs items={["Elavult", "Új"]}>
 <Tab value="Elavult">
@@ -739,7 +739,7 @@ A DNS-kiszolgálók a jobb teljesítmény és skálázhatóság érdekében áta
         "domain": [
           "example.com"
         ],
-        // other rules
+        // további szabályok
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -983,11 +983,11 @@ A régi outbound DNS-szabályok elavultak, és az új tartományfeloldó beáll�
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // vagy "domain_resolver": "local",
     }
   ],
 
-  // or
+  // vagy
 
   "route": {
     "default_domain_resolver": {
@@ -1273,7 +1273,7 @@ A direct outbound cél-felülbírálási mezői elavultak, és route-options be�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // vagy route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1489,7 +1489,7 @@ ami megszakítja a meglévő `process_path` használati eseteket Windowson.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // alapértelmezett érték
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1507,7 +1507,7 @@ ami megszakítja a meglévő `process_path` használati eseteket Windowson.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // alapértelmezett érték
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1603,7 +1603,7 @@ A `sing-box geoip` parancsok segíthetnek az egyéni GeoIP szabálykészletekké
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // a szabálykészletek gyorsítótárának mentéséhez szükséges
     }
   }
 }
@@ -1673,7 +1673,7 @@ A `sing-box geosite` parancsok segíthetnek az egyéni Geosite szabálykészlete
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // a szabálykészletek gyorsítótárának mentéséhez szükséges
     }
   }
 }

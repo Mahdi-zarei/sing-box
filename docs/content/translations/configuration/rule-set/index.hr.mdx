@@ -17,18 +17,14 @@ title: Skup pravila
 
 </Callout>
 
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
-
 ### Struktura [#structure]
 
 <Tabs items={["Umetnuto", "Lokalna datoteka", "Udaljena datoteka"]}>
 <Tab value="Umetnuto">
 
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // neobavezno
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Skup pravila
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ili []
+  "format": "source", // ili binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Udaljeni skup pravila bit će predmemoriran ako je omogućeno `experimental.cach
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ili []
+  "format": "source", // ili binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ili {}
   "update_interval": "",
 
-  // Deprecated
+  // Zastarjelo
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Više oznaka nije kompatibilno s vrstom `type: inline`.
 
 ### Polja za umetnuti skup pravila [#inline-fields]
 
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
-
 #### rules
 
 **Obavezno**
@@ -127,7 +121,7 @@ Neobavezno kada `path` ili `url` koristi nastavak `json` ili `srs`.
 
 <Callout type="info">
 
-Od verzije sing-box 1.10.0 automatski se ponovno učitava ako se datoteka izmijeni.
+Automatski se ponovno učitava ako se datoteka izmijeni.
 
 </Callout>
 

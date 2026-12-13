@@ -741,7 +741,7 @@ Els servidors DNS s’han refactoritzat per millorar el rendiment i l’escalabi
         "domain": [
           "example.com"
         ],
-        // other rules
+        // altres regles
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -985,11 +985,11 @@ Les regles DNS outbound antigues són obsoletes i es poden substituir per les no
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // o "domain_resolver": "local",
     }
   ],
 
-  // or
+  // o
 
   "route": {
     "default_domain_resolver": {
@@ -1275,7 +1275,7 @@ Els camps de substitució de destinació a la sortida direct són obsolets i es 
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // o route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1491,7 +1491,7 @@ cosa que afectarà els casos d’ús existents de `process_path` al Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // valor per omissió
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1509,7 +1509,7 @@ cosa que afectarà els casos d’ús existents de `process_path` al Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // valor per omissió
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1605,7 +1605,7 @@ Les ordres `sing-box geoip` et poden ajudar a convertir fitxers GeoIP personalit
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necessari per desar la memòria cau dels conjunts de regles
     }
   }
 }
@@ -1675,7 +1675,7 @@ Les ordres `sing-box geosite` et poden ajudar a convertir fitxers Geosite person
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necessari per desar la memòria cau dels conjunts de regles
     }
   }
 }

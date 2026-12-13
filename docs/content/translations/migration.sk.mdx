@@ -342,8 +342,8 @@ Servery DNS boli prepracované pre lepší výkon a škálovateľnosť.
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Servery s doménovou adresou", "Servery so stratégiou", "Servery s podsieťou klienta"]}>
-<Tab value="Local">
+<Tabs items={["Lokálny", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Servery s doménovou adresou", "Servery so stratégiou", "Servery s podsieťou klienta"]}>
+<Tab value="Lokálny">
 
 <Tabs items={["Zastarané", "Nové"]}>
 <Tab value="Zastarané">
@@ -742,7 +742,7 @@ Servery DNS boli prepracované pre lepší výkon a škálovateľnosť.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // ďalšie pravidlá
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -985,11 +985,11 @@ Staršie pravidlá DNS outbound sú zastarané a možno ich nahradiť novými vo
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // alebo "domain_resolver": "local",
     }
   ],
 
-  // or
+  // alebo
 
   "route": {
     "default_domain_resolver": {
@@ -1274,7 +1274,7 @@ Polia prepísania cieľa v odchádzajúcom spojení direct sú zastarané a mož
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // alebo route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1490,7 +1490,7 @@ sing-box 1.9.0 zabezpečuje, že QueryFullProcessImageNameW vracia cestu Win32 (
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // predvolená hodnota
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1508,7 +1508,7 @@ sing-box 1.9.0 zabezpečuje, že QueryFullProcessImageNameW vracia cestu Win32 (
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // predvolená hodnota
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1604,7 +1604,7 @@ Príkazy `sing-box geoip` vám môžu pomôcť previesť vlastné GeoIP na sady 
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // potrebné na uloženie vyrovnávacej pamäte sád pravidiel
     }
   }
 }
@@ -1674,7 +1674,7 @@ Príkazy `sing-box geosite` vám môžu pomôcť previesť vlastné Geosite na s
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // potrebné na uloženie vyrovnávacej pamäte sád pravidiel
     }
   }
 }

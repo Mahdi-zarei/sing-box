@@ -99,6 +99,7 @@ Podporováno pouze v Linuxu, Windows a macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Podporováno pouze v Linuxu, Windows a macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Pole UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Podporováno pouze v Linuxu, Windows a macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Zastaralé
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ nejsou potřeba, pokud jmenný prostor patří aktuálnímu uživateli.
 Koliduje s `platform`.
 
 #### address
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Prefixy IPv4 a IPv6 rozhraní tun.
 
@@ -330,8 +329,6 @@ GSO nemá pro scénáře transparentní proxy žádné výhody, je zastaralé, j
 
 </Callout>
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 <Callout type="info">
 
 Podporováno pouze v Linuxu s povoleným `auto_route`.
@@ -364,23 +361,17 @@ Ve výchozím stavu má VPN přednost před tun. Aby tun procházel přes VPN, p
 
 #### iproute2_table_index
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 Index tabulky iproute2 v Linuxu generované pomocí `auto_route`.
 
 Ve výchozím stavu se používá `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 Počáteční index pravidel iproute2 v Linuxu generovaných pomocí `auto_route`.
 
 Ve výchozím stavu se používá `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ Koliduje s `route.default_mark` a `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 Značka vstupních spojení používaná `auto_redirect`.
 
 Ve výchozím stavu se používá `0x2023` (`0x400000` v Androidu).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Značka výstupních spojení používaná `auto_redirect`.
 
@@ -423,23 +410,17 @@ Ve výchozím stavu se používá `0x2024` (`0x200000` v Androidu).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Značka resetu spojení používaná při předběžném párování `auto_redirect`.
 
 Ve výchozím stavu se používá `0x2025` (`0x600000` v Androidu).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Číslo NFQueue používané při předběžném párování `auto_redirect`.
 
 Ve výchozím stavu se používá `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Od sing-box 1.12.18" />
 
 Index záložního pravidla iproute2 v Linuxu generovaného pomocí `auto_redirect`.
 
@@ -449,8 +430,6 @@ a směruje provoz do tabulky sing-box pouze tehdy, když v systémových tabulk�
 Ve výchozím stavu se používá `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Takový provoz obvykle vytvářejí systémy Apple.
 Pokud je povoleno, spojení MPTCP obejdou sing-box a připojí se přímo; ve výchozím stavu jsou odmítnuta, aby se předešlo chybám.
 
 #### loopback_address
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Adresy zpětné smyčky způsobí, že spojení TCP na zadanou adresu se připojí na zdrojovou adresu.
 
@@ -496,8 +473,6 @@ V některých situacích může bránit správnému fungování některých apli
 
 #### route_address
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 Použije vlastní trasy místo výchozí, když je povoleno `auto_route`.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ Použije vlastní trasy místo výchozí, když je povoleno `auto_route`.
 Použije vlastní trasy místo výchozí, když je povoleno `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Vyloučí vlastní trasy, když je povoleno `auto_route`.
 
@@ -555,8 +528,6 @@ Vyloučí vlastní trasy, když je povoleno `auto_route`.
 <Tabs items={["S povoleným auto_redirect", "Bez povoleného auto_redirect"]}>
 <Tab value="S povoleným auto_redirect">
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podporováno pouze v Linuxu; vyžaduje povolené `auto_route` a `auto_redirect`.
@@ -570,8 +541,6 @@ Koliduje s `route.default_mark` a `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Bez povoleného auto_redirect">
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 Přidá pravidla cílových IP CIDR ze zadaných sad pravidel do tras, což je ekvivalentní přidání do `route_address`.
 Nespárovaný provoz obchází trasy sing-box.
@@ -588,8 +557,6 @@ jinak to ale funguje správně ve všech klientech příkazové řádky a v graf
 <Tabs items={["S povoleným auto_redirect", "Bez povoleného auto_redirect"]}>
 <Tab value="S povoleným auto_redirect">
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podporováno pouze v Linuxu; vyžaduje povolené `auto_route` a `auto_redirect`.
@@ -601,8 +568,6 @@ Spárovaný provoz obchází trasy sing-box.
 
 </Tab>
 <Tab value="Bez povoleného auto_redirect">
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 Přidá pravidla cílových IP CIDR ze zadaných sad pravidel do tras, což je ekvivalentní přidání do `route_exclude_address`.
 Spárovaný provoz obchází trasy sing-box.
@@ -616,7 +581,7 @@ jinak to ale funguje správně ve všech klientech příkazové řádky a v graf
 
 #### endpoint_independent_nat
 
-Tato volba nemá od sing-box 1.11.0 žádný účinek a lze ji z konfigurace odstranit.
+Tato volba nemá žádný účinek a lze ji z konfigurace odstranit.
 
 Od sing-box 1.14.0 použijte k přizpůsobení chování mapování a filtrování [pole UDP NAT](/configuration/shared/udp-nat/).
 

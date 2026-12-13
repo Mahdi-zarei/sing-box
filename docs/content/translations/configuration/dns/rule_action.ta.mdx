@@ -22,8 +22,6 @@ title: DNS விதிச் செயல்
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 ### கட்டமைப்பு
 
 ```json
@@ -31,7 +29,7 @@ title: DNS விதிச் செயல்
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // செயல் புலங்கள்
 }
 ```
 
@@ -65,7 +63,7 @@ title: DNS விதிச் செயல்
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // இயல்புநிலை
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ race விதிகள் எதுவும் பொருந்தவில�
 இணையாக; race விதிகள் எதுவும் பொருந்தவில்லை என்ற பின்னரே அதன் பதில் பயன்படுத்தப்படும்.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 <Callout type="error" title="sing-box 1.14.0 இல் வழக்கொழிந்தது">
 
@@ -296,8 +292,6 @@ DNS பதில்களில் TTL ஐ மீண்டும் எழுத
 `method` drop என அமைக்கப்பட்டிருக்கும்போது கிடைக்காது.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 ```json
 {

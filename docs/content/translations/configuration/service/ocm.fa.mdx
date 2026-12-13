@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="از sing-box 1.13.0" />
+<Callout type="error" title="حذف‌شده در sing-box 1.14.10">
+
+سرویس OCM در sing-box 1.14.10 حذف شد. این نوع استفاده ارزشی ندارد؛ به‌جای آن از ADE استفاده کنید. این سرویس مدت‌هاست که نمی‌تواند به‌درستی کار کند و با خطراتی همراه است.
+
+</Callout>
 
 سرویس OCM (مخفف OpenAI Codex Multiplexer) یک سرویس مالتی‌پلکسینگ است که امکان دسترسی از راه دور به اشتراک محلی OpenAI Codex را از طریق توکن‌های سفارشی فراهم می‌کند.
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // فیلدهای Listen
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ title: OCM
 به `~/.codex/config.toml` اضافه کنید:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # تنظیم به‌عنوان نمایهٔ پیش‌فرض
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # اگر جدیدترین مدل هنوز به‌صورت عمومی منتشر نشده است
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 به `~/.codex/config.toml` اضافه کنید:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # تنظیم به‌عنوان نمایهٔ پیش‌فرض
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # اگر جدیدترین مدل هنوز به‌صورت عمومی منتشر نشده است
 # model_reasoning_effort = "xhigh"
 ```
 

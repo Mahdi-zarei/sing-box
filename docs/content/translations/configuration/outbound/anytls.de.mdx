@@ -2,8 +2,6 @@
 title: AnyTLS
 ---
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -20,7 +18,7 @@ title: AnyTLS
   "client_metadata": "",
   "tls": {},
 
-  ... // Dial Fields
+  ... // Dial-Felder
 }
 ```
 
@@ -57,8 +55,6 @@ Bei der Prüfung werden Sitzungen geschlossen, die länger als diese Dauer inakt
 Bei der Prüfung bleiben mindestens die ersten `n` inaktiven Sitzungen geöffnet. Standardwert: `n`=0
 
 #### client_metadata
-
-<Callout type="info" title="Seit sing-box 1.13.16" />
 
 Siehe [AnyTLS-Client-Metadaten](/manual/misc/anytls-client-metadata/).
 

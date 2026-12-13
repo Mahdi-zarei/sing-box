@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
+<Callout type="error" title="Supprimé dans sing-box 1.14.10">
+
+Le service CCM a été supprimé dans sing-box 1.14.10. Cet usage n’a aucune valeur; utilisez plutôt ADE. Le service ne peut plus fonctionner correctement depuis longtemps et comporte des risques.
+
+</Callout>
 
 Le service CCM (Claude Code Multiplexer) est un service de multiplexage qui vous permet d’accéder à distance à votre abonnement Claude Code local au moyen de jetons personnalisés.
 
@@ -14,7 +18,7 @@ Il gère l’authentification OAuth auprès de l’API de Claude sur votre machi
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Champs d’écoute
 
   "credential_path": "",
   "usages_path": "",

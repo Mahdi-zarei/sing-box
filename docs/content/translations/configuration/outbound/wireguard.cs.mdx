@@ -54,11 +54,11 @@ Odchozí spojení WireGuard je zastaralé a bude odstraněno v sing-box 1.13.0, 
   "mtu": 1408,
   "network": "tcp",
 
-  // Deprecated
+  // Zastaralé
   
   "gso": false,
 
-  ... // Dial Fields
+  ... // Pole vytáčení
 }
 ```
 
@@ -90,11 +90,9 @@ Vlastní název rozhraní pro systémové rozhraní.
 
 <Callout type="error" title="Zastaralé v sing-box 1.11.0">
 
-Od sing-box 1.11.0 bude GSO povoleno automaticky, pokud je k dispozici.
+Pokud je GSO k dispozici, zapne se automaticky.
 
 </Callout>
-
-<Callout type="info" title="Od sing-box 1.8.0" />
 
 <Callout type="info">
 

@@ -398,8 +398,6 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 
 #### source_ip_is_private
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 匹配非公开源 IP。
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 匹配进程路径。
 
 #### process_path_regex
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 
 #### network_type
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 仅在 Android 与 Apple 平台图形客户端中支持。
@@ -496,11 +490,9 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 
 匹配网络类型。
 
-Available values: `wifi`, `cellular`, `ethernet` and `other`.
+可用值：`wifi`、`cellular`、`ethernet` 和 `other`。
 
 #### network_is_expensive
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 <Callout type="info">
 
@@ -513,8 +505,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_is_constrained
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 仅在 Apple 平台图形客户端中支持。
@@ -524,8 +514,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 匹配如果网络在低数据模式下。
 
 #### interface_address
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_interface_address
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 仅在 Android 与 Apple 平台图形客户端中支持。
@@ -548,8 +534,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 匹配网络接口（可用值同 `network_type`）地址。
 
 #### default_interface_address
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 | `local`       | 匹配 hosts 中的条目、邻居解析得到的主机名以及 mDNS 本地域名                         |
 | `mdns`        | 匹配 mDNS 本地域名（`*.local.` 以及 IPv4/IPv6 链路本地反向区域）              |
 | `tailscale`   | 匹配 MagicDNS 主机和 DNS 路由后缀                                    |
+| `openvpn`     | 匹配 VPN 服务器推送的分流 DNS 和搜索域                                  |
 | `openconnect` | 匹配 VPN 服务器推送的分流 DNS 和搜索域                                  |
 | `ikev2`       | 匹配 VPN 服务器推送的分流 DNS 域名                                      |
 | `resolved`    | 匹配 systemd-resolved 链路中的分流域名和搜索域                            |
@@ -653,13 +638,9 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### rule_set
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 匹配[规则集](/configuration/route/#rule_set)。
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="自 sing-box 1.9.0 起" />
 
 <Callout type="error" title="已在 sing-box 1.10.0 废弃">
 
@@ -670,8 +651,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 使规则集中的 `ip_cidr` 规则匹配源 IP。
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 使规则集中的 `ip_cidr` 规则匹配源 IP。
 
@@ -689,8 +668,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 当与 `evaluate` 或响应匹配字段一起使用时，`ip_cidr`、`ip_is_private` 和 `ip_accept_any` 也需要此选项。
 
 #### ip_accept_any
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 当 DNS 查询响应包含至少一个地址时匹配。
 
@@ -783,8 +760,6 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 
 #### ip_cidr
 
-<Callout type="info" title="自 sing-box 1.9.0 起" />
-
 与查询响应匹配 IP CIDR。
 
 作为旧版地址筛选字段已废弃。请改为配合 `match_response` 使用，
@@ -792,16 +767,12 @@ GeoIP 已在 sing-box 1.8.0 废弃且在 sing-box 1.12.0 中被移除，参阅 [
 
 #### ip_is_private
 
-<Callout type="info" title="自 sing-box 1.9.0 起" />
-
 与查询响应匹配非公开 IP。
 
 作为旧版地址筛选字段已废弃。请改为配合 `match_response` 使用，
 参阅[迁移指南](/migration/#迁移地址筛选字段到响应匹配)。
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="error" title="已在 sing-box 1.14.0 废弃">
 

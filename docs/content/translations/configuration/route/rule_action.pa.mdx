@@ -35,10 +35,10 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ਪੂਰਵ-ਨਿਰਧਾਰਿਤ
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ਫ਼ੀਲਡ
 }
 ```
 
@@ -56,8 +56,6 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ `auto_redirect` ਸਮਰੱਥ ਵਾਲੇ Linux 'ਤੇ ਸਮਰਥਿਤ।
@@ -69,7 +67,7 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ਫ਼ੀਲਡ
 }
 ```
 
@@ -94,14 +92,14 @@ title: ਨਿਯਮ ਐਕਸ਼ਨ
 
 <Callout type="info" title="sing-box 1.13.0 ਵਿੱਚ ਬਦਲਾਅ">
 
-sing-box 1.13.0 ਤੋਂ, ਤੁਸੀਂ `reject` ਐਕਸ਼ਨ ਵਰਤ ਕੇ ICMP ਇਕੋ (ਪਿੰਗ) ਬੇਨਤੀਆਂ ਨੂੰ ਅਸਵੀਕਾਰ (ਜਾਂ ਸਿੱਧਾ ਜਵਾਬ) ਕਰ ਸਕਦੇ ਹੋ।
+ਤੁਸੀਂ `reject` ਐਕਸ਼ਨ ਵਰਤ ਕੇ ICMP ਇਕੋ (ਪਿੰਗ) ਬੇਨਤੀਆਂ ਨੂੰ ਅਸਵੀਕਾਰ (ਜਾਂ ਸਿੱਧਾ ਜਵਾਬ) ਕਰ ਸਕਦੇ ਹੋ।
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ਪੂਰਵ-ਨਿਰਧਾਰਿਤ
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP ਕਨੈਕਸ਼ਨਾਂ ਲਈ ਟਾਈਮਆਊਟ।
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
-
 ਫ਼ਾਇਰਵਾਲਾਂ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਲਈ TLS ਹੈਂਡਸ਼ੇਕ ਨੂੰ ਟੁਕੜਿਆਂ ਵਿੱਚ ਵੰਡੋ।
 
 ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ **ਸਾਦੇ ਟੈਕਸਟ ਪੈਕੇਟ ਮੇਲ** 'ਤੇ ਆਧਾਰਿਤ ਸਧਾਰਨ ਫ਼ਾਇਰਵਾਲਾਂ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਲਈ ਹੈ,
@@ -238,15 +234,11 @@ Linux, Apple ਪਲੇਟਫ਼ਾਰਮਾਂ ਅਤੇ (ਪ੍ਰਸ਼ਾਸ�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
-
 ਉਹ ਫ਼ਾਲਬੈਕ ਮੁੱਲ ਜੋ ਉਦੋਂ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ TLS ਸੈਗਮੈਂਟੇਸ਼ਨ ਉਡੀਕ ਸਮਾਂ ਆਪਣੇ ਆਪ ਨਿਰਧਾਰਤ ਨਹੀਂ ਕਰ ਸਕਦਾ।
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ `500ms` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
 
 ਫ਼ਾਇਰਵਾਲਾਂ ਨੂੰ ਬਾਈਪਾਸ ਕਰਨ ਲਈ TLS ਹੈਂਡਸ਼ੇਕ ਨੂੰ ਕਈ TLS ਰਿਕਾਰਡਾਂ ਵਿੱਚ ਵੰਡੋ।
 
@@ -328,8 +320,6 @@ DNS ਹੱਲ ਰਣਨੀਤੀ, ਉਪਲਬਧ ਮੁੱਲ ਹਨ: `prefer_i
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
-
 ਇਸ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਕੈਸ਼ ਅਤੇ ਕੈਸ਼ ਸੇਵ ਅਸਮਰੱਥ ਕਰੋ।
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ DNS ਹੱਲ ਰਣਨੀਤੀ, ਉਪਲਬਧ ਮੁੱਲ ਹਨ: `prefer_i
 ਇਸ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਆਸ਼ਾਵਾਦੀ DNS ਕੈਸ਼ਿੰਗ ਅਸਮਰੱਥ ਕਰੋ।
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
 
 DNS ਜਵਾਬਾਂ ਵਿੱਚ TTL ਮੁੜ ਲਿਖੋ।
 
@@ -353,8 +341,6 @@ DNS ਜਵਾਬਾਂ ਵਿੱਚ TTL ਮੁੜ ਲਿਖੋ।
 `dns.timeout` ਨੂੰ ਓਵਰਰਾਈਡ ਕਰੇਗਾ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
 
 ਡਿਫ਼ੌਲਟ ਤੌਰ 'ਤੇ ਹਰੇਕ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਨਿਰਧਾਰਤ IP ਪ੍ਰੀਫ਼ਿਕਸ ਨਾਲ ਇੱਕ `edns0-subnet` OPT ਵਾਧੂ ਰਿਕਾਰਡ ਜੋੜੋ।
 

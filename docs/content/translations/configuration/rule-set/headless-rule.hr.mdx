@@ -26,8 +26,6 @@ title: Bezglavo pravilo
 
 ### Struktura [#structure]
 
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Oznaku JSON polja [] možete izostaviti kada sadržaj ima samo jednu stavku
 Zadano pravilo koristi sljedeću logiku podudaranja:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `ostala polja`
 
@@ -231,8 +230,6 @@ Podudara putanju procesa.
 
 #### process_path_regex
 
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podržano samo na sustavima Linux, Windows i macOS.
@@ -253,8 +250,6 @@ Podudara naziv Android paketa pomoću regularnog izraza.
 
 #### network_type
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple.
@@ -267,8 +262,6 @@ Dostupne vrijednosti: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple.
@@ -280,8 +273,6 @@ poput mobilne mreže ili osobnog hotspota (na platformama tvrtke Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za platforme tvrtke Apple.
@@ -292,8 +283,6 @@ Podudara se ako je mreža u načinu rada s malom potrošnjom podataka.
 
 #### network_interface_address
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple.
@@ -303,8 +292,6 @@ Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple.
 Podudara adresu mrežnog sučelja (iste vrijednosti kao za `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 <Callout type="info">
 

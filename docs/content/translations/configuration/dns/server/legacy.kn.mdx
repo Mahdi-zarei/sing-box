@@ -73,12 +73,12 @@ RCode ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ ಅನ್ನು ಸಾಮಾ
 
 | RCode             | ವಿವರಣೆ           | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `ದೋಷವಿಲ್ಲ`            |
+| `format_error`    | `ಸ್ವರೂಪ ದೋಷ`        |
+| `server_failure`  | `ಸರ್ವರ್ ವೈಫಲ್ಯ`      |
+| `name_error`      | `ಡೊಮೇನ್ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ` |
+| `not_implemented` | `ಅನುಷ್ಠಾನಗೊಳಿಸಲಾಗಿಲ್ಲ`     |
+| `refused`         | `ಪ್ರಶ್ನೆಯನ್ನು ನಿರಾಕರಿಸಲಾಗಿದೆ`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಔಟ್‌ಬ�
 ಖಾಲಿಯಾಗಿದ್ದರೆ ಡೀಫಾಲ್ಟ್ ಔಟ್‌ಬೌಂಡ್ ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ರಿಂದ" />
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ನಿರ್ದಿಷ್ಟ IP ಪ್ರಿಫಿಕ್ಸ್‌ನೊಂದಿಗೆ `edns0-subnet` OPT ಹೆಚ್ಚುವರಿ ದಾಖಲೆಯನ್ನು ಸೇರಿಸಿ.
 

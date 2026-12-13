@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
+<Callout type="error" title="sing-box 1.14.10 sürümünde kaldırıldı">
+
+OCM hizmeti sing-box 1.14.10 sürümünde kaldırıldı. Bu kullanımın bir değeri yoktur; bunun yerine ADE kullanın. Hizmet uzun süredir düzgün çalışamamaktadır ve riskler taşımaktadır.
+
+</Callout>
 
 OCM (OpenAI Codex Multiplexer) hizmeti, yerel OpenAI Codex aboneliğinize özel belirteçler aracılığıyla uzaktan erişmenizi sağlayan bir çoklama hizmetidir.
 
@@ -14,7 +18,7 @@ Yerel makinenizde OpenAI API ile OAuth kimlik doğrulamasını yönetirken uzak 
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Listen alanları
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS yapılandırması; [TLS](/configuration/shared/tls/#inbound) bölümüne bak
 `~/.codex/config.toml` dosyasına ekleyin:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # varsayılan profil olarak ayarla
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # en son model henüz genel kullanıma sunulmadıysa
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 `~/.codex/config.toml` dosyasına ekleyin:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # varsayılan profil olarak ayarla
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # en son model henüz genel kullanıma sunulmadıysa
 # model_reasoning_effort = "xhigh"
 ```
 

@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
-
 DERP சேவை என்பது [derper](https://pkg.go.dev/tailscale.com/cmd/derper) போன்ற ஒரு Tailscale DERP சர்வர் ஆகும்.
 
 ### கட்டமைப்பு [#structure]
@@ -12,7 +10,7 @@ DERP சேவை என்பது [derper](https://pkg.go.dev/tailscale.com/c
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // கேட்டல் புலங்கள்
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper உள்ளமைவு கோப்புப் பாதை.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP கிளையன்ட் புலங்கள்
 }
 ```
 
@@ -99,7 +97,7 @@ Derper உள்ளமைவு கோப்புப் பாதை.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // டயல் புலங்கள்
 }
 ```
 
@@ -129,7 +127,7 @@ STUN சர்வர் கேட்டல் விருப்பங்கள�
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // கேட்டல் புலங்கள்
 }
 ```
 

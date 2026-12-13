@@ -4,7 +4,7 @@ title: MASQUE-asiakas
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-`masque-client`-endpoint on IP-välityksen HTTP:n yli toteuttava asiakas ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
+`masque-client`-päätepiste on IP-välityksen HTTP:n yli toteuttava asiakas ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## Rakenne [#structure]
 
@@ -32,9 +32,9 @@ title: MASQUE-asiakas
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2-kentät / QUIC-kentät
+  ... // UDP NAT -kentät
+  ... // Dial-kentät
 }
 ```
 
@@ -129,7 +129,7 @@ Asiakas hyväksyy näihin etuliitteisiin osoitetut paketit [advertise_routes](#a
 
 Luettelo palvelimelle mainostettavista IP-etuliitteistä.
 
-Palvelin reitittää näiden etuliitteiden liikenteen tähän endpointiin, jossa sitä käsitellään saapuvana liikenteenä.
+Palvelin reitittää näiden etuliitteiden liikenteen tähän päätepisteeseen, jossa sitä käsitellään saapuvana liikenteenä.
 
 ### system
 
@@ -153,7 +153,7 @@ Oletuksena käytetään arvoa `1280`.
 
 ### on_demand
 
-Salli endpointin yhteyden katkaiseminen tarvittaessa.
+Salli päätepisteen yhteyden katkaiseminen tarvittaessa.
 
 ## HTTP2-kentät [#http2-fields]
 

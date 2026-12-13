@@ -17,18 +17,14 @@ title: Conjunt de regles
 
 </Callout>
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 ### Estructura [#structure]
 
 <Tabs items={["Integrat", "Fitxer local", "Fitxer remot"]}>
 <Tab value="Integrat">
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // opcional
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Conjunt de regles
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // o []
+  "format": "source", // o binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ El conjunt de regles remot es desarà a la memòria cau si `experimental.cache_f
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // o []
+  "format": "source", // o binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // o {}
   "update_interval": "",
 
-  // Deprecated
+  // Obsolets
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Múltiples etiquetes entren en conflicte amb `type: inline`.
 
 ### Camps integrats [#inline-fields]
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 #### rules
 
 **Obligatori**
@@ -127,7 +121,7 @@ Opcional quan `path` o `url` utilitza `json` o `srs` com a extensió.
 
 <Callout type="info">
 
-Es torna a carregar automàticament si es modifica el fitxer des de sing-box 1.10.0.
+Es torna a carregar automàticament si es modifica el fitxer.
 
 </Callout>
 

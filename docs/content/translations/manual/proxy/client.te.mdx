@@ -71,7 +71,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
 
 ### చైనీస్ వినియోగదారుల కోసం ప్రాథమిక TUN వినియోగం [#basic-tun-usage-for-chinese-users]
 
-<Tabs items={["IPv4 మాత్రమే", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["IPv4 మాత్రమే", "IPv4 మరియు IPv6", "FakeIP"]}>
 <Tab value="IPv4 మాత్రమే">
 
 ```json
@@ -96,7 +96,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxలో
       "strict_route": true
     }
   ],
@@ -128,7 +128,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 మరియు IPv6">
 
 ```json
 {
@@ -151,7 +151,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxలో
       "strict_route": true
     }
   ],
@@ -222,7 +222,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxలో
       "strict_route": true
     }
   ],
@@ -371,7 +371,7 @@ HTTP ఆధారితం కాని అనేక TCP క్లయింట�
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // చైనాలోని ఏదైనా క్లయింట్ IP చిరునామా
       }
     ]
   },

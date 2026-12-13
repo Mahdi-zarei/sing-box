@@ -35,10 +35,10 @@ title: नियम एक्शन
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // डिफ़ॉल्ट
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options फ़ील्ड
 }
 ```
 
@@ -56,8 +56,6 @@ title: नियम एक्शन
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 <Callout type="info">
 
 केवल `auto_redirect` चालू होने पर Linux पर समर्थित।
@@ -69,7 +67,7 @@ title: नियम एक्शन
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options फ़ील्ड
 }
 ```
 
@@ -94,14 +92,14 @@ title: नियम एक्शन
 
 <Callout type="info" title="sing-box 1.13.0 में बदलाव">
 
-sing-box 1.13.0 से, आप `reject` एक्शन का इस्तेमाल करके ICMP इको (पिंग) रिक्वेस्ट अस्वीकार कर सकते हैं (या सीधे उत्तर दे सकते हैं)।
+आप `reject` एक्शन का इस्तेमाल करके ICMP इको (पिंग) रिक्वेस्ट अस्वीकार कर सकते हैं (या सीधे उत्तर दे सकते हैं)।
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // डिफ़ॉल्ट
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP कनेक्शन के लिए टाइमआउट।
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 से" />
-
 फ़ायरवॉल बायपास करने के लिए TLS हैंडशेक को फ़्रैगमेंट करें।
 
 यह फ़ीचर **प्लेनटेक्स्ट पैकेट मैचिंग** पर आधारित साधारण फ़ायरवॉल को चकमा देने के लिए है,
@@ -238,15 +234,11 @@ Linux, Apple प्लैटफ़ॉर्म, और (एडमिनिस्
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 से" />
-
 जब TLS सेगमेंटेशन अपने आप प्रतीक्षा समय तय न कर सके तब इस्तेमाल किया जाने वाला फ़ॉलबैक मान।
 
 डिफ़ॉल्ट रूप से `500ms` इस्तेमाल होता है।
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 फ़ायरवॉल बायपास करने के लिए TLS हैंडशेक को कई TLS रिकॉर्ड में फ़्रैगमेंट करें।
 
@@ -327,8 +319,6 @@ DNS रिज़ॉल्यूशन रणनीति, उपलब्ध म
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 से" />
-
 इस क्वेरी में कैश बंद करें और कैश सहेजना रोकें।
 
 #### disable_optimistic_cache
@@ -338,8 +328,6 @@ DNS रिज़ॉल्यूशन रणनीति, उपलब्ध म
 इस क्वेरी में ऑप्टिमिस्टिक DNS कैशिंग बंद करें।
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 DNS रिस्पॉन्स में TTL फिर से लिखें।
 
@@ -352,8 +340,6 @@ DNS रिस्पॉन्स में TTL फिर से लिखें�
 `dns.timeout` को ओवरराइड करेगा।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 से" />
 
 डिफ़ॉल्ट रूप से हर क्वेरी में तय किए गए IP प्रीफ़िक्स के साथ `edns0-subnet` OPT अतिरिक्त रिकॉर्ड जोड़ें।
 

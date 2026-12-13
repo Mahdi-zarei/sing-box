@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // ili {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Zastarjelo
+
+    "independent_cache": false,
+
+    // Uklonjeno
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ U sukobu s `optimistic`.
 Čini predmemoriju svakog DNS poslužitelja neovisnom za posebne namjene. Ako je omogućeno, malo će smanjiti performanse.
 
 #### cache_capacity
-
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
 
 Kapacitet LRU predmemorije.
 
@@ -141,8 +145,6 @@ Budući da se ovaj postupak oslanja na to da aplikacija razriješi naziv domene 
 problematičan u okruženjima kao što je macOS, gdje sustav DNS prosljeđuje putem proxyja i predmemorira.
 
 #### client_subnet
-
-<Callout type="info" title="Od verzije sing-box 1.9.0" />
 
 Prema zadanim postavkama svakom upitu dodaje dodatni OPT zapis `edns0-subnet` s navedenim IP prefiksom.
 

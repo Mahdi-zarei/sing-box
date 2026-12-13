@@ -55,8 +55,8 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[Antarmuka TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. rute .-> tun
+    linux -. iproute2 rute/aturan .-> tun
     tun --> stack[Stack TCP/IP sing-tun]
     assemble([Perakitan L3 ke L4])
     stack --> assemble
@@ -64,7 +64,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
     conn --> router[Router sing-box]
     router --> direct[Outbound langsung]
     router --> proxy[Outbound proxy]
-    router -- DNS hijack --> dns_out[Outbound DNS]
+    router -- Pembajakan DNS --> dns_out[Outbound DNS]
     dns_out --> dns_router[Router DNS]
     dns_router --> router
     direct --> adi([deteksi antarmuka otomatis])
@@ -78,7 +78,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
 
 ### Penggunaan dasar TUN untuk pengguna Tiongkok
 
-<Tabs items={["Hanya IPv4", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["Hanya IPv4", "IPv4 dan IPv6", "FakeIP"]}>
 <Tab value="Hanya IPv4">
 
 ```json
@@ -103,7 +103,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Di Linux
       "strict_route": true
     }
   ],
@@ -135,7 +135,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 dan IPv6">
 
 ```json
 {
@@ -158,7 +158,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Di Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Di Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ sebagai metode paling masuk akal untuk melakukan proxy transparan.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Alamat IP klien mana pun di Tiongkok
       }
     ]
   },

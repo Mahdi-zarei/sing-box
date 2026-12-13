@@ -31,7 +31,7 @@ title: DNS01 চ্যালেঞ্জ ফিল্ড
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // প্রোভাইডার ফিল্ড
 }
 ```
 
@@ -91,8 +91,6 @@ DNS প্রোভাইডার। প্রোভাইডার-নির�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 STS অস্থায়ী ক্রেডেনশিয়ালের জন্য সিকিউরিটি টোকেন।
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS অস্থায়ী ক্রেডেনশিয়ালের জ�
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 `Zone:Read` অনুমতিসহ ঐচ্ছিক API টোকেন।
 
 প্রদান করা হলে এটি `api_token`-কে একটি মাত্র জোনে সীমাবদ্ধ করতে দেয়।
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 ```json
 {

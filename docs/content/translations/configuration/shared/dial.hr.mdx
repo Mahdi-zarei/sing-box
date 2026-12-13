@@ -55,13 +55,13 @@ title: Polja za povezivanje
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // ili {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Zastarjelo
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ IPv6 adresa za povezivanje.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podržano samo na sustavu Linux.
@@ -124,8 +122,6 @@ Podržani su cijeli brojevi (npr. `1234`) i heksadekadski znakovni nizovi (npr. 
 Ponovno koristi adresu slušatelja.
 
 #### netns
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Omogućuje TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 Onemogućuje TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od verzije sing-box 1.13.0">
+<Callout type="info">
 
 Zadana vrijednost promijenjena je s `10m` na `5m`.
 
@@ -180,8 +174,6 @@ Početno razdoblje za TCP keep-alive.
 Zadano se koristi `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 Interval za TCP keep-alive.
 
@@ -218,8 +210,6 @@ Izravno postavljanje ove opcije na znakovni niz ekvivalentno je postavljanju pol
 
 #### network_strategy
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple uz omogućeno `auto_detect_interface`.
@@ -242,8 +232,6 @@ U sukobu je s poljima `bind_interface`, `inet4_bind_address` i `inet6_bind_addre
 
 #### network_type
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple uz omogućeno `auto_detect_interface`.
@@ -259,8 +247,6 @@ Zadano se koristi zadana mreža uređaja.
 
 #### fallback_network_type
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima za Android i platforme tvrtke Apple uz omogućeno `auto_detect_interface`.
@@ -272,8 +258,6 @@ Zamjenske vrste mreža kada su preferirane mreže nedostupne ili istekne vrijeme
 Zadano se koriste sve ostale mreže osim preferiranih.
 
 #### fallback_delay
-
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
 
 <Callout type="info">
 

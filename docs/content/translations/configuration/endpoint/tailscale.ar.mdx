@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 ### الهيكل [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // أو {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // حقول الاتصال
 }
 ```
 
@@ -135,8 +133,6 @@ title: Tailscale
 
 #### advertise_tags
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 الوسوم (tags) المراد الإعلان عنها لهذه العقدة لأغراض فرض قوائم التحكم بالوصول (ACL).
 
 مثال: `["tag:server"]`
@@ -151,31 +147,21 @@ title: Tailscale
 
 #### relay_server_port
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 المنفذ للاستماع إلى اتصالات الترحيل (relay) الواردة من عقد Tailscale الأخرى.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 نقاط النهاية الثابتة للإعلان عنها لخادم الترحيل.
 
 #### system_interface
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 إنشاء واجهة TUN للنظام لصالح Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 اسم واجهة TUN مخصص. افتراضيًا، يُستخدم `tailscale` (أو `utun` على macOS).
 
 #### system_interface_mtu
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 تجاوز قيمة MTU لواجهة TUN. افتراضيًا، تُستخدم قيمة MTU الخاصة بـ Tailscale.
 
@@ -257,4 +243,4 @@ title: Tailscale
 
 ### المصادقة التفاعلية [#interactive-authentication]
 
-استخدم `Tools` > `Endpoints` في لوحة تحكم sing-box أو في أي عميل sing-box رسومي للمصادقة وإدارة نقطة النهاية.
+استخدم `الأدوات` > `نقاط النهاية` في لوحة تحكم sing-box أو في أي عميل sing-box رسومي للمصادقة وإدارة نقطة النهاية.

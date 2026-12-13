@@ -17,18 +17,14 @@ title: রুল সেট
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
-
 ### গঠন [#structure]
 
 <Tabs items={["ইনলাইন", "লোকাল ফাইল", "রিমোট ফাইল"]}>
 <Tab value="ইনলাইন">
 
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ঐচ্ছিক
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: রুল সেট
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // অথবা []
+  "format": "source", // অথবা binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: রুল সেট
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // অথবা []
+  "format": "source", // অথবা binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // অথবা {}
   "update_interval": "",
 
-  // Deprecated
+  // অপ্রচলিত
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: রুল সেট
 
 ### ইনলাইন ফিল্ড [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
-
 #### rules
 
 **আবশ্যক**
@@ -127,7 +121,7 @@ title: রুল সেট
 
 <Callout type="info">
 
-sing-box 1.10.0 থেকে ফাইল পরিবর্তিত হলে এটি স্বয়ংক্রিয়ভাবে রিলোড হয়।
+ফাইল পরিবর্তিত হলে এটি স্বয়ংক্রিয়ভাবে রিলোড হয়।
 
 </Callout>
 

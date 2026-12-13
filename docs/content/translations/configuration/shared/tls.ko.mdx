@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // 사용 중단 예정
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // 사용 중단 예정
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // 다이얼 필드
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // 사용 중단 예정
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ TLS 1.3 암호화 스위트는 구성할 수 없습니다.
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 지원되는 키 교환 메커니즘 집합입니다. 목록의 순서는 무시되며, 키 교환 메커니즘은
 Golang 내부의 우선순위 순서에 따라 이 목록에서 선택됩니다.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **클라이언트 전용**
 
 base64 형식의 서버 인증서 공개 키 SHA-256 해시 목록입니다.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **클라이언트 전용**
 
 PEM 형식의 클라이언트 인증서 체인 행 배열입니다.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 **클라이언트 전용**
 
@@ -396,15 +388,11 @@ PEM 형식의 클라이언트 인증서 체인 경로입니다.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **클라이언트 전용**
 
 PEM 형식의 클라이언트 개인 키 행 배열입니다.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 **클라이언트 전용**
 
@@ -430,8 +418,6 @@ PEM 형식의 서버 개인 키 경로입니다.
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **서버 전용**
 
 사용할 클라이언트 인증 유형입니다.
@@ -449,15 +435,11 @@ PEM 형식의 서버 개인 키 경로입니다.
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **서버 전용**
 
 PEM 형식의 클라이언트 인증서 체인 행 배열입니다.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 **서버 전용**
 
@@ -481,8 +463,6 @@ base64 형식의 클라이언트 인증서 SHA-256 해시 목록입니다.
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **서버 전용**
 
 base64 형식의 클라이언트 인증서 공개 키 SHA-256 해시 목록입니다.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX는 `splice(2)`를 사용할 수 있는 경우(양쪽 끝이 모두 TCP�
 커널 TLS 전송 지원을 활성화합니다.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 <Callout type="info">
 
@@ -686,8 +662,6 @@ PEM 형식의 ECH 구성 경로입니다.
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 **클라이언트 전용**
 
 ECH HTTPS 레코드 쿼리에 사용되는 도메인 이름을 재정의합니다.
@@ -695,8 +669,6 @@ ECH HTTPS 레코드 쿼리에 사용되는 도메인 이름을 재정의합니�
 비어 있으면 `server_name`이 쿼리에 사용됩니다.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 **클라이언트 전용**
 
@@ -716,8 +688,6 @@ Linux, Apple 플랫폼, (관리자 권한이 필요한) Windows에서는
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 **클라이언트 전용**
 
 TLS 조각화에서 대기 시간을 자동으로 결정할 수 없을 때 사용되는 폴백 값입니다.
@@ -725,8 +695,6 @@ TLS 조각화에서 대기 시간을 자동으로 결정할 수 없을 때 사�
 기본값은 `500ms`입니다.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 **클라이언트 전용**
 
@@ -800,7 +768,7 @@ ACME 서버 계정을 생성하거나 기존 계정을 선택할 때 사용할 �
 
 | 값                      | 제공자        |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt`(기본값) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | 사용자 정의   |
 

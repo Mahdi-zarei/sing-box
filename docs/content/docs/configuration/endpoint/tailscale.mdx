@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Since sing-box 1.12.0" />
-
 ### Structure
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // or {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -136,8 +134,6 @@ Indicates whether the node should advertise itself as an exit node.
 
 #### advertise_tags
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 Tags to advertise for this node, for ACL enforcement purposes.
 
 Example: `["tag:server"]`
@@ -152,31 +148,21 @@ A port is automatically selected by default.
 
 #### relay_server_port
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 The port to listen on for incoming relay connections from other Tailscale nodes.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 Static endpoints to advertise for the relay server.
 
 #### system_interface
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 Create a system TUN interface for Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 Custom TUN interface name. By default, `tailscale` (or `utun` on macOS) will be used.
 
 #### system_interface_mtu
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 Override the TUN MTU. By default, Tailscale's own MTU is used.
 

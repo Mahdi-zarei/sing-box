@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Le service DERP est un serveur DERP Tailscale, semblable à [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Structure
@@ -12,7 +10,7 @@ Le service DERP est un serveur DERP Tailscale, semblable à [derper](https://pkg
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Champs d’écoute
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Format objet :
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Champs du client HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ Format objet :
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Champs de connexion
 }
 ```
 
@@ -109,7 +107,7 @@ Champs de l’objet :
 - `server_port` : **Obligatoire** Port du serveur DERP.
 - `host` : nom d’hôte DERP personnalisé.
 - `tls` : [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields` : [Champs de connexion](/configuration/shared/dial/)
+- `Champs de connexion` : [Champs de connexion](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Format objet :
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Champs d’écoute
 }
 ```
 
@@ -138,7 +136,7 @@ Champs de l’objet :
 - `enabled` : **Obligatoire** Active le serveur STUN.
 - `listen` : **Obligatoire** Adresse d’écoute du serveur STUN, `::` par défaut.
 - `listen_port` : **Obligatoire** Port d’écoute du serveur STUN, `3478` par défaut.
-- `other Listen Fields` : [Champs d’écoute](/configuration/shared/listen/)
+- `Autres champs d’écoute` : [Champs d’écoute](/configuration/shared/listen/)
 
 Définir la valeur de `stun` sur un nombre `__PORT__` équivaut à configurer :
 

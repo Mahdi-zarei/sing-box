@@ -35,10 +35,10 @@ title: Acțiune de regulă
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // implicit
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Câmpuri route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Consultați câmpurile `route-options` de mai jos.
 
 ### bypass
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 <Callout type="info">
 
 Acceptat doar pe Linux cu `auto_redirect` activat.
@@ -69,7 +67,7 @@ Acceptat doar pe Linux cu `auto_redirect` activat.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Câmpuri route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Consultați câmpurile `route-options` de mai jos.
 
 <Callout type="info" title="Modificări în sing-box 1.13.0">
 
-Începând cu sing-box 1.13.0, puteți respinge (sau răspunde direct la) cererile ICMP echo (ping) folosind acțiunea `reject`.
+Puteți respinge (sau răspunde direct la) cererile ICMP echo (ping) folosind acțiunea `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // implicit
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Dacă nu este detectat niciun protocol, următoarele porturi vor fi recunoscute 
 
 #### tls_fragment
 
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
-
 Fragmentează handshake-urile TLS pentru a ocoli firewall-urile.
 
 Această funcționalitate este destinată ocolirii firewall-urilor simple bazate pe **potrivirea pachetelor necriptate**
@@ -238,15 +234,11 @@ deoarece ținta este considerată locală sau în spatele unui proxy transparent
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
-
 Valoarea de rezervă utilizată atunci când segmentarea TLS nu poate determina automat timpul de așteptare.
 
 Implicit se folosește `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 Fragmentează handshake-ul TLS în mai multe înregistrări TLS pentru a ocoli firewall-urile.
 
@@ -329,8 +321,6 @@ Implicit se folosește `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
-
 Dezactivează utilizarea și salvarea în cache pentru această interogare.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Dezactivează utilizarea și salvarea în cache pentru această interogare.
 Dezactivează stocarea optimistă în cache DNS pentru această interogare.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 Rescrie TTL în răspunsurile DNS.
 
@@ -354,8 +342,6 @@ Suprascrie timpul de expirare al interogării DNS pentru această căutare.
 Suprascrie `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 Adaugă implicit o înregistrare suplimentară OPT `edns0-subnet` cu prefixul IP specificat la fiecare interogare.
 

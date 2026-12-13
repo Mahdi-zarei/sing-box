@@ -26,8 +26,6 @@ title: హెడ్‌లెస్ నియమం
 
 ### నిర్మాణం [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: హెడ్‌లెస్ నియమం
 డిఫాల్ట్ నియమం ఈ క్రింది సరిపోలిక లాజిక్‌ను ఉపయోగిస్తుంది:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `ఇతర ఫీల్డ్‌లు`
 
@@ -225,8 +224,6 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 <Callout type="info">
 
 Linux, Windows మరియు macOS లో మాత్రమే మద్దతు ఉంది.
@@ -247,8 +244,6 @@ Android ప్యాకేజీ పేరును మ్యాచ్ చేయ
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -261,8 +256,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -272,8 +265,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ మీటర్డ్‌గా (Android లో) లేదా సెల్యులార్ లేదా పర్సనల్ హాట్‌స్పాట్ వంటి ఖరీదైనదిగా (Apple ప్లాట్‌ఫామ్‌లలో) పరిగణించబడితే మ్యాచ్ చేయండి.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
 
 <Callout type="info">
 
@@ -285,8 +276,6 @@ Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -296,8 +285,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ ఇంటర్‌ఫేస్ (`network_type` విలువల మాదిరిగానే) అడ్రస్‌ను మ్యాచ్ చేస్తుంది.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 

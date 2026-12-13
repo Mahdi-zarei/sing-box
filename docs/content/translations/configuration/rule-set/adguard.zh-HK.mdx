@@ -1,10 +1,8 @@
 ---
-title: AdGuard DNS Filter
+title: AdGuard DNS 過濾器
 ---
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
-sing-box 支援其他項目的部分規則集格式，這些格式無法完整轉換為 sing-box 格式，目前只支援 AdGuard DNS Filter。
+sing-box 支援其他項目的部分規則集格式，這些格式無法完整轉換為 sing-box 格式，目前只支援 AdGuard DNS 過濾器。
 
 這些格式無法直接作為源檔案格式使用，而是需要轉換為二進制規則集。
 
@@ -22,7 +20,7 @@ AdGuard 會將所有規則保存在記憶體中並按順序匹配，而 sing-box
 
 ## 支援的格式
 
-### AdGuard Filter
+### AdGuard 過濾器 [#adguard-filter]
 
 #### 基本規則語法
 
@@ -38,12 +36,12 @@ AdGuard 會將所有規則保存在記憶體中並按順序匹配，而 sing-box
 
 | 語法          | 例子                       | 支援                       |
 |-------------|--------------------------|--------------------------|
-| Scheme      | `https://`               | ⚠️ 忽略 |
-| Domain Host | `example.org`            | ✅         |
-| IP Host     | `1.1.1.1`, `10.0.0.`     | ❌         |
-| Regexp      | `/regexp/`               | ✅         |
-| Port        | `example.org:80`         | ❌         |
-| Path        | `example.org/path/ad.js` | ❌         |
+| 通訊協定      | `https://`               | ⚠️ 忽略 |
+| 網域名稱 | `example.org`            | ✅         |
+| IP 位址     | `1.1.1.1`, `10.0.0.`     | ❌         |
+| 正規表示式      | `/regexp/`               | ✅         |
+| 連接埠        | `example.org:80`         | ❌         |
+| 路徑        | `example.org/path/ad.js` | ❌         |
 
 #### 修飾符語法
 

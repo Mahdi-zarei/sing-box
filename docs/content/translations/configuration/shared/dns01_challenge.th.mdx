@@ -31,7 +31,7 @@ title: ฟิลด์ DNS01 Challenge
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // ฟิลด์ผู้ให้บริการ
 }
 ```
 
@@ -91,8 +91,6 @@ DNS resolver ที่ต้องการใช้สำหรับการ�
 
 ##### security_token
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 Security Token สำหรับข้อมูลประจำตัวชั่วคราวของ STS
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Security Token สำหรับข้อมูลประจำตัวช�
 
 ##### zone_token
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 โทเคน API เสริมที่มีสิทธิ์ `Zone:Read`
 
 เมื่อระบุไว้ จะช่วยให้สามารถจำกัดขอบเขตของ `api_token` ไว้เฉพาะโซนเดียวได้
 
 #### ACME-DNS
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 ```json
 {

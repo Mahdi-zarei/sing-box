@@ -153,7 +153,7 @@ OpenConnect VPN 服务器 HTTPS URL。
 
 ### flavor
 
-OpenConnect 协议 flavor，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`、`pulse` 或 `nc`。
+OpenConnect 协议类型，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`、`pulse` 或 `nc`。
 
 默认使用 `anyconnect`。
 
@@ -167,7 +167,7 @@ OpenConnect 协议 flavor，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`
 
 ### auth_group
 
-认证组，用于在所选 flavor 支持时预选匹配的组、realm、domain 或 gateway 选项。
+认证组。如果所选协议类型支持，可用它预选匹配的组、认证域、域或网关选项。
 
 ### cookie
 
@@ -176,7 +176,7 @@ OpenConnect 协议 flavor，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`
 接受的格式取决于 `flavor`：
 
 - `anyconnect`：`webvpn` 值，或包含 `webvpn` 的分号分隔 cookie 列表。
-- `gp`：GlobalProtect 认证返回的完整 authenticated query string。
+- `gp`：GlobalProtect 认证成功后返回的完整查询字符串。
 - `nc`：`DSID` 值，或包含 `DSID` 的分号分隔 cookie 列表。
 - `pulse`：原始 Pulse 认证 cookie 值。
 - `f5`：`MRHSession` 值，或包含 `MRHSession` 及可选 `F5_ST` 的分号分隔 cookie 列表。
@@ -186,7 +186,7 @@ OpenConnect 协议 flavor，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`
 
 ### token
 
-用于自动回答匹配 token 字段或进行 HTTP Bearer 认证的 token 配置。
+令牌配置，用于自动填写匹配的令牌字段或进行 HTTP Bearer 认证。
 
 必须设置 `token.secret` 或 `token.secret_path` 之一。
 
@@ -194,28 +194,28 @@ OpenConnect 协议 flavor，可选值为 `anyconnect`、`gp`、`fortinet`、`f5`
 
 **必填**
 
-Token 模式，可选值为：
+令牌模式，可选值为：
 
 - `totp`：基于时间的一次性密码。
 - `hotp`：基于 HMAC 的一次性密码。
-- `stoken`：RSA SecurID 软件 token。
-- `oidc`：用于 HTTP Bearer 认证的 OIDC access token。
+- `stoken`：RSA SecurID 软件令牌。
+- `oidc`：用于 HTTP Bearer 认证的 OIDC 访问令牌。
 
 ### token.secret
 
-软件 token 密钥。
+软件令牌密钥。
 
 对于 `totp` 和 `hotp`，可以是 Base32 密钥、带 `base32:` 前缀的密钥或类型匹配的 `otpauth://` URI。
 
-对于 `stoken`，这是编码后的 RSA SecurID CTF token 内容。
+对于 `stoken`，这是编码后的 RSA SecurID CTF 令牌内容。
 
-对于 `oidc`，这是 access token 值。
+对于 `oidc`，这是访问令牌的值。
 
 与 `token.secret_path` 冲突。
 
 ### token.secret_path
 
-软件 token 密钥或 OIDC access token 的路径。
+软件令牌密钥或 OIDC 访问令牌 的路径。
 
 与 `token.secret` 冲突。
 
@@ -225,11 +225,11 @@ Token 模式，可选值为：
 
 ### token.password
 
-`stoken` 模式下用于解密受密码保护的 RSA SecurID token 的密码。
+`stoken` 模式下用于解密受密码保护的 RSA SecurID 令牌的密码。
 
 ### token.device_id
 
-`stoken` 模式下用于解密设备绑定 RSA SecurID token 的设备 ID。
+`stoken` 模式下用于解密设备绑定 RSA SecurID 令牌的设备 ID。
 
 ### token.counter
 
@@ -239,7 +239,7 @@ Token 模式，可选值为：
 
 ### reported_os
 
-所选 flavor 支持时向 VPN 服务器报告的操作系统标识。
+所选协议类型支持时向 VPN 服务器报告的操作系统标识。
 
 对于 `anyconnect`、`gp` 和 `pulse`，支持的值为 `linux`、`linux-64`、`win`、`mac-intel`、`android` 和 `apple-ios`。
 
@@ -247,19 +247,19 @@ Token 模式，可选值为：
 
 ### user_agent
 
-所选 flavor 支持时向 VPN 服务器报告的 User-Agent。
+所选协议类型支持时向 VPN 服务器报告的 User-Agent。
 
-默认值由 flavor 决定。AnyConnect、Network Connect、Pulse 和 F5 使用 `AnyConnect-compatible OpenConnect VPN Agent v9.21`；GlobalProtect 使用 `PAN GlobalProtect`；Fortinet 使用 `Mozilla/5.0 SV1`。
+默认值由协议类型决定。AnyConnect、Network Connect、Pulse 和 F5 使用 `AnyConnect-compatible OpenConnect VPN Agent v9.21`；GlobalProtect 使用 `PAN GlobalProtect`；Fortinet 使用 `Mozilla/5.0 SV1`。
 
 ### version
 
-所选 flavor 支持时，与 `user_agent` 分开报告的客户端版本。
+所选协议类型支持时，与 `user_agent` 分开报告的客户端版本。
 
 默认使用 `v9.21`。
 
 ### local_hostname
 
-所选 flavor 支持时向 VPN 服务器报告的本地主机名。
+所选协议类型支持时向 VPN 服务器报告的本地主机名。
 
 默认使用系统主机名；无法获取时使用 `localhost`。
 
@@ -281,13 +281,13 @@ AnyConnect 移动客户端身份。配置时三个字段均为必填。
 
 ### csd
 
-AnyConnect CSD/host scan 合规性选项。
+AnyConnect CSD 和主机扫描合规性选项。
 
 服务器请求 CSD 时，默认使用内置 CSD 处理。
 
 ### csd.wrapper_path
 
-外部 AnyConnect CSD wrapper 可执行文件的路径。
+用于封装 AnyConnect CSD 的外部可执行文件路径。
 
 为空时使用内置 CSD 处理。
 
@@ -299,7 +299,7 @@ GlobalProtect HIP 检查和报告选项。
 
 ### hip.wrapper_path
 
-外部 GlobalProtect HIP report wrapper 可执行文件的路径。
+用于封装 GlobalProtect HIP 报告的外部可执行文件路径。
 
 为空时使用内置 HIP 报告。
 
@@ -311,7 +311,7 @@ Network Connect TNCC 合规性选项。
 
 ### tncc.wrapper_path
 
-外部 Network Connect TNCC wrapper 可执行文件的路径。
+用于封装 Network Connect TNCC 的外部可执行文件路径。
 
 为空时使用内置 TNCC 处理。
 
@@ -359,21 +359,21 @@ PEM 格式的 TNCC 机器证书路径。
 
 ### fortinet_host_check
 
-Fortinet hostcheck 结果覆盖选项，在服务器要求时提交。
+Fortinet 主机检查结果覆盖选项，在服务器要求时提交。
 
 `fortinet_host_check.hostcheck` 为空时禁用。
 
-部分 Fortinet 服务器只会要求可识别的 FortiClient User-Agent 执行 hostcheck。服务器策略有要求时请配置 `user_agent`。
+部分 Fortinet 服务器只会要求可识别的 FortiClient User-Agent 执行主机检查。服务器策略有要求时请配置 `user_agent`。
 
 ### fortinet_host_check.hostcheck
 
-Fortinet hostcheck 结果字符串。
+Fortinet 主机检查结果字符串。
 
 通常格式为 `<security-status>,<os-version>`，例如 `0100,10.0.19042`。`security-status` 包含四个 `0` 或 `1` 字符，依次表示第三方防火墙、第三方杀毒软件、FortiClient 防火墙和 FortiClient 杀毒软件。
 
 ### fortinet_host_check.check_virtual_desktop
 
-Fortinet virtual desktop 检查结果字符串。
+Fortinet 虚拟桌面检查结果字符串。
 
 FortiClient 通常发送以冒号分隔的 MAC 地址，多个地址使用 `|` 连接，例如 `74:78:27:4d:81:93|84:1b:77:3a:95:84`。
 
@@ -426,7 +426,7 @@ AnyConnect 压缩模式，可选值为：
 
 ### tcp_keep_alive_enabled
 
-为直接 VPN 服务器连接启用 TCP keep alive。
+为直连 VPN 服务器的连接启用 TCP 保活。
 
 设置 `tcp_keep_alive` 或 `tcp_keep_alive_interval` 也会启用。启用但未设置这两个时间值时，使用操作系统默认值。
 
@@ -450,13 +450,13 @@ AnyConnect 压缩模式，可选值为：
 
 默认使用 `1406`。
 
-这些 flavor 会将小于 `1280` 的值按 `1280` 处理。最大值为 `65535`。
+这些协议类型会将小于 `1280` 的值按 `1280` 处理。最大值为 `65535`。
 
 ### dpd_interval
 
-覆盖 Dead Peer Detection 间隔。
+覆盖对端存活检测（DPD）间隔。
 
-默认使用服务器提供或 flavor 特定的间隔。
+默认使用服务器提供的间隔或该协议类型的特定间隔。
 
 大于零且小于 `2s` 的值按 `2s` 处理。值不得为负数。
 
@@ -470,7 +470,7 @@ AnyConnect 压缩模式，可选值为：
 
 ### trojan_interval
 
-覆盖 GlobalProtect HIP report 或 Network Connect TNCC check 的执行间隔。
+覆盖 GlobalProtect HIP 报告或 Network Connect TNCC 检查的执行间隔。
 
 默认使用服务器提供的间隔。服务器未提供时，GlobalProtect 使用 `1h`。
 
@@ -478,7 +478,7 @@ AnyConnect 压缩模式，可选值为：
 
 ### queue_length
 
-VPN transport 与隧道接口之间的入站和出站数据包队列长度。
+VPN 传输层与隧道接口之间的入站和出站数据包队列长度。
 
 默认使用 `32`。
 
@@ -513,7 +513,7 @@ OpenConnect TLS 配置。
 - 与 OpenConnect `--servercert` 兼容的无前缀 SHA-1 证书指纹。
 - `sha1:<hex>`：SHA-1 SPKI 指纹。
 - `sha256:<hex>`：SHA-256 SPKI 指纹。
-- `pin-sha256:<base64>`：Base64 编码的 SHA-256 SPKI pin。
+- `pin-sha256:<base64>`：以 Base64 编码的 SHA-256 SPKI 固定值。
 
 每种格式的编码指纹均可缩写为至少四个字符的前缀。配置后，对端证书必须匹配其中一个指纹；匹配的指纹可以授权未通过其他方式信任的证书。
 
@@ -635,7 +635,7 @@ MCA 证书和私钥必须同时设置或同时为空。
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-允许该 endpoint 在需要时断开连接。
+允许该端点在需要时断开连接。
 
 ## UDP NAT 字段
 
@@ -647,7 +647,7 @@ MCA 证书和私钥必须同时设置或同时为空。
 
 ## 交互式认证
 
-在 sing-box dashboard 或任意 sing-box 图形客户端的 `工具` > `端点` 中认证和管理 endpoint。
+在 sing-box 仪表板或任意 sing-box 图形客户端中，通过 `工具` > `端点` 进行端点认证和管理。
 
 ## DNS
 

@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // અથવા {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // અપ્રચલિત
+
+    "independent_cache": false,
+
+    // દૂર કરેલ
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS કૅશની સમયમર્યાદા પૂરી થવાનુ�
 ખાસ હેતુઓ માટે દરેક DNS સર્વરની કૅશ સ્વતંત્ર રાખો. સક્ષમ કરવાથી પર્ફોર્મન્સ થોડું ઘટશે.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 થી" />
 
 LRU કૅશ ક્ષમતા.
 
@@ -141,8 +145,6 @@ LRU કૅશ ક્ષમતા.
 macOS જેવા વાતાવરણમાં, જ્યાં સિસ્ટમ DNSને પ્રૉક્સી અને કૅશ કરે છે, સમસ્યા થઈ શકે છે.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 થી" />
 
 ડિફૉલ્ટ રૂપે દરેક ક્વેરીમાં ઉલ્લેખિત IP પ્રીફિક્સ સાથે `edns0-subnet` OPT વધારાનો રેકૉર્ડ ઉમેરો.
 

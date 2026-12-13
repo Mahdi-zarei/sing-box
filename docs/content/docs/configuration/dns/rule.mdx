@@ -404,8 +404,6 @@ Match source IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Since sing-box 1.8.0" />
-
 Match non-public source IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Only supported on Linux, Windows, and macOS.
 Match process path.
 
 #### process_path_regex
-
-<Callout type="info" title="Since sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Match Clash mode.
 
 #### network_type
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -506,8 +500,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -519,8 +511,6 @@ such as Cellular or a Personal Hotspot (on Apple platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Apple platforms.
@@ -530,8 +520,6 @@ Only supported in graphical clients on Apple platforms.
 Match if network is in Low Data Mode.
 
 #### interface_address
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Match interface address.
 
 #### network_interface_address
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -554,8 +540,6 @@ Only supported in graphical clients on Android and Apple platforms.
 Matches network interface (same values as `network_type`) address.
 
 #### default_interface_address
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Match specified DNS servers' preferred domains.
 | `local`       | Match hosts entries, neighbor-resolved hosts, and mDNS local domains         |
 | `mdns`        | Match mDNS local domains (`*.local.` and IPv4/IPv6 link-local reverse zones) |
 | `tailscale`   | Match MagicDNS hosts and DNS route suffixes                                  |
+| `openvpn`     | Match split DNS and search domains pushed by the VPN server                  |
 | `openconnect` | Match split DNS and search domains pushed by the VPN server                  |
 | `ikev2`       | Match split DNS domains pushed by the VPN server                             |
 | `resolved`    | Match split DNS and search domains from systemd-resolved links               |
@@ -659,13 +644,9 @@ Match WiFi BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Since sing-box 1.8.0" />
-
 Match [rule-set](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Since sing-box 1.9.0" />
 
 <Callout type="error" title="Deprecated in sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Match [rule-set](/configuration/route/#rule_set).
 Make `ip_cidr` rule items in rule-sets match the source IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Since sing-box 1.10.0" />
 
 Make `ip_cidr` rule items in rule-sets match the source IP.
 
@@ -699,8 +678,6 @@ Required for Response Match Fields (`response_rcode`, `response_answer`, `respon
 Also required for `ip_cidr`, `ip_is_private`, and `ip_accept_any` when used with `evaluate` or Response Match Fields.
 
 #### ip_accept_any
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 Match when the DNS query response contains at least one address.
 
@@ -793,8 +770,6 @@ Match GeoIP with query response.
 
 #### ip_cidr
 
-<Callout type="info" title="Since sing-box 1.9.0" />
-
 Match IP CIDR with query response.
 
 As a Legacy Address Filter Field, deprecated. Use with `match_response` instead,
@@ -802,16 +777,12 @@ check [Migration](/migration/#migrate-address-filter-fields-to-response-matching
 
 #### ip_is_private
 
-<Callout type="info" title="Since sing-box 1.9.0" />
-
 Match private IP with query response.
 
 As a Legacy Address Filter Field, deprecated. Use with `match_response` instead,
 check [Migration](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Since sing-box 1.10.0" />
 
 <Callout type="error" title="Deprecated in sing-box 1.14.0">
 

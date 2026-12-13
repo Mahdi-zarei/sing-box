@@ -17,18 +17,14 @@ title: ਨਿਯਮ ਸੈੱਟ
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 ਤੋਂ" />
-
 ### ਢਾਂਚਾ [#structure]
 
 <Tabs items={["ਇਨਲਾਈਨ", "ਲੋਕਲ ਫ਼ਾਈਲ", "ਰਿਮੋਟ ਫ਼ਾਈਲ"]}>
 <Tab value="ਇਨਲਾਈਨ">
 
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ਵਿਕਲਪਿਕ
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: ਨਿਯਮ ਸੈੱਟ
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ਜਾਂ []
+  "format": "source", // ਜਾਂ binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: ਨਿਯਮ ਸੈੱਟ
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ਜਾਂ []
+  "format": "source", // ਜਾਂ binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ਜਾਂ {}
   "update_interval": "",
 
-  // Deprecated
+  // ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: ਨਿਯਮ ਸੈੱਟ
 
 ### ਇਨਲਾਈਨ ਫ਼ੀਲਡ [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
-
 #### rules
 
 **ਲੋੜੀਂਦਾ**
@@ -127,7 +121,7 @@ title: ਨਿਯਮ ਸੈੱਟ
 
 <Callout type="info">
 
-sing-box 1.10.0 ਤੋਂ ਜੇ ਫ਼ਾਈਲ ਬਦਲੀ ਜਾਵੇ ਤਾਂ ਆਪਣੇ ਆਪ ਮੁੜ ਲੋਡ ਹੋ ਜਾਵੇਗਾ।
+ਜੇ ਫ਼ਾਈਲ ਬਦਲੀ ਜਾਵੇ ਤਾਂ ਆਪਣੇ ਆਪ ਮੁੜ ਲੋਡ ਹੋ ਜਾਵੇਗਾ।
 
 </Callout>
 

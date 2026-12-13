@@ -35,10 +35,10 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ଡିଫଲ୍ଟ
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ଫିଲ୍ଡଗୁଡ଼ିକ
 }
 ```
 
@@ -56,8 +56,6 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ `auto_redirect` ସକ୍ଷମ ଥିବା Linux ରେ ସମର୍ଥିତ।
@@ -69,7 +67,7 @@ title: ନିୟମ କାର୍ଯ୍ୟ
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ଫିଲ୍ଡଗୁଡ଼ିକ
 }
 ```
 
@@ -94,14 +92,14 @@ title: ନିୟମ କାର୍ଯ୍ୟ
 
 <Callout type="info" title="sing-box 1.13.0 ରେ ପରିବର୍ତ୍ତନ">
 
-sing-box 1.13.0 ଠାରୁ, ଆପଣ `reject` କାର୍ଯ୍ୟ ବ୍ୟବହାର କରି ICMP echo (ping) ଅନୁରୋଧଗୁଡ଼ିକୁ ପ୍ରତ୍ୟାଖ୍ୟାନ (କିମ୍ବା ସିଧାସଳଖ ଉତ୍ତର) କରିପାରିବେ।
+ଆପଣ `reject` କାର୍ଯ୍ୟ ବ୍ୟବହାର କରି ICMP echo (ping) ଅନୁରୋଧଗୁଡ଼ିକୁ ପ୍ରତ୍ୟାଖ୍ୟାନ (କିମ୍ବା ସିଧାସଳଖ ଉତ୍ତର) କରିପାରିବେ।
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ଡିଫଲ୍ଟ
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP ସଂଯୋଗ ପାଇଁ ଟାଇମଆଉଟ୍।
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
-
 ଫାୟାରୱାଲ୍ ବାଇପାସ୍ କରିବା ପାଇଁ TLS ହ୍ୟାଣ୍ଡସେକ୍‌କୁ ଖଣ୍ଡିତ କରନ୍ତୁ।
 
 ଏହି ବୈଶିଷ୍ଟ୍ୟ **ସାଧାରଣ ପାଠ୍ୟ ପ୍ୟାକେଟ୍ ମ୍ୟାଚିଂ** ଉପରେ ଆଧାରିତ ସରଳ ଫାୟାରୱାଲ୍‌କୁ ଏଡ଼ାଇବା ପାଇଁ ଉଦ୍ଦିଷ୍ଟ,
@@ -238,15 +234,11 @@ Linux, Apple ପ୍ଲାଟଫର୍ମ, (ପ୍ରଶାସକ ଅନୁମତ
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
-
 TLS ଖଣ୍ଡୀକରଣ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅପେକ୍ଷା ସମୟ ନିର୍ଦ୍ଧାରଣ କରିପାରି ନ ଥିବାବେଳେ ବ୍ୟବହୃତ ଫଲ୍‌ବ୍ୟାକ୍ ମୂଲ୍ୟ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `500ms` ବ୍ୟବହୃତ ହୁଏ।
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 ଫାୟାରୱାଲ୍ ବାଇପାସ୍ କରିବା ପାଇଁ TLS ହ୍ୟାଣ୍ଡସେକ୍‌କୁ ଏକାଧିକ TLS ରେକର୍ଡରେ ଖଣ୍ଡିତ କରନ୍ତୁ।
 
@@ -328,8 +320,6 @@ DNS ସମାଧାନ ରଣନୀତି, ଉପଲବ୍ଧ ମୂଲ୍ୟଗ
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
-
 ଏହି କ୍ୱେରିରେ କ୍ୟାଶ୍ ଅକ୍ଷମ କରନ୍ତୁ ଏବଂ କ୍ୟାଶ୍ ସଞ୍ଚୟ ବନ୍ଦ କରନ୍ତୁ।
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ DNS ସମାଧାନ ରଣନୀତି, ଉପଲବ୍ଧ ମୂଲ୍ୟଗ
 ଏହି କ୍ୱେରିରେ ଅପ୍ଟିମିଷ୍ଟିକ୍ DNS କ୍ୟାଶିଂ ଅକ୍ଷମ କରନ୍ତୁ।
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 DNS ଉତ୍ତରରେ TTL ପୁନର୍ଲିଖନ କରନ୍ତୁ।
 
@@ -353,8 +341,6 @@ DNS ଉତ୍ତରରେ TTL ପୁନର୍ଲିଖନ କରନ୍ତୁ।
 `dns.timeout` କୁ ଓଭରରାଇଡ୍ କରିବ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 ଡିଫଲ୍ଟ ଭାବରେ ପ୍ରତ୍ୟେକ କ୍ୱେରିରେ ନିର୍ଦ୍ଦିଷ୍ଟ IP ପ୍ରିଫିକ୍ସ ସହ ଏକ `edns0-subnet` OPT ଅତିରିକ୍ତ ରେକର୍ଡ ଯୋଡ଼ନ୍ତୁ।
 

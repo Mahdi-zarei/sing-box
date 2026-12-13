@@ -267,15 +267,13 @@ Protocolo detetado; consulte [Deteção de protocolo](/configuration/route/sniff
 
 #### client
 
-<Callout type="info" title="Desde o sing-box 1.10.0" />
-
 Tipo de cliente detetado; consulte [Deteção de protocolo](/configuration/route/sniff/) para obter mais detalhes.
 
 #### network
 
 <Callout type="info" title="Alterações no sing-box 1.13.0">
 
-Desde o sing-box 1.13.0, é possível corresponder pedidos de eco ICMP (ping) através da nova rede `icmp`.
+É possível corresponder pedidos de eco ICMP (ping) através da nova rede `icmp`.
 
 Este tráfego tem origem nas entradas `TUN`, `WireGuard` e `Tailscale` e pode ser encaminhado para as saídas `Direct`, `WireGuard` e `Tailscale`.
 
@@ -337,8 +335,6 @@ Corresponde ao CIDR do IP de origem.
 
 #### ip_is_private
 
-<Callout type="info" title="Desde o sing-box 1.8.0" />
-
 Corresponde a um IP não público.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Corresponde a um IP não público.
 Corresponde ao CIDR do IP.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Desde o sing-box 1.8.0" />
 
 Corresponde a um IP de origem não público.
 
@@ -388,8 +382,6 @@ Suportado apenas em Linux, Windows e macOS.
 Corresponde ao caminho do processo.
 
 #### process_path_regex
-
-<Callout type="info" title="Desde o sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Corresponde ao modo do Clash.
 
 #### network_type
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -449,8 +439,6 @@ Valores disponíveis: `wifi`, `cellular`, `ethernet` e `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -462,8 +450,6 @@ como os dados móveis ou um hotspot pessoal (nas plataformas Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para plataformas Apple.
@@ -473,8 +459,6 @@ Suportado apenas nos clientes gráficos para plataformas Apple.
 Corresponde se a rede estiver no modo de poucos dados.
 
 #### interface_address
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Corresponde ao endereço da interface.
 
 #### network_interface_address
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 <Callout type="info">
 
 Suportado apenas nos clientes gráficos para Android e plataformas Apple.
@@ -497,8 +479,6 @@ Suportado apenas nos clientes gráficos para Android e plataformas Apple.
 Corresponde ao endereço da interface de rede (mesmos valores de `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Corresponde ao BSSID da rede Wi-Fi.
 Consulte [Estado do Wi-Fi](/configuration/shared/wifi-state/) para obter mais detalhes.
 
 #### preferred_by
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 Corresponde às rotas preferidas das saídas especificadas.
 
@@ -592,13 +570,9 @@ Corresponde ao nome de anfitrião do dispositivo de origem obtido das concessõe
 
 #### rule_set
 
-<Callout type="info" title="Desde o sing-box 1.8.0" />
-
 Corresponde a um [conjunto de regras](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Desde o sing-box 1.8.0" />
 
 <Callout type="error" title="Obsoleto no sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Corresponde a um [conjunto de regras](/configuration/route/#rule_set).
 Faz com que o `ip_cidr` dos conjuntos de regras corresponda ao IP de origem.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Desde o sing-box 1.10.0" />
 
 Faz com que o `ip_cidr` dos conjuntos de regras corresponda ao IP de origem.
 

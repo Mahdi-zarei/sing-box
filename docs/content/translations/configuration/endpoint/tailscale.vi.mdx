@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 ### Cấu trúc [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // hoặc {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // Trường Dial
 }
 ```
 
@@ -135,8 +133,6 @@ Chỉ định xem nút có quảng bá chính nó làm nút thoát hay không.
 
 #### advertise_tags
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Các tag quảng bá cho nút này nhằm mục đích thực thi ACL.
 
 Ví dụ: `["tag:server"]`
@@ -151,31 +147,21 @@ Một cổng được chọn tự động theo mặc định.
 
 #### relay_server_port
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Cổng để lắng nghe các kết nối chuyển tiếp đến từ các nút Tailscale khác.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 Các điểm cuối tĩnh để quảng bá cho máy chủ chuyển tiếp.
 
 #### system_interface
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Tạo giao diện TUN hệ thống cho Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Tên giao diện TUN tùy chỉnh. Mặc định sử dụng `tailscale` (hoặc `utun` trên macOS).
 
 #### system_interface_mtu
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 Ghi đè MTU của TUN. Mặc định sử dụng MTU riêng của Tailscale.
 
@@ -257,4 +243,4 @@ Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết.
 
 ### Xác thực tương tác [#interactive-authentication]
 
-Sử dụng `Tools` > `Endpoints` trong bảng điều khiển sing-box hoặc bất kỳ ứng dụng khách đồ họa sing-box nào để xác thực và quản lý điểm cuối.
+Sử dụng `Công cụ` > `Điểm cuối` trong bảng điều khiển sing-box hoặc bất kỳ ứng dụng khách đồ họa sing-box nào để xác thực và quản lý điểm cuối.

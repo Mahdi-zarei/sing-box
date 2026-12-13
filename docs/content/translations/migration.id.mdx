@@ -12,7 +12,7 @@ Hapus opsi `stack` untuk menggunakannya.
 
 Opsi `stack` sudah usang di sing-box 1.15.0 dan akan dihapus di sing-box 1.17.0.
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara default;
+[Tag kompilasi](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara default;
 mengonfigurasi `gvisor` atau `mixed` tanpanya akan memicu peringatan usang dan beralih ke stack TCP/IP milik sing-tun sendiri.
 
 <Tabs items={["Usang", "Setelah migrasi"]}>
@@ -158,8 +158,8 @@ Lihat [ACME](/configuration/shared/certificate-provider/acme/) untuk field yang 
 ### Migrasi field filter alamat ke pencocokan respons [#migrate-address-filter-fields-to-response-matching]
 
 Field Filter Alamat lama (`ip_cidr`, `ip_is_private` tanpa `match_response`) dalam aturan DNS sudah usang,
-bersama dengan item aturan DNS `rule_set_ip_cidr_accept_empty` lama. Aturan DNS yang merujuk rule-set
-yang hanya berisi item `ip_cidr` (misalnya, rule-set GeoIP) tanpa `match_response` juga ditolak
+bersama dengan item aturan DNS `rule_set_ip_cidr_accept_empty` lama. Aturan DNS yang merujuk set aturan
+yang hanya berisi item `ip_cidr` (misalnya, set aturan GeoIP) tanpa `match_response` juga ditolak
 saat startup ketika aturan DNS menggunakan fitur yang ditambahkan di sing-box 1.14.0, seperti `evaluate`, `match_response`,
 atau `ip_version`.
 
@@ -259,11 +259,11 @@ untuk mengambil respons DNS, lalu cocokkan secara eksplisit dengan `match_respon
 ### Migrasi store_rdrc [#migrate-store_rdrc]
 
 `store_rdrc` sudah usang dan dapat digantikan oleh `store_dns`,
-yang menyimpan seluruh cache DNS ke cache file.
+yang menyimpan seluruh cache DNS ke berkas cache.
 
 <Callout type="info" title="Referensi">
 
-[Cache File](/configuration/experimental/cache-file/)
+[Berkas Cache](/configuration/experimental/cache-file/)
 
 </Callout>
 
@@ -304,7 +304,7 @@ Di sing-box 1.14.0, perilaku
 [`ip_version`](/configuration/dns/rule/#ip_version) dan
 [`query_type`](/configuration/dns/rule/#query_type) dalam aturan DNS, beserta
 [`query_type`](/configuration/rule-set/headless-rule/#query_type) dalam
-rule-set yang dirujuk, berubah dalam dua hal.
+set aturan yang dirujuk, berubah dalam dua hal.
 
 Pertama, field-field ini kini juga berlaku ketika aturan DNS dicocokkan dari
 resolusi domain internal yang tidak menargetkan server DNS tertentu, seperti
@@ -312,7 +312,7 @@ aksi aturan rute [`resolve`](/configuration/route/rule_action/#resolve)
 tanpa `server` yang ditetapkan.
 
 Kedua, menetapkan `ip_version` atau `query_type` dalam aturan DNS, atau merujuk
-rule-set yang berisi `query_type`, tidak lagi kompatibel dalam konfigurasi DNS
+set aturan yang berisi `query_type`, tidak lagi kompatibel dalam konfigurasi DNS
 yang sama dengan Field Filter Alamat lama dalam aturan DNS, opsi aksi aturan DNS
 `strategy` lama, atau item aturan DNS `rule_set_ip_cidr_accept_empty`
 lama. Konfigurasi seperti itu akan ditolak saat startup. Untuk menggabungkan
@@ -342,7 +342,7 @@ Server DNS telah direfaktor untuk performa dan skalabilitas yang lebih baik.
 
 </Callout>
 
-<Tabs items={["Lokal", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Server dengan alamat domain", "Server dengan strategi", "Server dengan client subnet"]}>
+<Tabs items={["Lokal", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Server dengan alamat domain", "Server dengan strategi", "Server dengan subnet klien"]}>
 <Tab value="Lokal">
 
 <Tabs items={["Usang", "Baru"]}>
@@ -742,7 +742,7 @@ Server DNS telah direfaktor untuk performa dan skalabilitas yang lebih baik.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // aturan lain
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -866,7 +866,7 @@ Server DNS telah direfaktor untuk performa dan skalabilitas yang lebih baik.
 </Tabs>
 
 </Tab>
-<Tab value="Server dengan client subnet">
+<Tab value="Server dengan subnet klien">
 
 <Tabs items={["Usang", "Baru"]}>
 <Tab value="Usang">
@@ -922,9 +922,9 @@ Server DNS telah direfaktor untuk performa dan skalabilitas yang lebih baik.
 </Tab>
 </Tabs>
 
-### Migrasi item aturan DNS outbound ke domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### Migrasi item aturan DNS `outbound` ke resolver domain [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-Aturan DNS outbound lama sudah usang dan dapat digantikan oleh opsi domain resolver yang baru.
+Aturan DNS `outbound` lama sudah usang dan dapat digantikan oleh opsi resolver domain yang baru.
 
 <Callout type="info" title="Referensi">
 
@@ -986,11 +986,11 @@ Aturan DNS outbound lama sudah usang dan dapat digantikan oleh opsi domain resol
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // atau "domain_resolver": "local",
     }
   ],
 
-  // or
+  // atau
 
   "route": {
     "default_domain_resolver": {
@@ -1005,7 +1005,7 @@ Aturan DNS outbound lama sudah usang dan dapat digantikan oleh opsi domain resol
 </Tab>
 </Tabs>
 
-### Migrasi opsi domain strategy outbound ke domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### Migrasi opsi strategi domain koneksi keluar ke resolver domain [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="Referensi">
 
@@ -1013,7 +1013,7 @@ Aturan DNS outbound lama sudah usang dan dapat digantikan oleh opsi domain resol
 
 </Callout>
 
-Opsi `domain_strategy` dalam Field Dial telah usang dan dapat digantikan dengan opsi domain resolver yang baru.
+Opsi `domain_strategy` dalam Field Dial telah usang dan dapat digantikan dengan opsi resolver domain yang baru.
 
 Perhatikan bahwa karena beberapa server DNS baru yang diperkenalkan di sing-box 1.12 menggunakan Field Dial,
 sebagian orang keliru mengira bahwa `domain_strategy` adalah fitur yang sama seperti pada server DNS lama.
@@ -1066,9 +1066,9 @@ sebagian orang keliru mengira bahwa `domain_strategy` adalah fitur yang sama sep
 
 ## 1.11.0
 
-### Migrasi outbound khusus lama ke aksi aturan [#migrate-legacy-special-outbounds-to-rule-actions]
+### Migrasi koneksi keluar khusus lama ke aksi aturan [#migrate-legacy-special-outbounds-to-rule-actions]
 
-Outbound khusus lama sudah usang dan dapat digantikan oleh aksi aturan.
+Koneksi keluar khusus lama sudah usang dan dapat digantikan oleh aksi aturan.
 
 <Callout type="info" title="Referensi">
 
@@ -1181,9 +1181,9 @@ Outbound khusus lama sudah usang dan dapat digantikan oleh aksi aturan.
 </Tab>
 </Tabs>
 
-### Migrasi field inbound lama ke aksi aturan [#migrate-legacy-inbound-fields-to-rule-actions]
+### Migrasi field koneksi masuk lama ke aksi aturan [#migrate-legacy-inbound-fields-to-rule-actions]
 
-Field inbound sudah usang dan dapat digantikan oleh aksi aturan.
+Field koneksi masuk sudah usang dan dapat digantikan oleh aksi aturan.
 
 <Callout type="info" title="Referensi">
 
@@ -1244,7 +1244,7 @@ Field inbound sudah usang dan dapat digantikan oleh aksi aturan.
 
 ### Migrasi field penimpaan tujuan ke opsi rute [#migrate-destination-override-fields-to-route-options]
 
-Field penimpaan tujuan di outbound direct sudah usang dan dapat digantikan oleh opsi rute.
+Field penimpaan tujuan di koneksi keluar direct sudah usang dan dapat digantikan oleh opsi rute.
 
 <Callout type="info" title="Referensi">
 
@@ -1276,7 +1276,7 @@ Field penimpaan tujuan di outbound direct sudah usang dan dapat digantikan oleh 
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // atau route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1288,15 +1288,15 @@ Field penimpaan tujuan di outbound direct sudah usang dan dapat digantikan oleh 
 </Tab>
 </Tabs>
 
-### Migrasi outbound WireGuard ke endpoint [#migrate-wireguard-outbound-to-endpoint]
+### Migrasi koneksi keluar WireGuard ke endpoint [#migrate-wireguard-outbound-to-endpoint]
 
-Outbound WireGuard sudah usang dan dapat digantikan oleh endpoint.
+Koneksi keluar WireGuard sudah usang dan dapat digantikan oleh endpoint.
 
 <Callout type="info" title="Referensi">
 
 [Endpoint](/configuration/endpoint/) /
 [Endpoint WireGuard](/configuration/endpoint/wireguard/) /
-[Outbound WireGuard](/configuration/outbound/wireguard/)
+[Koneksi keluar WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
 
@@ -1476,12 +1476,12 @@ yang akan mengganggu kasus penggunaan `process_path` yang sudah ada di Windows.
 
 ## 1.8.0
 
-### Migrasi cache file dari Clash API ke opsi independen [#migrate-cache-file-from-clash-api-to-independent-options]
+### Migrasi berkas cache dari Clash API ke opsi independen [#migrate-cache-file-from-clash-api-to-independent-options]
 
 <Callout type="info" title="Referensi">
 
 [Clash API](/configuration/experimental/clash-api/) /
-[Cache File](/configuration/experimental/cache-file/)
+[Berkas Cache](/configuration/experimental/cache-file/)
 
 </Callout>
 
@@ -1492,7 +1492,7 @@ yang akan mengganggu kasus penggunaan `process_path` yang sudah ada di Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // nilai default
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ yang akan mengganggu kasus penggunaan `process_path` yang sudah ada di Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // nilai default
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1521,7 +1521,7 @@ yang akan mengganggu kasus penggunaan `process_path` yang sudah ada di Windows.
 </Tab>
 </Tabs>
 
-### Migrasi GeoIP ke rule-set [#migrate-geoip-to-rule-sets]
+### Migrasi GeoIP ke set aturan [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="Referensi">
 
@@ -1529,13 +1529,13 @@ yang akan mengganggu kasus penggunaan `process_path` yang sudah ada di Windows.
 [Rute](/configuration/route/) /
 [Aturan Rute](/configuration/route/rule/) /
 [Aturan DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[set aturan](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Perintah `sing-box geoip` dapat membantu Anda mengonversi GeoIP kustom menjadi rule-set.
+Perintah `sing-box geoip` dapat membantu Anda mengonversi GeoIP kustom menjadi set aturan.
 
 </Callout>
 
@@ -1606,7 +1606,7 @@ Perintah `sing-box geoip` dapat membantu Anda mengonversi GeoIP kustom menjadi r
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // diperlukan untuk menyimpan cache set aturan
     }
   }
 }
@@ -1615,7 +1615,7 @@ Perintah `sing-box geoip` dapat membantu Anda mengonversi GeoIP kustom menjadi r
 </Tab>
 </Tabs>
 
-### Migrasi Geosite ke rule-set [#migrate-geosite-to-rule-sets]
+### Migrasi Geosite ke set aturan [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="Referensi">
 
@@ -1623,13 +1623,13 @@ Perintah `sing-box geoip` dapat membantu Anda mengonversi GeoIP kustom menjadi r
 [Rute](/configuration/route/) /
 [Aturan Rute](/configuration/route/rule/) /
 [Aturan DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[set aturan](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-Perintah `sing-box geosite` dapat membantu Anda mengonversi Geosite kustom menjadi rule-set.
+Perintah `sing-box geosite` dapat membantu Anda mengonversi Geosite kustom menjadi set aturan.
 
 </Callout>
 
@@ -1676,7 +1676,7 @@ Perintah `sing-box geosite` dapat membantu Anda mengonversi Geosite kustom menja
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // diperlukan untuk menyimpan cache set aturan
     }
   }
 }

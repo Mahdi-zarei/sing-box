@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 De DERP-service is een Tailscale DERP-server, vergelijkbaar met [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Structuur [#structure]
@@ -12,7 +10,7 @@ De DERP-service is een Tailscale DERP-server, vergelijkbaar met [derper](https:/
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Luistervelden
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Objectindeling:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP-clientvelden
 }
 ```
 
@@ -99,7 +97,7 @@ Objectindeling:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Verbindingsvelden
 }
 ```
 
@@ -109,7 +107,7 @@ Objectvelden:
 - `server_port`: **Vereist** Poort van de DERP-server.
 - `host`: Aangepaste DERP-hostnaam.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [Verbindingsvelden](/configuration/shared/dial/)
+- `Verbindingsvelden`: [Verbindingsvelden](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Objectindeling:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Luistervelden
 }
 ```
 

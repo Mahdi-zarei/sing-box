@@ -55,8 +55,8 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[Giao diện TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. tuyến .-> tun
+    linux -. iproute2 tuyến/quy tắc .-> tun
     tun --> stack[Stack TCP/IP sing-tun]
     assemble([Lắp ráp L3 sang L4])
     stack --> assemble
@@ -64,7 +64,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
     conn --> router[Bộ định tuyến sing-box]
     router --> direct[Outbound trực tiếp]
     router --> proxy[Các outbound proxy]
-    router -- DNS hijack --> dns_out[Outbound DNS]
+    router -- Chặn và chuyển hướng DNS --> dns_out[Outbound DNS]
     dns_out --> dns_router[Bộ định tuyến DNS]
     dns_router --> router
     direct --> adi([tự động phát hiện giao diện])
@@ -78,7 +78,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
 
 ### Sử dụng TUN cơ bản cho người dùng Trung Quốc
 
-<Tabs items={["Chỉ IPv4", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["Chỉ IPv4", "IPv4 và IPv6", "FakeIP"]}>
 <Tab value="Chỉ IPv4">
 
 ```json
@@ -103,7 +103,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Trên Linux
       "strict_route": true
     }
   ],
@@ -135,7 +135,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 và IPv6">
 
 ```json
 {
@@ -158,7 +158,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Trên Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Trên Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ làm phương pháp hợp lý nhất để thực hiện proxy trong suốt.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Địa chỉ IP bất kỳ của máy khách tại Trung Quốc
       }
     ]
   },

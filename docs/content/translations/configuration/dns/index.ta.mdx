@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // அல்லது {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // வழக்கொழிந்தது
+
+    "independent_cache": false,
+
+    // அகற்றப்பட்டவை
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS தற்காலிகச் சேமிப்பு காலாவத�
 சிறப்பு நோக்கங்களுக்காக ஒவ்வொரு DNS சேவையகத்தின் தற்காலிகச் சேமிப்பையும் சுயாதீனமாக்கு. இயக்கப்பட்டால், செயல்திறன் சற்றுக் குறையும்.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
 
 LRU தற்காலிகச் சேமிப்புக் கொள்ளளவு.
 
@@ -141,8 +145,6 @@ boolean அல்லது object ஐ ஏற்கிறது. `true` என �
 கணினியால் ப்ராக்ஸி செய்யப்பட்டு தற்காலிகமாகச் சேமிக்கப்படும் macOS போன்ற சூழல்களில் இது சிக்கலாக இருக்கலாம்.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 முதல்" />
 
 இயல்பாக ஒவ்வொரு வினவலுக்கும் குறிப்பிட்ட IP முன்னொட்டுடன் ஒரு `edns0-subnet` OPT கூடுதல் பதிவைச் சேர்.
 

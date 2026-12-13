@@ -51,13 +51,13 @@ title: Encaminament
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // o {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Eliminats
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Pots ometre els claudàtors [] de la matriu JSON quan el contingut és un sol el
 Llista de [Regla d’encaminament](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="Des de sing-box 1.8.0" />
 
 Llista de [Conjunt de regles](/configuration/rule-set/)
 
@@ -183,15 +181,11 @@ Si és buit i `http_clients` està definit, s’utilitza el primer client HTTP.
 
 #### default_domain_resolver
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 Consulta [Camps de connexió](/configuration/shared/dial/#domain_resolver) per obtenir més detalls.
 
 Es pot substituir mitjançant `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Des de sing-box 1.11.0" />
 
 Consulta [Camps de connexió](/configuration/shared/dial/#network_strategy) per obtenir més detalls.
 
@@ -203,18 +197,12 @@ En conflicte amb `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 Consulta [Camps de connexió](/configuration/shared/dial/#network_type) per obtenir més detalls.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 Consulta [Camps de connexió](/configuration/shared/dial/#fallback_network_type) per obtenir més detalls.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Des de sing-box 1.11.0" />
 
 Consulta [Camps de connexió](/configuration/shared/dial/#fallback_delay) per obtenir més detalls.

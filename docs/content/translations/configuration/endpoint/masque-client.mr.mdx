@@ -4,7 +4,7 @@ title: MASQUE क्लायंट
 
 <Callout type="info" title="sing-box 1.15.0 पासून" />
 
-`masque-client` एंडपॉइंट हा IP proxying over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) क्लायंट आहे.
+`masque-client` एंडपॉइंट हा HTTP वरील IP प्रॉक्सीसाठीचा क्लायंट आहे ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## रचना [#structure]
 
@@ -32,15 +32,15 @@ title: MASQUE क्लायंट
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2 फील्ड / QUIC फील्ड
+  ... // UDP NAT फील्ड
+  ... // डायल फील्ड
 }
 ```
 
 <Callout type="info">
 
-मजकुरात फक्त एकच आयटम असल्यास तुम्ही JSON Array [] टॅग वगळू शकता
+फक्त एकच आयटम असल्यास JSON अ‍ॅरेचे चौकोनी कंस `[]` वगळता येतात.
 
 </Callout>
 

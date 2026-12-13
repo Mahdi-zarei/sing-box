@@ -73,12 +73,12 @@ RCodeトランスポートは、クエリのブロックによく使用されま
 
 | RCode             | 説明                  |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `エラーなし`            |
+| `format_error`    | `形式エラー`        |
+| `server_failure`  | `サーバエラー`      |
+| `name_error`      | `存在しないドメイン` |
+| `not_implemented` | `未実装`     |
+| `refused`         | `クエリを拒否`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNSサーバへの接続に使用するアウトバウンドのタグ。
 空の場合はデフォルトのアウトバウンドが使用されます。
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0以降" />
 
 デフォルトで、指定したIPプレフィックスを含む`edns0-subnet` OPT追加レコードをすべてのクエリに付加します。
 

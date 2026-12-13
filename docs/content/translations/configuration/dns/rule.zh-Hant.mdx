@@ -390,8 +390,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### source_ip_is_private
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 比對非公開的來源 IP。
 
 #### source_port
@@ -431,8 +429,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 比對處理程序路徑。
 
 #### process_path_regex
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="info">
 
@@ -478,8 +474,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### network_type
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台的圖形用戶端。
@@ -492,8 +486,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### network_is_expensive
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台的圖形用戶端。
@@ -503,8 +495,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 在網路被視為計量付費（Android）或被視為高成本，例如行動網路或個人熱點（Apple 平台）時符合。
 
 #### network_is_constrained
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 <Callout type="info">
 
@@ -516,8 +506,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### interface_address
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 僅支援 Linux、Windows 和 macOS。
@@ -528,8 +516,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### network_interface_address
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台的圖形用戶端。
@@ -539,8 +525,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 比對網路介面（值與 `network_type` 相同）的位址。
 
 #### default_interface_address
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -586,6 +570,7 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 | `local`       | 比對 hosts 項目、鄰居解析的主機及 mDNS 本機網域 |
 | `mdns`        | 比對 mDNS 本機網域（`*.local.` 及 IPv4/IPv6 鏈路本機反向區域） |
 | `tailscale`   | 比對 MagicDNS 主機及 DNS 路由後綴 |
+| `openvpn`     | 比對 VPN 伺服器推送的分割 DNS 及搜尋網域 |
 | `openconnect` | 比對 VPN 伺服器推送的分割 DNS 及搜尋網域 |
 | `ikev2`       | 比對 VPN 伺服器推送的分割 DNS 網域 |
 | `resolved`    | 比對來自 systemd-resolved 鏈路的分割 DNS 及搜尋網域 |
@@ -644,13 +629,9 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 
 #### rule_set
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 比對[規則集](/configuration/route/#rule_set)。
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="自 sing-box 1.9.0 起" />
 
 <Callout type="error" title="已在 sing-box 1.10.0 中棄用">
 
@@ -661,8 +642,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 讓規則集中的 `ip_cidr` 規則項目比對來源 IP。
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 讓規則集中的 `ip_cidr` 規則項目比對來源 IP。
 
@@ -681,8 +660,6 @@ GeoIP 已棄用，並將在 sing-box 1.12.0 移除，請參閱[遷移指南](/mi
 `ip_cidr`、`ip_is_private` 和 `ip_accept_any` 與 `evaluate` 或回應比對欄位搭配使用時，也必須設定。
 
 #### ip_accept_any
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 在 DNS 查詢回應包含至少一個位址時符合。
 
@@ -774,23 +751,17 @@ GeoIP 已在 sing-box 1.8.0 棄用，並已在 sing-box 1.12.0 移除，請參�
 
 #### ip_cidr
 
-<Callout type="info" title="自 sing-box 1.9.0 起" />
-
 以查詢回應比對 IP CIDR。
 
 作為舊版位址篩選欄位已棄用。請改為搭配 `match_response` 使用，請參閱[遷移指南](/migration/#遷移位址篩選欄位到回應比對)。
 
 #### ip_is_private
 
-<Callout type="info" title="自 sing-box 1.9.0 起" />
-
 以查詢回應比對私有 IP。
 
 作為舊版位址篩選欄位已棄用。請改為搭配 `match_response` 使用，請參閱[遷移指南](/migration/#遷移位址篩選欄位到回應比對)。
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 <Callout type="error" title="已在 sing-box 1.14.0 中棄用">
 

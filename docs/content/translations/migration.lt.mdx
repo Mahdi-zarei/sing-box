@@ -342,8 +342,8 @@ DNS serveriai pertvarkyti siekiant geresnio našumo ir mastelio keitimo.
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Serveriai su domeno adresu", "Serveriai su strategija", "Serveriai su kliento potinkliu"]}>
-<Tab value="Local">
+<Tabs items={["Vietinis", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Serveriai su domeno adresu", "Serveriai su strategija", "Serveriai su kliento potinkliu"]}>
+<Tab value="Vietinis">
 
 <Tabs items={["Nebenaudotina", "Nauja"]}>
 <Tab value="Nebenaudotina">
@@ -742,7 +742,7 @@ DNS serveriai pertvarkyti siekiant geresnio našumo ir mastelio keitimo.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // kitos taisyklės
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ Senosios išeinančiųjų ryšių DNS taisyklės yra nebenaudotinos ir gali būt
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // arba "domain_resolver": "local",
     }
   ],
 
-  // or
+  // arba
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Paskirties perrašymo laukai `direct` išeinančiajame ryšyje yra nebenaudotini
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // arba route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ o tai pažeis esamus `process_path` naudojimo atvejus Windows sistemoje.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // numatytoji reikšmė
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ o tai pažeis esamus `process_path` naudojimo atvejus Windows sistemoje.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // numatytoji reikšmė
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ o tai pažeis esamus `process_path` naudojimo atvejus Windows sistemoje.
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // būtina taisyklių rinkinių podėliui išsaugoti
     }
   }
 }
@@ -1676,7 +1676,7 @@ o tai pažeis esamus `process_path` naudojimo atvejus Windows sistemoje.
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // būtina taisyklių rinkinių podėliui išsaugoti
     }
   }
 }

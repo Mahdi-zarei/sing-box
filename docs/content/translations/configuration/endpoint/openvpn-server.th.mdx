@@ -1,5 +1,5 @@
 ---
-title: OpenVPN Server
+title: เซิร์ฟเวอร์ OpenVPN
 ---
 
 <Callout type="info" title="ตั้งแต่ sing-box 1.14.0" />
@@ -11,7 +11,7 @@ title: OpenVPN Server
   "type": "openvpn-server",
   "tag": "ovpn-server",
 
-  ... // Listen Fields
+  ... // ฟิลด์ Listen
 
   "system": false,
   "name": "",
@@ -93,13 +93,13 @@ title: OpenVPN Server
   "renegotiate_packets": 0,
   "handshake_window": "1m",
 
-  ... // UDP NAT Fields
+  ... // ฟิลด์ UDP NAT
 }
 ```
 
 <Callout type="info">
 
-คุณสามารถละเครื่องหมาย JSON Array `[]` ได้เมื่อมีข้อมูลเพียงรายการเดียว
+หากมีเพียงรายการเดียว สามารถละวงเล็บเหลี่ยม `[]` ของอาร์เรย์ JSON ได้
 
 </Callout>
 

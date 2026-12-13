@@ -35,10 +35,10 @@ title: નિયમ ઍક્શન
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ડિફૉલ્ટ
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ફીલ્ડ
 }
 ```
 
@@ -56,8 +56,6 @@ title: નિયમ ઍક્શન
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 <Callout type="info">
 
 ફક્ત `auto_redirect` સક્ષમ હોય ત્યારે Linux પર સમર્થિત.
@@ -69,7 +67,7 @@ title: નિયમ ઍક્શન
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ફીલ્ડ
 }
 ```
 
@@ -94,14 +92,14 @@ title: નિયમ ઍક્શન
 
 <Callout type="info" title="sing-box 1.13.0 માં ફેરફારો">
 
-sing-box 1.13.0 થી, તમે `reject` ઍક્શન દ્વારા ICMP ઇકો (પિંગ) વિનંતીઓ નકારી શકો છો (અથવા સીધો જવાબ આપી શકો છો).
+તમે `reject` ઍક્શન દ્વારા ICMP ઇકો (પિંગ) વિનંતીઓ નકારી શકો છો (અથવા સીધો જવાબ આપી શકો છો).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ડિફૉલ્ટ
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP કનેક્શન માટે ટાઇમઆઉટ.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 થી" />
-
 ફાયરવૉલ બાયપાસ કરવા માટે TLS હૅન્ડશેકને ફ્રૅગમેન્ટ કરો.
 
 આ સુવિધા **પ્લેનટેક્સ્ટ પૅકેટ મૅચિંગ** પર આધારિત સાદા ફાયરવૉલને ટાળવા માટે છે,
@@ -238,15 +234,11 @@ Linux, Apple પ્લેટફોર્મ અને (ઍડમિનિસ્�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 થી" />
-
 જ્યારે TLS સેગ્મેન્ટેશન આપમેળે રાહ જોવાનો સમય નક્કી ન કરી શકે ત્યારે વપરાતું ફૉલબૅક મૂલ્ય.
 
 ડિફૉલ્ટ રૂપે `500ms` વપરાય છે.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 થી" />
 
 ફાયરવૉલ બાયપાસ કરવા માટે TLS હૅન્ડશેકને અનેક TLS રેકૉર્ડમાં ફ્રૅગમેન્ટ કરો.
 
@@ -327,8 +319,6 @@ DNS રિઝૉલ્યુશન વ્યૂહરચના, ઉપલબ્�
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 થી" />
-
 આ ક્વેરીમાં કૅશ અક્ષમ કરો અને કૅશ સાચવવાનું રોકો.
 
 #### disable_optimistic_cache
@@ -338,8 +328,6 @@ DNS રિઝૉલ્યુશન વ્યૂહરચના, ઉપલબ્�
 આ ક્વેરીમાં ઑપ્ટિમિસ્ટિક DNS કૅશિંગ અક્ષમ કરો.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 થી" />
 
 DNS પ્રતિસાદોમાં TTL ફરી લખો.
 
@@ -352,8 +340,6 @@ DNS પ્રતિસાદોમાં TTL ફરી લખો.
 `dns.timeout`ને ઓવરરાઇડ કરશે.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 થી" />
 
 ડિફૉલ્ટ રૂપે દરેક ક્વેરીમાં સ્પષ્ટ કરાયેલા IP પ્રિફિક્સ સાથે `edns0-subnet` OPT વધારાનો રેકૉર્ડ ઉમેરો.
 

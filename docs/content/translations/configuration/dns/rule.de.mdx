@@ -238,7 +238,7 @@ title: DNS-Regel
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Veraltet
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Die Standardregel verwendet die folgende Abgleichslogik:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`weitere Felder`
 
 Enthält ein Regelsatz nur eine einzige Standardregel ohne `invert`, gelten ihre Felder gemäß obiger Logik als in die äußere Regel eingefügt; andernfalls wird er als `other field` abgeglichen. Verschiedene Regelsätze behalten stets ODER-Semantik.
 
@@ -404,8 +404,6 @@ Gleicht das CIDR der Quell-IP ab.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 Gleicht nicht öffentliche Quell-IPs ab.
 
 #### source_port
@@ -445,8 +443,6 @@ Nur unter Linux, Windows und macOS unterstützt.
 Gleicht den Prozesspfad ab.
 
 #### process_path_regex
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Gleicht den Clash-Modus ab.
 
 #### network_type
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -506,8 +500,6 @@ Verfügbare Werte: `wifi`, `cellular`, `ethernet` und `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -519,8 +511,6 @@ etwa Mobilfunk oder ein persönlicher Hotspot (auf Apple-Plattformen).
 
 #### network_is_constrained
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients auf Apple-Plattformen unterstützt.
@@ -530,8 +520,6 @@ Nur in grafischen Clients auf Apple-Plattformen unterstützt.
 Trifft zu, wenn sich das Netzwerk im Modus für geringen Datenverbrauch befindet.
 
 #### interface_address
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Gleicht die Schnittstellenadresse ab.
 
 #### network_interface_address
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -554,8 +540,6 @@ Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
 Gleicht die Adresse der Netzwerkschnittstelle ab (gleiche Werte wie `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Gleicht die bevorzugten Domains der angegebenen DNS-Server ab.
 | `local`       | Hosts-Einträge, per Nachbarauflösung ermittelte Hosts und lokale mDNS-Domains |
 | `mdns`        | Lokale mDNS-Domains (`*.local.` und Link-Local-Reverse-Zonen für IPv4/IPv6)  |
 | `tailscale`   | MagicDNS-Hosts und DNS-Routen-Suffixe                                        |
+| `openvpn`     | Vom VPN-Server übermittelte Split-DNS- und Suchdomains                       |
 | `openconnect` | Vom VPN-Server übermittelte Split-DNS- und Suchdomains                       |
 | `ikev2`       | Vom VPN-Server übermittelte Split-DNS-Domains                                |
 | `resolved`    | Split-DNS- und Suchdomains aus systemd-resolved-Links                        |
@@ -659,13 +644,9 @@ Gleicht die WLAN-BSSID ab.
 
 #### rule_set
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 Gleicht einen [Regelsatz](/configuration/route/#rule_set) ab.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Seit sing-box 1.9.0" />
 
 <Callout type="error" title="Veraltet seit sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Gleicht einen [Regelsatz](/configuration/route/#rule_set) ab.
 Lässt `ip_cidr`-Regelelemente in Regelsätzen die Quell-IP abgleichen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 Lässt `ip_cidr`-Regelelemente in Regelsätzen die Quell-IP abgleichen.
 
@@ -699,8 +678,6 @@ Erforderlich für Antwort-Abgleichsfelder (`response_rcode`, `response_answer`, 
 Ebenfalls erforderlich für `ip_cidr`, `ip_is_private` und `ip_accept_any`, wenn sie mit `evaluate` oder Antwort-Abgleichsfeldern verwendet werden.
 
 #### ip_accept_any
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Trifft zu, wenn die Antwort auf die DNS-Abfrage mindestens eine Adresse enthält.
 
@@ -793,8 +770,6 @@ Gleicht GeoIP mit der Abfrageantwort ab.
 
 #### ip_cidr
 
-<Callout type="info" title="Seit sing-box 1.9.0" />
-
 Gleicht IP-CIDR mit der Abfrageantwort ab.
 
 Als altes Adressfilterfeld veraltet. Verwende es stattdessen mit `match_response`;
@@ -802,16 +777,12 @@ siehe [Migration](/migration/#migrate-address-filter-fields-to-response-matching
 
 #### ip_is_private
 
-<Callout type="info" title="Seit sing-box 1.9.0" />
-
 Gleicht private IPs mit der Abfrageantwort ab.
 
 Als altes Adressfilterfeld veraltet. Verwende es stattdessen mit `match_response`;
 siehe [Migration](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 <Callout type="error" title="Veraltet seit sing-box 1.14.0">
 

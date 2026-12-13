@@ -56,8 +56,6 @@ Consulte os campos de `route-options` abaixo.
 
 ### bypass
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 <Callout type="info">
 
 Suportado apenas em Linux com `auto_redirect` ativado.
@@ -94,7 +92,7 @@ Consulte os campos de `route-options` abaixo.
 
 <Callout type="info" title="Alterações no sing-box 1.13.0">
 
-Desde o sing-box 1.13.0, é possível rejeitar (ou responder diretamente a) pedidos de eco ICMP (ping) com a ação `reject`.
+É possível rejeitar (ou responder diretamente a) pedidos de eco ICMP (ping) com a ação `reject`.
 
 </Callout>
 
@@ -220,8 +218,6 @@ Se não for detetado nenhum protocolo, as seguintes portas são reconhecidas por
 
 #### tls_fragment
 
-<Callout type="info" title="Desde o sing-box 1.12.0" />
-
 Fragmenta os handshakes TLS para contornar firewalls.
 
 Esta funcionalidade destina-se a contornar firewalls simples baseadas na **correspondência de pacotes em texto simples**
@@ -238,15 +234,11 @@ uma vez que se considera que o destino é local ou está atrás de um proxy tran
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Desde o sing-box 1.12.0" />
-
 O valor de recurso utilizado quando a segmentação TLS não consegue determinar automaticamente o tempo de espera.
 
 Por predefinição, é utilizado `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Desde o sing-box 1.12.0" />
 
 Fragmenta o handshake TLS em vários registos TLS para contornar firewalls.
 
@@ -329,8 +321,6 @@ Por predefinição, é utilizado `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Desde o sing-box 1.12.0" />
-
 Desativa a leitura e a gravação da cache nesta consulta.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Desativa a leitura e a gravação da cache nesta consulta.
 Desativa a cache de DNS otimista nesta consulta.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Desde o sing-box 1.12.0" />
 
 Reescreve o TTL nas respostas DNS.
 
@@ -354,8 +342,6 @@ Substitui o tempo limite da consulta DNS para esta resolução.
 Substitui `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Desde o sing-box 1.12.0" />
 
 Acrescenta por predefinição um registo adicional OPT `edns0-subnet` com o prefixo IP especificado a cada consulta.
 

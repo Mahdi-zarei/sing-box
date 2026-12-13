@@ -12,7 +12,7 @@ Sejak 1.15.0, sing-tun menggunakan stack TCP/IP miliknya sendiri, dengan peningk
 sebelumnya dalam performa puncak, efisiensi energi, dan penggunaan memori.
 Hapus opsi `stack` untuk menggunakannya, lihat [Migrasi](/migration/#migrate-tun-stack).
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara default;
+[Tag kompilasi](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara default;
 mengonfigurasi `gvisor` atau `mixed` tanpanya akan memicu peringatan usang dan beralih ke stack TCP/IP milik sing-tun sendiri.
 
 #### `fallback_delay` numerik dalam aksi aturan rute
@@ -22,18 +22,26 @@ gunakan string durasi (seperti `"300ms"`) sebagai gantinya.
 
 Format lama akan dihapus di sing-box 1.17.0.
 
+## 1.14.10
+
+#### Layanan CCM dan OCM
+
+Layanan CCM dan OCM telah dihapus di sing-box 1.14.10.
+
+Penggunaan ini tidak bernilai; gunakan ADE sebagai gantinya. Kedua layanan sudah lama tidak dapat berfungsi dengan baik dan mengandung risiko.
+
 ## 1.14.0
 
-#### Opsi rule-set jarak jauh `download_detour` lama
+#### Opsi set aturan jarak jauh `download_detour` lama [#opsi-rule-set-jarak-jauh-download_detour-lama]
 
-Opsi rule-set jarak jauh `download_detour` lama sudah usang,
+Opsi set aturan jarak jauh `download_detour` lama sudah usang,
 gunakan `http_client` sebagai gantinya.
 
 Field lama akan dihapus di sing-box 1.16.0.
 
 #### Klien HTTP default implisit
 
-Klien HTTP default implisit yang menggunakan outbound default untuk rule-set jarak jauh sudah usang.
+Klien HTTP default implisit yang menggunakan koneksi keluar default untuk set aturan jarak jauh sudah usang.
 Konfigurasikan `http_clients` dan `route.default_http_client` secara eksplisit.
 
 Perilaku lama akan dihapus di sing-box 1.16.0.
@@ -66,9 +74,9 @@ lihat [Migrasi](/migration/#migrate-independent-dns-cache).
 
 Field lama akan dihapus di sing-box 1.16.0.
 
-#### Opsi cache file `store_rdrc`
+#### Opsi berkas cache `store_rdrc` [#opsi-cache-file-store_rdrc]
 
-Opsi cache file `store_rdrc` sudah usang,
+Opsi berkas cache `store_rdrc` sudah usang,
 lihat [Migrasi](/migration/#migrate-store_rdrc).
 
 Field lama akan dihapus di sing-box 1.16.0.
@@ -109,36 +117,36 @@ Field-field ini telah dihapus di sing-box 1.13.0.
 
 ## 1.11.0
 
-#### Outbound khusus lama
+#### Koneksi keluar khusus lama [#outbound-khusus-lama]
 
-Outbound khusus lama (`block` / `dns`) sudah usang
+Koneksi keluar khusus lama (`block` / `dns`) sudah usang
 dan dapat digantikan oleh aksi aturan,
 lihat [Migrasi](/migration/#migrate-legacy-special-outbounds-to-rule-actions).
 
 Field lama telah dihapus di sing-box 1.13.0.
 
-#### Field inbound lama
+#### Field koneksi masuk lama [#field-inbound-lama]
 
-Field inbound lama (`inbound.<sniff/domain_strategy/...>`) sudah usang
+Field koneksi masuk lama (`inbound.<sniff/domain_strategy/...>`) sudah usang
 dan dapat digantikan oleh aksi aturan,
 lihat [Migrasi](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 Field lama telah dihapus di sing-box 1.13.0.
 
-#### Field penimpaan tujuan di outbound direct
+#### Field penimpaan tujuan di koneksi keluar direct [#field-penimpaan-tujuan-di-outbound-direct]
 
-Field penimpaan tujuan (`override_address` / `override_port`) di outbound direct sudah usang
+Field penimpaan tujuan (`override_address` / `override_port`) di koneksi keluar direct sudah usang
 dan dapat digantikan oleh aksi aturan,
 lihat [Migrasi](/migration/#migrate-destination-override-fields-to-route-options).
 
 Field lama telah dihapus di sing-box 1.13.0.
 
-#### Outbound WireGuard
+#### Koneksi keluar WireGuard [#outbound-wireguard]
 
-Outbound WireGuard sudah usang dan dapat digantikan oleh endpoint,
+Koneksi keluar WireGuard sudah usang dan dapat digantikan oleh endpoint,
 lihat [Migrasi](/migration/#migrate-wireguard-outbound-to-endpoint).
 
-Outbound lama telah dihapus di sing-box 1.13.0.
+Koneksi keluar lama telah dihapus di sing-box 1.13.0.
 
 #### Opsi GSO di TUN
 
@@ -167,7 +175,7 @@ Karena kesulitan pemeliharaan, sing-box 1.10.0 memerlukan setidaknya Go 1.20 unt
 
 ## 1.8.0
 
-#### Cache file dan fitur terkait di Clash API
+#### Berkas cache dan fitur terkait di Clash API [#cache-file-dan-fitur-terkait-di-clash-api]
 
 `cache_file` dan fitur terkait di Clash API dimigrasikan ke opsi `cache_file` yang independen,
 lihat [Migrasi](/migration/#migrate-cache-file-from-clash-api-to-independent-options).
@@ -180,7 +188,7 @@ Basis data GeoIP National dari maxmind, sebagai basis data klasifikasi IP,
 tidak sepenuhnya cocok untuk bypass lalu lintas,
 dan semua implementasi yang ada mengalami masalah penggunaan memori yang tinggi dan sulit dikelola.
 
-sing-box 1.8.0 memperkenalkan [rule-set](/configuration/rule-set/), yang dapat sepenuhnya menggantikan GeoIP,
+sing-box 1.8.0 memperkenalkan [set aturan](/configuration/rule-set/), yang dapat sepenuhnya menggantikan GeoIP,
 lihat [Migrasi](/migration/#migrate-geoip-to-rule-sets).
 
 #### Geosite
@@ -190,7 +198,7 @@ Geosite sudah usang dan telah dihapus di sing-box 1.12.0.
 Geosite, proyek `domain-list-community` yang dikelola oleh V2Ray sebagai solusi bypass lalu lintas awal,
 memiliki sejumlah masalah, termasuk kurangnya pemeliharaan, aturan yang tidak akurat, dan sulit dikelola.
 
-sing-box 1.8.0 memperkenalkan [rule-set](/configuration/rule-set/), yang dapat sepenuhnya menggantikan Geosite,
+sing-box 1.8.0 memperkenalkan [set aturan](/configuration/rule-set/), yang dapat sepenuhnya menggantikan Geosite,
 lihat [Migrasi](/migration/#migrate-geosite-to-rule-sets).
 
 ## 1.6.0

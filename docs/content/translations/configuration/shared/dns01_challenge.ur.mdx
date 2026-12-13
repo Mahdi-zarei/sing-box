@@ -31,7 +31,7 @@ title: DNS01 چیلنج فیلڈز
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // فراہم کنندہ فیلڈز
 }
 ```
 
@@ -91,8 +91,6 @@ DNS فراہم کنندہ۔ فراہم کنندہ سے مخصوص فیلڈز ک�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 STS عارضی اسناد کے لیے سیکیورٹی ٹوکن۔
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS عارضی اسناد کے لیے سیکیورٹی ٹوکن۔
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 `Zone:Read` اجازت کے ساتھ اختیاری API ٹوکن۔
 
 فراہم کیے جانے پر، `api_token` کو صرف ایک زون تک محدود کرنے کی اجازت دیتا ہے۔
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 ```json
 {

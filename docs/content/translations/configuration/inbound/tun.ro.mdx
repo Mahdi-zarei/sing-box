@@ -99,6 +99,7 @@ Acceptat doar pe Linux, Windows și macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Acceptat doar pe Linux, Windows și macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Câmpuri UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Acceptat doar pe Linux, Windows și macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Învechit
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ dacă spațiul de nume aparține utilizatorului curent.
 Intră în conflict cu `platform`.
 
 #### address
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 Prefixul IPv4 și IPv6 pentru interfața tun.
 
@@ -330,8 +329,6 @@ GSO nu aduce avantaje în scenariile de proxy transparent, este învechit, nu ma
 
 </Callout>
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 <Callout type="info">
 
 Acceptat doar pe Linux cu `auto_route` activat.
@@ -364,23 +361,17 @@ Implicit, VPN are prioritate față de tun. Pentru ca tun să treacă prin VPN, 
 
 #### iproute2_table_index
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 Indexul tabelului Linux iproute2 generat de `auto_route`.
 
 Implicit se folosește `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 Indexul de început al regulilor Linux iproute2 generat de `auto_route`.
 
 Implicit se folosește `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ Intră în conflict cu `route.default_mark` și `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 Marcajul de intrare al conexiunii utilizat de `auto_redirect`.
 
 Implicit se folosește `0x2023` (`0x400000` pe Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 Marcajul de ieșire al conexiunii utilizat de `auto_redirect`.
 
@@ -423,23 +410,17 @@ Implicit se folosește `0x2024` (`0x200000` pe Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Marcajul de resetare a conexiunii utilizat de pre-potrivirea `auto_redirect`.
 
 Implicit se folosește `0x2025` (`0x600000` pe Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Numărul NFQueue utilizat de pre-potrivirea `auto_redirect`.
 
 Implicit se folosește `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Începând cu sing-box 1.12.18" />
 
 Indexul regulii de rezervă Linux iproute2 generat de `auto_redirect`.
 
@@ -449,8 +430,6 @@ rutând traficul către tabelul sing-box doar atunci când nu se găsește nicio
 Implicit se folosește `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Acest tip de trafic este creat de obicei de sistemele Apple.
 Când este activat, conexiunile MPTCP vor ocoli sing-box și se vor conecta direct; în caz contrar, vor fi respinse implicit pentru a evita erorile.
 
 #### loopback_address
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 Adresele loopback determină conexiunile TCP către adresa specificată să se conecteze la adresa sursă.
 
@@ -496,8 +473,6 @@ Poate împiedica funcționarea corectă a unor aplicații Windows (cum ar fi Vir
 
 #### route_address
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 Utilizează rute personalizate în locul celor implicite atunci când `auto_route` este activat.
 
 #### inet4_route_address
@@ -521,8 +496,6 @@ Utilizează rute personalizate în locul celor implicite atunci când `auto_rout
 Utilizează rute personalizate în locul celor implicite atunci când `auto_route` este activat.
 
 #### route_exclude_address
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 Exclude rute personalizate atunci când `auto_route` este activat.
 
@@ -551,8 +524,6 @@ Exclude rute personalizate atunci când `auto_route` este activat.
 <Tabs items={["Cu auto_redirect activat", "Fără auto_redirect activat"]}>
 <Tab value="Cu auto_redirect activat">
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 <Callout type="info">
 
 Acceptat doar pe Linux și necesită `auto_route` și `auto_redirect` activate.
@@ -566,8 +537,6 @@ Intră în conflict cu `route.default_mark` și `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Fără auto_redirect activat">
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Adaugă regulile IP CIDR de destinație din seturile de reguli specificate la rute, echivalent cu adăugarea în `route_address`.
 Traficul nepotrivit va ocoli rutele sing-box.
@@ -584,8 +553,6 @@ deoarece aceștia nu pot gestiona un număr mare de rute,
 <Tabs items={["Cu auto_redirect activat", "Fără auto_redirect activat"]}>
 <Tab value="Cu auto_redirect activat">
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 <Callout type="info">
 
 Acceptat doar pe Linux și necesită `auto_route` și `auto_redirect` activate.
@@ -597,8 +564,6 @@ Traficul potrivit va ocoli rutele sing-box.
 
 </Tab>
 <Tab value="Fără auto_redirect activat">
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Adaugă regulile IP CIDR de destinație din seturile de reguli specificate la rute, echivalent cu adăugarea în `route_exclude_address`.
 Traficul potrivit va ocoli rutele sing-box.
@@ -612,7 +577,7 @@ deoarece aceștia nu pot gestiona un număr mare de rute,
 
 #### endpoint_independent_nat
 
-Această opțiune nu mai are efect începând cu sing-box 1.11.0 și poate fi eliminată din configurare.
+Această opțiune nu mai are efect și poate fi eliminată din configurare.
 
 Începând cu sing-box 1.14.0, utilizați [Câmpuri UDP NAT](/configuration/shared/udp-nat/)
 pentru a personaliza comportamentul de mapare și filtrare.

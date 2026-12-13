@@ -205,7 +205,7 @@ title: Aturan Rute
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Usang
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Protokol yang terdeteksi oleh sniff, lihat [Sniff Protokol](/configuration/route
 
 #### client
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 Jenis klien yang terdeteksi oleh sniff, lihat [Sniff Protokol](/configuration/route/sniff/) untuk detailnya.
 
 #### network
 
 <Callout type="info" title="Perubahan di sing-box 1.13.0">
 
-Sejak sing-box 1.13.0, Anda dapat mencocokkan permintaan ICMP echo (ping) melalui jaringan `icmp` yang baru.
+Anda dapat mencocokkan permintaan ICMP echo (ping) melalui jaringan `icmp` yang baru.
 
 Lalu lintas semacam ini berasal dari inbound `TUN`, `WireGuard`, dan `Tailscale` serta dapat dirutekan ke outbound `Direct`, `WireGuard`, dan `Tailscale`.
 
@@ -337,8 +335,6 @@ Mencocokkan CIDR IP sumber.
 
 #### ip_is_private
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Mencocokkan IP non-publik.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Mencocokkan IP non-publik.
 Mencocokkan CIDR IP.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Sejak sing-box 1.8.0" />
 
 Mencocokkan IP sumber non-publik.
 
@@ -388,8 +382,6 @@ Hanya didukung di Linux, Windows, dan macOS.
 Mencocokkan jalur proses.
 
 #### process_path_regex
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Mencocokkan mode Clash.
 
 #### network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -449,8 +439,6 @@ Nilai yang tersedia: `wifi`, `cellular`, `ethernet`, dan `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -462,8 +450,6 @@ seperti Seluler atau Hotspot Pribadi (di platform Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di platform Apple.
@@ -473,8 +459,6 @@ Hanya didukung pada klien grafis di platform Apple.
 Cocok jika jaringan berada dalam Mode Data Rendah.
 
 #### interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Mencocokkan alamat antarmuka.
 
 #### network_interface_address
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple.
@@ -497,8 +479,6 @@ Hanya didukung pada klien grafis di Android dan platform Apple.
 Mencocokkan alamat antarmuka jaringan (nilai yang sama dengan `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Mencocokkan BSSID Wi-Fi.
 Lihat [Status Wi-Fi](/configuration/shared/wifi-state/) untuk detailnya.
 
 #### preferred_by
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 Mencocokkan rute pilihan dari outbound yang ditentukan.
 
@@ -592,13 +570,9 @@ Mencocokkan nama host perangkat sumber dari sewa DHCP.
 
 #### rule_set
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 Mencocokkan [set aturan](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.8.0" />
 
 <Callout type="error" title="Tidak lagi digunakan di sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Mencocokkan [set aturan](/configuration/route/#rule_set).
 Membuat `ip_cidr` dalam set aturan mencocokkan IP sumber.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sejak sing-box 1.10.0" />
 
 Membuat `ip_cidr` dalam set aturan mencocokkan IP sumber.
 

@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
-
 DERP ಸೇವೆಯು [derper](https://pkg.go.dev/tailscale.com/cmd/derper) ನಂತೆಯೇ Tailscale DERP ಸರ್ವರ್ ಆಗಿದೆ.
 
 ### ರಚನೆ [#structure]
@@ -12,7 +10,7 @@ DERP ಸೇವೆಯು [derper](https://pkg.go.dev/tailscale.com/cmd/derper) �
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ ಮಾರ್ಗ.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP ಕ್ಲೈಂಟ್ ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -99,7 +97,7 @@ Derper ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ ಮಾರ್ಗ.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -109,7 +107,7 @@ Derper ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ ಮಾರ್ಗ.
 - `server_port`: **ಅಗತ್ಯವಿದೆ** DERP ಸರ್ವರ್ ಪೋರ್ಟ್.
 - `host`: ಕಸ್ಟಮ್ DERP ಹೋಸ್ಟ್‌ನೇಮ್.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/)
+- `ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು`: [ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN ಸರ್ವರ್ ಲಿಸನ್ ಆಯ್ಕೆಗಳು.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -138,7 +136,7 @@ STUN ಸರ್ವರ್ ಲಿಸನ್ ಆಯ್ಕೆಗಳು.
 - `enabled`: **ಅಗತ್ಯವಿದೆ** STUN ಸರ್ವರ್ ಸಕ್ರಿಯಗೊಳಿಸಿ.
 - `listen`: **ಅಗತ್ಯವಿದೆ** STUN ಸರ್ವರ್ ಲಿಸನ್ ವಿಳಾಸ, ಡೀಫಾಲ್ಟ್ ಆಗಿ `::`.
 - `listen_port`: **ಅಗತ್ಯವಿದೆ** STUN ಸರ್ವರ್ ಲಿಸನ್ ಪೋರ್ಟ್, ಡೀಫಾಲ್ಟ್ ಆಗಿ `3478`.
-- `other Listen Fields`: [ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/listen/)
+- `ಇತರ ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು`: [ಲಿಸನ್ ಕ್ಷೇತ್ರಗಳು](/configuration/shared/listen/)
 
 `stun` ಮೌಲ್ಯವನ್ನು `__PORT__` ಸಂಖ್ಯೆಗೆ ಹೊಂದಿಸುವುದು ಈ ಕೆಳಗಿನದನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುವುದಕ್ಕೆ ಸಮಾನವಾಗಿದೆ:
 

@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 ### ഘടന [#structure]
 
 ```json
@@ -43,18 +41,18 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ഫീൽഡുകൾ
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // ഡയൽ ഫീൽഡുകൾ
 }
 ```
 
 <Callout type="info">
 
-ഉള്ളടക്കം ഒരു ഇനം മാത്രമാകുമ്പോൾ നിങ്ങൾക്ക് JSON Array [] ടാഗ് ഒഴിവാക്കാം
+ഒരു ഇനം മാത്രമുള്ളപ്പോൾ JSON അറേയുടെ ചതുര ബ്രാക്കറ്റുകൾ `[]` ഒഴിവാക്കാം.
 
 </Callout>
 
@@ -72,7 +70,7 @@ title: WireGuard
 
 #### mtu
 
-WireGuard MTU.
+WireGuard ഇന്റർഫേസ് MTU.
 
 ഡിഫോൾട്ടായി `1408` ഉപയോഗിക്കുന്നു.
 

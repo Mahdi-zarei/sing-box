@@ -12,7 +12,7 @@ title: การย้ายระบบ
 
 ตัวเลือก `stack` เลิกใช้แล้วใน sing-box 1.15.0 และจะถูกลบออกใน sing-box 1.17.0
 
-[build tag](/installation/build-from-source/#build-tags) `with_gvisor` ไม่ได้รวมไว้โดยค่าเริ่มต้นอีกต่อไป
+[แท็กการบิลด์](/installation/build-from-source/#build-tags) `with_gvisor` ไม่ได้รวมไว้โดยค่าเริ่มต้นอีกต่อไป
 การกำหนดค่า `gvisor` หรือ `mixed` โดยไม่มี tag นี้จะทำให้เกิดคำเตือนการเลิกใช้และย้อนกลับไปใช้สแตก TCP/IP ของ sing-tun เอง
 
 <Tabs items={["เลิกใช้แล้ว", "หลังย้ายระบบ"]}>
@@ -158,8 +158,8 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 ### ย้ายฟิลด์ตัวกรองที่อยู่ไปเป็นการจับคู่การตอบกลับ [#migrate-address-filter-fields-to-response-matching]
 
 ฟิลด์ตัวกรองที่อยู่แบบเดิม (`ip_cidr`, `ip_is_private` ที่ไม่มี `match_response`) ในกฎ DNS เลิกใช้แล้ว
-รวมถึงรายการกฎ DNS `rule_set_ip_cidr_accept_empty` แบบเดิมด้วย กฎ DNS ที่อ้างอิง rule-set
-ที่มีเฉพาะรายการ `ip_cidr` (เช่น rule-set ของ GeoIP) โดยไม่มี `match_response` จะถูกปฏิเสธ
+รวมถึงรายการกฎ DNS `rule_set_ip_cidr_accept_empty` แบบเดิมด้วย กฎ DNS ที่อ้างอิงชุดกฎ
+ที่มีเฉพาะรายการ `ip_cidr` (เช่น ชุดกฎของ GeoIP) โดยไม่มี `match_response` จะถูกปฏิเสธ
 เมื่อเริ่มต้นด้วย หากกฎ DNS ใช้ฟีเจอร์ที่เพิ่มเข้ามาใน sing-box 1.14.0 เช่น `evaluate`, `match_response`
 หรือ `ip_version`
 
@@ -304,7 +304,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 [`ip_version`](/configuration/dns/rule/#ip_version) และ
 [`query_type`](/configuration/dns/rule/#query_type) ในกฎ DNS รวมถึง
 [`query_type`](/configuration/rule-set/headless-rule/#query_type) ใน
-rule-set ที่ถูกอ้างอิง มีการเปลี่ยนแปลงสองประการ
+ชุดกฎที่อ้างอิงมีการเปลี่ยนแปลงสองประการ
 
 ประการแรก ฟิลด์เหล่านี้จะมีผลด้วยเมื่อกฎ DNS ถูกจับคู่จาก
 การแปลงชื่อโดเมนภายในที่ไม่ได้ระบุเซิร์ฟเวอร์ DNS เฉพาะ เช่น
@@ -312,7 +312,7 @@ rule-set ที่ถูกอ้างอิง มีการเปลี่�
 ที่ไม่ได้ตั้งค่า `server`
 
 ประการที่สอง การตั้งค่า `ip_version` หรือ `query_type` ในกฎ DNS หรือการอ้างอิง
-rule-set ที่มี `query_type` จะใช้ร่วมกันไม่ได้อีกต่อไปในการกำหนดค่า DNS
+ชุดกฎที่มี `query_type` จะใช้ร่วมกันไม่ได้อีกต่อไปในการกำหนดค่า DNS
 เดียวกันกับฟิลด์ตัวกรองที่อยู่แบบเดิมในกฎ DNS ตัวเลือกการดำเนินการของกฎ DNS
 `strategy` แบบเดิม หรือรายการกฎ DNS `rule_set_ip_cidr_accept_empty`
 แบบเดิม การกำหนดค่าดังกล่าวจะถูกปฏิเสธเมื่อเริ่มต้น หากต้องการใช้
@@ -324,7 +324,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 <Callout type="info" title="อ้างอิง">
 
 [กฎ DNS](/configuration/dns/rule/) /
-[กฎแบบ Headless](/configuration/rule-set/headless-rule/) /
+[กฎแบบไม่มีส่วนหัว](/configuration/rule-set/headless-rule/) /
 [การดำเนินการของกฎการกำหนดเส้นทาง](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -342,7 +342,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 
 </Callout>
 
-<Tabs items={["ภายในเครื่อง", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "เซิร์ฟเวอร์ที่ใช้ที่อยู่โดเมน", "เซิร์ฟเวอร์ที่มีกลยุทธ์", "เซิร์ฟเวอร์ที่มี client subnet"]}>
+<Tabs items={["ภายในเครื่อง", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "เซิร์ฟเวอร์ที่ใช้ที่อยู่โดเมน", "เซิร์ฟเวอร์ที่มีกลยุทธ์", "เซิร์ฟเวอร์ที่กำหนดซับเน็ตของไคลเอนต์"]}>
 <Tab value="ภายในเครื่อง">
 
 <Tabs items={["เลิกใช้แล้ว", "ใหม่"]}>
@@ -742,7 +742,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
         "domain": [
           "example.com"
         ],
-        // other rules
+        // กฎอื่น ๆ
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -866,7 +866,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 </Tabs>
 
 </Tab>
-<Tab value="เซิร์ฟเวอร์ที่มี client subnet">
+<Tab value="เซิร์ฟเวอร์ที่กำหนดซับเน็ตของไคลเอนต์">
 
 <Tabs items={["เลิกใช้แล้ว", "ใหม่"]}>
 <Tab value="เลิกใช้แล้ว">
@@ -922,9 +922,9 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 </Tab>
 </Tabs>
 
-### ย้ายรายการกฎ DNS outbound ไปยัง domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### ย้ายรายการกฎ DNS `outbound` ไปยังตัวแก้ชื่อโดเมน [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-กฎ DNS outbound แบบเดิมเลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือก domain resolver ใหม่
+กฎ DNS `outbound` แบบเดิมเลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือกตัวแก้ชื่อโดเมนใหม่
 
 <Callout type="info" title="อ้างอิง">
 
@@ -986,11 +986,11 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // หรือ "domain_resolver": "local",
     }
   ],
 
-  // or
+  // หรือ
 
   "route": {
     "default_domain_resolver": {
@@ -1005,7 +1005,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 </Tab>
 </Tabs>
 
-### ย้ายตัวเลือก domain strategy ของ outbound ไปยัง domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### ย้ายตัวเลือกกลยุทธ์การแก้ชื่อโดเมนของขาออกไปยังตัวแก้ชื่อโดเมน [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1013,7 +1013,7 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 
 </Callout>
 
-ตัวเลือก `domain_strategy` ในฟิลด์ Dial เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือก domain resolver ใหม่
+ตัวเลือก `domain_strategy` ในฟิลด์ Dial เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือกตัวแก้ชื่อโดเมนใหม่
 
 โปรดทราบว่า เนื่องจากเซิร์ฟเวอร์ DNS ใหม่บางตัวที่เปิดตัวใน sing-box 1.12 ใช้ฟิลด์ Dial
 บางคนจึงเข้าใจผิดว่า `domain_strategy` เป็นฟีเจอร์เดียวกับในเซิร์ฟเวอร์ DNS แบบเดิม
@@ -1066,9 +1066,9 @@ rule-set ที่มี `query_type` จะใช้ร่วมกันไม
 
 ## 1.11.0
 
-### ย้าย outbound พิเศษแบบเดิมไปเป็นการดำเนินการของกฎ [#migrate-legacy-special-outbounds-to-rule-actions]
+### ย้ายขาออกพิเศษแบบเดิมไปเป็นการดำเนินการของกฎ [#migrate-legacy-special-outbounds-to-rule-actions]
 
-outbound พิเศษแบบเดิมเลิกใช้แล้ว และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
+ขาออกพิเศษแบบเดิมเลิกใช้แล้ว และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1181,9 +1181,9 @@ outbound พิเศษแบบเดิมเลิกใช้แล้ว �
 </Tab>
 </Tabs>
 
-### ย้ายฟิลด์ inbound แบบเดิมไปเป็นการดำเนินการของกฎ [#migrate-legacy-inbound-fields-to-rule-actions]
+### ย้ายฟิลด์ขาเข้าแบบเดิมไปเป็นการดำเนินการของกฎ [#migrate-legacy-inbound-fields-to-rule-actions]
 
-ฟิลด์ inbound เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
+ฟิลด์ขาเข้าเลิกใช้แล้ว และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1244,7 +1244,7 @@ outbound พิเศษแบบเดิมเลิกใช้แล้ว �
 
 ### ย้ายฟิลด์แทนที่ปลายทางไปเป็นตัวเลือกการกำหนดเส้นทาง [#migrate-destination-override-fields-to-route-options]
 
-ฟิลด์แทนที่ปลายทางใน outbound direct เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือกการกำหนดเส้นทาง
+ฟิลด์แทนที่ปลายทางในขาออก direct เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยตัวเลือกการกำหนดเส้นทาง
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1276,7 +1276,7 @@ outbound พิเศษแบบเดิมเลิกใช้แล้ว �
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // หรือ route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1288,15 +1288,15 @@ outbound พิเศษแบบเดิมเลิกใช้แล้ว �
 </Tab>
 </Tabs>
 
-### ย้าย outbound WireGuard ไปเป็น endpoint [#migrate-wireguard-outbound-to-endpoint]
+### ย้ายขาออก WireGuard ไปเป็นปลายทาง [#migrate-wireguard-outbound-to-endpoint]
 
-outbound WireGuard เลิกใช้แล้ว และสามารถแทนที่ได้ด้วย endpoint
+ขาออก WireGuard เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยปลายทาง
 
 <Callout type="info" title="อ้างอิง">
 
 [ปลายทาง](/configuration/endpoint/) /
 [ปลายทาง WireGuard](/configuration/endpoint/wireguard/) /
-[Outbound WireGuard](/configuration/outbound/wireguard/)
+[ขาออก WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
 
@@ -1492,7 +1492,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ค่าเริ่มต้น
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ค่าเริ่มต้น
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1521,7 +1521,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
 </Tab>
 </Tabs>
 
-### ย้าย GeoIP ไปเป็น rule-set [#migrate-geoip-to-rule-sets]
+### ย้าย GeoIP ไปเป็นชุดกฎ [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1529,13 +1529,13 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
 [การกำหนดเส้นทาง](/configuration/route/) /
 [กฎการกำหนดเส้นทาง](/configuration/route/rule/) /
 [กฎ DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[ชุดกฎ](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-คำสั่ง `sing-box geoip` ช่วยให้คุณแปลง GeoIP แบบกำหนดเองเป็น rule-set ได้
+คำสั่ง `sing-box geoip` ช่วยให้คุณแปลง GeoIP แบบกำหนดเองเป็นชุดกฎได้
 
 </Callout>
 
@@ -1606,7 +1606,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // จำเป็นสำหรับการบันทึกแคชชุดกฎ
     }
   }
 }
@@ -1615,7 +1615,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
 </Tab>
 </Tabs>
 
-### ย้าย Geosite ไปเป็น rule-set [#migrate-geosite-to-rule-sets]
+### ย้าย Geosite ไปเป็นชุดกฎ [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="อ้างอิง">
 
@@ -1623,13 +1623,13 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
 [การกำหนดเส้นทาง](/configuration/route/) /
 [กฎการกำหนดเส้นทาง](/configuration/route/rule/) /
 [กฎ DNS](/configuration/dns/rule/) /
-[rule-set](/configuration/rule-set/)
+[ชุดกฎ](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-คำสั่ง `sing-box geosite` ช่วยให้คุณแปลง Geosite แบบกำหนดเองเป็น rule-set ได้
+คำสั่ง `sing-box geosite` ช่วยให้คุณแปลง Geosite แบบกำหนดเองเป็นชุดกฎได้
 
 </Callout>
 
@@ -1676,7 +1676,7 @@ sing-box 1.9.0 ทำให้ QueryFullProcessImageNameW ส่งออกพ�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // จำเป็นสำหรับการบันทึกแคชชุดกฎ
     }
   }
 }

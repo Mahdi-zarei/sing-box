@@ -26,8 +26,6 @@ title: Peraturan Tanpa Kepala
 
 ### Struktur [#structure]
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Anda boleh mengabaikan tanda JSON Array `[]` apabila kandungannya hanya satu ite
 Peraturan lalai menggunakan logik pemadanan berikut:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `medan lain`
 
@@ -231,8 +230,6 @@ Padankan laluan proses.
 
 #### process_path_regex
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux, Windows dan macOS.
@@ -253,8 +250,6 @@ Padankan nama pakej Android menggunakan ungkapan biasa.
 
 #### network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -267,8 +262,6 @@ Nilai yang tersedia: `wifi`, `cellular`, `ethernet` dan `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -280,8 +273,6 @@ seperti Selular atau Hotspot Peribadi (pada platform Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada platform Apple.
@@ -292,8 +283,6 @@ Padan jika rangkaian berada dalam Mod Data Rendah.
 
 #### network_interface_address
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple.
@@ -303,8 +292,6 @@ Hanya disokong dalam klien grafik pada Android dan platform Apple.
 Memadankan alamat antara muka rangkaian (nilai yang sama seperti `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 <Callout type="info">
 

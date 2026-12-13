@@ -12,7 +12,7 @@ title: فهرست قابلیت‌های منسوخ‌شده
 نسبت به همهٔ پیاده‌سازی‌های قبلی بهبود چشمگیری دارد.
 برای استفاده از آن، گزینهٔ `stack` را حذف کنید؛ [مهاجرت](/migration/#migrate-tun-stack) را ببینید.
 
-[build tag](/installation/build-from-source/#build-tags) `with_gvisor` دیگر به‌طور پیش‌فرض گنجانده نمی‌شود؛
+[برچسب ساخت](/installation/build-from-source/#build-tags) `with_gvisor` دیگر به‌طور پیش‌فرض گنجانده نمی‌شود؛
 پیکربندی `gvisor` یا `mixed` بدون آن، هشدار منسوخ‌شدن ایجاد می‌کند و به پشتهٔ TCP/IP اختصاصی sing-tun بازمی‌گردد.
 
 #### مقدار عددی `fallback_delay` در کنش‌های قوانین مسیریابی [#numeric-fallback_delay-in-route-rule-actions]
@@ -22,18 +22,26 @@ title: فهرست قابلیت‌های منسوخ‌شده
 
 قالب قدیمی در sing-box 1.17.0 حذف خواهد شد.
 
+## 1.14.10
+
+#### سرویس‌های CCM و OCM
+
+سرویس‌های CCM و OCM در sing-box 1.14.10 حذف شدند.
+
+این نوع استفاده ارزشی ندارد؛ به‌جای آن از ADE استفاده کنید. هر دو سرویس مدت‌هاست که نمی‌توانند به‌درستی کار کنند و با خطراتی همراه هستند.
+
 ## 1.14.0
 
-#### گزینهٔ قدیمی `download_detour` در rule-set راه دور [#legacy-download_detour-remote-rule-set-option]
+#### گزینهٔ قدیمی `download_detour` در مجموعه قوانین راه دور [#legacy-download_detour-remote-rule-set-option]
 
-گزینهٔ قدیمی `download_detour` در rule-set راه دور منسوخ شده است؛
+گزینهٔ قدیمی `download_detour` در مجموعه قوانین راه دور منسوخ شده است؛
 به‌جای آن از `http_client` استفاده کنید.
 
 فیلد قدیمی در sing-box 1.16.0 حذف خواهد شد.
 
 #### کلاینت HTTP پیش‌فرض ضمنی [#implicit-default-http-client]
 
-کلاینت HTTP پیش‌فرض ضمنی که برای rule-setهای راه دور از خروجی پیش‌فرض استفاده می‌کند منسوخ شده است.
+کلاینت HTTP پیش‌فرض ضمنی که برای مجموعه‌قوانین راه دور از خروجی پیش‌فرض استفاده می‌کند منسوخ شده است.
 `http_clients` و `route.default_http_client` را به‌صراحت پیکربندی کنید.
 
 رفتار قدیمی در sing-box 1.16.0 حذف خواهد شد.
@@ -135,7 +143,7 @@ title: فهرست قابلیت‌های منسوخ‌شده
 
 #### خروجی WireGuard [#wireguard-outbound]
 
-خروجی WireGuard منسوخ شده است و می‌توان آن را با endpoint جایگزین کرد؛
+خروجی WireGuard منسوخ شده است و می‌توان آن را با نقطهٔ پایانی جایگزین کرد؛
 [مهاجرت](/migration/#migrate-wireguard-outbound-to-endpoint) را ببینید.
 
 خروجی قدیمی در sing-box 1.13.0 حذف شد.
@@ -180,7 +188,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف شد.
 کاملاً برای دور زدن ترافیک مناسب نیست،
 و همهٔ پیاده‌سازی‌های موجود از مصرف بالای حافظه و دشواری مدیریت رنج می‌برند.
 
-sing-box 1.8.0 قابلیت [rule-set](/configuration/rule-set/) را معرفی می‌کند که می‌تواند به‌طور کامل جایگزین GeoIP شود؛
+sing-box 1.8.0 قابلیت [مجموعه قوانین](/configuration/rule-set/) را معرفی می‌کند که می‌تواند به‌طور کامل جایگزین GeoIP شود؛
 [مهاجرت](/migration/#migrate-geoip-to-rule-sets) را ببینید.
 
 #### Geosite
@@ -190,7 +198,7 @@ Geosite منسوخ شده است و در sing-box 1.12.0 حذف شد.
 Geosite، یعنی پروژهٔ `domain-list-community` که V2Ray به‌عنوان یک راه‌حل اولیه برای دور زدن ترافیک نگهداری می‌کند،
 از مشکلات متعددی از جمله عدم نگهداری، قوانین نادقیق و دشواری مدیریت رنج می‌برد.
 
-sing-box 1.8.0 قابلیت [rule-set](/configuration/rule-set/) را معرفی می‌کند که می‌تواند به‌طور کامل جایگزین Geosite شود؛
+sing-box 1.8.0 قابلیت [مجموعه قوانین](/configuration/rule-set/) را معرفی می‌کند که می‌تواند به‌طور کامل جایگزین Geosite شود؛
 [مهاجرت](/migration/#migrate-geosite-to-rule-sets) را ببینید.
 
 ## 1.6.0

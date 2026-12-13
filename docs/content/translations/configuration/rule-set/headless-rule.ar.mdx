@@ -1,5 +1,5 @@
 ---
-title: قاعدة Headless
+title: قاعدة بلا رأس
 ---
 
 <Callout type="info" title="التغييرات في sing-box 1.14.0">
@@ -25,8 +25,6 @@ title: قاعدة Headless
 </Callout>
 
 ### الهيكل [#structure]
-
-<Callout type="info" title="منذ sing-box 1.8.0" />
 
 ```json
 {
@@ -136,8 +134,9 @@ title: قاعدة Headless
 تستخدم القاعدة الافتراضية منطق المطابقة التالي:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`الحقول الأخرى`
 
 </Callout>
 
@@ -161,7 +160,7 @@ title: قاعدة Headless
 
 #### network
 
-`tcp` or `udp`.
+`tcp` أو `udp`.
 
 #### domain
 
@@ -231,8 +230,6 @@ title: قاعدة Headless
 
 #### process_path_regex
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 <Callout type="info">
 
 مدعوم على Linux وWindows وmacOS فقط.
@@ -253,8 +250,6 @@ title: قاعدة Headless
 
 #### network_type
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -267,8 +262,6 @@ title: قاعدة Headless
 
 #### network_is_expensive
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -280,8 +273,6 @@ title: قاعدة Headless
 
 #### network_is_constrained
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على منصات Apple.
@@ -292,8 +283,6 @@ title: قاعدة Headless
 
 #### network_interface_address
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -303,8 +292,6 @@ title: قاعدة Headless
 مطابقة عنوان واجهة الشبكة (بالقيم نفسها المستخدمة في `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 

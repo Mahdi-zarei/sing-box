@@ -238,7 +238,7 @@ title: DNS-regel
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Verouderd
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -404,8 +404,6 @@ Komt overeen met bron-IP-CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 Komt overeen met niet-openbaar bron-IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Alleen ondersteund op Linux, Windows en macOS.
 Komt overeen met procespad.
 
 #### process_path_regex
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Komt overeen met Clash-modus.
 
 #### network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -506,8 +500,6 @@ Beschikbare waarden: `wifi`, `cellular`, `ethernet` en `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -519,8 +511,6 @@ zoals mobiel netwerk of een persoonlijke hotspot (op Apple-platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Apple-platforms.
@@ -530,8 +520,6 @@ Alleen ondersteund in grafische clients op Apple-platforms.
 Komt overeen als het netwerk zich in de databesparingsmodus bevindt.
 
 #### interface_address
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Komt overeen met interfaceadres.
 
 #### network_interface_address
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -554,8 +540,6 @@ Alleen ondersteund in grafische clients op Android en Apple-platforms.
 Komt overeen met het adres van de netwerkinterface (dezelfde waarden als `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Komt overeen met de voorkeursdomeinen van opgegeven DNS-servers.
 | `local`       | Komt overeen met hosts-items, via buren opgeloste hosts en lokale mDNS-domeinen   |
 | `mdns`        | Komt overeen met lokale mDNS-domeinen (`*.local.` en IPv4/IPv6 link-local reverse-zones) |
 | `tailscale`   | Komt overeen met MagicDNS-hosts en DNS-routeachtervoegsels                        |
+| `openvpn`     | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `openconnect` | Komt overeen met split-DNS- en zoekdomeinen die door de VPN-server zijn gepusht   |
 | `ikev2`       | Komt overeen met split-DNS-domeinen die door de VPN-server zijn gepusht           |
 | `resolved`    | Komt overeen met split-DNS- en zoekdomeinen uit systemd-resolved-koppelingen      |
@@ -659,13 +644,9 @@ Komt overeen met wifi-BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 Komt overeen met [regelset](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sinds sing-box 1.9.0" />
 
 <Callout type="error" title="Verouderd in sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Komt overeen met [regelset](/configuration/route/#rule_set).
 Laat `ip_cidr`-regelitems in regelsets overeenkomen met het bron-IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 Laat `ip_cidr`-regelitems in regelsets overeenkomen met het bron-IP.
 
@@ -699,8 +678,6 @@ Vereist voor velden voor antwoordmatching (`response_rcode`, `response_answer`, 
 Ook vereist voor `ip_cidr`, `ip_is_private` en `ip_accept_any` bij gebruik met `evaluate` of velden voor antwoordmatching.
 
 #### ip_accept_any
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 Komt overeen wanneer het antwoord op de DNS-aanvraag minstens één adres bevat.
 
@@ -793,8 +770,6 @@ Komt overeen met GeoIP in het aanvraagantwoord.
 
 #### ip_cidr
 
-<Callout type="info" title="Sinds sing-box 1.9.0" />
-
 Komt overeen met IP-CIDR in het aanvraagantwoord.
 
 Verouderd als verouderd veld voor adresfilters. Gebruik in plaats daarvan met `match_response`,
@@ -802,16 +777,12 @@ zie [Migratie](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="Sinds sing-box 1.9.0" />
-
 Komt overeen met een privé-IP in het aanvraagantwoord.
 
 Verouderd als verouderd veld voor adresfilters. Gebruik in plaats daarvan met `match_response`,
 zie [Migratie](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Sinds sing-box 1.10.0" />
 
 <Callout type="error" title="Verouderd in sing-box 1.14.0">
 

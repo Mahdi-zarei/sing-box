@@ -35,10 +35,10 @@ title: פעולת כלל
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ברירת מחדל
   "outbound": "",
  
-  ... // route-options Fields
+  ... // שדות route-options
 }
 ```
 
@@ -56,8 +56,6 @@ title: פעולת כלל
 
 ### bypass
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 <Callout type="info">
 
 נתמך רק ב-Linux כאשר `auto_redirect` מופעל.
@@ -69,7 +67,7 @@ title: פעולת כלל
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // שדות route-options
 }
 ```
 
@@ -94,14 +92,14 @@ title: פעולת כלל
 
 <Callout type="info" title="שינויים ב-sing-box 1.13.0">
 
-החל מ-sing-box 1.13.0, ניתן לדחות בקשות ICMP echo ‏(ping) (או להשיב להן ישירות) באמצעות הפעולה `reject`.
+ניתן לדחות בקשות ICMP echo ‏(ping) (או להשיב להן ישירות) באמצעות הפעולה `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ברירת מחדל
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ title: פעולת כלל
 
 #### tls_fragment
 
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
-
 פיצול לחיצות היד של TLS כדי לעקוף חומות אש.
 
 תכונה זו נועדה לעקוף חומות אש פשוטות המבוססות על **התאמת מנות בטקסט גלוי**,
@@ -238,15 +234,11 @@ title: פעולת כלל
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
-
 ערך הגיבוי שמשמש כאשר פיצול TLS אינו יכול לקבוע אוטומטית את זמן ההמתנה.
 
 כברירת מחדל נעשה שימוש ב-`500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 פיצול לחיצת היד של TLS לכמה רשומות TLS כדי לעקוף חומות אש.
 
@@ -329,8 +321,6 @@ title: פעולת כלל
 
 #### disable_cache
 
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
-
 השבתת המטמון ושמירת המטמון בשאילתה זו.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ title: פעולת כלל
 השבתת מטמון DNS אופטימי בשאילתה זו.
 
 #### rewrite_ttl
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 שכתוב ה-TTL בתגובות DNS.
 
@@ -354,8 +342,6 @@ title: פעולת כלל
 דורס את `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 הוספת רשומת OPT נוספת מסוג `edns0-subnet` עם קידומת ה-IP שצוינה לכל שאילתה כברירת מחדל.
 

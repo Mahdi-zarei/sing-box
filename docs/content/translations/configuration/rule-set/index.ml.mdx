@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: റൂൾ സെറ്റ്
 ---
 
 <Callout type="info" title="sing-box 1.14.0-ലെ മാറ്റങ്ങൾ">
@@ -17,18 +17,14 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
-
 ### ഘടന [#structure]
 
 <Tabs items={["ഇൻലൈൻ", "ലോക്കൽ ഫയൽ", "റിമോട്ട് ഫയൽ"]}>
 <Tab value="ഇൻലൈൻ">
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ഓപ്ഷണൽ
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: rule-set
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // അല്ലെങ്കിൽ []
+  "format": "source", // അല്ലെങ്കിൽ binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // അല്ലെങ്കിൽ []
+  "format": "source", // അല്ലെങ്കിൽ binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // അല്ലെങ്കിൽ {}
   "update_interval": "",
 
-  // Deprecated
+  // കാലഹരണപ്പെട്ടത്
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ title: rule-set
 
 ### ഇൻലൈൻ ഫീൽഡുകൾ [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 #### rules
 
 **ആവശ്യമാണ്**
@@ -126,7 +120,7 @@ title: rule-set
 
 <Callout type="info">
 
-sing-box 1.10.0 മുതൽ ഫയൽ പരിഷ്ക്കരിച്ചാൽ സ്വയമേവ റീലോഡ് ചെയ്യപ്പെടും.
+ഫയൽ പരിഷ്ക്കരിച്ചാൽ സ്വയമേവ റീലോഡ് ചെയ്യപ്പെടും.
 
 </Callout>
 

@@ -4,7 +4,7 @@ title: MASQUE کلائنٹ
 
 <Callout type="info" title="sing-box 1.15.0 سے" />
 
-`masque-client` اینڈ پوائنٹ ایک IP proxying over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)، CONNECT-IP) کلائنٹ ہے۔
+`masque-client` اینڈ پوائنٹ HTTP کے ذریعے IP پراکسی کے لیے کلائنٹ ہے ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)، CONNECT-IP)۔
 
 ## ساخت [#structure]
 
@@ -32,15 +32,15 @@ title: MASQUE کلائنٹ
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2 فیلڈز / QUIC فیلڈز
+  ... // UDP NAT فیلڈز
+  ... // ڈائل فیلڈز
 }
 ```
 
 <Callout type="info">
 
-جب مواد صرف ایک آئٹم ہو تو آپ JSON Array [] ٹیگ کو نظر انداز کر سکتے ہیں
+اگر صرف ایک آئٹم ہو تو آپ JSON ایرے کے مربع بریکٹ `[]` چھوڑ سکتے ہیں۔
 
 </Callout>
 

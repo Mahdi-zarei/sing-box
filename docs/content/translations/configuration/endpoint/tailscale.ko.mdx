@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 ### 구조
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // 또는 {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -89,7 +87,7 @@ Tailscale 상태를 저장하는 디렉터리입니다.
 
 #### ephemeral
 
-인스턴스를 임시 노드(https://tailscale.com/s/ephemeral-nodes)로 등록할지 여부를 나타냅니다.
+인스턴스를 [임시 노드](https://tailscale.com/s/ephemeral-nodes)로 등록할지 여부를 나타냅니다.
 
 #### hostname
 
@@ -135,8 +133,6 @@ iOS, tvOS 및 Android에서는 기본적으로 기기 이름이 사용됩니다.
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 ACL 적용을 위해 이 노드에 알릴 태그입니다.
 
 예: `["tag:server"]`
@@ -151,31 +147,21 @@ WireGuard 및 피어 간 트래픽을 수신 대기할 UDP 포트입니다.
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 다른 Tailscale 노드의 릴레이 연결을 수신 대기할 포트입니다.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 릴레이 서버에 대해 알릴 정적 엔드포인트입니다.
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 Tailscale용 시스템 TUN 인터페이스를 생성합니다.
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 사용자 지정 TUN 인터페이스 이름입니다. 기본적으로 `tailscale`(macOS에서는 `utun`)이 사용됩니다.
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 TUN MTU를 재정의합니다. 기본적으로 Tailscale 자체 MTU가 사용됩니다.
 
@@ -257,4 +243,4 @@ Tailscale 엔드포인트의 다이얼 필드는 컨트롤 플레인에 연결�
 
 ### 대화형 인증
 
-sing-box 대시보드 또는 모든 sing-box GUI 클라이언트의 `Tools` > `Endpoints`에서 엔드포인트를 인증하고 관리하십시오.
+sing-box 대시보드 또는 모든 sing-box GUI 클라이언트의 `도구` > `엔드포인트`에서 엔드포인트를 인증하고 관리하십시오.

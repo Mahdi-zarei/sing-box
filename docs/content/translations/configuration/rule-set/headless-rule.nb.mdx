@@ -26,8 +26,6 @@ title: Hodeløs regel
 
 ### Struktur [#structure]
 
-<Callout type="info" title="Siden sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Du kan utelate JSON-matriseparentesene `[]` når innholdet bare består av ett e
 Standardregelen bruker følgende samsvarslogikk:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `øvrige felt`
 
@@ -231,8 +230,6 @@ Match prosessbane.
 
 #### process_path_regex
 
-<Callout type="info" title="Siden sing-box 1.10.0" />
-
 <Callout type="info">
 
 Støttes bare på Linux, Windows og macOS.
@@ -253,8 +250,6 @@ Match Android-pakkenavn med regulært uttrykk.
 
 #### network_type
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android og Apple-plattformer.
@@ -267,8 +262,6 @@ Tilgjengelige verdier: `wifi`, `cellular`, `ethernet` og `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android og Apple-plattformer.
@@ -280,8 +273,6 @@ for eksempel mobilnett eller Delt internett (på Apple-plattformer).
 
 #### network_is_constrained
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Apple-plattformer.
@@ -292,8 +283,6 @@ Match hvis nettverket er i lavdatabruksmodus.
 
 #### network_interface_address
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 <Callout type="info">
 
 Støttes bare i grafiske klienter på Android og Apple-plattformer.
@@ -303,8 +292,6 @@ Støttes bare i grafiske klienter på Android og Apple-plattformer.
 Matcher adressen til nettverksgrensesnittet (samme verdier som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 

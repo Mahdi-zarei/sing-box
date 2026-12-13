@@ -43,7 +43,7 @@ title: Hysteria2
   "network": "tcp",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Pole QUIC
 
   "bbr_profile": "",
   "brutal_debug": false,
@@ -62,7 +62,7 @@ title: Hysteria2
     "http_client": {}
   },
 
-  ... // Dial Fields
+  ... // Pole vytáčení
 }
 ```
 
@@ -104,15 +104,11 @@ Koliduje s `realm`.
 
 #### server_ports
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 Seznam rozsahů portů serveru.
 
 Koliduje s `server_port` a `realm`.
 
 #### hop_interval
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 Interval přeskakování portů.
 

@@ -238,7 +238,7 @@ title: DNS-szabály
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Elavult
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Az alapértelmezett szabály a következő egyeztetési logikát használja:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`egyéb mezők`
 
 Ha egy rule-set csak egyetlen, `invert` nélküli alapértelmezett szabályt tartalmaz, a mezői a fenti logika szerint a külső szabályba olvasztottnak tekintendők; ellenkező esetben `other field`-ként egyeztetődik. A különböző rule-setek között mindig VAGY kapcsolat áll fenn.
 
@@ -404,8 +404,6 @@ Forrás IP CIDR egyeztetése.
 
 #### source_ip_is_private
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 Nem nyilvános forrás-IP egyeztetése.
 
 #### source_port
@@ -445,8 +443,6 @@ Csak Linuxon, Windowson és macOS-en támogatott.
 Folyamat elérési útjának egyeztetése.
 
 #### process_path_regex
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Clash-mód egyeztetése.
 
 #### network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Android és Apple platformok grafikus klienseiben támogatott.
@@ -506,8 +500,6 @@ Lehetséges értékek: `wifi`, `cellular`, `ethernet` és `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Android és Apple platformok grafikus klienseiben támogatott.
@@ -519,8 +511,6 @@ például mobilhálózat vagy Személyes hotspot (Apple platformokon).
 
 #### network_is_constrained
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Apple platformok grafikus klienseiben támogatott.
@@ -530,8 +520,6 @@ Csak az Apple platformok grafikus klienseiben támogatott.
 Akkor egyezik, ha a hálózat Alacsony adatforgalmú módban van.
 
 #### interface_address
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Interfészcím egyeztetése.
 
 #### network_interface_address
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 <Callout type="info">
 
 Csak az Android és Apple platformok grafikus klienseiben támogatott.
@@ -554,8 +540,6 @@ Csak az Android és Apple platformok grafikus klienseiben támogatott.
 A hálózati interfész (a `network_type` értékeivel azonos) címének egyeztetése.
 
 #### default_interface_address
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ A megadott DNS-kiszolgálók előnyben részesített tartományainak egyeztetés
 | `local`       | A hosts-bejegyzések, a szomszédfeloldással kapott gazdagépek és az mDNS helyi tartományok |
 | `mdns`        | Az mDNS helyi tartományok (`*.local.` és az IPv4/IPv6 link-local fordított zónák) |
 | `tailscale`   | A MagicDNS-gazdagépek és a DNS-útvonal-utótagok                              |
+| `openvpn`     | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `openconnect` | A VPN-kiszolgáló által küldött split DNS- és keresési tartományok            |
 | `ikev2`       | A VPN-kiszolgáló által küldött split DNS-tartományok                         |
 | `resolved`    | A systemd-resolved kapcsolatokból származó split DNS- és keresési tartományok |
@@ -659,13 +644,9 @@ Wi-Fi BSSID egyeztetése.
 
 #### rule_set
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 [Rule-set](/configuration/route/#rule_set) egyeztetése.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="A sing-box 1.9.0 verziója óta" />
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.10.0 verziójában">
 
@@ -676,8 +657,6 @@ A `rule_set_ipcidr_match_source` új neve `rule_set_ip_cidr_match_source`, a ré
 A rule-setekben lévő `ip_cidr` szabályelemek a forrás-IP-re egyeztetnek.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 A rule-setekben lévő `ip_cidr` szabályelemek a forrás-IP-re egyeztetnek.
 
@@ -699,8 +678,6 @@ A válaszegyeztetési mezőkhöz (`response_rcode`, `response_answer`, `response
 Az `ip_cidr`, `ip_is_private` és `ip_accept_any` mezőkhöz is kötelező, ha `evaluate` művelettel vagy válaszegyeztetési mezőkkel együtt használják őket.
 
 #### ip_accept_any
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 Akkor egyezik, ha a DNS-lekérdezés válasza legalább egy címet tartalmaz.
 
@@ -793,8 +770,6 @@ GeoIP egyeztetése a lekérdezés válaszával.
 
 #### ip_cidr
 
-<Callout type="info" title="A sing-box 1.9.0 verziója óta" />
-
 IP CIDR egyeztetése a lekérdezés válaszával.
 
 Régi címszűrő mezőként elavult. Helyette a `match_response` beállítással együtt használja;
@@ -802,16 +777,12 @@ lásd: [Migráció](/migration/#migrate-address-filter-fields-to-response-matchi
 
 #### ip_is_private
 
-<Callout type="info" title="A sing-box 1.9.0 verziója óta" />
-
 Privát IP egyeztetése a lekérdezés válaszával.
 
 Régi címszűrő mezőként elavult. Helyette a `match_response` beállítással együtt használja;
 lásd: [Migráció](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.14.0 verziójában">
 

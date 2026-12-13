@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // অথবা {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // অপ্রচলিত
+
+    "independent_cache": false,
+
+    // সরানো হয়েছে
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS ক্যাশের মেয়াদোত্তীর্ণ হওয�
 বিশেষ প্রয়োজনে প্রতিটি DNS সার্ভারের ক্যাশ আলাদা রাখে। চালু করলে পারফরম্যান্স সামান্য কমবে।
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
 
 LRU ক্যাশ ক্ষমতা।
 
@@ -141,8 +145,6 @@ LRU ক্যাশ ক্ষমতা।
 macOS-এর মতো পরিবেশে, যেখানে সিস্টেম DNS প্রক্সি ও ক্যাশ করে, এটি সমস্যা তৈরি করতে পারে।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 থেকে" />
 
 ডিফল্টভাবে প্রতিটি কোয়েরিতে নির্দিষ্ট IP প্রিফিক্সসহ একটি `edns0-subnet` OPT অতিরিক্ত রেকর্ড যোগ করে।
 

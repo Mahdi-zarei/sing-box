@@ -17,14 +17,10 @@ title: Conjunto de reglas
 
 </Callout>
 
-<Callout type="info" title="Desde sing-box 1.8.0" />
-
 ### Estructura
 
 <Tabs items={["En línea", "Archivo local", "Archivo remoto"]}>
 <Tab value="En línea">
-
-<Callout type="info" title="Desde sing-box 1.10.0" />
 
 ```json
 {
@@ -62,7 +58,7 @@ El conjunto de reglas remoto se almacena en caché si `experimental.cache_file.e
   "format": "source", // o binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // o {}
   "update_interval": "",
 
   // Obsoleto
@@ -101,8 +97,6 @@ Varias etiquetas son incompatibles con `type: inline`.
 
 ### Campos en línea
 
-<Callout type="info" title="Desde sing-box 1.10.0" />
-
 #### rules
 
 **Obligatorio**
@@ -127,7 +121,7 @@ Opcional cuando `path` o `url` usa `json` o `srs` como extensión.
 
 <Callout type="info">
 
-Desde sing-box 1.10.0, se recarga automáticamente si se modifica el archivo.
+Se recarga automáticamente si se modifica el archivo.
 
 </Callout>
 

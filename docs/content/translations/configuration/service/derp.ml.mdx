@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
-
 [derper](https://pkg.go.dev/tailscale.com/cmd/derper)-ന് സമാനമായ ഒരു Tailscale DERP സെർവറാണ് DERP സേവനം.
 
 ### ഘടന [#structure]
@@ -12,7 +10,7 @@ title: DERP
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // ലിസൺ ഫീൽഡുകൾ
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper കോൺഫിഗറേഷൻ ഫയൽ പാത.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP ക്ലയന്റ് ഫീൽഡുകൾ
 }
 ```
 
@@ -99,7 +97,7 @@ Derper കോൺഫിഗറേഷൻ ഫയൽ പാത.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ഡയൽ ഫീൽഡുകൾ
 }
 ```
 
@@ -109,7 +107,7 @@ Derper കോൺഫിഗറേഷൻ ഫയൽ പാത.
 - `server_port`: **ആവശ്യമാണ്** DERP സെർവർ പോർട്ട്.
 - `host`: ഇഷ്ടാനുസൃത DERP ഹോസ്റ്റ്നെയിം.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/)
+- `ഡയൽ ഫീൽഡുകൾ`: [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN സെർവർ ലിസൺ ഓപ്ഷനുകൾ.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // ലിസൺ ഫീൽഡുകൾ
 }
 ```
 
@@ -138,7 +136,7 @@ STUN സെർവർ ലിസൺ ഓപ്ഷനുകൾ.
 - `enabled`: **ആവശ്യമാണ്** STUN സെർവർ പ്രവർത്തനക്ഷമമാക്കുക.
 - `listen`: **ആവശ്യമാണ്** STUN സെർവർ ലിസൺ വിലാസം, ഡിഫോൾട്ടായി `::`.
 - `listen_port`: **ആവശ്യമാണ്** STUN സെർവർ ലിസൺ പോർട്ട്, ഡിഫോൾട്ടായി `3478`.
-- `other Listen Fields`: [ലിസൺ ഫീൽഡുകൾ](/configuration/shared/listen/)
+- `മറ്റ് ലിസൺ ഫീൽഡുകൾ`: [ലിസൺ ഫീൽഡുകൾ](/configuration/shared/listen/)
 
 `stun` മൂല്യം `__PORT__` എന്ന സംഖ്യയായി സജ്ജീകരിക്കുന്നത് താഴെ പറയുന്നത് കോൺഫിഗർ ചെയ്യുന്നതിന് തുല്യമാണ്:
 

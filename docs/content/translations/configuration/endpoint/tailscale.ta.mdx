@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
-
 ### கட்டமைப்பு [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // அல்லது {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // டயல் புலங்கள்
 }
 ```
 
@@ -135,8 +133,6 @@ iOS, tvOS மற்றும் Android இல் இயல்புநிலை
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 ACL அமலாக்க நோக்கங்களுக்காக இந்த முனைக்கு விளம்பரப்படுத்த வேண்டிய குறிச்சொற்கள்.
 
 எடுத்துக்காட்டு: `["tag:server"]`
@@ -151,31 +147,21 @@ WireGuard மற்றும் peer-to-peer போக்குவரத்த�
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 பிற Tailscale முனைகளிலிருந்து வரும் ரிலே இணைப்புகளுக்காகக் கேட்க வேண்டிய போர்ட்.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 ரிலே சர்வருக்கு விளம்பரப்படுத்த வேண்டிய நிலையான எண்ட்பாயின்ட்கள்.
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 Tailscale க்கு ஒரு கணினி TUN இடைமுகத்தை உருவாக்கு.
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 தனிப்பயன் TUN இடைமுகப் பெயர். இயல்புநிலையாக `tailscale` (அல்லது macOS இல் `utun`) பயன்படுத்தப்படும்.
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 TUN MTU ஐ மேலெழுது. இயல்புநிலையாக Tailscale இன் சொந்த MTU பயன்படுத்தப்படும்.
 
@@ -257,4 +243,4 @@ Tailscale எண்ட்பாயின்ட்களில் உள்ள �
 
 ### ஊடாடும் அங்கீகாரம் [#interactive-authentication]
 
-எண்ட்பாயின்ட்டை அங்கீகரிக்கவும் நிர்வகிக்கவும் sing-box டாஷ்போர்டில் அல்லது எந்தவொரு sing-box வரைகலை கிளையன்ட்டிலும் `Tools` > `Endpoints` ஐப் பயன்படுத்தவும்.
+எண்ட்பாயின்ட்டை அங்கீகரிக்கவும் நிர்வகிக்கவும் sing-box டாஷ்போர்டில் அல்லது எந்தவொரு sing-box வரைகலை கிளையன்ட்டிலும் `கருவிகள்` > `எண்ட்பாயிண்டுகள்` ஐப் பயன்படுத்தவும்.

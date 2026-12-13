@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 A DERP szolgáltatás egy Tailscale DERP-szerver, hasonló a [derper](https://pkg.go.dev/tailscale.com/cmd/derper) eszközhöz.
 
 ### Szerkezet [#structure]
@@ -12,7 +10,7 @@ A DERP szolgáltatás egy Tailscale DERP-szerver, hasonló a [derper](https://pk
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Objektumformátum:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP-kliens mezők
 }
 ```
 
@@ -99,7 +97,7 @@ Objektumformátum:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -109,7 +107,7 @@ Objektummezők:
 - `server_port`: **Kötelező** DERP-szerver portja.
 - `host`: Egyéni DERP állomásnév.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [Dial-mezők](/configuration/shared/dial/)
+- `Dial-mezők`: [Dial-mezők](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Objektumformátum:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Listen-mezők
 }
 ```
 

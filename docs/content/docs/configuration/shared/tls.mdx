@@ -313,8 +313,6 @@ If empty, a safe default list is used. The default cipher suites might change ov
 
 #### curve_preferences
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 Set of supported key exchange mechanisms. The order of the list is ignored, and key exchange mechanisms are chosen
 from this list using an internal preference order by Golang.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Client only**
 
 List of SHA-256 hashes of server certificate public keys, in base64 format.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Client only**
 
 Client certificate chain line array, in PEM format.
 
 #### client_certificate_path
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 **Client only**
 
@@ -396,15 +388,11 @@ The path to client certificate chain, in PEM format.
 
 #### client_key
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Client only**
 
 Client private key line array, in PEM format.
 
 #### client_key_path
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 **Client only**
 
@@ -430,8 +418,6 @@ The path to the server private key, in PEM format.
 
 #### client_authentication
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Server only**
 
 The type of client authentication to use.
@@ -449,15 +435,11 @@ if this option is set to `verify-if-given`, or `require-and-verify`.
 
 #### client_certificate
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Server only**
 
 Client certificate chain line array, in PEM format.
 
 #### client_certificate_path
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 **Server only**
 
@@ -481,8 +463,6 @@ The hash is computed over the whole DER-encoded certificate, see [certificate_sh
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Server only**
 
 List of SHA-256 hashes of client certificate public keys, in base64 format.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX may only improve performance when `splice(2)` is available (both ends mu
 Enable kernel TLS transmit support.
 
 #### kernel_rx
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ If empty, load from DNS will be attempted.
 
 #### query_server_name
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 **Client only**
 
 Overrides the domain name used for ECH HTTPS record queries.
@@ -696,8 +670,6 @@ Overrides the domain name used for ECH HTTPS record queries.
 If empty, `server_name` is used for queries.
 
 #### fragment
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 **Client only**
 
@@ -717,8 +689,6 @@ because the target is considered to be local or behind a transparent proxy.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Since sing-box 1.12.0" />
-
 **Client only**
 
 The fallback value used when TLS segmentation cannot automatically determine the wait time.
@@ -726,8 +696,6 @@ The fallback value used when TLS segmentation cannot automatically determine the
 `500ms` is used by default.
 
 #### record_fragment
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 **Client only**
 

@@ -238,7 +238,7 @@ title: DNS kuralı
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Kullanımdan kaldırıldı
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Varsayılan kural aşağıdaki eşleştirme mantığını kullanır:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`diğer alanlar`
 
 Bir rule-set, `invert` içermeyen tek bir varsayılan kuraldan oluşuyorsa alanları yukarıdaki mantığa göre dış kurala birleştirilmiş kabul edilir; aksi hâlde `other field` olarak eşleştirilir. Farklı rule-set’ler her zaman VEYA anlamını korur.
 
@@ -288,7 +288,7 @@ Bir rule-set, `invert` içermeyen tek bir varsayılan kuraldan oluşuyorsa alanl
 
 #### inbound
 
-[Inbound](/configuration/inbound/) etiketleri.
+[Gelen bağlantı](/configuration/inbound/) etiketleri.
 
 #### ip_version
 
@@ -356,7 +356,7 @@ Kullanıcı adı; ayrıntılar için ilgili inbound’a bakın.
 
 #### protocol
 
-Koklama (sniff) ile algılanan protokol; ayrıntılar için [Sniff](/configuration/route/sniff/) bölümüne bakın.
+Koklama (sniff) ile algılanan protokol; ayrıntılar için [Protokol Algılama](/configuration/route/sniff/) bölümüne bakın.
 
 #### domain
 
@@ -400,8 +400,6 @@ Kaynak IP CIDR’ı eşleştirir.
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 Genel olmayan kaynak IP’yi eşleştirir.
 
 #### source_port
@@ -441,8 +439,6 @@ Yalnızca Linux, Windows ve macOS’ta desteklenir.
 İşlem yolunu eşleştirir.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ Clash modunu eşleştirir.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -502,8 +496,6 @@ Kullanılabilir değerler: `wifi`, `cellular`, `ethernet` ve `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -515,8 +507,6 @@ maliyetli (Apple platformlarında) kabul ediliyorsa eşleşir.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -526,8 +516,6 @@ Yalnızca Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ Az Veri Modu’ndaysa eşleşir.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ Arayüz adresini eşleştirir.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -550,8 +536,6 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ arayüzünün (değerleri `network_type` ile aynıdır) adresini eşleştirir.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ Belirtilen DNS sunucularının tercih ettiği alan adlarını eşleştirir.
 | `local`       | hosts girdileri, komşu çözümlemeyle bulunan ana bilgisayarlar ve mDNS yerel alan adları |
 | `mdns`        | mDNS yerel alan adları (`*.local.` ve IPv4/IPv6 link-local ters bölgeleri)   |
 | `tailscale`   | MagicDNS ana bilgisayarları ve DNS yönlendirme sonekleri                     |
+| `openvpn`     | VPN sunucusunun gönderdiği split DNS ve arama alan adları                    |
 | `openconnect` | VPN sunucusunun gönderdiği split DNS ve arama alan adları                    |
 | `ikev2`       | VPN sunucusunun gönderdiği split DNS alan adları                             |
 | `resolved`    | systemd-resolved bağlantılarındaki split DNS ve arama alan adları            |
@@ -655,13 +640,9 @@ WiFi BSSID’sini eşleştirir.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 [Rule-set](/configuration/route/#rule_set) eşleştirir.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 sürümünden itibaren" />
 
 <Callout type="error" title="sing-box 1.10.0 sürümünde kullanımdan kaldırıldı">
 
@@ -672,8 +653,6 @@ WiFi BSSID’sini eşleştirir.
 Rule-set’lerdeki `ip_cidr` kural öğelerinin kaynak IP ile eşleşmesini sağlar.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 Rule-set’lerdeki `ip_cidr` kural öğelerinin kaynak IP ile eşleşmesini sağlar.
 
@@ -694,8 +673,6 @@ Yanıt eşleştirme alanları (`response_rcode`, `response_answer`, `response_ns
 `ip_cidr`, `ip_is_private` ve `ip_accept_any`, `evaluate` veya yanıt eşleştirme alanlarıyla birlikte kullanıldığında da zorunludur.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 DNS sorgu yanıtı en az bir adres içerdiğinde eşleşir.
 
@@ -788,8 +765,6 @@ GeoIP’yi sorgu yanıtıyla eşleştirir.
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 sürümünden itibaren" />
-
 IP CIDR’ı sorgu yanıtıyla eşleştirir.
 
 Eski bir adres filtreleme alanı olarak kullanımdan kaldırılmıştır. Bunun yerine `match_response` ile birlikte kullanın;
@@ -797,16 +772,12 @@ bkz. [Geçiş](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 sürümünden itibaren" />
-
 Özel IP’yi sorgu yanıtıyla eşleştirir.
 
 Eski bir adres filtreleme alanı olarak kullanımdan kaldırılmıştır. Bunun yerine `match_response` ile birlikte kullanın;
 bkz. [Geçiş](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 <Callout type="error" title="sing-box 1.14.0 sürümünde kullanımdan kaldırıldı">
 

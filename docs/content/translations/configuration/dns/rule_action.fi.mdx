@@ -22,8 +22,6 @@ title: DNS-säännön toiminto
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 ### Rakenne [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS-säännön toiminto
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Toiminnon kentät
 }
 ```
 
@@ -65,7 +63,7 @@ ei ole täsmännyt.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // oletus
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Kun `speculative` on käytössä, kysely lähetetään heti, kun sääntö täsm
 odottavien race-sääntöjen kanssa; sen vastausta käytetään vasta, kun yksikään race-sääntö ei ole täsmännyt.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 <Callout type="error" title="Vanhentunut sing-box 1.14.0:ssa">
 
@@ -296,8 +292,6 @@ Jos tämä ei ole käytössä, `method` korvataan tilapäisesti arvolla `drop`, 
 Ei käytettävissä, kun `method` on drop.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 ```json
 {

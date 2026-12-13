@@ -4,7 +4,7 @@ title: Διακομιστής MASQUE
 
 <Callout type="info" title="Από το sing-box 1.15.0" />
 
-Το endpoint `masque-server` είναι διακομιστής διοχέτευσης IP μέσω HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
+Το τελικό σημείο `masque-server` είναι διακομιστής διοχέτευσης IP μέσω HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## Δομή [#structure]
 
@@ -13,7 +13,7 @@ title: Διακομιστής MASQUE
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // Πεδία Listen
 
   "version": [],
   "users": [
@@ -30,8 +30,8 @@ title: Διακομιστής MASQUE
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // Πεδία HTTP2 / Πεδία QUIC
+  ... // Πεδία UDP NAT
 }
 ```
 

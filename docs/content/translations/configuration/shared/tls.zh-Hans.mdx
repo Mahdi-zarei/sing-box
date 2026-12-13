@@ -311,8 +311,6 @@ TLS 1.3 仅在 Windows 11 或 Windows Server 2022 及后续版本上协商。
 
 #### curve_preferences
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 支持的密钥交换机制集合。列表的顺序被忽略，密钥交换机制通过 Golang 的内部偏好顺序从此列表中选择。
 
 可用值，同时也是默认列表：
@@ -359,8 +357,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅客户端**
 
 服务器证书公钥的 SHA-256 哈希列表，base64 格式。
@@ -377,15 +373,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅客户端**
 
 客户端证书链行数组，PEM 格式。
 
 #### client_certificate_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **仅客户端**
 
@@ -393,15 +385,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_key
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅客户端**
 
 客户端私钥行数组，PEM 格式。
 
 #### client_key_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **仅客户端**
 
@@ -427,8 +415,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅服务器**
 
 要使用的客户端身份验证类型。
@@ -446,15 +432,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅服务器**
 
 客户端证书链行数组，PEM 格式。
 
 #### client_certificate_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **仅服务器**
 
@@ -478,8 +460,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅服务器**
 
 客户端证书公钥的 SHA-256 哈希列表，base64 格式。
@@ -495,8 +475,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ kTLS TX 仅当 `splice(2)` 可用时（两端经过握手后必须为没有附�
 启用内核 TLS 发送支持。
 
 #### kernel_rx
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -681,8 +657,6 @@ ECH 配置路径，PEM 格式。
 
 #### query_server_name
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **仅客户端**
 
 覆盖用于 ECH HTTPS 记录查询的域名。
@@ -690,8 +664,6 @@ ECH 配置路径，PEM 格式。
 如果为空，使用 `server_name` 查询。
 
 #### fragment
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 **仅客户端**
 
@@ -710,8 +682,6 @@ ECH 配置路径，PEM 格式。
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 **仅客户端**
 
 当 TLS 分段无法自动确定等待时间时使用的回退值。
@@ -719,8 +689,6 @@ ECH 配置路径，PEM 格式。
 默认使用 `500ms`。
 
 #### record_fragment
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 **仅客户端**
 
@@ -794,7 +762,7 @@ ACME 数据存储目录。
 
 | 值                  | 供应商           |
 |--------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt`（默认） | Let's Encrypt |
 | `zerossl`          | ZeroSSL       |
 | `https://...`      | 自定义           |
 

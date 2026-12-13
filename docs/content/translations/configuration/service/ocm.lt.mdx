@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
+<Callout type="error" title="Pašalinta sing-box 1.14.10 versijoje">
+
+OCM paslauga buvo pašalinta sing-box 1.14.10 versijoje. Toks naudojimas neturi jokios vertės; vietoj jo naudokite ADE. Ši paslauga jau seniai negali tinkamai veikti ir kelia riziką.
+
+</Callout>
 
 OCM (OpenAI Codex Multiplexer) paslauga yra tankinimo paslauga, leidžianti nuotoliniu būdu pasiekti savo vietinę OpenAI Codex prenumeratą naudojant pasirinktinius žetonus.
 
@@ -14,7 +18,7 @@ Ji atlieka OAuth autentifikavimą su OpenAI API jūsų vietiniame kompiuteryje, 
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Listen laukai
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS konfigūracija; žr. [TLS](/configuration/shared/tls/#inbound).
 Pridėkite į `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # nustatyti kaip numatytąjį profilį
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # jei naujausias modelis dar viešai neprieinamas
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Pridėkite į `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # nustatyti kaip numatytąjį profilį
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # jei naujausias modelis dar viešai neprieinamas
 # model_reasoning_effort = "xhigh"
 ```
 

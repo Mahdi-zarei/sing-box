@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: రూల్ సెట్
 ---
 
 <Callout type="info" title="sing-box 1.14.0 లో మార్పులు">
@@ -17,18 +17,14 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 ### నిర్మాణం [#structure]
 
 <Tabs items={["ఇన్‌లైన్", "స్థానిక ఫైల్", "రిమోట్ ఫైల్"]}>
 <Tab value="ఇన్‌లైన్">
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ఐచ్ఛికం
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: rule-set
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // లేదా []
+  "format": "source", // లేదా binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // లేదా []
+  "format": "source", // లేదా binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // లేదా {}
   "update_interval": "",
 
-  // Deprecated
+  // వాడుకలో లేదు
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ title: rule-set
 
 ### ఇన్‌లైన్ ఫీల్డ్‌లు [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 #### rules
 
 **అవసరం**
@@ -126,7 +120,7 @@ title: rule-set
 
 <Callout type="info">
 
-sing-box 1.10.0 నుండి ఫైల్ మార్చబడితే స్వయంచాలకంగా రీలోడ్ చేయబడుతుంది.
+ఫైల్ మార్చబడితే స్వయంచాలకంగా రీలోడ్ చేయబడుతుంది.
 
 </Callout>
 

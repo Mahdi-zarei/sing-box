@@ -26,8 +26,6 @@ title: Fristående regel
 
 ### Struktur [#structure]
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Du kan utelämna JSON-arrayklamrarna `[]` när innehållet bara består av ett o
 Standardregeln använder följande matchningslogik:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `övriga fält`
 
@@ -231,8 +230,6 @@ Matcha processökväg.
 
 #### process_path_regex
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux, Windows och macOS.
@@ -253,8 +250,6 @@ Matcha Android-paketnamn med reguljärt uttryck.
 
 #### network_type
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -267,8 +262,6 @@ Tillgängliga värden: `wifi`, `cellular`, `ethernet` och `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -280,8 +273,6 @@ t.ex. mobilnät eller internetdelning (på Apple-plattformar).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Apple-plattformar.
@@ -292,8 +283,6 @@ Matcha om nätverket är i läget Låg dataförbrukning.
 
 #### network_interface_address
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -303,8 +292,6 @@ Stöds endast i grafiska klienter på Android och Apple-plattformar.
 Matchar adress för nätverksgränssnitt (samma värden som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 

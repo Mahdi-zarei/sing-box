@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 DERP سروس ایک Tailscale DERP سرور ہے، جو [derper](https://pkg.go.dev/tailscale.com/cmd/derper) سے مشابہ ہے۔
 
 ### ساخت [#structure]
@@ -12,7 +10,7 @@ DERP سروس ایک Tailscale DERP سرور ہے، جو [derper](https://pkg.go
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // لسن فیلڈز
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper کنفیگریشن فائل پاتھ۔
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP کلائنٹ فیلڈز
 }
 ```
 
@@ -99,7 +97,7 @@ Derper کنفیگریشن فائل پاتھ۔
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ڈائل فیلڈز
 }
 ```
 
@@ -109,7 +107,7 @@ Derper کنفیگریشن فائل پاتھ۔
 - `server_port`: **لازمی** DERP سرور کا پورٹ۔
 - `host`: کسٹم DERP ہوسٹ نام۔
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ڈائل فیلڈز](/configuration/shared/dial/)
+- `ڈائل فیلڈز`: [ڈائل فیلڈز](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN سرور سننے کے اختیارات۔
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // لسن فیلڈز
 }
 ```
 
@@ -138,7 +136,7 @@ STUN سرور سننے کے اختیارات۔
 - `enabled`: **لازمی** STUN سرور فعال کریں۔
 - `listen`: **لازمی** STUN سرور سننے کا پتہ، ڈیفالٹ `::`۔
 - `listen_port`: **لازمی** STUN سرور سننے کا پورٹ، ڈیفالٹ `3478`۔
-- `other Listen Fields`: [لسن فیلڈز](/configuration/shared/listen/)
+- `دیگر لسن فیلڈز`: [لسن فیلڈز](/configuration/shared/listen/)
 
 `stun` کی قدر کو `__PORT__` نمبر پر سیٹ کرنا درج ذیل کنفیگریشن کے برابر ہے:
 

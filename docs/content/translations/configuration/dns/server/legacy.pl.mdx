@@ -73,12 +73,12 @@ Transport RCode jest często używany do blokowania zapytań. Używaj go razem z
 
 | RCode | Opis |
 |---|---|
-| `success` | `No error` |
-| `format_error` | `Format error` |
-| `server_failure` | `Server failure` |
-| `name_error` | `Non-existent domain` |
-| `not_implemented` | `Not implemented` |
-| `refused` | `Query refused` |
+| `success` | `Brak błędu` |
+| `format_error` | `Błąd formatu` |
+| `server_failure` | `Błąd serwera` |
+| `name_error` | `Nieistniejąca domena` |
+| `not_implemented` | `Niezaimplementowano` |
+| `refused` | `Odrzucono zapytanie` |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Tag połączenia wychodzącego używanego do łączenia się z serwerem DNS.
 Jeśli puste, zostanie użyte domyślne połączenie wychodzące.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 Domyślnie dołącza do każdego zapytania dodatkowy rekord OPT `edns0-subnet` z określonym prefiksem IP.
 

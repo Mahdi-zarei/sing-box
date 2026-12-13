@@ -99,6 +99,7 @@ Linux、Windows、およびmacOSでのみサポートされています。
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -249,8 +250,6 @@ Linuxでのみサポートされています。
 
 #### address
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 tunインターフェイスのIPv4およびIPv6プレフィックス。
 
 #### inet4_address
@@ -327,8 +326,6 @@ GSOは透過プロキシのシナリオでは利点がないため非推奨と�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0以降" />
-
 <Callout type="info">
 
 `auto_route`が有効なLinuxでのみサポートされています。
@@ -361,23 +358,17 @@ Linuxでは常に`auto_redirect`の使用を推奨します。より優れたル
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 `auto_route`によって生成されるLinux iproute2のテーブルインデックス。
 
 デフォルトは`2022`です。
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 `auto_route`によって生成されるLinux iproute2のルール開始インデックス。
 
 デフォルトは`9000`です。
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 <Callout type="info">
 
@@ -403,15 +394,11 @@ Androidでは、グラフィカルクライアントのrootサービスまたは
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 `auto_redirect`で使用する接続の入力マーク。
 
 デフォルトは`0x2023`です（Androidでは`0x400000`）。
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 `auto_redirect`で使用する接続の出力マーク。
 
@@ -419,23 +406,17 @@ Androidでは、グラフィカルクライアントのrootサービスまたは
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 `auto_redirect`の事前マッチングで使用する接続のリセットマーク。
 
 デフォルトは`0x2025`です（Androidでは`0x600000`）。
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 `auto_redirect`の事前マッチングで使用するNFQueue番号。
 
 デフォルトは`100`です。
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18以降" />
 
 `auto_redirect`によって生成されるLinux iproute2のフォールバックルールのインデックス。
 
@@ -445,8 +426,6 @@ Androidでは、グラフィカルクライアントのrootサービスまたは
 デフォルトは`32768`です。
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 <Callout type="info">
 
@@ -461,8 +440,6 @@ MPTCPはプロトコルの制約により透過プロキシできません。
 有効にすると、MPTCP接続はsing-boxをバイパスして直接接続します。無効の場合、エラーを避けるためにデフォルトで拒否されます。
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 ループバックアドレスは、指定したアドレスへのTCP接続を送信元アドレスに接続させます。
 
@@ -492,8 +469,6 @@ MPTCPはプロトコルの制約により透過プロキシできません。
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 `auto_route`が有効な場合に、デフォルトの代わりにカスタムルートを使用します。
 
 #### inet4_route_address
@@ -519,8 +494,6 @@ MPTCPはプロトコルの制約により透過プロキシできません。
 `auto_route`が有効な場合に、デフォルトの代わりにカスタムルートを使用します。
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 `auto_route`が有効な場合に、カスタムルートを除外します。
 
@@ -551,8 +524,6 @@ MPTCPはプロトコルの制約により透過プロキシできません。
 <Tabs items={["auto_redirectが有効な場合", "auto_redirectが無効な場合"]}>
 <Tab value="auto_redirectが有効な場合">
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 <Callout type="info">
 
 Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有効化が必要です。
@@ -566,8 +537,6 @@ Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有
 
 </Tab>
 <Tab value="auto_redirectが無効な場合">
-
-<Callout type="info" title="sing-box 1.11.0以降" />
 
 指定したルールセット内の宛先IP CIDRルールをルートに追加します。`route_address`への追加と同等です。
 一致しないトラフィックはsing-boxのルートをバイパスします。
@@ -583,8 +552,6 @@ Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有
 <Tabs items={["auto_redirectが有効な場合", "auto_redirectが無効な場合"]}>
 <Tab value="auto_redirectが有効な場合">
 
-<Callout type="info" title="sing-box 1.10.0以降" />
-
 <Callout type="info">
 
 Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有効化が必要です。
@@ -597,8 +564,6 @@ Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有
 </Tab>
 <Tab value="auto_redirectが無効な場合">
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 指定したルールセット内の宛先IP CIDRルールをルートに追加します。`route_exclude_address`への追加と同等です。
 一致したトラフィックはsing-boxのルートをバイパスします。
 
@@ -610,7 +575,7 @@ Linuxでのみサポートされており、`auto_route`と`auto_redirect`の有
 
 #### endpoint_independent_nat
 
-このオプションはsing-box 1.11.0以降効果がなく、設定から削除できます。
+このオプションは効果がなく、設定から削除できます。
 
 sing-box 1.14.0以降は、[UDP NATフィールド](/configuration/shared/udp-nat/)を使用して
 マッピングとフィルタリングの動作をカスタマイズしてください。

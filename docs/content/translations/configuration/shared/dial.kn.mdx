@@ -55,13 +55,13 @@ title: ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // ಅಥವಾ {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -124,8 +122,6 @@ netfilter ರೂಟಿಂಗ್ ಮಾರ್ಕ್ ಹೊಂದಿಸಿ.
 ಲಿಸನರ್ ವಿಳಾಸವನ್ನು ಮರುಬಳಕೆ ಮಾಡಿ.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -161,13 +157,11 @@ TCP Multi Path ಸಕ್ರಿಯಗೊಳಿಸಿ.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 TCP ಕೀಪ್ ಅಲೈವ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ">
+<Callout type="info">
 
 ಡೀಫಾಲ್ಟ್ ಮೌಲ್ಯವನ್ನು `10m` ನಿಂದ `5m` ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ.
 
@@ -178,8 +172,6 @@ TCP ಕೀಪ್ ಅಲೈವ್ ಆರಂಭಿಕ ಅವಧಿ.
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `5m` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 TCP ಕೀಪ್ ಅಲೈವ್ ಮಧ್ಯಂತರ.
 
@@ -216,8 +208,6 @@ UDP ಫ್ರಾಗ್ಮೆಂಟೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸ
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 `auto_detect_interface` ಸಕ್ರಿಯಗೊಳಿಸಿದ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -238,8 +228,6 @@ UDP ಫ್ರಾಗ್ಮೆಂಟೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸ
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 `auto_detect_interface` ಸಕ್ರಿಯಗೊಳಿಸಿದ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -254,8 +242,6 @@ UDP ಫ್ರಾಗ್ಮೆಂಟೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸ
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 `auto_detect_interface` ಸಕ್ರಿಯಗೊಳಿಸಿದ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -267,8 +253,6 @@ UDP ಫ್ರಾಗ್ಮೆಂಟೇಶನ್ ಸಕ್ರಿಯಗೊಳಿಸ
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆದ್ಯತೆಯವುಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ಉಳಿದ ಎಲ್ಲಾ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
 
 <Callout type="info">
 

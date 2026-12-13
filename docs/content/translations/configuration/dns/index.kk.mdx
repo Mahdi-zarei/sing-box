@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // немесе {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Ескірген
+
+    "independent_cache": false,
+
+    // Жойылған
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS кэшінің мерзімі өтуін өшіру.
 Арнайы мақсаттар үшін әр DNS серверінің кэшін тәуелсіз етеді. Қосылса, өнімділікті сәл төмендетеді.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
 
 LRU кэшінің сыйымдылығы.
 
@@ -141,8 +145,6 @@ LRU кэшінің сыйымдылығы.
 кэштейтін macOS сияқты орталарда қиындық тудыруы мүмкін.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 нұсқасынан бастап" />
 
 Әдепкі бойынша әр сұрауға көрсетілген IP префиксі бар `edns0-subnet` OPT қосымша жазбасын қосады.
 

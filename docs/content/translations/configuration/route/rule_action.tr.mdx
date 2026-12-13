@@ -35,10 +35,10 @@ title: Kural Eylemi
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // varsayılan
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options alanları
 }
 ```
 
@@ -56,8 +56,6 @@ Aşağıdaki `route-options` alanlarına bakın.
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca `auto_redirect` etkinleştirilmiş Linux sistemlerde desteklenir.
@@ -69,7 +67,7 @@ Yalnızca `auto_redirect` etkinleştirilmiş Linux sistemlerde desteklenir.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options alanları
 }
 ```
 
@@ -91,14 +89,14 @@ Aşağıdaki `route-options` alanlarına bakın.
 
 <Callout type="info" title="sing-box 1.13.0 sürümündeki değişiklikler">
 
-sing-box 1.13.0 sürümünden itibaren `reject` eylemini kullanarak ICMP yankı (ping) isteklerini reddedebilir (veya doğrudan yanıtlayabilirsiniz).
+`reject` eylemini kullanarak ICMP yankı (ping) isteklerini reddedebilir (veya doğrudan yanıtlayabilirsiniz).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // varsayılan
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ Hiçbir protokol algılanmazsa aşağıdaki bağlantı noktaları varsayılan ol
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
-
 Güvenlik duvarlarını atlamak için TLS el sıkışmalarını parçalar.
 
 Bu özellik **düz metin paket eşleştirmesine** dayalı basit güvenlik duvarlarını aşmak için tasarlanmıştır ve gerçek sansürü aşmak için kullanılmamalıdır.
@@ -228,15 +224,11 @@ Ayrıca gerçek bekleme süresi 20ms’den azsa hedefin yerel veya saydam bir pr
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
-
 TLS bölümlemesi bekleme süresini otomatik olarak belirleyemediğinde kullanılan yedek değer.
 
 Varsayılan olarak `500ms` kullanılır.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 Güvenlik duvarlarını atlamak için TLS el sıkışmasını birden fazla TLS kaydına parçalar.
 
@@ -315,8 +307,6 @@ Varsayılan olarak `dns.strategy` kullanılır.
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
-
 Bu sorguda önbelleği ve önbelleğe kaydetmeyi devre dışı bırakır.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ Bu sorguda önbelleği ve önbelleğe kaydetmeyi devre dışı bırakır.
 Bu sorguda iyimser DNS önbelleğe almayı devre dışı bırakır.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 DNS yanıtlarındaki TTL değerini yeniden yazar.
 
@@ -340,8 +328,6 @@ Bu arama için DNS sorgusu zaman aşımını geçersiz kılar.
 `dns.timeout` değerini geçersiz kılar.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 Varsayılan olarak her sorguya belirtilen IP önekiyle bir `edns0-subnet` OPT ek kaydı ekler.
 

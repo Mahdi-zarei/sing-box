@@ -26,8 +26,6 @@ title: Regra headless
 
 ### Estrutura
 
-<Callout type="info" title="Desde o sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Você pode omitir os colchetes de array JSON [] quando o conteúdo tiver apenas 
 A regra padrão usa a seguinte lógica de correspondência:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `outros campos`
 
@@ -231,8 +230,6 @@ Corresponde ao caminho do processo.
 
 #### process_path_regex
 
-<Callout type="info" title="Desde o sing-box 1.10.0" />
-
 <Callout type="info">
 
 Compatível apenas com Linux, Windows e macOS.
@@ -253,8 +250,6 @@ Corresponde ao nome do pacote Android por expressão regular.
 
 #### network_type
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Compatível apenas com os clientes gráficos para Android e plataformas Apple.
@@ -267,8 +262,6 @@ Valores disponíveis: `wifi`, `cellular`, `ethernet` e `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Compatível apenas com os clientes gráficos para Android e plataformas Apple.
@@ -280,8 +273,6 @@ como a rede celular ou um Acesso Pessoal (em plataformas Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Desde o sing-box 1.11.0" />
-
 <Callout type="info">
 
 Compatível apenas com os clientes gráficos para plataformas Apple.
@@ -292,8 +283,6 @@ Corresponde se a rede estiver no Modo Dados Reduzidos.
 
 #### network_interface_address
 
-<Callout type="info" title="Desde o sing-box 1.13.0" />
-
 <Callout type="info">
 
 Compatível apenas com os clientes gráficos para Android e plataformas Apple.
@@ -303,8 +292,6 @@ Compatível apenas com os clientes gráficos para Android e plataformas Apple.
 Corresponde ao endereço da interface de rede (mesmos valores de `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Desde o sing-box 1.13.0" />
 
 <Callout type="info">
 

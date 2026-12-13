@@ -22,8 +22,6 @@ title: Akce pravidla DNS
 
 </Callout>
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 ### Struktura [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: Akce pravidla DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Pole akce
 }
 ```
 
@@ -65,7 +63,7 @@ nevyhovělo.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // výchozí
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Při povolení `speculative` se dotaz odešle ihned po shodě pravidla, souběž
 čekajícími pravidly `race`; jeho odpověď se použije teprve tehdy, pokud žádné z pravidel `race` nevyhovělo.
 
 #### strategy
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="error" title="Zastaralé v sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Pokud není povoleno, `method` se po 50 spuštěních během 30 s dočasně pře
 Není dostupné, pokud je `method` nastaveno na `drop`.
 
 ### predefined
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 ```json
 {

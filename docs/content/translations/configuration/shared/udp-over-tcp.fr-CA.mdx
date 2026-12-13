@@ -57,7 +57,7 @@ Le client demande l’adresse magique au protocole proxy de couche supérieure p
 |------|----------|-------|--------|----------|
 | u8   | variable | u16be | u16be    | variable |
 
-**ATYP / address / port** : utilise le format d’adresse SOCKS, mais avec des types d’adresse différents :
+**ATYP / adresse / port** : utilise le format d’adresse SOCKS, mais avec des types d’adresse différents :
 
 | ATYP   | Type d’adresse |
 |--------|--------------|
@@ -77,7 +77,7 @@ La version 2 du protocole utilise une nouvelle adresse magique : `sp.v2.udp-ove
 
 **isConnect** : définissez-le sur 1 pour indiquer que le flux utilise le format connect, ou sur 0 pour le désactiver.
 
-**ATYP / address / port** : destination de la requête, au format d’adresse SOCKS.
+**ATYP / adresse / port** : destination de la requête, au format d’adresse SOCKS.
 
 ##### Format du flux connect [#connect-stream-format]
 

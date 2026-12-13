@@ -53,11 +53,11 @@ title: UDP over TCP
 
 #### รูปแบบสตรีม [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | ที่อยู่ | พอร์ต | ความยาว | ข้อมูล |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | ไม่คงที่ | u16be | u16be  | ไม่คงที่ |
 
-**ATYP / address / port**: ใช้รูปแบบที่อยู่ของ SOCKS แต่มีประเภทที่อยู่ต่างกัน:
+**ATYP / ที่อยู่ / พอร์ต**: ใช้รูปแบบที่อยู่ของ SOCKS แต่มีประเภทที่อยู่ต่างกัน:
 
 | ATYP   | ประเภทที่อยู่  |
 |--------|---------------|
@@ -71,19 +71,19 @@ title: UDP over TCP
 
 ##### รูปแบบคำขอ [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | ที่อยู่ | พอร์ต |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | ไม่คงที่ | u16be |
 
 **isConnect**: ตั้งค่าเป็น 1 เพื่อระบุว่าสตรีมใช้รูปแบบ connect และ 0 เพื่อปิดใช้งาน
 
-**ATYP / address / port**: ปลายทางของคำขอ ใช้รูปแบบที่อยู่ของ SOCKS
+**ATYP / ที่อยู่ / พอร์ต**: ปลายทางของคำขอ ใช้รูปแบบที่อยู่ของ SOCKS
 
 ##### รูปแบบสตรีมแบบ connect [#connect-stream-format]
 
-| length | data     |
+| ความยาว | ข้อมูล |
 |--------|----------|
-| u16be  | variable |
+| u16be  | ไม่คงที่ |
 
 ##### รูปแบบสตรีมแบบ non-connect [#non-connect-stream-format]
 

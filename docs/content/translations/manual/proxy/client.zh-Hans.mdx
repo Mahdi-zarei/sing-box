@@ -54,8 +54,8 @@ sing-box 继承并发展了 clash-premium 的 TUN 入站（L3 到 L4 转换）�
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN 接口]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. 路由 .-> tun
+    linux -. iproute2 路由/规则 .-> tun
     tun --> stack[sing-tun TCP/IP 栈]
     assemble([L3 到 L4 组装])
     stack --> assemble

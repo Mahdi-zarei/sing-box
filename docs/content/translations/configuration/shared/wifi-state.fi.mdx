@@ -23,19 +23,15 @@ sing-box voi valvoa Wi-Fi-tilaa, jotta `wifi_ssid`- ja `wifi_bssid`-pohjaiset re
 
 ### Linux
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 Seuraavia taustajärjestelmiä tuetaan, ja ne tunnistetaan automaattisesti tärkeysjärjestyksessä:
 
 | Taustajärjestelmä | Rajapinta |
 |------------------|-------------|
 | NetworkManager   | D-Bus       |
 | IWD              | D-Bus       |
-| wpa_supplicant   | Unix socket |
+| wpa_supplicant   | Unix-pistoke |
 | ConnMan          | D-Bus       |
 
 ### Windows
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 Käyttää Windowsin WLAN API -rajapintaa.

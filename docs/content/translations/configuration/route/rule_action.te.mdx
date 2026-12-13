@@ -35,10 +35,10 @@ title: నియమ చర్య
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // డిఫాల్ట్
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ఫీల్డ్‌లు
 }
 ```
 
@@ -56,8 +56,6 @@ title: నియమ చర్య
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 `auto_redirect` ప్రారంభించబడిన Linux లో మాత్రమే మద్దతు ఉంది.
@@ -69,7 +67,7 @@ title: నియమ చర్య
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ఫీల్డ్‌లు
 }
 ```
 
@@ -91,14 +89,14 @@ auto-redirect కాని కనెక్షన్‌లు మరియు ఇ
 
 <Callout type="info" title="sing-box 1.13.0 లో మార్పులు">
 
-sing-box 1.13.0 నుండి, `reject` చర్యను ఉపయోగించి ICMP echo (ping) అభ్యర్థనలను తిరస్కరించవచ్చు (లేదా నేరుగా బదులివ్వవచ్చు).
+`reject` చర్యను ఉపయోగించి ICMP echo (ping) అభ్యర్థనలను తిరస్కరించవచ్చు (లేదా నేరుగా బదులివ్వవచ్చు).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // డిఫాల్ట్
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP కనెక్షన్‌ల కోసం టైమ్‌అవుట్.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
-
 ఫైర్‌వాల్‌లను బైపాస్ చేయడానికి TLS హ్యాండ్‌షేక్‌లను ముక్కలు చేయండి.
 
 ఈ ఫీచర్ **ప్లెయిన్‌టెక్స్ట్ ప్యాకెట్ మ్యాచింగ్** ఆధారిత సాధారణ ఫైర్‌వాల్‌లను తప్పించుకోవడానికి ఉద్దేశించబడింది మరియు నిజమైన సెన్సార్‌షిప్‌ను తప్పించుకోవడానికి ఉపయోగించకూడదు.
@@ -228,15 +224,11 @@ Linux, Apple ప్లాట్‌ఫామ్‌లు, (అడ్మిని�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
-
 TLS విభజన వేచి ఉండే సమయాన్ని స్వయంచాలకంగా నిర్ణయించలేనప్పుడు ఉపయోగించే ఫాల్‌బ్యాక్ విలువ.
 
 డిఫాల్ట్‌గా `500ms` ఉపయోగించబడుతుంది.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 ఫైర్‌వాల్‌లను బైపాస్ చేయడానికి TLS హ్యాండ్‌షేక్‌ను బహుళ TLS రికార్డులుగా ముక్కలు చేయండి.
 
@@ -315,8 +307,6 @@ DNS పరిష్కార వ్యూహం; అందుబాటులో 
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
-
 ఈ క్వెరీలో కాష్ మరియు కాష్ సేవ్‌ను నిలిపివేయండి.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS పరిష్కార వ్యూహం; అందుబాటులో 
 ఈ క్వెరీలో ఆప్టిమిస్టిక్ DNS కాషింగ్‌ను నిలిపివేయండి.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 DNS ప్రతిస్పందనలలో TTL ను తిరిగి వ్రాయండి.
 
@@ -340,8 +328,6 @@ DNS ప్రతిస్పందనలలో TTL ను తిరిగి వ
 `dns.timeout` ను ఓవర్‌రైడ్ చేస్తుంది.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 డిఫాల్ట్‌గా ప్రతి క్వెరీకి నిర్దేశించిన IP ప్రిఫిక్స్‌తో `edns0-subnet` OPT అదనపు రికార్డును జోడించండి.
 

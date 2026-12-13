@@ -238,7 +238,7 @@ title: กฎ DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // เลิกใช้แล้ว
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -400,8 +400,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### source_ip_is_private
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 จับคู่ IP ต้นทางที่ไม่ใช่สาธารณะ
 
 #### source_port
@@ -441,8 +439,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่พาธโปรเซส
 
 #### process_path_regex
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -502,8 +496,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_is_expensive
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -515,8 +507,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_is_constrained
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Apple
@@ -526,8 +516,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่หากเครือข่ายอยู่ในโหมดข้อมูลน้อย
 
 #### interface_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### network_interface_address
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple
@@ -550,8 +536,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 จับคู่ที่อยู่ของอินเทอร์เฟซเครือข่าย (ค่าเดียวกับ `network_type`)
 
 #### default_interface_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 | `local`       | จับคู่รายการ hosts โฮสต์ที่แปลงจากอุปกรณ์ใกล้เคียง และโดเมนในเครื่องของ mDNS         |
 | `mdns`        | จับคู่โดเมนในเครื่องของ mDNS (`*.local.` และโซนย้อนกลับ link-local ของ IPv4/IPv6)  |
 | `tailscale`   | จับคู่โฮสต์ MagicDNS และส่วนต่อท้ายเส้นทาง DNS                                     |
+| `openvpn`     | จับคู่โดเมน split DNS และโดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา                       |
 | `openconnect` | จับคู่โดเมน split DNS และโดเมนการค้นหาที่เซิร์ฟเวอร์ VPN ส่งมา                       |
 | `ikev2`       | จับคู่โดเมน split DNS ที่เซิร์ฟเวอร์ VPN ส่งมา                                      |
 | `resolved`    | จับคู่โดเมน split DNS และโดเมนการค้นหาจากลิงก์ systemd-resolved                     |
@@ -655,13 +640,9 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 
 #### rule_set
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 จับคู่[ชุดกฎ](/configuration/route/#rule_set)
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.9.0" />
 
 <Callout type="error" title="เลิกใช้ใน sing-box 1.10.0">
 
@@ -672,8 +653,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 ทำให้รายการกฎ `ip_cidr` ในชุดกฎจับคู่กับ IP ต้นทาง
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 ทำให้รายการกฎ `ip_cidr` ในชุดกฎจับคู่กับ IP ต้นทาง
 
@@ -695,8 +674,6 @@ GeoIP เลิกใช้แล้วและจะถูกลบออก�
 และยังจำเป็นสำหรับ `ip_cidr`, `ip_is_private` และ `ip_accept_any` เมื่อใช้ร่วมกับ `evaluate` หรือฟิลด์การจับคู่การตอบกลับ
 
 #### ip_accept_any
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 จับคู่เมื่อการตอบกลับคำขอ DNS มีที่อยู่อย่างน้อยหนึ่งรายการ
 
@@ -789,8 +766,6 @@ GeoIP เลิกใช้ใน sing-box 1.8.0 และถูกลบออ�
 
 #### ip_cidr
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.9.0" />
-
 จับคู่ IP CIDR กับการตอบกลับคำขอ
 
 เลิกใช้แล้วในฐานะฟิลด์ตัวกรองที่อยู่แบบเดิม ให้ใช้ร่วมกับ `match_response` แทน
@@ -798,16 +773,12 @@ GeoIP เลิกใช้ใน sing-box 1.8.0 และถูกลบออ�
 
 #### ip_is_private
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.9.0" />
-
 จับคู่ IP ส่วนตัวกับการตอบกลับคำขอ
 
 เลิกใช้แล้วในฐานะฟิลด์ตัวกรองที่อยู่แบบเดิม ให้ใช้ร่วมกับ `match_response` แทน
 ดู[การย้ายระบบ](/migration/#migrate-address-filter-fields-to-response-matching)
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 <Callout type="error" title="เลิกใช้ใน sing-box 1.14.0">
 

@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
+<Callout type="error" title="Borttaget i sing-box 1.14.10">
+
+Tjänsten OCM togs bort i sing-box 1.14.10. Den här användningen har inget värde; använd ADE istället. Tjänsten har länge inte kunnat fungera korrekt och medför risker.
+
+</Callout>
 
 Tjänsten OCM (OpenAI Codex Multiplexer) är en multiplexeringstjänst som låter dig komma åt din lokala OpenAI Codex-prenumeration på distans via anpassade token.
 
@@ -14,7 +18,7 @@ Den hanterar OAuth-autentisering mot OpenAI:s API på din lokala dator samtidigt
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Listen-fält
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS-konfiguration, se [TLS](/configuration/shared/tls/#inbound).
 Lägg till i `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ange som standardprofil
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # om den senaste modellen ännu inte är tillgänglig för allmänheten
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Lägg till i `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ange som standardprofil
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # om den senaste modellen ännu inte är tillgänglig för allmänheten
 # model_reasoning_effort = "xhigh"
 ```
 

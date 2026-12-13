@@ -73,12 +73,12 @@ RCode ട്രാൻസ്പോർട്ട് പലപ്പോഴും ക
 
 | RCode             | വിവരണം           | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `പിശകില്ല`            |
+| `format_error`    | `ഫോർമാറ്റ് പിശക്`        |
+| `server_failure`  | `സെർവർ പരാജയം`      |
+| `name_error`      | `നിലവിലില്ലാത്ത ഡൊമെയ്ൻ` |
+| `not_implemented` | `നടപ്പിലാക്കിയിട്ടില്ല`     |
+| `refused`         | `ക്വറി നിരസിച്ചു`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS സെർവറിലേക്ക് കണക്റ്റുചെയ്യ
 ശൂന്യമാണെങ്കിൽ സ്ഥിരസ്ഥിതി ഔട്ട്ബൗണ്ട് ഉപയോഗിക്കും.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 മുതൽ" />
 
 സ്ഥിരസ്ഥിതിയായി ഓരോ ക്വറിയിലും വ്യക്തമാക്കിയ IP പ്രിഫിക്സുള്ള ഒരു `edns0-subnet` OPT അധിക റെക്കോർഡ് ചേർക്കുക.
 

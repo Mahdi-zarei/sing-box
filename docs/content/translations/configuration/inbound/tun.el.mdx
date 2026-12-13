@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Πεδία UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // Παρωχημένο
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ title: Tun
 Έρχεται σε διένεξη με το `platform`.
 
 #### address
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 Πρόθεμα IPv4 και IPv6 για τη διεπαφή tun.
 
@@ -318,8 +317,6 @@ title: Tun
 
 </Callout>
 
-<Callout type="info" title="Από το sing-box 1.8.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux με ενεργοποιημένο το `auto_route`.
@@ -352,23 +349,17 @@ title: Tun
 
 #### iproute2_table_index
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 Δείκτης πίνακα iproute2 Linux που δημιουργείται από το `auto_route`.
 
 Από προεπιλογή χρησιμοποιείται `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 Αρχικός δείκτης κανόνα iproute2 Linux που δημιουργείται από το `auto_route`.
 
 Από προεπιλογή χρησιμοποιείται `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ title: Tun
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 Σήμανση εισόδου σύνδεσης που χρησιμοποιείται από το `auto_redirect`.
 
 Από προεπιλογή χρησιμοποιείται `0x2023` (`0x400000` σε Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 Σήμανση εξόδου σύνδεσης που χρησιμοποιείται από το `auto_redirect`.
 
@@ -406,23 +393,17 @@ title: Tun
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Σήμανση επαναφοράς σύνδεσης που χρησιμοποιείται από την προαντιστοίχιση του `auto_redirect`.
 
 Από προεπιλογή χρησιμοποιείται `0x2025` (`0x600000` σε Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Αριθμός NFQueue που χρησιμοποιείται από την προαντιστοίχιση του `auto_redirect`.
 
 Από προεπιλογή χρησιμοποιείται `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Από το sing-box 1.12.18" />
 
 Εφεδρικός δείκτης κανόνα iproute2 Linux που δημιουργείται από το `auto_redirect`.
 
@@ -431,8 +412,6 @@ title: Tun
 Από προεπιλογή χρησιμοποιείται `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ title: Tun
 Όταν ενεργοποιηθεί, οι συνδέσεις MPTCP παρακάμπτουν το sing-box και συνδέονται απευθείας· διαφορετικά απορρίπτονται από προεπιλογή για την αποφυγή σφαλμάτων.
 
 #### loopback_address
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 Οι διευθύνσεις loopback κάνουν τις συνδέσεις TCP προς την καθορισμένη διεύθυνση να συνδέονται στη διεύθυνση προέλευσης.
 
@@ -477,8 +454,6 @@ title: Tun
 
 #### route_address
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 Χρήση προσαρμοσμένων διαδρομών αντί της προεπιλεγμένης όταν είναι ενεργοποιημένο το `auto_route`.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ title: Tun
 Χρήση προσαρμοσμένων διαδρομών αντί της προεπιλεγμένης όταν είναι ενεργοποιημένο το `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Από το sing-box 1.10.0" />
 
 Εξαίρεση προσαρμοσμένων διαδρομών όταν είναι ενεργοποιημένο το `auto_route`.
 
@@ -532,8 +505,6 @@ title: Tun
 <Tabs items={["Με ενεργοποιημένο το auto_redirect", "Χωρίς ενεργοποιημένο το auto_redirect"]}>
 <Tab value="Με ενεργοποιημένο το auto_redirect">
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux και απαιτεί ενεργοποιημένα τα `auto_route` και `auto_redirect`.
@@ -548,8 +519,6 @@ title: Tun
 </Tab>
 <Tab value="Χωρίς ενεργοποιημένο το auto_redirect">
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 Προσθήκη των κανόνων IP CIDR προορισμού στα καθορισμένα σύνολα κανόνων στις διαδρομές, ισοδύναμο με την προσθήκη στο `route_address`.
 Η κίνηση που δεν αντιστοιχεί παρακάμπτει τις διαδρομές του sing-box.
 
@@ -563,8 +532,6 @@ title: Tun
 <Tabs items={["Με ενεργοποιημένο το auto_redirect", "Χωρίς ενεργοποιημένο το auto_redirect"]}>
 <Tab value="Με ενεργοποιημένο το auto_redirect">
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux και απαιτεί ενεργοποιημένα τα `auto_route` και `auto_redirect`.
@@ -577,8 +544,6 @@ title: Tun
 </Tab>
 <Tab value="Χωρίς ενεργοποιημένο το auto_redirect">
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 Προσθήκη των κανόνων IP CIDR προορισμού στα καθορισμένα σύνολα κανόνων στις διαδρομές, ισοδύναμο με την προσθήκη στο `route_exclude_address`.
 Η κίνηση που αντιστοιχεί παρακάμπτει τις διαδρομές του sing-box.
 
@@ -589,7 +554,7 @@ title: Tun
 
 #### endpoint_independent_nat
 
-Αυτή η επιλογή δεν έχει κανένα αποτέλεσμα από το sing-box 1.11.0 και μπορεί να αφαιρεθεί από τη διαμόρφωση.
+Αυτή η επιλογή δεν έχει κανένα αποτέλεσμα και μπορεί να αφαιρεθεί από τη διαμόρφωση.
 
 Από το sing-box 1.14.0, χρησιμοποιήστε τα [Πεδία UDP NAT](/configuration/shared/udp-nat/) για να προσαρμόσετε τη συμπεριφορά αντιστοίχισης και φιλτραρίσματος.
 

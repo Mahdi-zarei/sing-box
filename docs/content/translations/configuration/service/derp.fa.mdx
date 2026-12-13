@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 سرویس DERP یک سرور Tailscale DERP است، مشابه [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### ساختار [#structure]
@@ -12,7 +10,7 @@ title: DERP
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // فیلدهای Listen
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ URL برای راستی‌آزمایی کلاینت‌ها.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // فیلدهای کلاینت HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ URL برای راستی‌آزمایی کلاینت‌ها.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // فیلدهای Dial
 }
 ```
 
@@ -109,7 +107,7 @@ URL برای راستی‌آزمایی کلاینت‌ها.
 - `server_port`: **الزامی** پورت سرور DERP.
 - `host`: نام میزبان سفارشی DERP.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [فیلدهای Dial](/configuration/shared/dial/)
+- `فیلدهای Dial`: [فیلدهای Dial](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ URL برای راستی‌آزمایی کلاینت‌ها.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // فیلدهای Listen
 }
 ```
 

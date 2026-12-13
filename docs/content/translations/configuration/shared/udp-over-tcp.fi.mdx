@@ -53,11 +53,11 @@ Asiakas pyytää ylemmän kerroksen välitysprotokollalta maagista osoitetta ilm
 
 #### Virran muoto [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | osoite | portti | pituus | data     |
 |------|----------|-------|--------|----------|
 | u8 | vaihteleva | u16be | u16be | vaihteleva |
 
-**ATYP / address / port**: Käyttää SOCKS-osoitemuotoa, mutta eri osoitetyypeillä:
+**ATYP / osoite / portti**: Käyttää SOCKS-osoitemuotoa, mutta eri osoitetyypeillä:
 
 | ATYP | Osoitetyyppi |
 |--------|--------------|
@@ -71,17 +71,17 @@ Protokollan versio 2 käyttää uutta maagista osoitetta: `sp.v2.udp-over-tcp.ar
 
 ##### Pyynnön muoto [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | osoite | portti |
 |-----------|------|----------|-------|
 | u8 | u8 | vaihteleva | u16be |
 
 **isConnect**: Arvo 1 ilmaisee, että virta käyttää connect-muotoa, 0 poistaa sen käytöstä.
 
-**ATYP / address / port**: Pyynnön kohde, käyttää SOCKS-osoitemuotoa.
+**ATYP / osoite / portti**: Pyynnön kohde, käyttää SOCKS-osoitemuotoa.
 
 ##### Connect-virran muoto [#connect-stream-format]
 
-| length | data     |
+| pituus | data     |
 |--------|----------|
 | u16be | vaihteleva |
 

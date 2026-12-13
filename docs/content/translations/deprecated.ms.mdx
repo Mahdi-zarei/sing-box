@@ -12,7 +12,7 @@ Sejak 1.15.0, sing-tun menggunakan tindanan TCP/IP sendiri, dengan penambahbaika
 sebelumnya dari segi prestasi puncak, kecekapan tenaga dan penggunaan memori.
 Alih keluar pilihan `stack` untuk menggunakannya, lihat [Migrasi](/migration/#migrate-tun-stack).
 
-[Build tag](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara lalai;
+[Tag binaan](/installation/build-from-source/#build-tags) `with_gvisor` tidak lagi disertakan secara lalai;
 mengkonfigurasi `gvisor` atau `mixed` tanpanya akan mencetuskan amaran penamatan dan beralih kepada tindanan TCP/IP sing-tun sendiri.
 
 #### `fallback_delay` berangka dalam tindakan peraturan penghalaan
@@ -22,18 +22,26 @@ gunakan rentetan tempoh (seperti `"300ms"`) sebagai ganti.
 
 Format lama akan dialih keluar dalam sing-box 1.17.0.
 
+## 1.14.10
+
+#### Perkhidmatan CCM dan OCM
+
+Perkhidmatan CCM dan OCM telah dialih keluar dalam sing-box 1.14.10.
+
+Penggunaan ini tidak mempunyai nilai; gunakan ADE sebagai ganti. Kedua-dua perkhidmatan sudah lama tidak dapat berfungsi dengan baik dan membawa risiko.
+
 ## 1.14.0
 
-#### Pilihan rule-set jauh `download_detour` lama
+#### Pilihan set peraturan jauh `download_detour` lama [#pilihan-rule-set-jauh-download_detour-lama]
 
-Pilihan rule-set jauh `download_detour` lama telah ditamatkan,
+Pilihan set peraturan jauh `download_detour` lama telah ditamatkan,
 gunakan `http_client` sebagai ganti.
 
 Medan lama akan dialih keluar dalam sing-box 1.16.0.
 
 #### Klien HTTP lalai tersirat
 
-Klien HTTP lalai tersirat yang menggunakan outbound lalai untuk rule-set jauh telah ditamatkan.
+Klien HTTP lalai tersirat yang menggunakan sambungan keluar lalai untuk set peraturan jauh telah ditamatkan.
 Konfigurasikan `http_clients` dan `route.default_http_client` secara eksplisit.
 
 Tingkah laku lama akan dialih keluar dalam sing-box 1.16.0.
@@ -109,36 +117,36 @@ Medan-medan ini telah dialih keluar dalam sing-box 1.13.0.
 
 ## 1.11.0
 
-#### Outbound khas lama
+#### Sambungan keluar khas lama [#outbound-khas-lama]
 
-Outbound khas lama (`block` / `dns`) telah ditamatkan
+Sambungan keluar khas lama (`block` / `dns`) telah ditamatkan
 dan boleh digantikan dengan tindakan peraturan,
 lihat [Migrasi](/migration/#migrate-legacy-special-outbounds-to-rule-actions).
 
 Medan lama telah dialih keluar dalam sing-box 1.13.0.
 
-#### Medan inbound lama
+#### Medan sambungan masuk lama [#medan-inbound-lama]
 
-Medan inbound lama (`inbound.<sniff/domain_strategy/...>`) telah ditamatkan
+Medan sambungan masuk lama (`inbound.<sniff/domain_strategy/...>`) telah ditamatkan
 dan boleh digantikan dengan tindakan peraturan,
 lihat [Migrasi](/migration/#migrate-legacy-inbound-fields-to-rule-actions).
 
 Medan lama telah dialih keluar dalam sing-box 1.13.0.
 
-#### Medan penggantian destinasi dalam outbound direct
+#### Medan penggantian destinasi dalam sambungan keluar direct [#medan-penggantian-destinasi-dalam-outbound-direct]
 
-Medan penggantian destinasi (`override_address` / `override_port`) dalam outbound direct telah ditamatkan
+Medan penggantian destinasi (`override_address` / `override_port`) dalam sambungan keluar direct telah ditamatkan
 dan boleh digantikan dengan tindakan peraturan,
 lihat [Migrasi](/migration/#migrate-destination-override-fields-to-route-options).
 
 Medan lama telah dialih keluar dalam sing-box 1.13.0.
 
-#### Outbound WireGuard
+#### Sambungan keluar WireGuard [#outbound-wireguard]
 
-Outbound WireGuard telah ditamatkan dan boleh digantikan dengan titik akhir,
+Sambungan keluar WireGuard telah ditamatkan dan boleh digantikan dengan titik akhir,
 lihat [Migrasi](/migration/#migrate-wireguard-outbound-to-endpoint).
 
-Outbound lama telah dialih keluar dalam sing-box 1.13.0.
+Sambungan keluar lama telah dialih keluar dalam sing-box 1.13.0.
 
 #### Pilihan GSO dalam TUN
 
@@ -180,7 +188,7 @@ Pangkalan data GeoIP National maxmind, sebagai pangkalan data klasifikasi IP,
 tidak sepenuhnya sesuai untuk pintasan trafik,
 dan semua pelaksanaan sedia ada mengalami penggunaan memori yang tinggi dan sukar diurus.
 
-sing-box 1.8.0 memperkenalkan [rule-set](/configuration/rule-set/), yang boleh menggantikan GeoIP sepenuhnya,
+sing-box 1.8.0 memperkenalkan [set peraturan](/configuration/rule-set/), yang boleh menggantikan GeoIP sepenuhnya,
 lihat [Migrasi](/migration/#migrate-geoip-to-rule-sets).
 
 #### Geosite
@@ -190,7 +198,7 @@ Geosite telah ditamatkan dan dialih keluar dalam sing-box 1.12.0.
 Geosite, projek `domain-list-community` yang diselenggara oleh V2Ray sebagai penyelesaian pintasan trafik awal,
 mengalami beberapa masalah, termasuk kurang penyelenggaraan, peraturan yang tidak tepat dan sukar diurus.
 
-sing-box 1.8.0 memperkenalkan [rule-set](/configuration/rule-set/), yang boleh menggantikan Geosite sepenuhnya,
+sing-box 1.8.0 memperkenalkan [set peraturan](/configuration/rule-set/), yang boleh menggantikan Geosite sepenuhnya,
 lihat [Migrasi](/migration/#migrate-geosite-to-rule-sets).
 
 ## 1.6.0

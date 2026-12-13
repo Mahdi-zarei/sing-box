@@ -55,13 +55,13 @@ title: ডায়াল ফিল্ড
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // অথবা {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // অপ্রচলিত
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ডায়াল ফিল্ড
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Linux-এ সমর্থিত।
@@ -124,8 +122,6 @@ netfilter রাউটিং মার্ক সেট করে।
 লিসেনার অ্যাড্রেস পুনর্ব্যবহার করে।
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 <Callout type="info">
 
@@ -162,13 +158,11 @@ TCP Multi Path চালু করে।
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 TCP কিপ অ্যালাইভ বন্ধ করে।
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 থেকে">
+<Callout type="info">
 
 ডিফল্ট মান `10m` থেকে `5m`-এ পরিবর্তিত হয়েছে।
 
@@ -179,8 +173,6 @@ TCP কিপ অ্যালাইভের প্রাথমিক সময�
 ডিফল্টভাবে `5m` ব্যবহার করা হবে।
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 TCP কিপ অ্যালাইভের বিরতি।
 
@@ -217,8 +209,6 @@ UDP ফ্র্যাগমেন্টেশন চালু করে।
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র `auto_detect_interface` চালু থাকা Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -241,8 +231,6 @@ UDP ফ্র্যাগমেন্টেশন চালু করে।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র `auto_detect_interface` চালু থাকা Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -258,8 +246,6 @@ UDP ফ্র্যাগমেন্টেশন চালু করে।
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র `auto_detect_interface` চালু থাকা Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -271,8 +257,6 @@ UDP ফ্র্যাগমেন্টেশন চালু করে।
 ডিফল্টভাবে পছন্দেরগুলি ছাড়া অন্যান্য সব নেটওয়ার্ক ব্যবহৃত হয়।
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
 
 <Callout type="info">
 

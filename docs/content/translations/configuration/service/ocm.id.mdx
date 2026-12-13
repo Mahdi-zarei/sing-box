@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
+<Callout type="error" title="Dihapus di sing-box 1.14.10">
+
+Layanan OCM telah dihapus di sing-box 1.14.10. Penggunaan ini tidak bernilai; gunakan ADE sebagai gantinya. Layanan ini sudah lama tidak dapat berfungsi dengan baik dan mengandung risiko.
+
+</Callout>
 
 Layanan OCM (OpenAI Codex Multiplexer) adalah layanan multiplexing yang memungkinkan Anda mengakses langganan OpenAI Codex lokal dari jarak jauh melalui token kustom.
 
@@ -14,7 +18,7 @@ Layanan ini menangani autentikasi OAuth dengan API OpenAI di mesin lokal Anda se
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Field Listen
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ Konfigurasi TLS, lihat [TLS](/configuration/shared/tls/#inbound).
 Tambahkan ke `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # tetapkan sebagai profil bawaan
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # jika model terbaru belum dirilis untuk umum
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Tambahkan ke `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # tetapkan sebagai profil bawaan
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # jika model terbaru belum dirilis untuk umum
 # model_reasoning_effort = "xhigh"
 ```
 

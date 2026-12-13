@@ -17,14 +17,10 @@ title: 规则集
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 ### 结构
 
 <Tabs items={["内联", "本地文件", "远程文件"]}>
 <Tab value="内联">
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 ```json
 {
@@ -41,7 +37,7 @@ title: 规则集
 {
   "type": "local",
   "tag": "", // 或 []
-  "format": "source", // or binary
+  "format": "source", // 或 binary
   "path": ""
 }
 ```
@@ -59,7 +55,7 @@ title: 规则集
 {
   "type": "remote",
   "tag": "", // 或 []
-  "format": "source", // or binary
+  "format": "source", // 或 binary
   "url": "",
   "initial_path": "",
   "http_client": "", // 或 {}
@@ -100,8 +96,6 @@ title: 规则集
 
 ### 内联字段
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 #### rules
 
 **必填**
@@ -126,7 +120,7 @@ title: 规则集
 
 <Callout type="info">
 
-自 sing-box 1.10.0 起，文件更改时将自动重新加载。
+文件更改时将自动重新加载。
 
 </Callout>
 

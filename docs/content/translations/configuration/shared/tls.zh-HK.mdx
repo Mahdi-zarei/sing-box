@@ -311,8 +311,6 @@ TLS 版本值：
 
 #### curve_preferences
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 支援的密鑰交換機制集合。列表順序會被忽略，密鑰交換機制會依 Golang 的內部偏好順序從此列表中選擇。
 
 可用值（同時也是預設列表）：
@@ -359,8 +357,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅用戶端**
 
 伺服器證書公鑰的 SHA-256 雜湊列表，採用 base64 格式。
@@ -377,15 +373,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅用戶端**
 
 用戶端證書鏈的行陣列，採用 PEM 格式。
 
 #### client_certificate_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **僅用戶端**
 
@@ -393,15 +385,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_key
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅用戶端**
 
 用戶端私鑰的行陣列，採用 PEM 格式。
 
 #### client_key_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **僅用戶端**
 
@@ -427,8 +415,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅伺服器**
 
 要使用的用戶端驗證類型。
@@ -445,15 +431,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅伺服器**
 
 用戶端證書鏈的行陣列，採用 PEM 格式。
 
 #### client_certificate_path
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 **僅伺服器**
 
@@ -477,8 +459,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅伺服器**
 
 用戶端證書公鑰的 SHA-256 雜湊列表，採用 base64 格式。
@@ -494,8 +474,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -518,8 +496,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 啟用核心 TLS 傳送支援。
 
 #### kernel_rx
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 
@@ -676,8 +652,6 @@ ECH 設定的路徑，採用 PEM 格式。
 
 #### query_server_name
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 **僅用戶端**
 
 覆寫 ECH HTTPS 記錄查詢所用的域名。
@@ -685,8 +659,6 @@ ECH 設定的路徑，採用 PEM 格式。
 若為空，則使用 `server_name` 進行查詢。
 
 #### fragment
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 **僅用戶端**
 
@@ -703,8 +675,6 @@ ECH 設定的路徑，採用 PEM 格式。
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 **僅用戶端**
 
 TLS 分段無法自動判定等待時間時使用的後備值。
@@ -712,8 +682,6 @@ TLS 分段無法自動判定等待時間時使用的後備值。
 預設使用 `500ms`。
 
 #### record_fragment
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 **僅用戶端**
 

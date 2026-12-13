@@ -35,10 +35,10 @@ title: Azione della regola
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // predefinito
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Campi di route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Vedi i campi di `route-options` qui sotto.
 
 ### bypass
 
-<Callout type="info" title="Da sing-box 1.13.0" />
-
 <Callout type="info">
 
 Supportato solo su Linux con `auto_redirect` abilitato.
@@ -69,7 +67,7 @@ Supportato solo su Linux con `auto_redirect` abilitato.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Campi di route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Vedi i campi di `route-options` qui sotto.
 
 <Callout type="info" title="Modifiche in sing-box 1.13.0">
 
-Da sing-box 1.13.0, puoi rifiutare (o rispondere direttamente a) le richieste ICMP echo (ping) usando l’azione `reject`.
+Puoi rifiutare (o rispondere direttamente a) le richieste ICMP echo (ping) usando l’azione `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // predefinito
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Se non viene rilevato alcun protocollo, le porte seguenti vengono riconosciute p
 
 #### tls_fragment
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 Frammenta gli handshake TLS per aggirare i firewall.
 
 Questa funzionalità è pensata per aggirare firewall semplici basati sulla **corrispondenza dei pacchetti in chiaro**
@@ -238,15 +234,11 @@ poiché la destinazione è considerata locale o dietro un proxy trasparente.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 Valore di fallback usato quando la segmentazione TLS non riesce a determinare automaticamente il tempo di attesa.
 
 Per impostazione predefinita viene usato `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Da sing-box 1.12.0" />
 
 Frammenta l’handshake TLS in più record TLS per aggirare i firewall.
 
@@ -329,8 +321,6 @@ Per impostazione predefinita viene usato `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 Disabilita la lettura e il salvataggio nella cache per questa query.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Disabilita la lettura e il salvataggio nella cache per questa query.
 Disabilita la cache DNS ottimistica per questa query.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Da sing-box 1.12.0" />
 
 Riscrive il TTL nelle risposte DNS.
 
@@ -354,8 +342,6 @@ Sovrascrive il timeout della query DNS per questa risoluzione.
 Sovrascrive `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Da sing-box 1.12.0" />
 
 Aggiunge per impostazione predefinita un record OPT aggiuntivo `edns0-subnet` con il prefisso IP specificato a ogni query.
 

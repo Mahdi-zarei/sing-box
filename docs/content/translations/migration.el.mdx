@@ -317,7 +317,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 </Callout>
 
-<Tabs items={["Τοπικός", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Διακομιστές με διεύθυνση τομέα", "Διακομιστές με στρατηγική", "Διακομιστές με client subnet"]}>
+<Tabs items={["Τοπικός", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Διακομιστές με διεύθυνση τομέα", "Διακομιστές με στρατηγική", "Διακομιστές με υποδίκτυο πελάτη"]}>
 <Tab value="Τοπικός">
 
 <Tabs items={["Παρωχημένο", "Νέο"]}>
@@ -717,7 +717,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "domain": [
           "example.com"
         ],
-        // other rules
+        // άλλοι κανόνες
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -841,7 +841,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tabs>
 
 </Tab>
-<Tab value="Διακομιστές με client subnet">
+<Tab value="Διακομιστές με υποδίκτυο πελάτη">
 
 <Tabs items={["Παρωχημένο", "Νέο"]}>
 <Tab value="Παρωχημένο">
@@ -961,11 +961,11 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // ή "domain_resolver": "local",
     }
   ],
 
-  // or
+  // ή
 
   "route": {
     "default_domain_resolver": {
@@ -1250,7 +1250,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // ή route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1458,7 +1458,7 @@ cd ~/Library/Group\ Containers && \
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // προεπιλεγμένη τιμή
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1476,7 +1476,7 @@ cd ~/Library/Group\ Containers && \
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // προεπιλεγμένη τιμή
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1572,7 +1572,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // απαιτείται για την αποθήκευση της προσωρινής μνήμης των συνόλων κανόνων
     }
   }
 }
@@ -1642,7 +1642,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // απαιτείται για την αποθήκευση της προσωρινής μνήμης των συνόλων κανόνων
     }
   }
 }

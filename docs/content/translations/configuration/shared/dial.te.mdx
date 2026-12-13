@@ -55,13 +55,13 @@ title: డయల్ ఫీల్డ్‌లు
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // లేదా {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // వాడుకలో లేదు
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: డయల్ ఫీల్డ్‌లు
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Linux లో మాత్రమే మద్దతు ఉంది.
@@ -124,8 +122,6 @@ netfilter రూటింగ్ మార్క్‌ను సెట్ చే�
 లిజనర్ చిరునామాను తిరిగి ఉపయోగించండి.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 <Callout type="info">
 
@@ -161,13 +157,11 @@ TCP Multi Path ను ప్రారంభించండి.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 TCP కీప్ అలైవ్‌ను నిలిపివేయండి.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 నుండి">
+<Callout type="info">
 
 డిఫాల్ట్ విలువ `10m` నుండి `5m` కు మార్చబడింది.
 
@@ -178,8 +172,6 @@ TCP కీప్ అలైవ్ ప్రారంభ వ్యవధి.
 డిఫాల్ట్‌గా `5m` ఉపయోగించబడుతుంది.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 TCP కీప్ అలైవ్ వ్యవధి.
 
@@ -216,8 +208,6 @@ UDP ఫ్రాగ్మెంటేషన్‌ను ప్రారంభి
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 `auto_detect_interface` ప్రారంభించబడిన Android మరియు Apple ప్లాట్‌ఫారమ్‌లలోని గ్రాఫికల్ క్లయింట్‌లలో మాత్రమే మద్దతు ఇస్తుంది.
@@ -238,8 +228,6 @@ UDP ఫ్రాగ్మెంటేషన్‌ను ప్రారంభి
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 `auto_detect_interface` ప్రారంభించబడిన Android మరియు Apple ప్లాట్‌ఫారమ్‌లలోని గ్రాఫికల్ క్లయింట్‌లలో మాత్రమే మద్దతు ఇస్తుంది.
@@ -254,8 +242,6 @@ UDP ఫ్రాగ్మెంటేషన్‌ను ప్రారంభి
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 `auto_detect_interface` ప్రారంభించబడిన Android మరియు Apple ప్లాట్‌ఫారమ్‌లలోని గ్రాఫికల్ క్లయింట్‌లలో మాత్రమే మద్దతు ఇస్తుంది.
@@ -267,8 +253,6 @@ UDP ఫ్రాగ్మెంటేషన్‌ను ప్రారంభి
 డిఫాల్ట్‌గా ప్రాధాన్యమైనవి కాకుండా మిగతా అన్ని నెట్‌వర్క్‌లు ఉపయోగించబడతాయి.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
 
 <Callout type="info">
 

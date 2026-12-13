@@ -4,7 +4,7 @@ title: IKEv2-klient
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
-Endpointen `ikev2-client` är en IKEv2/IPsec-klient ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+Slutpunkten `ikev2-client` är en IKEv2/IPsec-klient ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## Struktur [#structure]
 
@@ -51,8 +51,8 @@ Endpointen `ikev2-client` är en IKEv2/IPsec-klient ([RFC 7296](https://datatrac
   "mtu": 0,
   "on_demand": false,
 
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // UDP NAT-fält
+  ... // Dial-fält
 }
 ```
 
@@ -250,7 +250,7 @@ Använd systemgränssnittet.
 
 Kräver behörighet och får inte krocka med befintliga systemgränssnitt.
 
-Endpointen konfigurerar gränssnittsadresser och MTU men installerar inte
+Slutpunkten konfigurerar gränssnittsadresser och MTU men installerar inte
 operativsystemets rutter eller DNS-inställningar.
 
 Om det är inaktiverat använder sing-box den interna nätverksstacken.
@@ -271,7 +271,7 @@ Som standard används den största MTU som ryms i en sökväg med 1500 byte, och
 
 ### on_demand
 
-Tillåt att endpointen kopplas från vid behov.
+Tillåt att slutpunkten kopplas från vid behov.
 
 ## UDP NAT-fält [#udp-nat-fields]
 

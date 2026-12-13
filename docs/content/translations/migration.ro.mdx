@@ -742,7 +742,7 @@ Serverele DNS au fost refactorizate pentru performanță și scalabilitate mai b
         "domain": [
           "example.com"
         ],
-        // other rules
+        // alte reguli
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ Regulile DNS vechi cu `outbound` sunt învechite și pot fi înlocuite cu noile 
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // sau "domain_resolver": "local",
     }
   ],
 
-  // or
+  // sau
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Câmpurile de suprascriere a destinației din ieșirea directă sunt învechite 
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // sau route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ ceea ce va afecta cazurile existente de utilizare a `process_path` pe Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // valoare implicită
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ ceea ce va afecta cazurile existente de utilizare a `process_path` pe Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // valoare implicită
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Comenzile `sing-box geoip` vă pot ajuta să convertiți GeoIP personalizat în 
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necesar pentru salvarea memoriei cache a seturilor de reguli
     }
   }
 }
@@ -1676,7 +1676,7 @@ Comenzile `sing-box geosite` vă pot ajuta să convertiți Geosite personalizat 
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // necesar pentru salvarea memoriei cache a seturilor de reguli
     }
   }
 }

@@ -53,11 +53,11 @@ De client vraagt het magische adres aan bij het bovenliggende proxyprotocol om h
 
 #### Streamindeling [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | adres | poort | lengte | gegevens |
 |------|----------|-------|--------|----------|
 | u8   | variabel | u16be | u16be  | variabel |
 
-**ATYP / address / port**: gebruikt de SOCKS-adresindeling, maar met andere adrestypen:
+**ATYP / adres / poort**: gebruikt de SOCKS-adresindeling, maar met andere adrestypen:
 
 | ATYP   | Adrestype    |
 |--------|--------------|
@@ -71,17 +71,17 @@ Protocolversie 2 gebruikt een nieuw magisch adres: `sp.v2.udp-over-tcp.arpa`
 
 ##### Verzoekindeling [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | adres | poort |
 |-----------|------|----------|-------|
 | u8        | u8   | variabel | u16be |
 
 **isConnect**: stel in op 1 om aan te geven dat de stream de connect-indeling gebruikt, of op 0 om dit uit te schakelen.
 
-**ATYP / address / port**: doel van het verzoek, gebruikt de SOCKS-adresindeling.
+**ATYP / adres / poort**: doel van het verzoek, gebruikt de SOCKS-adresindeling.
 
 ##### Indeling van connect-stream [#connect-stream-format]
 
-| length | data     |
+| lengte | gegevens |
 |--------|----------|
 | u16be  | variabel |
 

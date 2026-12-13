@@ -73,12 +73,12 @@ RCode aktarımı genellikle sorguları engellemek için kullanılır. Kurallarla
 
 | RCode             | Açıklama              | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Hata yok`            |
+| `format_error`    | `Biçim hatası`        |
+| `server_failure`  | `Sunucu hatası`      |
+| `name_error`      | `Alan adı mevcut değil` |
+| `not_implemented` | `Uygulanmadı`     |
+| `refused`         | `Sorgu reddedildi`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS sunucusuna bağlanmak için kullanılacak outbound’un etiketi.
 Boş bırakılırsa varsayılan outbound kullanılır.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 sürümünden itibaren" />
 
 Varsayılan olarak her sorguya, belirtilen IP önekiyle bir `edns0-subnet` OPT ek kaydı ekler.
 

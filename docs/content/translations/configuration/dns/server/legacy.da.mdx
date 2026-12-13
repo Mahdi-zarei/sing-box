@@ -73,12 +73,12 @@ RCode-transporten bruges ofte til at blokere forespørgsler. Brug den sammen med
 
 | RCode | Beskrivelse |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Ingen fejl`            |
+| `format_error`    | `Formatfejl`        |
+| `server_failure`  | `Serverfejl`      |
+| `name_error`      | `Domænet findes ikke` |
+| `not_implemented` | `Ikke implementeret`     |
+| `refused`         | `Forespørgsel afvist`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Tagget for en outbound, der bruges til at oprette forbindelse til DNS-serveren.
 Hvis feltet er tomt, bruges standard-outbound.
 
 #### client_subnet
-
-<Callout type="info" title="Siden sing-box 1.9.0" />
 
 Tilføj som standard en ekstra OPT-post af typen `edns0-subnet` med det angivne IP-præfiks til hver forespørgsel.
 

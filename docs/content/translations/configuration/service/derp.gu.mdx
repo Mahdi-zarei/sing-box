@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 થી" />
-
 DERP સેવા એ [derper](https://pkg.go.dev/tailscale.com/cmd/derper) જેવો Tailscale DERP સર્વર છે.
 
 ### માળખું [#structure]
@@ -12,7 +10,7 @@ DERP સેવા એ [derper](https://pkg.go.dev/tailscale.com/cmd/derper) જ�
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // લિસન ફીલ્ડ
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper કન્ફિગરેશન ફાઇલ પાથ.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP ક્લાયન્ટ ફીલ્ડ
 }
 ```
 
@@ -99,7 +97,7 @@ Array મૂલ્યને સ્ટ્રિંગ `__URL__` સેટ કર�
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ડાયલ ફીલ્ડ
 }
 ```
 
@@ -109,7 +107,7 @@ Array મૂલ્યને સ્ટ્રિંગ `__URL__` સેટ કર�
 - `server_port`: **આવશ્યક** DERP સર્વર પોર્ટ.
 - `host`: કસ્ટમ DERP હોસ્ટનેમ.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ડાયલ ફીલ્ડ](/configuration/shared/dial/)
+- `ડાયલ ફીલ્ડ`: [ડાયલ ફીલ્ડ](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN સર્વર લિસન વિકલ્પો.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // લિસન ફીલ્ડ
 }
 ```
 
@@ -138,7 +136,7 @@ STUN સર્વર લિસન વિકલ્પો.
 - `enabled`: **આવશ્યક** STUN સર્વર સક્ષમ કરો.
 - `listen`: **આવશ્યક** STUN સર્વર લિસન ઍડ્રેસ, ડિફૉલ્ટ `::`.
 - `listen_port`: **આવશ્યક** STUN સર્વર લિસન પોર્ટ, ડિફૉલ્ટ `3478`.
-- `other Listen Fields`: [લિસન ફીલ્ડ](/configuration/shared/listen/)
+- `અન્ય લિસન ફીલ્ડ`: [લિસન ફીલ્ડ](/configuration/shared/listen/)
 
 `stun` મૂલ્યને સંખ્યા `__PORT__` સેટ કરવું નીચેના કન્ફિગરેશન સમાન છે :
 

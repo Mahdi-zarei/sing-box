@@ -22,8 +22,6 @@ title: DNS 규칙 동작
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 ### 구조
 
 ```json
@@ -31,7 +29,7 @@ title: DNS 규칙 동작
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // 동작 필드
 }
 ```
 
@@ -63,7 +61,7 @@ race 규칙의 매칭은 다른 race 규칙 및 이후 규칙과 병렬로 실�
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // 기본값
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ race 규칙의 매칭은 다른 race 규칙 및 이후 규칙과 병렬로 실�
 그 응답은 어떤 race 규칙도 일치하지 않은 것으로 확정된 후에만 사용됩니다.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 <Callout type="error" title="sing-box 1.14.0에서 더 이상 사용되지 않음">
 
@@ -294,8 +290,6 @@ DNS 응답의 TTL을 재작성합니다.
 `method`가 `drop`으로 설정된 경우에는 사용할 수 없습니다.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 ```json
 {

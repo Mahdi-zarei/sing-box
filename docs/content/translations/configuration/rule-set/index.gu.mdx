@@ -17,18 +17,14 @@ title: નિયમ સેટ
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 ### માળખું [#structure]
 
 <Tabs items={["ઇનલાઇન", "લોકલ ફાઇલ", "રિમોટ ફાઇલ"]}>
 <Tab value="ઇનલાઇન">
 
-<Callout type="info" title="sing-box 1.10.0 થી" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // વૈકલ્પિક
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: નિયમ સેટ
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // અથવા []
+  "format": "source", // અથવા binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: નિયમ સેટ
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // અથવા []
+  "format": "source", // અથવા binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // અથવા {}
   "update_interval": "",
 
-  // Deprecated
+  // અપ્રચલિત
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: નિયમ સેટ
 
 ### ઇનલાઇન ફીલ્ડ [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 થી" />
-
 #### rules
 
 **આવશ્યક**
@@ -127,7 +121,7 @@ title: નિયમ સેટ
 
 <Callout type="info">
 
-sing-box 1.10.0 થી ફાઇલમાં ફેરફાર થાય તો આપમેળે રીલોડ થશે.
+ફાઇલમાં ફેરફાર થાય તો આપમેળે રીલોડ થશે.
 
 </Callout>
 

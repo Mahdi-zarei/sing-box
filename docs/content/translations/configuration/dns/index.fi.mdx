@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // tai {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Vanhentunut
+
+    "independent_cache": false,
+
+    // Poistettu
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Ristiriidassa kentän `optimistic` kanssa.
 Tekee kunkin DNS-palvelimen välimuistista erillisen erityistarkoituksia varten. Käyttöönotto heikentää suorituskykyä hieman.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
 
 LRU-välimuistin kapasiteetti.
 
@@ -141,8 +145,6 @@ Koska tämä edellyttää, että sovellus selvittää verkkotunnukset ennen pyyn
 ongelmallista ympäristöissä, kuten macOS:ssä, joissa järjestelmä välittää ja tallentaa DNS:n välimuistiin.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0:sta alkaen" />
 
 Lisää oletuksena jokaiseen kyselyyn `edns0-subnet`-tyyppinen OPT-lisätietue, jossa on määritetty IP-etuliite.
 

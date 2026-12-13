@@ -53,11 +53,11 @@ El client sol·licita l’adreça màgica al protocol de servidor intermediari d
 
 #### Format del flux [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | adreça | port  | longitud | dades |
 |------|----------|-------|--------|----------|
 | u8   | variable | u16be | u16be  | variable |
 
-**ATYP / address / port**: utilitza el format d’adreces de SOCKS, però amb tipus d’adreça diferents:
+**ATYP / adreça / port**: utilitza el format d’adreces de SOCKS, però amb tipus d’adreça diferents:
 
 | ATYP   | Tipus d’adreça |
 |--------|--------------|
@@ -71,17 +71,17 @@ La versió 2 del protocol utilitza una adreça màgica nova: `sp.v2.udp-over-tcp
 
 ##### Format de la sol·licitud [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | adreça | port  |
 |-----------|------|----------|-------|
 | u8        | u8   | variable | u16be |
 
 **isConnect**: defineix-lo a 1 per indicar que el flux utilitza el format connect, o a 0 per desactivar-lo.
 
-**ATYP / address / port**: destinació de la sol·licitud; utilitza el format d’adreces de SOCKS.
+**ATYP / adreça / port**: destinació de la sol·licitud; utilitza el format d’adreces de SOCKS.
 
 ##### Format del flux connect [#connect-stream-format]
 
-| length | data     |
+| longitud | dades |
 |--------|----------|
 | u16be  | variable |
 

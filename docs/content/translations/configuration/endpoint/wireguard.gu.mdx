@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 ### માળખું [#structure]
 
 ```json
@@ -43,18 +41,18 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ફીલ્ડ
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // ડાયલ ફીલ્ડ
 }
 ```
 
 <Callout type="info">
 
-જ્યારે સામગ્રીમાં ફક્ત એક જ આઇટમ હોય, ત્યારે તમે JSON Array [] ટૅગ અવગણી શકો છો
+જો માત્ર એક જ આઇટમ હોય, તો JSON ઍરેના `[]` કૌંસ છોડી શકાય છે.
 
 </Callout>
 
@@ -72,7 +70,7 @@ title: WireGuard
 
 #### mtu
 
-WireGuard MTU.
+WireGuard ઇન્ટરફેસ MTU.
 
 ડિફૉલ્ટ રૂપે `1408`નો ઉપયોગ થશે.
 

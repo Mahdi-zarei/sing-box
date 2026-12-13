@@ -55,13 +55,13 @@ title: ഡയൽ ഫീൽഡുകൾ
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // അല്ലെങ്കിൽ {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // കാലഹരണപ്പെട്ടത്
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ഡയൽ ഫീൽഡുകൾ
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 <Callout type="info">
 
 Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -124,8 +122,6 @@ netfilter റൂട്ടിംഗ് മാർക്ക് സജ്ജീക�
 ലിസണർ വിലാസം പുനരുപയോഗിക്കുക.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -161,13 +157,11 @@ TCP Multi Path പ്രവർത്തനക്ഷമമാക്കുക.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 TCP കീപ്പ് അലൈവ് പ്രവർത്തനരഹിതമാക്കുക.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ">
+<Callout type="info">
 
 ഡിഫോൾട്ട് മൂല്യം `10m`-ൽ നിന്ന് `5m` ആയി മാറ്റി.
 
@@ -178,8 +172,6 @@ TCP കീപ്പ് അലൈവ് പ്രാരംഭ കാലയളവ�
 ഡിഫോൾട്ടായി `5m` ഉപയോഗിക്കുന്നു.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 TCP കീപ്പ് അലൈവ് ഇടവേള.
 
@@ -216,8 +208,6 @@ UDP ഫ്രാഗ്മെന്റേഷൻ പ്രവർത്തനക്
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 <Callout type="info">
 
 `auto_detect_interface` പ്രവർത്തനക്ഷമമാക്കിയ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -238,8 +228,6 @@ UDP ഫ്രാഗ്മെന്റേഷൻ പ്രവർത്തനക്
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 <Callout type="info">
 
 `auto_detect_interface` പ്രവർത്തനക്ഷമമാക്കിയ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -254,8 +242,6 @@ UDP ഫ്രാഗ്മെന്റേഷൻ പ്രവർത്തനക്
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 <Callout type="info">
 
 `auto_detect_interface` പ്രവർത്തനക്ഷമമാക്കിയ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -267,8 +253,6 @@ UDP ഫ്രാഗ്മെന്റേഷൻ പ്രവർത്തനക്
 ഡിഫോൾട്ടായി മുൻഗണനാ നെറ്റ്‌വർക്കുകൾ ഒഴികെയുള്ള മറ്റ് എല്ലാ നെറ്റ്‌വർക്കുകളും ഉപയോഗിക്കുന്നു.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
 
 <Callout type="info">
 

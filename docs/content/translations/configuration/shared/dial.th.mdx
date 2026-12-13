@@ -55,13 +55,13 @@ title: ฟิลด์ Dial
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // หรือ {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // เลิกใช้แล้ว
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ tag ของ outbound ต้นทาง
 
 #### bind_address_no_port
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 <Callout type="info">
 
 รองรับบน Linux เท่านั้น
@@ -124,8 +122,6 @@ tag ของ outbound ต้นทาง
 ใช้ที่อยู่ listener ซ้ำ
 
 #### netns
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ tag ของ outbound ต้นทาง
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 ปิดใช้งาน TCP keep alive
 
 #### tcp_keep_alive
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0">
+<Callout type="info">
 
 ค่าเริ่มต้นเปลี่ยนจาก `10m` เป็น `5m`
 
@@ -180,8 +174,6 @@ tag ของ outbound ต้นทาง
 ใช้ `5m` โดยค่าเริ่มต้น
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 ช่วงเวลาของ TCP keep alive
 
@@ -211,14 +203,12 @@ tag ของ outbound ต้นทาง
 
 การตั้งค่าตัวเลือกนี้เป็นสตริงโดยตรงเทียบเท่ากับการตั้งค่า `server` ของตัวเลือกนี้
 
-| Outbound/Endpoint | โดเมนที่ได้รับผลกระทบ |
+| ขาออก/ปลายทาง | โดเมนที่ได้รับผลกระทบ |
 |-------------------|----------------------|
 | `direct`          | โดเมนในคำขอ          | 
 | อื่นๆ             | โดเมนในที่อยู่เซิร์ฟเวอร์ โดเมนของคำขอการกำหนดค่า ECH |
 
 #### network_strategy
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ tag ของ outbound ต้นทาง
 
 #### network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple ที่เปิดใช้งาน `auto_detect_interface`
@@ -259,8 +247,6 @@ tag ของ outbound ต้นทาง
 
 #### fallback_network_type
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะในไคลเอนต์แบบกราฟิกบนแพลตฟอร์ม Android และ Apple ที่เปิดใช้งาน `auto_detect_interface`
@@ -272,8 +258,6 @@ tag ของ outbound ต้นทาง
 ใช้เครือข่ายอื่นๆ ทั้งหมดยกเว้นเครือข่ายหลักโดยค่าเริ่มต้น
 
 #### fallback_delay
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ IPv4/IPv6 กำหนดค่าไม่ถูกต้องแล้วส�
 
 หากตั้งค่า ชื่อโดเมนที่ร้องขอจะถูกแปลงเป็น IP ก่อนเชื่อมต่อ
 
-| Outbound | โดเมนที่ได้รับผลกระทบ    |
+| ขาออก | โดเมนที่ได้รับผลกระทบ    |
 |----------|-------------------------|
 | `direct` | โดเมนในคำขอ             |
 | อื่นๆ    | โดเมนในที่อยู่เซิร์ฟเวอร์ |

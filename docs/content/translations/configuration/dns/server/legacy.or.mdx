@@ -73,12 +73,12 @@ RCode ଟ୍ରାନ୍ସପୋର୍ଟ ପ୍ରାୟତଃ କ୍ୱେର
 
 | RCode             | ବର୍ଣ୍ଣନା           | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `କୌଣସି ତ୍ରୁଟି ନାହିଁ`            |
+| `format_error`    | `ଫର୍ମାଟ୍ ତ୍ରୁଟି`        |
+| `server_failure`  | `ସର୍ଭର ବିଫଳତା`      |
+| `name_error`      | `ଡୋମେନ୍ ନାହିଁ` |
+| `not_implemented` | `କାର୍ଯ୍ୟକାରୀ ହୋଇନାହିଁ`     |
+| `refused`         | `କ୍ୱେରି ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଗଲା`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS ସର୍ଭର ସହ ସଂଯୋଗ ପାଇଁ ଏକ ଆଉଟବା�
 ଖାଲି ଥିଲେ ଡିଫଲ୍ଟ ଆଉଟବାଉଣ୍ଡ ବ୍ୟବହୃତ ହେବ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ଠାରୁ" />
 
 ଡିଫଲ୍ଟ ଭାବରେ ପ୍ରତ୍ୟେକ କ୍ୱେରୀରେ ନିର୍ଦ୍ଦିଷ୍ଟ IP ପ୍ରିଫିକ୍ସ ସହ ଏକ `edns0-subnet` OPT ଅତିରିକ୍ତ ରେକର୍ଡ ଯୋଡ଼ନ୍ତୁ।
 

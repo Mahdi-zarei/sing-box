@@ -31,7 +31,7 @@ title: Polja izziva DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Polja ponudnika
 }
 ```
 
@@ -91,8 +91,6 @@ Ponudnik DNS. Polja, značilna za posameznega ponudnika, so navedena spodaj.
 
 ##### security_token
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 Varnostni žeton za začasne poverilnice STS.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ Varnostni žeton za začasne poverilnice STS.
 
 ##### zone_token
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 Izbirni žeton API z dovoljenjem `Zone:Read`.
 
 Kadar je naveden, omogoča omejitev polja `api_token` na eno cono.
 
 #### ACME-DNS [#acme-dns]
-
-<Callout type="info" title="Od različice sing-box 1.13.0" />
 
 ```json
 {

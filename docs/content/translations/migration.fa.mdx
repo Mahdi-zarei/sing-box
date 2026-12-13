@@ -12,7 +12,7 @@ title: مهاجرت
 
 گزینهٔ `stack` در sing-box 1.15.0 منسوخ شده است و در sing-box 1.17.0 حذف خواهد شد.
 
-[build tag](/installation/build-from-source/#build-tags) `with_gvisor` دیگر به‌طور پیش‌فرض گنجانده نمی‌شود؛
+[برچسب ساخت](/installation/build-from-source/#build-tags) `with_gvisor` دیگر به‌طور پیش‌فرض گنجانده نمی‌شود؛
 پیکربندی `gvisor` یا `mixed` بدون آن، هشدار منسوخ‌شدن ایجاد می‌کند و به پشتهٔ TCP/IP اختصاصی sing-tun بازمی‌گردد.
 
 <Tabs items={["منسوخ‌شده", "مهاجرت‌داده‌شده"]}>
@@ -158,8 +158,8 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 ### مهاجرت فیلدهای فیلتر آدرس به تطبیق پاسخ [#migrate-address-filter-fields-to-response-matching]
 
 فیلدهای قدیمی فیلتر آدرس (`ip_cidr` و `ip_is_private` بدون `match_response`) در قوانین DNS منسوخ شده‌اند،
-و همچنین آیتم قدیمی `rule_set_ip_cidr_accept_empty` در قانون DNS. قانون DNS‌ای که بدون `match_response` به rule-setی
-ارجاع می‌دهد که فقط شامل آیتم‌های `ip_cidr` است (برای مثال یک rule-set از نوع GeoIP)، نیز هنگام راه‌اندازی رد می‌شود،
+و همچنین آیتم قدیمی `rule_set_ip_cidr_accept_empty` در قانون DNS. قانون DNS‌ای که بدون `match_response` به مجموعه قوانینی
+ارجاع می‌دهد که فقط شامل آیتم‌های `ip_cidr` است (برای مثال یک مجموعه قوانین از نوع GeoIP)، نیز هنگام راه‌اندازی رد می‌شود،
 در صورتی که قوانین DNS از قابلیت‌های اضافه‌شده در sing-box 1.14.0 مانند `evaluate`، `match_response`
 یا `ip_version` استفاده کنند.
 
@@ -303,7 +303,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 در sing-box 1.14.0، رفتار
 [`ip_version`](/configuration/dns/rule/#ip_version) و
 [`query_type`](/configuration/dns/rule/#query_type) در قوانین DNS، همراه با
-[`query_type`](/configuration/rule-set/headless-rule/#query_type) در rule-setهای
+[`query_type`](/configuration/rule-set/headless-rule/#query_type) در مجموعه‌قوانین
 ارجاع‌شده، از دو جهت تغییر می‌کند.
 
 نخست، این فیلدها اکنون زمانی نیز اعمال می‌شوند که یک قانون DNS در جریان یک
@@ -312,7 +312,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 بدون تنظیم `server`.
 
 دوم، تنظیم `ip_version` یا `query_type` در یک قانون DNS، یا ارجاع به یک
-rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واحد با فیلدهای قدیمی فیلتر آدرس
+مجموعه قوانین شامل `query_type`، دیگر در یک پیکربندی DNS واحد با فیلدهای قدیمی فیلتر آدرس
 در قوانین DNS، گزینهٔ قدیمی `strategy` در کنش قانون DNS یا آیتم قدیمی `rule_set_ip_cidr_accept_empty`
 در قانون DNS سازگار نیست. چنین پیکربندی‌ای هنگام راه‌اندازی رد می‌شود. برای ترکیب
 این فیلدها با فیلتر مبتنی بر آدرس، از طریق
@@ -323,7 +323,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 <Callout type="info" title="مراجع">
 
 [قانون DNS](/configuration/dns/rule/) /
-[قانون Headless](/configuration/rule-set/headless-rule/) /
+[قانون بدون سرآیند](/configuration/rule-set/headless-rule/) /
 [کنش قانون مسیریابی](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -341,7 +341,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 
 </Callout>
 
-<Tabs items={["محلی", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "سرورهای دارای آدرس دامنه", "سرورهای دارای strategy", "سرورهای دارای client subnet"]}>
+<Tabs items={["محلی", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "سرورهای دارای آدرس دامنه", "سرورهای دارای راهبرد", "سرورهای دارای زیرشبکهٔ کارخواه"]}>
 <Tab value="محلی">
 
 <Tabs items={["منسوخ‌شده", "جدید"]}>
@@ -741,7 +741,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
         "domain": [
           "example.com"
         ],
-        // other rules
+        // قوانین دیگر
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -803,7 +803,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 </Tabs>
 
 </Tab>
-<Tab value="سرورهای دارای strategy">
+<Tab value="سرورهای دارای راهبرد">
 
 <Tabs items={["منسوخ‌شده", "جدید"]}>
 <Tab value="منسوخ‌شده">
@@ -865,7 +865,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 </Tabs>
 
 </Tab>
-<Tab value="سرورهای دارای client subnet">
+<Tab value="سرورهای دارای زیرشبکهٔ کارخواه">
 
 <Tabs items={["منسوخ‌شده", "جدید"]}>
 <Tab value="منسوخ‌شده">
@@ -921,9 +921,9 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 </Tab>
 </Tabs>
 
-### مهاجرت آیتم‌های outbound در قانون DNS به domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### مهاجرت آیتم‌های `outbound` در قانون DNS به حل‌کنندهٔ نام دامنه [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-قوانین DNS قدیمی outbound منسوخ شده‌اند و می‌توان آن‌ها را با گزینه‌های جدید domain resolver جایگزین کرد.
+قوانین DNS قدیمی `outbound` منسوخ شده‌اند و می‌توان آن‌ها را با گزینه‌های جدید حل‌کنندهٔ نام دامنه جایگزین کرد.
 
 <Callout type="info" title="مراجع">
 
@@ -985,11 +985,11 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // یا "domain_resolver": "local",
     }
   ],
 
-  // or
+  // یا
 
   "route": {
     "default_domain_resolver": {
@@ -1004,7 +1004,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 </Tab>
 </Tabs>
 
-### مهاجرت گزینهٔ domain strategy در خروجی به domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### مهاجرت گزینهٔ راهبرد دامنه در خروجی به حل‌کنندهٔ نام دامنه [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="مراجع">
 
@@ -1012,7 +1012,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 
 </Callout>
 
-گزینهٔ `domain_strategy` در فیلدهای Dial منسوخ شده است و می‌توان آن را با گزینهٔ جدید domain resolver جایگزین کرد.
+گزینهٔ `domain_strategy` در فیلدهای Dial منسوخ شده است و می‌توان آن را با گزینهٔ جدید حل‌کنندهٔ نام دامنه جایگزین کرد.
 
 توجه داشته باشید که به دلیل استفادهٔ برخی از سرورهای DNS جدید معرفی‌شده در sing-box 1.12 از فیلدهای Dial،
 برخی به اشتباه تصور می‌کنند که `domain_strategy` همان قابلیتی است که در سرورهای DNS قدیمی وجود داشت.
@@ -1275,7 +1275,7 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // یا route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1287,14 +1287,14 @@ rule-set شامل `query_type`، دیگر در یک پیکربندی DNS واح�
 </Tab>
 </Tabs>
 
-### مهاجرت خروجی WireGuard به endpoint [#migrate-wireguard-outbound-to-endpoint]
+### مهاجرت خروجی WireGuard به نقطهٔ پایانی [#migrate-wireguard-outbound-to-endpoint]
 
-خروجی WireGuard منسوخ شده است و می‌توان آن را با endpoint جایگزین کرد.
+خروجی WireGuard منسوخ شده است و می‌توان آن را با نقطهٔ پایانی جایگزین کرد.
 
 <Callout type="info" title="مراجع">
 
-[Endpoint](/configuration/endpoint/) /
-[Endpoint از نوع WireGuard](/configuration/endpoint/wireguard/) /
+[نقطهٔ پایانی](/configuration/endpoint/) /
+[نقطهٔ پایانی از نوع WireGuard](/configuration/endpoint/wireguard/) /
 [خروجی WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
@@ -1491,7 +1491,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // مقدار پیش‌فرض
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1509,7 +1509,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // مقدار پیش‌فرض
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1520,7 +1520,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
 </Tab>
 </Tabs>
 
-### مهاجرت GeoIP به rule-setها [#migrate-geoip-to-rule-sets]
+### مهاجرت GeoIP به مجموعه‌قوانین [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="مراجع">
 
@@ -1528,13 +1528,13 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
 [مسیریابی](/configuration/route/) / 
 [قانون مسیریابی](/configuration/route/rule/) / 
 [قانون DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[مجموعه قوانین](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-دستورهای `sing-box geoip` می‌توانند به شما در تبدیل GeoIP سفارشی به rule-set کمک کنند.
+دستورهای `sing-box geoip` می‌توانند به شما در تبدیل GeoIP سفارشی به مجموعه قوانین کمک کنند.
 
 </Callout>
 
@@ -1605,7 +1605,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // برای ذخیرهٔ کش مجموعه‌قوانین لازم است
     }
   }
 }
@@ -1614,7 +1614,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
 </Tab>
 </Tabs>
 
-### مهاجرت Geosite به rule-setها [#migrate-geosite-to-rule-sets]
+### مهاجرت Geosite به مجموعه‌قوانین [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="مراجع">
 
@@ -1622,13 +1622,13 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
 [مسیریابی](/configuration/route/) / 
 [قانون مسیریابی](/configuration/route/rule/) / 
 [قانون DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[مجموعه قوانین](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-دستورهای `sing-box geosite` می‌توانند به شما در تبدیل Geosite سفارشی به rule-set کمک کنند.
+دستورهای `sing-box geosite` می‌توانند به شما در تبدیل Geosite سفارشی به مجموعه قوانین کمک کنند.
 
 </Callout>
 
@@ -1675,7 +1675,7 @@ sing-box 1.9.0 کاری می‌کند که QueryFullProcessImageNameW یک مس�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // برای ذخیرهٔ کش مجموعه‌قوانین لازم است
     }
   }
 }

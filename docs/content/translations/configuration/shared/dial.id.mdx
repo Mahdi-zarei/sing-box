@@ -55,13 +55,13 @@ title: Field Dial
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // atau {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Usang
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Alamat IPv6 tempat mengikat koneksi.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya didukung di Linux.
@@ -124,8 +122,6 @@ Bilangan bulat (misalnya `1234`) dan string heksadesimal (misalnya `"0x1234"`) d
 Menggunakan kembali alamat listener.
 
 #### netns
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Mengaktifkan TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Menonaktifkan TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Sejak sing-box 1.13.0">
+<Callout type="info">
 
 Nilai default berubah dari `10m` menjadi `5m`.
 
@@ -180,8 +174,6 @@ Periode awal TCP keep-alive.
 `5m` akan digunakan secara default.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 Interval TCP keep-alive.
 
@@ -211,14 +203,12 @@ Opsi ini menggunakan format yang sama dengan [aksi aturan DNS route](/configurat
 
 Mengatur opsi ini secara langsung ke sebuah string setara dengan mengatur `server` pada opsi ini.
 
-| Outbound/Endpoint | Domain yang terpengaruh                               |
+| Koneksi keluar/endpoint | Domain yang terpengaruh                               |
 |-------------------|-------------------------------------------------------|
 | `direct`          | Domain dalam permintaan                               |
 | lainnya           | Domain pada alamat server, domain kueri konfigurasi ECH |
 
 #### network_strategy
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -230,7 +220,7 @@ Strategi untuk memilih antarmuka jaringan.
 
 Nilai yang tersedia:
 
-- `default` (default): Terhubung ke jaringan default atau jaringan yang ditentukan di `network_type` secara berurutan.
+- `default` (bawaan): Terhubung ke jaringan default atau jaringan yang ditentukan di `network_type` secara berurutan.
 - `hybrid`: Terhubung ke semua jaringan atau jaringan yang ditentukan di `network_type` secara bersamaan.
 - `fallback`: Terhubung ke jaringan default atau jaringan pilihan yang ditentukan di `network_type` secara bersamaan, lalu mencoba jaringan cadangan saat tidak tersedia atau habis waktu tunggu.
 
@@ -241,8 +231,6 @@ dan langsung keluar jika jaringan pilihan pulih.
 Bertentangan dengan `bind_interface`, `inet4_bind_address`, dan `inet6_bind_address`.
 
 #### network_type
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -259,8 +247,6 @@ Jaringan default perangkat digunakan secara default.
 
 #### fallback_network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya didukung pada klien grafis di Android dan platform Apple dengan `auto_detect_interface` diaktifkan.
@@ -272,8 +258,6 @@ Jenis jaringan cadangan ketika jaringan pilihan tidak tersedia atau habis waktu 
 Semua jaringan lain selain jaringan pilihan digunakan secara default.
 
 #### fallback_delay
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Nilai yang tersedia: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Jika diatur, nama domain yang diminta akan di-resolve ke IP sebelum terhubung.
 
-| Outbound | Domain yang terpengaruh   |
+| Koneksi keluar | Domain yang terpengaruh   |
 |----------|---------------------------|
 | `direct` | Domain dalam permintaan   |
 | lainnya  | Domain pada alamat server |

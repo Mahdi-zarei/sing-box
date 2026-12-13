@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 पासून" />
-
 ### रचना [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // किंवा {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // डायल फील्ड
 }
 ```
 
@@ -75,11 +73,11 @@ Tailscale ची स्थिती साठवली जाणारी डि
 
 <Callout type="info">
 
-Auth key आवश्यक नाही. डिफॉल्टनुसार, sing-box लॉगिन URL लॉग करेल.
+प्रमाणीकरण की आवश्यक नाही. डिफॉल्टनुसार, sing-box लॉगिन URL लॉग करेल.
 
 </Callout>
 
-नोड तयार करण्यासाठी auth key. नोड आधीच तयार झालेला असल्यास (पूर्वी साठवलेल्या स्थितीतून), हे फील्ड
+नोड तयार करण्यासाठी प्रमाणीकरण की. नोड आधीच तयार झालेला असल्यास (पूर्वी साठवलेल्या स्थितीतून), हे फील्ड
 वापरले जात नाही.
 
 #### control_url
@@ -136,8 +134,6 @@ iOS, tvOS आणि Android वर, डिफॉल्टनुसार डि�
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 पासून" />
-
 ACL अंमलबजावणीसाठी या नोडकरिता जाहीर करायचे टॅग.
 
 उदाहरण : `["tag:server"]`
@@ -152,31 +148,21 @@ WireGuard आणि पीअर-टू-पीअर ट्रॅफिकसा
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 पासून" />
-
 इतर Tailscale नोडकडून येणाऱ्या रिले कनेक्शनसाठी लिसन करण्याचा पोर्ट.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 पासून" />
 
 रिले सर्व्हरसाठी जाहीर करायचे स्टॅटिक एंडपॉइंट.
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 पासून" />
-
 Tailscale साठी सिस्टम TUN इंटरफेस तयार करा.
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 पासून" />
-
 कस्टम TUN इंटरफेस नाव. डिफॉल्टनुसार `tailscale` (किंवा macOS वर `utun`) वापरले जाईल.
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 पासून" />
 
 TUN MTU ओव्हरराइड करा. डिफॉल्टनुसार Tailscale चा स्वतःचा MTU वापरला जातो.
 
@@ -259,4 +245,4 @@ Tailscale एंडपॉइंटमधील डायल फील्ड फ�
 
 ### परस्परसंवादी प्रमाणीकरण [#interactive-authentication]
 
-एंडपॉइंट प्रमाणित आणि व्यवस्थापित करण्यासाठी sing-box डॅशबोर्ड किंवा कोणत्याही sing-box ग्राफिकल क्लायंटमध्ये `Tools` > `Endpoints` वापरा.
+एंडपॉइंट प्रमाणित आणि व्यवस्थापित करण्यासाठी sing-box डॅशबोर्ड किंवा कोणत्याही sing-box ग्राफिकल क्लायंटमध्ये `साधने` > `एंडपॉइंट` वापरा.

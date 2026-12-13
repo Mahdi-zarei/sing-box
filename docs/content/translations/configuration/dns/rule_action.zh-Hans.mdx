@@ -22,8 +22,6 @@ title: DNS 规则动作
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 ### 结构
 
 ```json
@@ -90,8 +88,6 @@ title: DNS 规则动作
 启用 `speculative` 后，查询在规则匹配时立即发出、与未判定的竞态规则并行；其响应仅在所有竞态规则均未匹配后才被使用。
 
 #### strategy
-
-<Callout type="info" title="自 sing-box 1.12.0 起" />
 
 <Callout type="error" title="已在 sing-box 1.14.0 废弃">
 
@@ -284,8 +280,6 @@ title: DNS 规则动作
 
 ### predefined
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 ```json
 {
   "action": "predefined",
@@ -304,12 +298,12 @@ title: DNS 规则动作
 
 | 值          | 旧 rcode DNS 服务器中的值 | 描述              |
 |------------|--------------------|-----------------|
-| `NOERROR`  | `success`          | Ok              |
-| `FORMERR`  | `format_error`     | Bad request     |
-| `SERVFAIL` | `server_failure`   | Server failure  |
-| `NXDOMAIN` | `name_error`       | Not found       |
-| `NOTIMP`   | `not_implemented`  | Not implemented |
-| `REFUSED`  | `refused`          | Refused         |
+| `NOERROR`  | `success`          | 成功              |
+| `FORMERR`  | `format_error`     | 请求错误     |
+| `SERVFAIL` | `server_failure`   | 服务器故障  |
+| `NXDOMAIN` | `name_error`       | 未找到       |
+| `NOTIMP`   | `not_implemented`  | 未实现 |
+| `REFUSED`  | `refused`          | 已拒绝         |
 
 默认使用 `NOERROR`。
 

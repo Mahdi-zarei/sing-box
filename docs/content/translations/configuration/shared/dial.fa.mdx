@@ -55,13 +55,13 @@ title: فیلدهای Dial
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // یا {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // منسوخ‌شده
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: فیلدهای Dial
 
 #### bind_address_no_port
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 <Callout type="info">
 
 فقط در Linux پشتیبانی می‌شود.
@@ -124,8 +122,6 @@ title: فیلدهای Dial
 استفادهٔ مجدد از آدرس شنونده.
 
 #### netns
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ title: فیلدهای Dial
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 غیرفعال کردن TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="از sing-box 1.13.0">
+<Callout type="info">
 
 مقدار پیش‌فرض از `10m` به `5m` تغییر کرد.
 
@@ -180,8 +174,6 @@ title: فیلدهای Dial
 به‌طور پیش‌فرض از `5m` استفاده می‌شود.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 فاصلهٔ زمانی TCP keep alive.
 
@@ -218,8 +210,6 @@ title: فیلدهای Dial
 
 #### network_strategy
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی روی Android و سکوهای Apple با `auto_detect_interface` فعال پشتیبانی می‌شود.
@@ -242,8 +232,6 @@ title: فیلدهای Dial
 
 #### network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی روی Android و سکوهای Apple با `auto_detect_interface` فعال پشتیبانی می‌شود.
@@ -259,8 +247,6 @@ title: فیلدهای Dial
 
 #### fallback_network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی روی Android و سکوهای Apple با `auto_detect_interface` فعال پشتیبانی می‌شود.
@@ -272,8 +258,6 @@ title: فیلدهای Dial
 به‌طور پیش‌فرض از همهٔ شبکه‌های دیگر به جز شبکه‌های ترجیحی استفاده می‌شود.
 
 #### fallback_delay
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 <Callout type="info">
 

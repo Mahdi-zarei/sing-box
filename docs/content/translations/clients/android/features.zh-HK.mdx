@@ -68,7 +68,7 @@ SFA 讓你在圖形介面中選擇需要代理或繞過的 Android App 列表，
 
 特別的是，選擇器還提供「中國 App」掃描功能，為中國用戶帶來繞過無需代理的 App 的出色體驗。具體而言，透過 dex 類別路徑等方式掃描中國應用程式或 SDK 特徵，幾乎不會有遺漏。
 
-<Callout type="warn" title="Lockdown">
+<Callout type="warn" title="封鎖模式">
 
 個別應用程式代理無法與系統的「永遠開啟的 VPN」及「封鎖沒有 VPN 的連線」（Lockdown）同時使用，因為 Android 會封鎖被排除在 VPN 以外的 App 存取網絡。請改為在 `route.rules` 中使用 `package_name` 繞過 App，並將其路由到 `direct` 出站。
 

@@ -55,13 +55,13 @@ title: Câmpuri de conectare
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // sau {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Învechit
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Adresa IPv6 de care se face legarea.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 <Callout type="info">
 
 Acceptat doar pe Linux.
@@ -124,8 +122,6 @@ Sunt acceptate numere întregi (de ex. `1234`) și șiruri hexazecimale (de ex. 
 Reutilizează adresa ascultătorului.
 
 #### netns
-
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Activează TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 Dezactivează TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Începând cu sing-box 1.13.0">
+<Callout type="info">
 
 Valoarea implicită s-a modificat de la `10m` la `5m`.
 
@@ -180,8 +174,6 @@ Perioada inițială TCP keep-alive.
 Implicit se utilizează `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 Intervalul TCP keep-alive.
 
@@ -218,8 +210,6 @@ Setarea directă a acestei opțiuni la un șir este echivalentă cu setarea câm
 
 #### network_strategy
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple cu `auto_detect_interface` activat.
@@ -242,8 +232,6 @@ Intră în conflict cu `bind_interface`, `inet4_bind_address` și `inet6_bind_ad
 
 #### network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple cu `auto_detect_interface` activat.
@@ -259,8 +247,6 @@ Implicit se utilizează rețeaua implicită a dispozitivului.
 
 #### fallback_network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici de pe Android și platformele Apple cu `auto_detect_interface` activat.
@@ -272,8 +258,6 @@ Tipurile de rețea de rezervă utilizate când rețelele preferate sunt indispon
 Implicit se utilizează toate celelalte rețele cu excepția celor preferate.
 
 #### fallback_delay
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 <Callout type="info">
 

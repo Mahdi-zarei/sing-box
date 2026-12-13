@@ -17,14 +17,10 @@ title: Набор правил
 
 </Callout>
 
-<Callout type="info" title="Начиная с sing-box 1.8.0" />
-
 ### Структура [#structure]
 
 <Tabs items={["Встроенный", "Локальный файл", "Удаленный файл"]}>
 <Tab value="Встроенный">
-
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
 
 ```json
 {
@@ -41,7 +37,7 @@ title: Набор правил
 {
   "type": "local",
   "tag": "", // или []
-  "format": "source", // или двоичный
+  "format": "source", // или binary
   "path": ""
 }
 ```
@@ -59,7 +55,7 @@ title: Набор правил
 {
   "type": "remote",
   "tag": "", // или []
-  "format": "source", // или двоичный
+  "format": "source", // или binary
   "url": "",
   "initial_path": "",
   "http_client": "", // или {}
@@ -101,8 +97,6 @@ title: Набор правил
 
 ### Поля встроенного набора [#inline-fields]
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 #### rules
 
 **Обязательно**
@@ -127,7 +121,7 @@ title: Набор правил
 
 <Callout type="info">
 
-Начиная с sing-box 1.10.0, автоматически перезагружается при изменении файла.
+Автоматически перезагружается при изменении файла.
 
 </Callout>
 

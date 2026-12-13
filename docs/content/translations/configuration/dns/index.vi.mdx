@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // hoặc {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Không còn khuyến nghị sử dụng
+
+    "independent_cache": false,
+
+    // Đã loại bỏ
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Xung đột với `optimistic`.
 Làm cho bộ nhớ đệm của mỗi máy chủ DNS độc lập cho các mục đích đặc biệt. Nếu bật, hiệu năng sẽ giảm nhẹ.
 
 #### cache_capacity
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 Dung lượng bộ nhớ đệm LRU.
 
@@ -141,8 +145,6 @@ Vì quá trình này dựa vào việc ứng dụng phân giải tên miền tr�
 gặp vấn đề trong các môi trường như macOS, nơi DNS được hệ thống proxy và lưu đệm.
 
 #### client_subnet
-
-<Callout type="info" title="Kể từ sing-box 1.9.0" />
 
 Mặc định thêm một bản ghi bổ sung OPT `edns0-subnet` với tiền tố IP được chỉ định vào mọi truy vấn.
 

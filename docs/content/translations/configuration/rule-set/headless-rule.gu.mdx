@@ -26,8 +26,6 @@ title: હેડલેસ નિયમ
 
 ### માળખું [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ title: હેડલેસ નિયમ
 ડિફૉલ્ટ નિયમ નીચેના મૅચિંગ લૉજિકનો ઉપયોગ કરે છે :  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`અન્ય ફીલ્ડ`
 
 </Callout>
 
@@ -230,8 +229,6 @@ IP CIDR મૅચ કરો.
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Linux, Windows અને macOS પર સમર્થિત.
@@ -252,8 +249,6 @@ Android પૅકેજ નામ મૅચ કરો.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -266,8 +261,6 @@ Android પૅકેજ નામ મૅચ કરો.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -279,8 +272,6 @@ Android પૅકેજ નામ મૅચ કરો.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -291,8 +282,6 @@ Android પૅકેજ નામ મૅચ કરો.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -302,8 +291,6 @@ Android પૅકેજ નામ મૅચ કરો.
 નેટવર્ક ઇન્ટરફેસ (`network_type` જેવાં જ મૂલ્યો)ના ઍડ્રેસ સાથે મૅચ થાય છે.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 <Callout type="info">
 

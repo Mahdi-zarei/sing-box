@@ -4,7 +4,7 @@ title: کلاینت MASQUE
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
-endpoint از نوع `masque-client` یک کلاینت پراکسی IP روی HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)،‏ CONNECT-IP) است.
+نقطهٔ پایانی از نوع `masque-client` یک کلاینت پراکسی IP روی HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)،‏ CONNECT-IP) است.
 
 ## ساختار [#structure]
 
@@ -32,9 +32,9 @@ endpoint از نوع `masque-client` یک کلاینت پراکسی IP روی HT
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // فیلدهای HTTP2 / فیلدهای QUIC
+  ... // فیلدهای UDP NAT
+  ... // فیلدهای Dial
 }
 ```
 
@@ -129,7 +129,7 @@ endpoint از نوع `masque-client` یک کلاینت پراکسی IP روی HT
 
 فهرست پیشوندهای IP برای اعلان به سرور.
 
-سرور ترافیک مربوط به این پیشوندها را به درون این endpoint مسیریابی می‌کند و در آنجا به‌عنوان ترافیک ورودی پردازش می‌شود.
+سرور ترافیک مربوط به این پیشوندها را به درون این نقطهٔ پایانی مسیریابی می‌کند و در آنجا به‌عنوان ترافیک ورودی پردازش می‌شود.
 
 ### system
 
@@ -153,7 +153,7 @@ MTU تونل.
 
 ### on_demand
 
-اجازه می‌دهد endpoint در صورت لزوم قطع شود.
+اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
 
 ## فیلدهای HTTP2 [#http2-fields]
 

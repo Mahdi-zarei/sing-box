@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: விதித் தொகுப்பு
 ---
 
 <Callout type="info" title="sing-box 1.14.0 இல் மாற்றங்கள்">
@@ -17,18 +17,14 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 ### கட்டமைப்பு [#structure]
 
 <Tabs items={["உள்ளமைந்தவை", "உள்ளூர் கோப்பு", "தொலைக் கோப்பு"]}>
 <Tab value="உள்ளமைந்தவை">
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // விருப்பத்தேர்வு
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: rule-set
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // அல்லது []
+  "format": "source", // அல்லது binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // அல்லது []
+  "format": "source", // அல்லது binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // அல்லது {}
   "update_interval": "",
 
-  // Deprecated
+  // வழக்கொழிந்தது
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ title: rule-set
 
 ### உள்ளமைந்த புலங்கள் [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 #### rules
 
 **அவசியம்**
@@ -126,7 +120,7 @@ title: rule-set
 
 <Callout type="info">
 
-sing-box 1.10.0 முதல் கோப்பு மாற்றப்பட்டால் தானாகவே மீண்டும் ஏற்றப்படும்.
+கோப்பு மாற்றப்பட்டால் தானாகவே மீண்டும் ஏற்றப்படும்.
 
 </Callout>
 

@@ -99,6 +99,7 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Trường UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Không còn khuyến nghị sử dụng
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ nếu không gian tên thuộc sở hữu của người dùng hiện tại.
 Xung đột với `platform`.
 
 #### address
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Tiền tố IPv4 và IPv6 cho giao diện tun.
 
@@ -330,8 +329,6 @@ GSO không mang lại lợi ích cho các kịch bản proxy trong suốt, đã 
 
 </Callout>
 
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trên Linux khi bật `auto_route`.
@@ -364,23 +361,17 @@ Theo mặc định, VPN có mức ưu tiên cao hơn tun. Để cho tun đi qua 
 
 #### iproute2_table_index
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Chỉ số bảng iproute2 Linux do `auto_route` tạo ra.
 
 Mặc định sử dụng `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Chỉ số quy tắc bắt đầu của iproute2 Linux do `auto_route` tạo ra.
 
 Mặc định sử dụng `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ Xung đột với `route.default_mark` và `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Dấu đầu vào kết nối được `auto_redirect` sử dụng.
 
 Mặc định sử dụng `0x2023` (`0x400000` trên Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Dấu đầu ra kết nối được `auto_redirect` sử dụng.
 
@@ -423,23 +410,17 @@ Mặc định sử dụng `0x2024` (`0x200000` trên Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Dấu đặt lại kết nối được dùng bởi khớp trước của `auto_redirect`.
 
 Mặc định sử dụng `0x2025` (`0x600000` trên Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Số hiệu NFQueue được dùng bởi khớp trước của `auto_redirect`.
 
 Mặc định sử dụng `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Kể từ sing-box 1.12.18" />
 
 Chỉ số quy tắc dự phòng iproute2 Linux do `auto_redirect` tạo ra.
 
@@ -449,8 +430,6 @@ chỉ định tuyến lưu lượng sang bảng sing-box khi không tìm thấy 
 Mặc định sử dụng `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Lưu lượng như vậy thường do các hệ thống Apple tạo ra.
 Khi bật, các kết nối MPTCP sẽ bỏ qua sing-box và kết nối trực tiếp; nếu không, theo mặc định sẽ bị từ chối để tránh lỗi.
 
 #### loopback_address
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 Các địa chỉ vòng lặp (loopback) khiến các kết nối TCP tới địa chỉ được chỉ định sẽ kết nối ngược lại địa chỉ nguồn.
 
@@ -496,8 +473,6 @@ Khi bật `auto_redirect`, hành vi tương tự cũng có thể đạt được
 
 #### route_address
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Sử dụng các tuyến tùy chỉnh thay cho mặc định khi bật `auto_route`.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ thay thế.
 Sử dụng các tuyến tùy chỉnh thay cho mặc định khi bật `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Loại trừ các tuyến tùy chỉnh khi bật `auto_route`.
 
@@ -555,8 +528,6 @@ Loại trừ các tuyến tùy chỉnh khi bật `auto_route`.
 <Tabs items={["Khi bật auto_redirect", "Khi không bật auto_redirect"]}>
 <Tab value="Khi bật auto_redirect">
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trên Linux và yêu cầu bật `auto_route` và `auto_redirect`.
@@ -570,8 +541,6 @@ Xung đột với `route.default_mark` và `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Khi không bật auto_redirect">
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 Thêm các quy tắc IP CIDR đích trong các bộ quy tắc được chỉ định vào tuyến, tương đương với việc thêm vào `route_address`.
 Lưu lượng không khớp sẽ bỏ qua các tuyến của sing-box.
@@ -588,8 +557,6 @@ nhưng hoạt động bình thường trên tất cả ứng dụng khách dòng
 <Tabs items={["Khi bật auto_redirect", "Khi không bật auto_redirect"]}>
 <Tab value="Khi bật auto_redirect">
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trên Linux và yêu cầu bật `auto_route` và `auto_redirect`.
@@ -601,8 +568,6 @@ Lưu lượng khớp sẽ bỏ qua các tuyến của sing-box.
 
 </Tab>
 <Tab value="Khi không bật auto_redirect">
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 Thêm các quy tắc IP CIDR đích trong các bộ quy tắc được chỉ định vào tuyến, tương đương với việc thêm vào `route_exclude_address`.
 Lưu lượng khớp sẽ bỏ qua các tuyến của sing-box.
@@ -616,7 +581,7 @@ nhưng hoạt động bình thường trên tất cả ứng dụng khách dòng
 
 #### endpoint_independent_nat
 
-Tùy chọn này không còn tác dụng kể từ sing-box 1.11.0 và có thể xóa khỏi cấu hình.
+Tùy chọn này không còn tác dụng và có thể xóa khỏi cấu hình.
 
 Kể từ sing-box 1.14.0, hãy sử dụng [Trường UDP NAT](/configuration/shared/udp-nat/)
 để tùy chỉnh hành vi ánh xạ và lọc.

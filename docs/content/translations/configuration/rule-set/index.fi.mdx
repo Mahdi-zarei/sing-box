@@ -17,18 +17,14 @@ title: Sääntöjoukko
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0:sta alkaen" />
-
 ### Rakenne [#structure]
 
 <Tabs items={["Sisäinen", "Paikallinen tiedosto", "Etätiedosto"]}>
 <Tab value="Sisäinen">
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // valinnainen
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Sääntöjoukko
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // tai []
+  "format": "source", // tai binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Etäsääntöjoukot tallennetaan välimuistiin, jos `experimental.cache_file.ena
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // tai []
+  "format": "source", // tai binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // tai {}
   "update_interval": "",
 
-  // Deprecated
+  // Vanhentunut
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Useat tunnisteet ovat ristiriidassa asetuksen `type: inline` kanssa.
 
 ### Sisäiset kentät [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 #### rules
 
 **Pakollinen**
@@ -127,7 +121,7 @@ Valinnainen, kun `path` tai `url` käyttää tiedostopäätettä `json` tai `srs
 
 <Callout type="info">
 
-Ladataan uudelleen automaattisesti, jos tiedostoa muokataan sing-box 1.10.0:sta alkaen.
+Ladataan uudelleen automaattisesti, jos tiedostoa muokataan.
 
 </Callout>
 

@@ -53,11 +53,11 @@ title: UDP over TCP
 
 #### تنسيق التدفق [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | العنوان | المنفذ | الطول | البيانات |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | متغيّر | u16be | u16be  | متغيّر |
 
-**ATYP / address / port**: يستخدم تنسيق عناوين SOCKS، ولكن بأنواع عناوين مختلفة:
+**ATYP / العنوان / المنفذ**: يستخدم تنسيق عناوين SOCKS، ولكن بأنواع عناوين مختلفة:
 
 | ATYP   | نوع العنوان |
 |--------|-------------|
@@ -71,19 +71,19 @@ title: UDP over TCP
 
 ##### تنسيق الطلب [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | العنوان | المنفذ |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | متغيّر | u16be |
 
 **isConnect**: عيّنه إلى 1 للإشارة إلى أن التدفق يستخدم تنسيق connect، وإلى 0 للتعطيل.
 
-**ATYP / address / port**: وجهة الطلب، وتستخدم تنسيق عناوين SOCKS.
+**ATYP / العنوان / المنفذ**: وجهة الطلب، وتستخدم تنسيق عناوين SOCKS.
 
 ##### تنسيق تدفق Connect [#connect-stream-format]
 
-| length | data     |
+| الطول | البيانات |
 |--------|----------|
-| u16be  | variable |
+| u16be  | متغيّر |
 
 ##### تنسيق تدفق Non-connect [#non-connect-stream-format]
 

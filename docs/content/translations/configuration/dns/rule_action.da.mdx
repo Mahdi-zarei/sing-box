@@ -22,8 +22,6 @@ title: DNS-regelhandling
 
 </Callout>
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS-regelhandling
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Handlingsfelter
 }
 ```
 
@@ -65,7 +63,7 @@ har matchet.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // standard
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Når `speculative` er aktiveret, sendes forespørgslen, så snart reglen matcher
 de afventende race-regler; svaret bruges først, når ingen af race-reglerne har matchet.
 
 #### strategy
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 <Callout type="error" title="Forældet i sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Hvis det ikke er aktiveret, overskrives `method` midlertidigt til `drop` efter 5
 Ikke tilgængelig, når `method` er sat til drop.
 
 ### predefined
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 ```json
 {

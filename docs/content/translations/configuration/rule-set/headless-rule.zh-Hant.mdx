@@ -26,8 +26,6 @@ title: 無頭規則
 
 ### 結構
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ title: 無頭規則
 預設規則使用以下比對邏輯：  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`其他欄位`
 
 </Callout>
 
@@ -225,8 +224,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 
 #### process_path_regex
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 僅支援 Linux、Windows 與 macOS。
@@ -247,8 +244,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 
 #### network_type
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台上的圖形用戶端。
@@ -261,8 +256,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 
 #### network_is_expensive
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台上的圖形用戶端。
@@ -272,8 +265,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 當網路被視為計量付費（Android）或被視為高成本，例如行動網路或個人熱點（Apple 平台）時符合。
 
 #### network_is_constrained
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 <Callout type="info">
 
@@ -285,8 +276,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 
 #### network_interface_address
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 僅支援 Android 與 Apple 平台上的圖形用戶端。
@@ -296,8 +285,6 @@ DNS 查詢類型。值可以是整數或類型名稱字串。
 比對網路介面（可用值與 `network_type` 相同）的位址。
 
 #### default_interface_address
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 

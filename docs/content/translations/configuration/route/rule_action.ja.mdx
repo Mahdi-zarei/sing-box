@@ -35,10 +35,10 @@ title: ルールアクション
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // デフォルト
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-optionsフィールド
 }
 ```
 
@@ -56,8 +56,6 @@ title: ルールアクション
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 <Callout type="info">
 
 `auto_redirect`が有効なLinuxでのみサポートされています。
@@ -69,7 +67,7 @@ title: ルールアクション
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-optionsフィールド
 }
 ```
 
@@ -91,14 +89,14 @@ title: ルールアクション
 
 <Callout type="info" title="sing-box 1.13.0での変更">
 
-sing-box 1.13.0以降、`reject`アクションを使用してICMPエコー（ping）リクエストを拒否（または直接応答）できます。
+`reject`アクションを使用してICMPエコー（ping）リクエストを拒否（または直接応答）できます。
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // デフォルト
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP接続のタイムアウト。
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0以降" />
-
 ファイアウォールを回避するためにTLSハンドシェイクをフラグメント化します。
 
 この機能は**平文パケットマッチング**に基づく単純なファイアウォールを回避するためのものであり、実際の検閲の回避に使用すべきではありません。
@@ -228,15 +224,11 @@ Linux、Appleプラットフォーム、および（管理者権限が必要な�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0以降" />
-
 TLSフラグメント化で待機時間を自動的に判断できない場合に使用するフォールバック値。
 
 デフォルトでは`500ms`が使用されます。
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 ファイアウォールを回避するためにTLSハンドシェイクを複数のTLSレコードにフラグメント化します。
 
@@ -315,8 +307,6 @@ DNS解決戦略。使用可能な値: `prefer_ipv4`、`prefer_ipv6`、`ipv4_only
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0以降" />
-
 このクエリでキャッシュの使用と保存を無効にします。
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS解決戦略。使用可能な値: `prefer_ipv4`、`prefer_ipv6`、`ipv4_only
 このクエリで楽観的DNSキャッシュを無効にします。
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 DNS応答のTTLを書き換えます。
 
@@ -340,8 +328,6 @@ DNS応答のTTLを書き換えます。
 `dns.timeout`を上書きします。
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 デフォルトで、指定したIPプレフィックスを含む`edns0-subnet` OPT追加レコードをすべてのクエリに付加します。
 

@@ -31,7 +31,7 @@ title: DNS01 тексеру өрістері
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Провайдер өрістері
 }
 ```
 
@@ -91,8 +91,6 @@ DNS провайдері. Провайдерге тән өрістерді тө�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 STS уақытша тіркелгі деректеріне арналған қауіпсіздік токені.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS уақытша тіркелгі деректеріне арналған қа
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 `Zone:Read` рұқсаты бар қосымша API токені.
 
 Берілген кезде `api_token` токенін бір аймақпен шектеуге мүмкіндік береді.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 ```json
 {

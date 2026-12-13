@@ -158,8 +158,8 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 ### הגירה של שדות סינון כתובות להתאמת תגובה [#migrate-address-filter-fields-to-response-matching]
 
 שדות סינון כתובות ישנים (`ip_cidr`, ‏`ip_is_private` ללא `match_response`) בכללי DNS הוצאו משימוש,
-יחד עם פריט כלל ה-DNS הישן `rule_set_ip_cidr_accept_empty`. כלל DNS שמפנה ל-rule-set
-שמכיל רק פריטי `ip_cidr` (לדוגמה, rule-set של GeoIP) ללא `match_response` נדחה גם הוא
+יחד עם פריט כלל ה-DNS הישן `rule_set_ip_cidr_accept_empty`. כלל DNS שמפנה לערכת כללים
+שמכילה רק פריטי `ip_cidr` (לדוגמה, ערכת כללים של GeoIP) ללא `match_response` נדחה גם הוא
 בעת ההפעלה, כאשר כללי ה-DNS משתמשים בתכונות שנוספו ב-sing-box 1.14.0, כגון `evaluate`, ‏`match_response`
 או `ip_version`.
 
@@ -303,16 +303,16 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 ב-sing-box 1.14.0, ההתנהגות של
 [`ip_version`](/configuration/dns/rule/#ip_version) ושל
 [`query_type`](/configuration/dns/rule/#query_type) בכללי DNS, יחד עם
-[`query_type`](/configuration/rule-set/headless-rule/#query_type) ב-rule-sets
-שאליהם מפנים, משתנה בשני אופנים.
+[`query_type`](/configuration/rule-set/headless-rule/#query_type) בערכות כללים
+שאליהן מפנים, משתנה בשני אופנים.
 
 ראשית, שדות אלה חלים כעת גם כאשר כלל DNS מותאם במסגרת
 תרגום דומיין פנימי שאינו מכוון לשרת DNS מסוים, כגון
 פעולת כלל הניתוב [`resolve`](/configuration/route/rule_action/#resolve)
 ללא הגדרת `server`.
 
-שנית, הגדרת `ip_version` או `query_type` בכלל DNS, או הפניה ל-rule-set
-שמכיל `query_type`, אינה תואמת עוד, באותה תצורת DNS, לשדות סינון כתובות ישנים
+שנית, הגדרת `ip_version` או `query_type` בכלל DNS, או הפניה לערכת כללים
+שמכילה `query_type`, אינה תואמת עוד, באותה תצורת DNS, לשדות סינון כתובות ישנים
 בכללי DNS, לאפשרות הישנה `strategy` בפעולת כלל DNS, או לפריט כלל ה-DNS הישן `rule_set_ip_cidr_accept_empty`.
 תצורה כזו תידחה בעת ההפעלה. כדי לשלב
 שדות אלה עם סינון מבוסס כתובות, יש לעבור להתאמת תגובה באמצעות
@@ -323,7 +323,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 <Callout type="info" title="הפניות">
 
 [כלל DNS](/configuration/dns/rule/) /
-[כלל Headless](/configuration/rule-set/headless-rule/) /
+[כלל ללא כותרת](/configuration/rule-set/headless-rule/) /
 [פעולת כלל ניתוב](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -341,7 +341,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 </Callout>
 
-<Tabs items={["מקומי", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "שרתים עם כתובת דומיין", "שרתים עם strategy", "שרתים עם client subnet"]}>
+<Tabs items={["מקומי", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "שרתים עם כתובת דומיין", "שרתים עם אסטרטגיה", "שרתים עם רשת משנה של הלקוח"]}>
 <Tab value="מקומי">
 
 <Tabs items={["הוצא משימוש", "חדש"]}>
@@ -741,7 +741,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "domain": [
           "example.com"
         ],
-        // other rules
+        // כללים אחרים
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -803,7 +803,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tabs>
 
 </Tab>
-<Tab value="שרתים עם strategy">
+<Tab value="שרתים עם אסטרטגיה">
 
 <Tabs items={["הוצא משימוש", "חדש"]}>
 <Tab value="הוצא משימוש">
@@ -865,7 +865,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tabs>
 
 </Tab>
-<Tab value="שרתים עם client subnet">
+<Tab value="שרתים עם רשת משנה של הלקוח">
 
 <Tabs items={["הוצא משימוש", "חדש"]}>
 <Tab value="הוצא משימוש">
@@ -921,9 +921,9 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### הגירה של פריטי outbound בכללי DNS ל-domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### הגירה של פריטי `outbound` בכללי DNS למנגנון לפענוח שמות דומיין [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-כללי ה-DNS הישנים מסוג outbound הוצאו משימוש וניתן להחליף אותם באפשרויות ה-domain resolver החדשות.
+כללי ה-DNS הישנים מסוג `outbound` הוצאו משימוש וניתן להחליף אותם באפשרויות החדשות לפענוח שמות דומיין.
 
 <Callout type="info" title="הפניות">
 
@@ -985,11 +985,11 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // או "domain_resolver": "local",
     }
   ],
 
-  // or
+  // או
 
   "route": {
     "default_domain_resolver": {
@@ -1004,7 +1004,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### הגירה של אפשרות domain strategy ב-Outbound ל-domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### הגירה של אפשרות אסטרטגיית הדומיין בחיבור יוצא למנגנון לפענוח שמות דומיין [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="הפניות">
 
@@ -1012,7 +1012,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 </Callout>
 
-האפשרות `domain_strategy` בשדות החיוג (Dial Fields) הוצאה משימוש וניתן להחליפה באפשרות ה-domain resolver החדשה.
+האפשרות `domain_strategy` בשדות החיוג (Dial Fields) הוצאה משימוש וניתן להחליפה באפשרות החדשה לפענוח שמות דומיין.
 
 יש לשים לב שבשל השימוש בשדות החיוג על ידי חלק משרתי ה-DNS החדשים שהוצגו ב-sing-box 1.12,
 יש הסבורים בטעות ש-`domain_strategy` היא אותה תכונה שהייתה בשרתי ה-DNS הישנים.
@@ -1065,9 +1065,9 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 ## 1.11.0
 
-### הגירה של Outbounds מיוחדים ישנים לפעולות כלל [#migrate-legacy-special-outbounds-to-rule-actions]
+### הגירה של חיבורים יוצאים מיוחדים ישנים לפעולות כלל [#migrate-legacy-special-outbounds-to-rule-actions]
 
-‏Outbounds מיוחדים ישנים הוצאו משימוש וניתן להחליף אותם בפעולות כלל.
+‏חיבורים יוצאים מיוחדים ישנים הוצאו משימוש וניתן להחליף אותם בפעולות כלל.
 
 <Callout type="info" title="הפניות">
 
@@ -1180,9 +1180,9 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### הגירה של שדות Inbound ישנים לפעולות כלל [#migrate-legacy-inbound-fields-to-rule-actions]
+### הגירה של שדות חיבור נכנס ישנים לפעולות כלל [#migrate-legacy-inbound-fields-to-rule-actions]
 
-שדות Inbound הוצאו משימוש וניתן להחליף אותם בפעולות כלל.
+שדות חיבור נכנס הוצאו משימוש וניתן להחליף אותם בפעולות כלל.
 
 <Callout type="info" title="הפניות">
 
@@ -1243,7 +1243,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 ### הגירה של שדות דריסת יעד לאפשרויות ניתוב [#migrate-destination-override-fields-to-route-options]
 
-שדות דריסת היעד ב-Outbound מסוג direct הוצאו משימוש וניתן להחליף אותם באפשרויות ניתוב.
+שדות דריסת היעד בחיבור היוצא מסוג direct הוצאו משימוש וניתן להחליף אותם באפשרויות ניתוב.
 
 <Callout type="info" title="הפניות">
 
@@ -1275,7 +1275,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // או route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1287,15 +1287,15 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### הגירה של Outbound מסוג WireGuard ל-Endpoint [#migrate-wireguard-outbound-to-endpoint]
+### הגירה של חיבור יוצא מסוג WireGuard לנקודת קצה [#migrate-wireguard-outbound-to-endpoint]
 
-‏Outbound מסוג WireGuard הוצא משימוש וניתן להחליפו ב-Endpoint.
+‏חיבור יוצא מסוג WireGuard הוצא משימוש וניתן להחליפו בנקודת קצה.
 
 <Callout type="info" title="הפניות">
 
-[Endpoint](/configuration/endpoint/) /
-[Endpoint מסוג WireGuard](/configuration/endpoint/wireguard/) /
-[Outbound מסוג WireGuard](/configuration/outbound/wireguard/)
+[נקודת קצה](/configuration/endpoint/) /
+[נקודת קצה מסוג WireGuard](/configuration/endpoint/wireguard/) /
+[חיבור יוצא מסוג WireGuard](/configuration/outbound/wireguard/)
 
 </Callout>
 
@@ -1491,7 +1491,7 @@ cd ~/Library/Group\ Containers && \
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ערך ברירת המחדל
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1509,7 +1509,7 @@ cd ~/Library/Group\ Containers && \
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ערך ברירת המחדל
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1520,7 +1520,7 @@ cd ~/Library/Group\ Containers && \
 </Tab>
 </Tabs>
 
-### הגירה של GeoIP ל-rule-sets [#migrate-geoip-to-rule-sets]
+### הגירה של GeoIP לערכות כללים [#migrate-geoip-to-rule-sets]
 
 <Callout type="info" title="הפניות">
 
@@ -1528,13 +1528,13 @@ cd ~/Library/Group\ Containers && \
 [ניתוב](/configuration/route/) / 
 [כלל ניתוב](/configuration/route/rule/) / 
 [כלל DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[ערכת כללים](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-הפקודות `sing-box geoip` יכולות לעזור להמיר GeoIP מותאם אישית ל-rule-sets.
+הפקודות `sing-box geoip` יכולות לעזור להמיר GeoIP מותאם אישית לערכות כללים.
 
 </Callout>
 
@@ -1605,7 +1605,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // נדרש לשמירת המטמון של ערכות הכללים
     }
   }
 }
@@ -1614,7 +1614,7 @@ cd ~/Library/Group\ Containers && \
 </Tab>
 </Tabs>
 
-### הגירה של Geosite ל-rule-sets [#migrate-geosite-to-rule-sets]
+### הגירה של Geosite לערכות כללים [#migrate-geosite-to-rule-sets]
 
 <Callout type="info" title="הפניות">
 
@@ -1622,13 +1622,13 @@ cd ~/Library/Group\ Containers && \
 [ניתוב](/configuration/route/) / 
 [כלל ניתוב](/configuration/route/rule/) / 
 [כלל DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[ערכת כללים](/configuration/rule-set/)
 
 </Callout>
 
 <Callout type="idea">
 
-הפקודות `sing-box geosite` יכולות לעזור להמיר Geosite מותאם אישית ל-rule-sets.
+הפקודות `sing-box geosite` יכולות לעזור להמיר Geosite מותאם אישית לערכות כללים.
 
 </Callout>
 
@@ -1675,7 +1675,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // נדרש לשמירת המטמון של ערכות הכללים
     }
   }
 }

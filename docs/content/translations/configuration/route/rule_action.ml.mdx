@@ -35,10 +35,10 @@ title: നിയമ പ്രവർത്തനം
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ഡിഫോൾട്ട്
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ഫീൽഡുകൾ
 }
 ```
 
@@ -56,8 +56,6 @@ title: നിയമ പ്രവർത്തനം
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 <Callout type="info">
 
 `auto_redirect` പ്രവർത്തനക്ഷമമാക്കിയ Linux-ൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -69,7 +67,7 @@ title: നിയമ പ്രവർത്തനം
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ഫീൽഡുകൾ
 }
 ```
 
@@ -91,14 +89,14 @@ auto-redirect അല്ലാത്ത കണക്ഷനുകൾക്കു�
 
 <Callout type="info" title="sing-box 1.13.0-ലെ മാറ്റങ്ങൾ">
 
-sing-box 1.13.0 മുതൽ, `reject` പ്രവർത്തനം ഉപയോഗിച്ച് നിങ്ങൾക്ക് ICMP echo (ping) അഭ്യർത്ഥനകൾ നിരസിക്കാം (അല്ലെങ്കിൽ നേരിട്ട് മറുപടി നൽകാം).
+`reject` പ്രവർത്തനം ഉപയോഗിച്ച് നിങ്ങൾക്ക് ICMP echo (ping) അഭ്യർത്ഥനകൾ നിരസിക്കാം (അല്ലെങ്കിൽ നേരിട്ട് മറുപടി നൽകാം).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ഡിഫോൾട്ട്
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP കണക്ഷനുകൾക്കുള്ള ടൈംഔട്ട്.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
-
 ഫയർവാളുകൾ മറികടക്കാൻ TLS ഹാൻഡ്‌ഷെയ്ക്കുകൾ ഫ്രാഗ്മെന്റ് ചെയ്യുക.
 
 ഈ സവിശേഷത **പ്ലെയിൻടെക്സ്റ്റ് പാക്കറ്റ് പൊരുത്തപ്പെടുത്തൽ** അടിസ്ഥാനമാക്കിയുള്ള ലളിതമായ ഫയർവാളുകൾ മറികടക്കാൻ ഉദ്ദേശിച്ചുള്ളതാണ്, യഥാർത്ഥ സെൻസർഷിപ്പ് മറികടക്കാൻ ഉപയോഗിക്കരുത്.
@@ -228,15 +224,11 @@ Linux, Apple പ്ലാറ്റ്‌ഫോമുകൾ, (അഡ്മിന�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
-
 TLS സെഗ്മെന്റേഷന് കാത്തിരിപ്പ് സമയം സ്വയമേവ നിർണ്ണയിക്കാൻ കഴിയാതെ വരുമ്പോൾ ഉപയോഗിക്കുന്ന ഫോൾബാക്ക് മൂല്യം.
 
 ഡിഫോൾട്ടായി `500ms` ഉപയോഗിക്കുന്നു.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 ഫയർവാളുകൾ മറികടക്കാൻ TLS ഹാൻഡ്‌ഷെയ്ക്കിനെ ഒന്നിലധികം TLS റെക്കോർഡുകളായി ഫ്രാഗ്മെന്റ് ചെയ്യുക.
 
@@ -315,8 +307,6 @@ DNS റെസല്യൂഷൻ തന്ത്രം, ലഭ്യമായ മ
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
-
 ഈ അന്വേഷണത്തിൽ കാഷെയും കാഷെ സംരക്ഷിക്കലും പ്രവർത്തനരഹിതമാക്കുക.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS റെസല്യൂഷൻ തന്ത്രം, ലഭ്യമായ മ
 ഈ അന്വേഷണത്തിൽ ഒപ്റ്റിമിസ്റ്റിക് DNS കാഷിംഗ് പ്രവർത്തനരഹിതമാക്കുക.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 DNS പ്രതികരണങ്ങളിലെ TTL മാറ്റി എഴുതുക.
 
@@ -340,8 +328,6 @@ DNS പ്രതികരണങ്ങളിലെ TTL മാറ്റി എഴ�
 `dns.timeout` ഓവർറൈഡ് ചെയ്യും.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 ഡിഫോൾട്ടായി എല്ലാ അന്വേഷണത്തിലും നിർദ്ദിഷ്ട IP പ്രിഫിക്സുള്ള ഒരു `edns0-subnet` OPT എക്സ്ട്രാ റെക്കോർഡ് ചേർക്കുക.
 

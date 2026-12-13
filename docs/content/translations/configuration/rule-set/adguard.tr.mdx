@@ -2,8 +2,6 @@
 title: AdGuard DNS Filtresi
 ---
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 sing-box, diğer projelerden gelen ve sing-box’a tam olarak çevrilemeyen bazı kural seti biçimlerini destekler; şu anda yalnızca AdGuard DNS Filtresi desteklenmektedir.
 
 Bu biçimler doğrudan kaynak biçimi olarak desteklenmez; bunun yerine bunları ikili kural setine dönüştürmeniz gerekir.
@@ -42,7 +40,7 @@ Bunun karşılığı olarak hangi kural öğesinin eşleştiğini bilemezsiniz.
 | Şema               | `https://`               | ⚠️ Yoksayılır |
 | Alan Adı Ana Bilgisayarı | `example.org`      | ✅            |
 | IP Ana Bilgisayarı | `1.1.1.1`, `10.0.0.`     | ❌            |
-| Regexp             | `/regexp/`               | ✅            |
+| Düzenli ifade             | `/regexp/`               | ✅            |
 | Bağlantı Noktası   | `example.org:80`         | ❌            |
 | Yol                | `example.org/path/ad.js` | ❌            |
 

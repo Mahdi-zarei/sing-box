@@ -53,7 +53,7 @@ title: Pola nasłuchiwania
   "udp_timeout": "",
   "detour": "",
 
-  // Deprecated
+  // Przestarzałe
   
   "sniff": false,
   "sniff_override_destination": false,
@@ -77,13 +77,9 @@ Port nasłuchiwania.
 
 #### bind_interface
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Interfejs sieciowy, do którego następuje powiązanie.
 
 #### routing_mark
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -97,13 +93,9 @@ Obsługiwane są liczby całkowite (np. `1234`) i ciągi szesnastkowe (np. `"0x1
 
 #### reuse_addr
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Ponowne użycie adresu nasłuchiwania.
 
 #### netns
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -131,13 +123,11 @@ Włącza TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Wyłącza TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0">
+<Callout type="info">
 
 Wartość domyślna zmieniona z `10m` na `5m`.
 
@@ -167,7 +157,7 @@ Domyślnie używane jest `5m`.
 
 Jeśli ustawione, połączenia będą przekazywane do wskazanego połączenia przychodzącego.
 
-Wymaga obsługi przez docelowe połączenie przychodzące, zobacz [Injectable](/configuration/inbound/#fields).
+Wymaga obsługi przez docelowe połączenie przychodzące, zobacz [Możliwość wstrzykiwania](/configuration/inbound/#fields).
 
 #### sniff
 

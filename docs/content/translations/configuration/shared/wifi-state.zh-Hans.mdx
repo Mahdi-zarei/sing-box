@@ -23,19 +23,15 @@ sing-box 可以监控 Wi-Fi 状态，以启用基于 `wifi_ssid` 和 `wifi_bssid
 
 ### Linux
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 支持以下后端，将按优先级顺序自动探测：
 
 | 后端              | 接口         |
 |------------------|-------------|
 | NetworkManager   | D-Bus       |
 | IWD              | D-Bus       |
-| wpa_supplicant   | Unix socket |
+| wpa_supplicant   | Unix 套接字 |
 | ConnMan          | D-Bus       |
 
 ### Windows
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 使用 Windows WLAN API。

@@ -26,8 +26,6 @@ title: हेडलेस नियम
 
 ### संरचना [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 से" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ title: हेडलेस नियम
 डिफ़ॉल्ट नियम नीचे दिए मैचिंग लॉजिक का इस्तेमाल करता है :  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`अन्य फ़ील्ड`
 
 </Callout>
 
@@ -231,8 +230,6 @@ IP CIDR से मैच करें।
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 से" />
-
 <Callout type="info">
 
 केवल Linux, Windows, और macOS पर समर्थित।
@@ -253,8 +250,6 @@ Android पैकेज नाम से मैच करें।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -267,8 +262,6 @@ Android पैकेज नाम से मैच करें।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -280,8 +273,6 @@ Android पैकेज नाम से मैच करें।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -292,8 +283,6 @@ Android पैकेज नाम से मैच करें।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -303,8 +292,6 @@ Android पैकेज नाम से मैच करें।
 नेटवर्क इंटरफ़ेस (मान `network_type` जैसे ही) के एड्रेस से मैच करता है।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 <Callout type="info">
 

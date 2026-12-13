@@ -26,8 +26,6 @@ title: Règle headless
 
 ### Structure
 
-<Callout type="info" title="Depuis sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ Vous pouvez omettre les crochets de tableau JSON [] lorsque le contenu ne compor
 La règle par défaut applique la logique de correspondance suivante :  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`autres champs`
 
 </Callout>
 
@@ -231,8 +230,6 @@ Correspond au chemin du processus.
 
 #### process_path_regex
 
-<Callout type="info" title="Depuis sing-box 1.10.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement sous Linux, Windows et macOS.
@@ -253,8 +250,6 @@ Correspond au nom de paquet Android par expression régulière.
 
 #### network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -267,8 +262,6 @@ Valeurs disponibles : `wifi`, `cellular`, `ethernet` et `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -280,8 +273,6 @@ comme un réseau cellulaire ou un partage de connexion (sur les plateformes Appl
 
 #### network_is_constrained
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur les plateformes Apple.
@@ -292,8 +283,6 @@ Correspond si le réseau est en mode données réduites.
 
 #### network_interface_address
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -303,8 +292,6 @@ Pris en charge uniquement dans les clients graphiques sur Android et les platefo
 Correspond à l’adresse de l’interface réseau (mêmes valeurs que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Depuis sing-box 1.13.0" />
 
 <Callout type="info">
 

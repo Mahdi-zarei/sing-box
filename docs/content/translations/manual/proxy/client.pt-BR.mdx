@@ -55,8 +55,8 @@ como o método mais razoável para realizar proxy transparente.
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[Interface TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. rota .-> tun
+    linux -. iproute2 rota/regra .-> tun
     tun --> stack[Pilha TCP/IP sing-tun]
     assemble([Montagem de L3 para L4])
     stack --> assemble

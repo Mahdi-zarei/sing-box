@@ -35,10 +35,10 @@ title: Hành động quy tắc
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // mặc định
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Các trường route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Xem các trường `route-options` bên dưới.
 
 ### bypass
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trên Linux khi bật `auto_redirect`.
@@ -69,7 +67,7 @@ Chỉ hỗ trợ trên Linux khi bật `auto_redirect`.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Các trường route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Xem các trường `route-options` bên dưới.
 
 <Callout type="info" title="Thay đổi trong sing-box 1.13.0">
 
-Kể từ sing-box 1.13.0, bạn có thể từ chối (hoặc trả lời trực tiếp) yêu cầu ICMP echo (ping) bằng hành động `reject`.
+Bạn có thể từ chối (hoặc trả lời trực tiếp) yêu cầu ICMP echo (ping) bằng hành động `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // mặc định
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Nếu chưa nhận diện giao thức, các cổng sau sẽ mặc định đư�
 
 #### tls_fragment
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 Phân mảnh quá trình bắt tay TLS để vượt tường lửa.
 
 Tính năng này nhằm vượt qua các tường lửa đơn giản dựa trên **khớp gói tin văn bản thuần**,
@@ -238,15 +234,11 @@ vì đích được coi là cục bộ hoặc đứng sau proxy trong suốt.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 Giá trị dự phòng được dùng khi phân đoạn TLS không thể tự động xác định thời gian chờ.
 
 Mặc định sử dụng `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 Phân mảnh quá trình bắt tay TLS thành nhiều bản ghi TLS để vượt tường lửa.
 
@@ -329,8 +321,6 @@ Mặc định sử dụng `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 Tắt bộ nhớ đệm và không lưu bộ nhớ đệm trong truy vấn này.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Tắt bộ nhớ đệm và không lưu bộ nhớ đệm trong truy vấn này.
 Tắt bộ nhớ đệm DNS lạc quan trong truy vấn này.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 Ghi đè TTL trong phản hồi DNS.
 
@@ -354,8 +342,6 @@ Ghi đè thời gian chờ truy vấn DNS cho lần tra cứu này.
 Sẽ ghi đè `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 Mặc định thêm một bản ghi bổ sung OPT `edns0-subnet` với tiền tố IP được chỉ định vào mọi truy vấn.
 

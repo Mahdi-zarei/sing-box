@@ -238,7 +238,7 @@ title: DNS ережесі
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Ескірген
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS ережесі
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`басқа өрістер`
 
 Rule-set құрамында `invert` жоқ жалғыз әдепкі ереже ғана болса, оның өрістері жоғарыдағы логика бойынша сыртқы ережеге біріктірілген деп есептеледі; әйтпесе ол `other field` ретінде сәйкестендіріледі. Әртүрлі rule-set-тер әрқашан НЕМЕСЕ семантикасын сақтайды.
 
@@ -288,7 +288,7 @@ Rule-set құрамында `invert` жоқ жалғыз әдепкі ереже
 
 #### inbound
 
-[Inbound](/configuration/inbound/) тегтері.
+[Кіріс](/configuration/inbound/) тегтері.
 
 #### ip_version
 
@@ -356,7 +356,7 @@ DNSSEC OK (`DO`) биті орнатылған сұрауларды сәйкес
 
 #### protocol
 
-Сниффинг арқылы анықталған хаттама; толығырақ: [Sniff](/configuration/route/sniff/).
+Сниффинг арқылы анықталған хаттама; толығырақ: [Протоколды анықтау](/configuration/route/sniff/).
 
 #### domain
 
@@ -400,8 +400,6 @@ GeoIP ескірген және sing-box 1.12.0 нұсқасында жойыл�
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
-
 Жария емес бастапқы IP сәйкестендіру.
 
 #### source_port
@@ -441,8 +439,6 @@ GeoIP ескірген және sing-box 1.12.0 нұсқасында жойыл�
 Процесс жолын сәйкестендіру.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ Clash режимін сәйкестендіру.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -502,8 +496,6 @@ Clash режимін сәйкестендіру.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -515,8 +507,6 @@ Clash режимін сәйкестендіру.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -526,8 +516,6 @@ Clash режимін сәйкестендіру.
 Желі «Деректерді үнемдеу» режимінде болса, сәйкес келеді.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ Clash режимін сәйкестендіру.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Android және Apple платформаларындағы графикалық клиенттерде қолдау көрсетіледі.
@@ -550,8 +536,6 @@ Clash режимін сәйкестендіру.
 Желі интерфейсінің (мәндері `network_type` өрісімен бірдей) мекенжайын сәйкестендіреді.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ Clash режимін сәйкестендіру.
 | `local`       | hosts жазбалары, көршілерді анықтау арқылы табылған хосттар және mDNS жергілікті домендері |
 | `mdns`        | mDNS жергілікті домендері (`*.local.` және IPv4/IPv6 link-local кері аймақтары) |
 | `tailscale`   | MagicDNS хосттары және DNS маршрут жұрнақтары                                |
+| `openvpn`     | VPN сервері жіберген split DNS және іздеу домендері                          |
 | `openconnect` | VPN сервері жіберген split DNS және іздеу домендері                          |
 | `ikev2`       | VPN сервері жіберген split DNS домендері                                     |
 | `resolved`    | systemd-resolved байланыстарындағы split DNS және іздеу домендері            |
@@ -655,13 +640,9 @@ WiFi BSSID сәйкестендіру.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
-
 [Rule-set](/configuration/route/#rule_set) сәйкестендіру.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 нұсқасынан бастап" />
 
 <Callout type="error" title="sing-box 1.10.0 нұсқасында ескірді">
 
@@ -672,8 +653,6 @@ WiFi BSSID сәйкестендіру.
 Rule-set ішіндегі `ip_cidr` ереже элементтерін бастапқы IP бойынша сәйкестендіреді.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 Rule-set ішіндегі `ip_cidr` ереже элементтерін бастапқы IP бойынша сәйкестендіреді.
 
@@ -694,8 +673,6 @@ Rule-set ішіндегі `ip_cidr` ереже элементтерін баст
 Сондай-ақ `ip_cidr`, `ip_is_private` және `ip_accept_any` өрістері `evaluate` немесе жауапты сәйкестендіру өрістерімен бірге пайдаланылғанда міндетті.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 DNS сұрауының жауабында кемінде бір мекенжай болса, сәйкес келеді.
 
@@ -788,8 +765,6 @@ GeoIP-ты сұрау жауабымен сәйкестендіру.
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 нұсқасынан бастап" />
-
 IP CIDR-ды сұрау жауабымен сәйкестендіру.
 
 Ескі мекенжай сүзгісі өрісі ретінде ескірген. Оның орнына `match_response` өрісімен бірге пайдаланыңыз;
@@ -797,16 +772,12 @@ IP CIDR-ды сұрау жауабымен сәйкестендіру.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 нұсқасынан бастап" />
-
 Жеке IP-ды сұрау жауабымен сәйкестендіру.
 
 Ескі мекенжай сүзгісі өрісі ретінде ескірген. Оның орнына `match_response` өрісімен бірге пайдаланыңыз;
 қараңыз: [Көшу](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 <Callout type="error" title="sing-box 1.14.0 нұсқасында ескірді">
 

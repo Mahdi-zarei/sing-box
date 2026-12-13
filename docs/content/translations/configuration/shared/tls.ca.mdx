@@ -313,8 +313,6 @@ Si és buida, s’utilitza una llista per defecte segura. Els conjunts de xifrat
 
 #### curve_preferences
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Conjunt de mecanismes d’intercanvi de claus compatibles. L’ordre de la llista s’ignora, i els mecanismes d’intercanvi de claus es trien
 d’aquesta llista segons un ordre de preferència intern de Golang.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només client**
 
 Llista de resums SHA-256 de les claus públiques dels certificats del servidor, en format base64.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només client**
 
 Matriu de línies de la cadena de certificats del client, en format PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 **Només client**
 
@@ -396,15 +388,11 @@ El camí de la cadena de certificats del client, en format PEM.
 
 #### client_key
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només client**
 
 Matriu de línies de la clau privada del client, en format PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 **Només client**
 
@@ -430,8 +418,6 @@ El camí de la clau privada del servidor, en format PEM.
 
 #### client_authentication
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només servidor**
 
 El tipus d’autenticació del client que s’utilitza.
@@ -449,15 +435,11 @@ Si aquesta opció es defineix a `verify-if-given` o `require-and-verify`, cal un
 
 #### client_certificate
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només servidor**
 
 Matriu de línies de la cadena de certificats del client, en format PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 **Només servidor**
 
@@ -481,8 +463,6 @@ El resum es calcula sobre tot el certificat codificat en DER; consulta [certific
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només servidor**
 
 Llista de resums SHA-256 de les claus públiques dels certificats del client, en format base64.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX només pot millorar el rendiment quan `splice(2)` està disponible (tots
 Activa la compatibilitat amb la transmissió TLS al nucli.
 
 #### kernel_rx
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ Si és buit, s’intenta carregar des del DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 **Només client**
 
 Substitueix el nom de domini que s’utilitza per a les consultes de registres HTTPS d’ECH.
@@ -696,8 +670,6 @@ Substitueix el nom de domini que s’utilitza per a les consultes de registres H
 Si és buit, per a les consultes s’utilitza `server_name`.
 
 #### fragment
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 **Només client**
 
@@ -717,8 +689,6 @@ perquè es considera que la destinació és local o darrere d’un servidor inte
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 **Només client**
 
 El valor alternatiu que s’utilitza quan la segmentació TLS no pot determinar automàticament el temps d’espera.
@@ -726,8 +696,6 @@ El valor alternatiu que s’utilitza quan la segmentació TLS no pot determinar 
 Per defecte s’utilitza `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 **Només client**
 
@@ -801,7 +769,7 @@ El proveïdor de CA ACME que s’utilitza.
 
 | Valor                   | Proveïdor     |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (per defecte) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Personalitzat |
 

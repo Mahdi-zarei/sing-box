@@ -737,7 +737,7 @@ DNS नियम आइटम के साथ अब संगत नहीं 
         "domain": [
           "example.com"
         ],
-        // other rules
+        // अन्य नियम
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -981,11 +981,11 @@ DNS नियम आइटम के साथ अब संगत नहीं 
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // या "domain_resolver": "local",
     }
   ],
 
-  // or
+  // या
 
   "route": {
     "default_domain_resolver": {
@@ -1271,7 +1271,7 @@ direct आउटबाउंड में गंतव्य ओवरराइ�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // या route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1487,7 +1487,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW को Win32 पाथ (जैसे `
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // डिफ़ॉल्ट मान
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1505,7 +1505,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW को Win32 पाथ (जैसे `
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // डिफ़ॉल्ट मान
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1601,7 +1601,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW को Win32 पाथ (जैसे `
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // नियम सेट का कैश सहेजने के लिए ज़रूरी है
     }
   }
 }
@@ -1671,7 +1671,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW को Win32 पाथ (जैसे `
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // नियम सेट का कैश सहेजने के लिए ज़रूरी है
     }
   }
 }

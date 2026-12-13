@@ -35,10 +35,10 @@ title: کنش قانون
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // پیش‌فرض
   "outbound": "",
  
-  ... // route-options Fields
+  ... // فیلدهای route-options
 }
 ```
 
@@ -56,8 +56,6 @@ tag خروجی مقصد.
 
 ### bypass
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 <Callout type="info">
 
 فقط در Linux با `auto_redirect` فعال پشتیبانی می‌شود.
@@ -69,7 +67,7 @@ tag خروجی مقصد.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // فیلدهای route-options
 }
 ```
 
@@ -94,14 +92,14 @@ tag خروجی مقصد.
 
 <Callout type="info" title="تغییرات در sing-box 1.13.0">
 
-از sing-box 1.13.0، می‌توانید با کنش `reject` درخواست‌های ICMP echo (ping) را رد کنید (یا مستقیماً به آن‌ها پاسخ دهید).
+می‌توانید با کنش `reject` درخواست‌های ICMP echo (ping) را رد کنید (یا مستقیماً به آن‌ها پاسخ دهید).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // پیش‌فرض
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ tag خروجی مقصد.
 
 #### tls_fragment
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 قطعه‌قطعه‌کردن دست‌دهی TLS برای دور زدن فایروال‌ها.
 
 این قابلیت برای دور زدن فایروال‌های ساده مبتنی بر **تطبیق بستهٔ متن ساده** طراحی شده است
@@ -238,15 +234,11 @@ tag خروجی مقصد.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 مقدار جایگزینی که وقتی قطعه‌بندی TLS نتواند زمان انتظار را به‌طور خودکار تعیین کند استفاده می‌شود.
 
 به‌طور پیش‌فرض از `500ms` استفاده می‌شود.
 
 #### tls_record_fragment
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 تقسیم دست‌دهی TLS به چند رکورد TLS برای دور زدن فایروال‌ها.
 
@@ -329,8 +321,6 @@ tag سرور DNS را برای استفاده مشخص می‌کند، به‌ج
 
 #### disable_cache
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 غیرفعال‌کردن کش و ذخیرهٔ کش در این پرس‌وجو.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ tag سرور DNS را برای استفاده مشخص می‌کند، به‌ج
 غیرفعال‌کردن کش خوش‌بینانهٔ DNS در این پرس‌وجو.
 
 #### rewrite_ttl
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 بازنویسی TTL در پاسخ‌های DNS.
 
@@ -354,8 +342,6 @@ tag سرور DNS را برای استفاده مشخص می‌کند، به‌ج
 `dns.timeout` را بازنویسی می‌کند.
 
 #### client_subnet
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 به‌طور پیش‌فرض یک رکورد اضافی OPT از نوع `edns0-subnet` با پیشوند IP مشخص‌شده به هر پرس‌وجو اضافه می‌کند.
 

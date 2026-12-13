@@ -338,8 +338,8 @@ DNS 규칙 항목과 더 이상 함께 사용할 수 없습니다. 이러한 구
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "도메인 주소를 사용하는 서버", "strategy를 사용하는 서버", "클라이언트 서브넷을 사용하는 서버"]}>
-<Tab value="Local">
+<Tabs items={["로컬", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "도메인 주소를 사용하는 서버", "strategy를 사용하는 서버", "클라이언트 서브넷을 사용하는 서버"]}>
+<Tab value="로컬">
 
 <Tabs items={["지원 중단", "새 형식"]}>
 <Tab value="지원 중단">
@@ -1456,7 +1456,7 @@ cd ~/Library/Group\ Containers && \
 
 ### `domain_suffix` 동작 업데이트
 
-역사적인 이유로 sing-box의 `domain_suffix` 규칙은 다른 프로젝트와 달리 문자 그대로의 접두사와 매칭되었습니다.
+sing-box 1.9.0 이전에는 `domain_suffix`가 지정된 문자열을 그대로 접미사로 사용해 일치 여부를 확인했습니다.
 
 sing-box 1.9.0에서는 `domain_suffix`의 동작이 변경되었습니다. 규칙 값이 `.`으로 시작하면
 동작은 변경되지 않으며, 그렇지 않으면 대신 `(domain|.+\.domain)`과 매칭됩니다.

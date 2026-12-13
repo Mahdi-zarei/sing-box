@@ -31,7 +31,7 @@ title: Champs du défi DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Champs des fournisseurs
 }
 ```
 
@@ -91,8 +91,6 @@ Fournisseur DNS. Voir ci-dessous les champs propres à chaque fournisseur.
 
 ##### security_token
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 Security Token pour les identifiants temporaires STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Security Token pour les identifiants temporaires STS.
 
 ##### zone_token
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 Jeton d’API facultatif avec l’autorisation `Zone:Read`.
 
 S’il est fourni, permet de limiter `api_token` à une seule zone.
 
 #### ACME-DNS
-
-<Callout type="info" title="Depuis sing-box 1.13.0" />
 
 ```json
 {

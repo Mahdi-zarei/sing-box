@@ -31,7 +31,7 @@ title: Field Tantangan DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Field Penyedia
 }
 ```
 
@@ -91,8 +91,6 @@ Penyedia DNS. Lihat di bawah untuk field khusus penyedia.
 
 ##### security_token
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Token Keamanan untuk kredensial sementara STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Token Keamanan untuk kredensial sementara STS.
 
 ##### zone_token
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Token API opsional dengan izin `Zone:Read`.
 
 Jika disediakan, memungkinkan `api_token` dibatasi ke satu zona saja.
 
 #### ACME-DNS
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 ```json
 {

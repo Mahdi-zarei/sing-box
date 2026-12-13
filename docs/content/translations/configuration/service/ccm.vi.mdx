@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
+<Callout type="error" title="Đã xóa trong sing-box 1.14.10">
+
+Dịch vụ CCM đã bị xóa trong sing-box 1.14.10. Cách sử dụng này không có giá trị; hãy dùng ADE thay thế. Dịch vụ này từ lâu đã không thể hoạt động bình thường và tiềm ẩn rủi ro.
+
+</Callout>
 
 Dịch vụ CCM (Claude Code Multiplexer) là một dịch vụ ghép kênh cho phép bạn truy cập gói đăng ký Claude Code cục bộ của mình từ xa thông qua các token tùy chỉnh.
 
@@ -14,7 +18,7 @@ Dịch vụ xử lý xác thực OAuth với API của Claude trên máy cục b
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Trường Listen
 
   "credential_path": "",
   "usages_path": "",

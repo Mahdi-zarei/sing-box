@@ -22,8 +22,6 @@ title: Tindakan Peraturan DNS
 
 </Callout>
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 ### Struktur
 
 ```json
@@ -31,7 +29,7 @@ title: Tindakan Peraturan DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Medan tindakan
 }
 ```
 
@@ -65,7 +63,7 @@ sepadan.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // lalai
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Apabila `speculative` didayakan, pertanyaan dihantar sebaik sahaja peraturan sep
 peraturan race yang belum selesai; responsnya hanya digunakan selepas tiada peraturan race yang sepadan.
 
 #### strategy
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 <Callout type="error" title="Ditamatkan dalam sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Jika tidak didayakan, `method` akan ditimpa sementara kepada `drop` selepas 50 p
 Tidak tersedia apabila `method` ditetapkan kepada drop.
 
 ### predefined
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 ```json
 {

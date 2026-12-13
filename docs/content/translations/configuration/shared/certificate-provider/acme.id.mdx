@@ -41,7 +41,7 @@ Memerlukan tag build `with_acme`.
   "dns01_challenge": {},
   "key_type": "",
   "profile": "",
-  "http_client": "" // or {}
+  "http_client": "" // atau {}
 }
 ```
 
@@ -73,7 +73,7 @@ Penyedia CA ACME yang digunakan.
 
 | Nilai                   | Penyedia      |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (bawaan) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Kustom        |
 
@@ -111,7 +111,7 @@ berhasil.
 EAB (External Account Binding) berisi informasi yang diperlukan untuk mengikat atau memetakan akun ACME ke akun lain yang dikenal
 oleh CA.
 
-External account binding digunakan untuk mengaitkan akun ACME dengan akun yang sudah ada di sistem non-ACME, seperti
+Pengikatan akun eksternal digunakan untuk mengaitkan akun ACME dengan akun yang sudah ada di sistem non-ACME, seperti
 basis data pelanggan CA.
 
 Untuk mengaktifkan pengikatan akun ACME, CA yang mengoperasikan server ACME perlu memberikan kunci MAC dan

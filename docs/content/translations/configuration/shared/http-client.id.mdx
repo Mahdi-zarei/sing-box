@@ -19,11 +19,11 @@ Jika objek:
   "disable_version_fallback": false,
   "headers": {},
 
-  ... // HTTP2 Fields
+  ... // Field HTTP2
 
   "tls": {},
 
-  ... // Dial Fields
+  ... // Field Dial
 }
 ```
 
@@ -35,7 +35,7 @@ Mesin HTTP yang digunakan.
 
 Nilai:
 
-* `go` (default)
+* `go` (bawaan)
 * `apple`
 
 `apple` menggunakan NSURLSession, hanya tersedia di platform Apple.
@@ -97,7 +97,7 @@ Header `Host` digunakan sebagai host permintaan.
 
 ### Field HTTP2 [#http2-fields]
 
-Saat `version` bernilai `2` (default).
+Saat `version` bernilai `2` (bawaan).
 
 Lihat [Field HTTP2](/configuration/shared/http2/) untuk detailnya.
 

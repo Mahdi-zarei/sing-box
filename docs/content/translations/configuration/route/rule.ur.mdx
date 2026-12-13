@@ -205,7 +205,7 @@ title: روٹ اصول
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // متروک
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: روٹ اصول
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 سے" />
-
 اسنف کی گئی کلائنٹ قسم، تفصیلات کے لیے [پروٹوکول اسنف](/configuration/route/sniff/) دیکھیں۔
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 میں تبدیلیاں">
 
-sing-box 1.13.0 سے، آپ نئے `icmp` نیٹ ورک کے ذریعے ICMP ایکو (پنگ) درخواستوں کو میچ کر سکتے ہیں۔
+آپ نئے `icmp` نیٹ ورک کے ذریعے ICMP ایکو (پنگ) درخواستوں کو میچ کر سکتے ہیں۔
 
 ایسا ٹریفک `TUN`، `WireGuard` اور `Tailscale` ان باؤنڈز سے پیدا ہوتا ہے اور `Direct`، `WireGuard` اور `Tailscale` آؤٹ باؤنڈز کی طرف روٹ کیا جا سکتا ہے۔
 
@@ -337,8 +335,6 @@ geoip میچ کریں۔
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 غیر عوامی IP میچ کریں۔
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip میچ کریں۔
 IP CIDR میچ کریں۔
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 سے" />
 
 غیر عوامی ماخذ IP میچ کریں۔
 
@@ -388,8 +382,6 @@ IP CIDR میچ کریں۔
 پروسیس پاتھ میچ کریں۔
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 سے" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash موڈ میچ کریں۔
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -449,8 +439,6 @@ Clash موڈ میچ کریں۔
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -462,8 +450,6 @@ Clash موڈ میچ کریں۔
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -473,8 +459,6 @@ Clash موڈ میچ کریں۔
 میچ کریں اگر نیٹ ورک لو ڈیٹا موڈ میں ہو۔
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Clash موڈ میچ کریں۔
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -497,8 +479,6 @@ Clash موڈ میچ کریں۔
 نیٹ ورک انٹرفیس (`network_type` جیسی اقدار) کے پتے سے میچ ہوتا ہے۔
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ WiFi BSSID میچ کریں۔
 تفصیلات کے لیے [Wi-Fi اسٹیٹ](/configuration/shared/wifi-state/) دیکھیں۔
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 متعین کردہ آؤٹ باؤنڈز کے ترجیحی روٹس میچ کریں۔
 
@@ -592,13 +570,9 @@ DHCP لیز سے ماخذ ڈیوائس کا ہوسٹ نام میچ کریں۔
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 [رول سیٹ](/configuration/route/#rule_set) میچ کریں۔
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 سے" />
 
 <Callout type="error" title="sing-box 1.10.0 میں فرسودہ">
 
@@ -609,8 +583,6 @@ DHCP لیز سے ماخذ ڈیوائس کا ہوسٹ نام میچ کریں۔
 رول سیٹس میں `ip_cidr` کو ماخذ IP سے میچ کروائیں۔
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 سے" />
 
 رول سیٹس میں `ip_cidr` کو ماخذ IP سے میچ کروائیں۔
 

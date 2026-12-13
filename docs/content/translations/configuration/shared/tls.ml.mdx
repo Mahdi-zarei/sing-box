@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // കാലഹരണപ്പെട്ടത്
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // കാലഹരണപ്പെട്ടത്
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // ഡയൽ ഫീൽഡുകൾ
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // കാലഹരണപ്പെട്ടത്
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ TLS 1.3 സൈഫർ സ്യൂട്ടുകൾ കോൺഫിഗർ ചെ
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 പിന്തുണയ്ക്കുന്ന കീ എക്സ്ചേഞ്ച് സംവിധാനങ്ങളുടെ സെറ്റ്. ലിസ്റ്റിന്റെ ക്രമം അവഗണിക്കപ്പെടുന്നു, കൂടാതെ Golang-ന്റെ ആന്തരിക മുൻഗണനാ ക്രമം ഉപയോഗിച്ച് ഈ ലിസ്റ്റിൽ നിന്ന് കീ എക്സ്ചേഞ്ച് സംവിധാനങ്ങൾ തിരഞ്ഞെടുക്കുന്നു.
 
 ലഭ്യമായ മൂല്യങ്ങൾ, ഇതാണ് ഡിഫോൾട്ട് ലിസ്റ്റും:
@@ -351,16 +349,14 @@ base64 ഫോർമാറ്റിലുള്ള സെർവർ സർട്�
 ഒരു സർട്ടിഫിക്കറ്റിനായി SHA-256 ഹാഷ് സൃഷ്ടിക്കാൻ, താഴെ പറയുന്ന കമാൻഡുകൾ ഉപയോഗിക്കുക:
 
 ```bash
-# For a certificate file
+# സർട്ടിഫിക്കറ്റ് ഫയലിന്
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# റിമോട്ട് സെർവറിൽ നിന്നുള്ള സർട്ടിഫിക്കറ്റിന്
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 **ക്ലയന്റ് മാത്രം**
 
@@ -369,16 +365,14 @@ base64 ഫോർമാറ്റിലുള്ള സെർവർ സർട്�
 ഒരു സർട്ടിഫിക്കറ്റിന്റെ പബ്ലിക് കീയ്ക്കായി SHA-256 ഹാഷ് സൃഷ്ടിക്കാൻ, താഴെ പറയുന്ന കമാൻഡുകൾ ഉപയോഗിക്കുക:
 
 ```bash
-# For a certificate file
+# സർട്ടിഫിക്കറ്റ് ഫയലിന്
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# റിമോട്ട് സെർവറിൽ നിന്നുള്ള സർട്ടിഫിക്കറ്റിന്
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 **ക്ലയന്റ് മാത്രം**
 
@@ -386,23 +380,17 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **ക്ലയന്റ് മാത്രം**
 
 ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് ചെയിനിലേക്കുള്ള പാത, PEM ഫോർമാറ്റിൽ.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **ക്ലയന്റ് മാത്രം**
 
 ക്ലയന്റ് പ്രൈവറ്റ് കീ ലൈൻ അറേ, PEM ഫോർമാറ്റിൽ.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 **ക്ലയന്റ് മാത്രം**
 
@@ -428,8 +416,6 @@ PEM ഫോർമാറ്റിലുള്ള സെർവർ പ്രൈവ�
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **സെർവർ മാത്രം**
 
 ഉപയോഗിക്കേണ്ട ക്ലയന്റ് പ്രാമാണീകരണത്തിന്റെ തരം.
@@ -446,15 +432,11 @@ PEM ഫോർമാറ്റിലുള്ള സെർവർ പ്രൈവ�
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **സെർവർ മാത്രം**
 
 ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് ചെയിൻ ലൈൻ അറേ, PEM ഫോർമാറ്റിൽ.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 **സെർവർ മാത്രം**
 
@@ -478,8 +460,6 @@ base64 ഫോർമാറ്റിലുള്ള ക്ലയന്റ് സ�
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **സെർവർ മാത്രം**
 
 base64 ഫോർമാറ്റിലുള്ള ക്ലയന്റ് സർട്ടിഫിക്കറ്റ് പബ്ലിക് കീകളുടെ SHA-256 ഹാഷുകളുടെ ലിസ്റ്റ്.
@@ -487,16 +467,14 @@ base64 ഫോർമാറ്റിലുള്ള ക്ലയന്റ് സ�
 ഒരു സർട്ടിഫിക്കറ്റിന്റെ പബ്ലിക് കീയ്ക്കായി SHA-256 ഹാഷ് സൃഷ്ടിക്കാൻ, താഴെ പറയുന്ന കമാൻഡുകൾ ഉപയോഗിക്കുക:
 
 ```bash
-# For a certificate file
+# സർട്ടിഫിക്കറ്റ് ഫയലിന്
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# റിമോട്ട് സെർവറിൽ നിന്നുള്ള സർട്ടിഫിക്കറ്റിന്
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ TLS 1.3 മാത്രമേ പിന്തുണയ്ക്കൂ.
 കേർണൽ TLS ട്രാൻസ്മിറ്റ് പിന്തുണ പ്രവർത്തനക്ഷമമാക്കുക.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ PEM ഫോർമാറ്റിലുള്ള ECH കോൺഫിഗറേഷ�
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 **ക്ലയന്റ് മാത്രം**
 
 ECH HTTPS റെക്കോർഡ് അന്വേഷണങ്ങൾക്ക് ഉപയോഗിക്കുന്ന ഡൊമെയ്ൻ നാമം ഓവർറൈഡ് ചെയ്യുന്നു.
@@ -688,8 +662,6 @@ ECH HTTPS റെക്കോർഡ് അന്വേഷണങ്ങൾക്ക
 ശൂന്യമാണെങ്കിൽ, അന്വേഷണങ്ങൾക്ക് `server_name` ഉപയോഗിക്കുന്നു.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 **ക്ലയന്റ് മാത്രം**
 
@@ -705,8 +677,6 @@ Linux, Apple പ്ലാറ്റ്‌ഫോമുകൾ, (അഡ്മിന�
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
-
 **ക്ലയന്റ് മാത്രം**
 
 TLS സെഗ്മെന്റേഷന് കാത്തിരിപ്പ് സമയം സ്വയമേവ നിർണ്ണയിക്കാൻ കഴിയാതെ വരുമ്പോൾ ഉപയോഗിക്കുന്ന ഫോൾബാക്ക് മൂല്യം.
@@ -714,8 +684,6 @@ TLS സെഗ്മെന്റേഷന് കാത്തിരിപ്പ്
 ഡിഫോൾട്ടായി `500ms` ഉപയോഗിക്കുന്നു.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
 
 **ക്ലയന്റ് മാത്രം**
 
@@ -787,7 +755,7 @@ ClientHello-യുടെ ServerName ഫീൽഡ് ശൂന്യമാണെ�
 
 | മൂല്യം | ദാതാവ് |
 |---|---|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (ഡിഫോൾട്ട്) | Let's Encrypt |
 | `zerossl` | ZeroSSL |
 | `https://...` | ഇഷ്ടാനുസൃതം |
 

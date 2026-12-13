@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
+<Callout type="error" title="In sing-box 1.14.10 entfernt">
+
+Der CCM-Dienst wurde in sing-box 1.14.10 entfernt. Diese Nutzung hat keinen Mehrwert; verwende stattdessen ADE. Der Dienst funktioniert seit Langem nicht mehr ordnungsgemäß und birgt Risiken.
+
+</Callout>
 
 Der CCM-Dienst (Claude Code Multiplexer) ist ein Multiplexing-Dienst, mit dem du über benutzerdefinierte Tokens aus der Ferne auf dein lokales Claude-Code-Abonnement zugreifen kannst.
 
@@ -14,7 +18,7 @@ Er übernimmt die OAuth-Authentifizierung gegenüber der Claude-API auf deinem l
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Listen-Felder
 
   "credential_path": "",
   "usages_path": "",

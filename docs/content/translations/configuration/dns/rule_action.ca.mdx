@@ -22,8 +22,6 @@ title: Acció de regla DNS
 
 </Callout>
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 ### Estructura [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: Acció de regla DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Camps de l’acció
 }
 ```
 
@@ -65,7 +63,7 @@ no hagi coincidit.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // per defecte
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Quan `speculative` està activat, la consulta s’envia tan bon punt la regla co
 les regles `race` pendents; la resposta només s’utilitza després que cap de les regles `race` no hagi coincidit.
 
 #### strategy
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 <Callout type="error" title="Obsolet a sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Si no està activat, `method` se substitueix temporalment per `drop` després de
 No disponible quan `method` s’estableix a `drop`.
 
 ### predefined
-
-<Callout type="info" title="Des de sing-box 1.12.0" />
 
 ```json
 {

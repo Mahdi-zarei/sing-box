@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
-
 Usluga DERP jest Tailscale DERP poslužitelj, sličan alatu [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Struktura [#structure]
@@ -12,7 +10,7 @@ Usluga DERP jest Tailscale DERP poslužitelj, sličan alatu [derper](https://pkg
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Polja za osluškivanje
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Format objekta:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Polja HTTP klijenta
 }
 ```
 
@@ -99,7 +97,7 @@ Format objekta:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Polja za povezivanje
 }
 ```
 
@@ -129,7 +127,7 @@ Format objekta:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Polja za osluškivanje
 }
 ```
 

@@ -31,7 +31,7 @@ title: DNS01 Doğrulama Alanları
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Sağlayıcı Alanları
 }
 ```
 
@@ -91,8 +91,6 @@ DNS sağlayıcısı. Sağlayıcıya özgü alanlar için aşağıya bakın.
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 STS geçici kimlik bilgileri için Güvenlik Belirteci.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS geçici kimlik bilgileri için Güvenlik Belirteci.
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 `Zone:Read` iznine sahip isteğe bağlı API belirteci.
 
 Sağlandığında `api_token` belirtecinin tek bir bölgeyle sınırlandırılmasına olanak tanır.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 ```json
 {

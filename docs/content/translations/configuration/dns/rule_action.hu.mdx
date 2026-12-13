@@ -22,8 +22,6 @@ title: DNS-szabályművelet
 
 </Callout>
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 ### Szerkezet [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS-szabályművelet
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Műveleti mezők
 }
 ```
 
@@ -63,7 +61,7 @@ még nincs elbírálva, minden más egyező szabály művelete visszatartásra k
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // alapértelmezett
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ Ha a `speculative` engedélyezve van, a lekérdezés a szabály egyezésekor azo
 lévő race szabályokkal; a válasza csak akkor kerül felhasználásra, ha kiderült, hogy egyik race szabály sem egyezett.
 
 #### strategy
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 <Callout type="error" title="Elavulttá vált a sing-box 1.14.0 verziójában">
 
@@ -294,8 +290,6 @@ Ha nincs engedélyezve, a `method` értéke 30 másodpercen belüli 50 aktivál�
 Nem érhető el, ha a `method` értéke drop.
 
 ### predefined
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 ```json
 {

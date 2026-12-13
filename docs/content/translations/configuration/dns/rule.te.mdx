@@ -238,7 +238,7 @@ title: DNS నియమం
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // వాడుకలో లేదు
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -386,8 +386,6 @@ GeoIP నిలిపివేయబడింది మరియు sing-box 1.1
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 పబ్లిక్ కాని సోర్స్ IP ని మ్యాచ్ చేయండి.
 
 #### source_port
@@ -427,8 +425,6 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 ప్రాసెస్ మార్గాన్ని మ్యాచ్ చేయండి.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 <Callout type="info">
 
@@ -474,8 +470,6 @@ Clash మోడ్‌ను మ్యాచ్ చేయండి.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -488,8 +482,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -499,8 +491,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ మీటర్డ్‌గా (Android లో) లేదా సెల్యులార్ లేదా పర్సనల్ హాట్‌స్పాట్ వంటి ఖరీదైనదిగా (Apple ప్లాట్‌ఫామ్‌లలో) పరిగణించబడితే మ్యాచ్ చేయండి.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
 
 <Callout type="info">
 
@@ -512,8 +502,6 @@ Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Linux, Windows మరియు macOS లో మాత్రమే మద్దతు ఉంది.
@@ -524,8 +512,6 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -535,8 +521,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ ఇంటర్‌ఫేస్ (`network_type` విలువల మాదిరిగానే) అడ్రస్‌ను మ్యాచ్ చేస్తుంది.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 
@@ -582,6 +566,7 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 | `local`       | hosts ఎంట్రీలు, నైబర్-రిజాల్వ్ చేసిన హోస్ట్‌లు మరియు mDNS లోకల్ డొమైన్‌లను మ్యాచ్ చేయండి       |
 | `mdns`        | mDNS లోకల్ డొమైన్‌లను మ్యాచ్ చేయండి (`*.local.` మరియు IPv4/IPv6 లింక్-లోకల్ రివర్స్ జోన్‌లు) |
 | `tailscale`   | MagicDNS హోస్ట్‌లు మరియు DNS రూట్ సఫిక్స్‌లను మ్యాచ్ చేయండి                                  |
+| `openvpn`     | VPN సర్వర్ పంపిన స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి                           |
 | `openconnect` | VPN సర్వర్ పంపిన స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి                           |
 | `ikev2`       | VPN సర్వర్ పంపిన స్ప్లిట్ DNS డొమైన్‌లను మ్యాచ్ చేయండి                                       |
 | `resolved`    | systemd-resolved లింక్‌ల నుండి స్ప్లిట్ DNS మరియు సెర్చ్ డొమైన్‌లను మ్యాచ్ చేయండి            |
@@ -640,13 +625,9 @@ WiFi BSSID ని మ్యాచ్ చేయండి.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 [రూల్ సెట్](/configuration/route/#rule_set) ను మ్యాచ్ చేయండి.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 నుండి" />
 
 <Callout type="error" title="sing-box 1.10.0 లో నిలిపివేయబడింది">
 
@@ -657,8 +638,6 @@ WiFi BSSID ని మ్యాచ్ చేయండి.
 రూల్ సెట్‌లలోని `ip_cidr` నియమ అంశాలను సోర్స్ IP తో మ్యాచ్ చేయండి.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 రూల్ సెట్‌లలోని `ip_cidr` నియమ అంశాలను సోర్స్ IP తో మ్యాచ్ చేయండి.
 
@@ -675,8 +654,6 @@ WiFi BSSID ని మ్యాచ్ చేయండి.
 ప్రతిస్పందన మ్యాచ్ ఫీల్డ్‌లకు (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) అవసరం. `evaluate` లేదా ప్రతిస్పందన మ్యాచ్ ఫీల్డ్‌లతో ఉపయోగించినప్పుడు `ip_cidr`, `ip_is_private` మరియు `ip_accept_any` లకు కూడా అవసరం.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 DNS క్వెరీ ప్రతిస్పందనలో కనీసం ఒక అడ్రస్ ఉన్నప్పుడు మ్యాచ్ చేయండి.
 
@@ -768,23 +745,17 @@ GeoIP sing-box 1.8.0 లో నిలిపివేయబడింది మర
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 నుండి" />
-
 క్వెరీ ప్రతిస్పందనతో IP CIDR ని మ్యాచ్ చేయండి.
 
 పాత అడ్రస్ ఫిల్టర్ ఫీల్డ్‌గా నిలిపివేయబడింది. బదులుగా `match_response` తో ఉపయోగించండి, [మైగ్రేషన్](/migration/#migrate-address-filter-fields-to-response-matching) చూడండి.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 నుండి" />
-
 క్వెరీ ప్రతిస్పందనతో ప్రైవేట్ IP ని మ్యాచ్ చేయండి.
 
 పాత అడ్రస్ ఫిల్టర్ ఫీల్డ్‌గా నిలిపివేయబడింది. బదులుగా `match_response` తో ఉపయోగించండి, [మైగ్రేషన్](/migration/#migrate-address-filter-fields-to-response-matching) చూడండి.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 <Callout type="error" title="sing-box 1.14.0 లో నిలిపివేయబడింది">
 

@@ -4,7 +4,7 @@ title: IKEv2-server
 
 <Callout type="info" title="Sedan sing-box 1.15.0" />
 
-Endpointen `ikev2-server` är en IKEv2/IPsec-server ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+Slutpunkten `ikev2-server` är en IKEv2/IPsec-server ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## Struktur [#structure]
 
@@ -13,7 +13,7 @@ Endpointen `ikev2-server` är en IKEv2/IPsec-server ([RFC 7296](https://datatrac
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // Listen-fält
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ Endpointen `ikev2-server` är en IKEv2/IPsec-server ([RFC 7296](https://datatrac
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-fält
 }
 ```
 
@@ -245,7 +245,7 @@ Använd systemgränssnittet.
 
 Kräver behörighet och får inte krocka med befintliga systemgränssnitt.
 
-Endpointen konfigurerar gränssnittsadresser och MTU men installerar inte
+Slutpunkten konfigurerar gränssnittsadresser och MTU men installerar inte
 operativsystemets rutter eller DNS-inställningar.
 
 Om det är inaktiverat använder sing-box den interna nätverksstacken.

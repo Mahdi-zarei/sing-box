@@ -22,7 +22,7 @@ title: Klien OpenConnect
   "system": false,
   "name": "",
 
-  ... // UDP NAT Fields
+  ... // Field UDP NAT
 
   "server": "vpn.example.com",
   "flavor": "anyconnect",
@@ -117,13 +117,13 @@ title: Klien OpenConnect
   ],
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // Field Dial
 }
 ```
 
 <Callout type="info">
 
-Anda dapat mengabaikan tanda JSON Array `[]` apabila isinya hanya satu item.
+Jika hanya ada satu item, tanda kurung siku `[]` pada larik JSON dapat dihilangkan.
 
 </Callout>
 
@@ -196,8 +196,8 @@ Salah satu dari `token.secret` atau `token.secret_path` wajib diisi.
 
 Mode token, salah satu dari:
 
-- `totp`: Time-based One-Time Password.
-- `hotp`: HMAC-based One-Time Password.
+- `totp`: Kata sandi sekali pakai berbasis waktu.
+- `hotp`: Kata sandi sekali pakai berbasis HMAC.
 - `stoken`: Token perangkat lunak RSA SecurID.
 - `oidc`: Token akses OIDC yang digunakan untuk autentikasi HTTP Bearer.
 
@@ -647,7 +647,7 @@ Lihat [Field Dial](/configuration/shared/dial/) untuk detailnya.
 
 ## Autentikasi interaktif [#interactive-authentication]
 
-Gunakan `Tools` > `Endpoints` di dasbor sing-box atau klien grafis sing-box mana pun untuk mengautentikasi dan mengelola endpoint.
+Gunakan `Alat` > `Endpoint` di dasbor sing-box atau klien grafis sing-box mana pun untuk mengautentikasi dan mengelola endpoint.
 
 ## DNS
 

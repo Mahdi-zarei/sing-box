@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Od sing-box 1.13.0" />
+<Callout type="error" title="Odstraněno v sing-box 1.14.10">
+
+Služba OCM byla odstraněna v sing-box 1.14.10. Toto použití nemá žádnou hodnotu; místo něj použijte ADE. Služba již delší dobu nemůže správně fungovat a představuje rizika.
+
+</Callout>
 
 Služba OCM (OpenAI Codex Multiplexer) je multiplexovací služba, která vám umožňuje vzdáleně přistupovat k místnímu předplatnému OpenAI Codex pomocí vlastních tokenů.
 
@@ -14,7 +18,7 @@ Zajišťuje OAuth ověřování vůči rozhraní OpenAI API na vašem místním 
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Pole naslouchání
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ Konfigurace TLS, viz [TLS](/configuration/shared/tls/#inbound).
 Přidejte do `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # nastavit jako výchozí profil
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # pokud nejnovější model ještě není veřejně dostupný
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Přidejte do `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # nastavit jako výchozí profil
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # pokud nejnovější model ještě není veřejně dostupný
 # model_reasoning_effort = "xhigh"
 ```
 

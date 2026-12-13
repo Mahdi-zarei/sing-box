@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // या {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // अप्रचलित
+
+    "independent_cache": false,
+
+    // हटाए गए
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS कैश की समय-सीमा खत्म होना बंद 
 खास ज़रूरतों के लिए हर DNS सर्वर का कैश अलग रखें। चालू करने पर परफ़ॉर्मेंस थोड़ी कम होगी।
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 से" />
 
 LRU कैश क्षमता।
 
@@ -141,8 +145,6 @@ LRU कैश क्षमता।
 macOS जैसे माहौल में, जहाँ सिस्टम DNS को प्रॉक्सी और कैश करता है, इसमें समस्या हो सकती है।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 से" />
 
 डिफ़ॉल्ट रूप से हर क्वेरी में तय IP प्रीफ़िक्स के साथ `edns0-subnet` OPT अतिरिक्त रिकॉर्ड जोड़ें।
 

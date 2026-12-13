@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 ### ساختار [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // فیلدهای UDP NAT
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // فیلدهای Dial
 }
 ```
 
@@ -145,7 +143,7 @@ echo "private key" | wg pubkey
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
-اجازه می‌دهد endpoint در صورت لزوم قطع شود.
+اجازه می‌دهد نقطهٔ پایانی در صورت لزوم قطع شود.
 
 ### فیلدهای UDP NAT [#udp-nat-fields]
 

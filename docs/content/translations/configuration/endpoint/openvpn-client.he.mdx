@@ -110,9 +110,9 @@ title: לקוח OpenVPN
   "mtu": 1500,
   "on_demand": false,
 
-  ... // UDP NAT Fields
+  ... // שדות UDP NAT
 
-  ... // Dial Fields
+  ... // שדות חיוג
 }
 ```
 
@@ -556,25 +556,25 @@ title: לקוח OpenVPN
 
 ### routes
 
-קידומות IPv4 ו-IPv6 המועדפות בניתוב sing-box עבור OpenVPN Endpoint זה.
+קידומות IPv4 ו-IPv6 המועדפות בניתוב sing-box עבור נקודת קצה זו של OpenVPN.
 
 נתיבים אלו משמשים בנוסף לנתיבים שהתקבלו מהשרת.
 
 ### route_gateway
 
-שער IPv4 עבור נתיבים דרך ה-OpenVPN Endpoint.
+שער IPv4 עבור נתיבים דרך נקודת הקצה של OpenVPN.
 
 כאשר ריק, נעשה שימוש בשער ה-VPN שהתקבל מהשרת.
 
 ### route_metric
 
-מטריקת ברירת מחדל עבור נתיבים דרך ה-OpenVPN Endpoint.
+מטריקת ברירת מחדל עבור נתיבים דרך נקודת הקצה של OpenVPN.
 
 כאשר `0`, נעשה שימוש בברירת המחדל של הפלטפורמה.
 
 ### redirect_gateway
 
-העדפת ה-OpenVPN Endpoint עבור כל יעדי ה-IPv4 בניתוב sing-box.
+העדפת נקודת הקצה של OpenVPN עבור כל יעדי ה-IPv4 בניתוב sing-box.
 
 מושבת כברירת מחדל.
 
@@ -684,7 +684,7 @@ title: לקוח OpenVPN
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
-אפשור ניתוק של ה-Endpoint בעת הצורך.
+אפשור ניתוק נקודת הקצה בעת הצורך.
 
 ## שדות UDP NAT [#udp-nat-fields]
 
@@ -696,4 +696,4 @@ title: לקוח OpenVPN
 
 ## אימות אינטראקטיבי [#interactive-authentication]
 
-יש להשתמש ב-`Tools` > `Endpoints` בלוח הבקרה של sing-box או בכל לקוח גרפי של sing-box לצורך אימות וניהול של ה-Endpoint.
+יש להשתמש ב-`כלים` > `נקודות קצה` בלוח הבקרה של sing-box או בכל לקוח גרפי של sing-box לצורך אימות וניהול של נקודת הקצה.

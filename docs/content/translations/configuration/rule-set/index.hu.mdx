@@ -17,18 +17,14 @@ title: Szabálykészlet
 
 </Callout>
 
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
-
 ### Szerkezet [#structure]
 
 <Tabs items={["Beágyazott", "Helyi fájl", "Távoli fájl"]}>
 <Tab value="Beágyazott">
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // nem kötelező
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Szabálykészlet
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // vagy []
+  "format": "source", // vagy binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ A távoli szabálykészlet gyorsítótárazásra kerül, ha az `experimental.cac
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // vagy []
+  "format": "source", // vagy binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // vagy {}
   "update_interval": "",
 
-  // Deprecated
+  // Elavult
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ A több címke ütközik a `type: inline` típussal.
 
 ### Beágyazott mezők [#inline-fields]
 
-<Callout type="info" title="A sing-box 1.10.0 verziója óta" />
-
 #### rules
 
 **Kötelező**
@@ -127,7 +121,7 @@ Opcionális, ha a `path` vagy az `url` kiterjesztése `json` vagy `srs`.
 
 <Callout type="info">
 
-A sing-box 1.10.0 verziója óta a fájl módosításakor automatikusan újratöltődik.
+A fájl módosítás után automatikusan újratöltődik.
 
 </Callout>
 

@@ -31,7 +31,7 @@ title: DNS01 சவால் புலங்கள்
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // வழங்குநர் புலங்கள்
 }
 ```
 
@@ -91,8 +91,6 @@ DNS வழங்குநர். வழங்குநர்-குறிப்�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 STS தற்காலிக சான்றுகளுக்கான பாதுகாப்பு டோக்கன்.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ STS தற்காலிக சான்றுகளுக்கான பா�
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 `Zone:Read` அனுமதியுடன் கூடிய விருப்ப API டோக்கன்.
 
 வழங்கப்படும்போது, `api_token` ஐ ஒரே ஒரு மண்டலத்திற்குள் வரம்புப்படுத்த அனுமதிக்கிறது.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 ```json
 {

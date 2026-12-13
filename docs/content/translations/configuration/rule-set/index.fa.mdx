@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: مجموعه قوانین
 ---
 
 <Callout type="info" title="تغییرات در sing-box 1.14.0">
@@ -17,37 +17,33 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
 ### ساختار [#structure]
 
-<Tabs items={["Inline", "Local File", "Remote File"]}>
-<Tab value="Inline">
-
-<Callout type="info" title="از sing-box 1.10.0" />
+<Tabs items={["درون‌خطی", "فایل محلی", "فایل راه دور"]}>
+<Tab value="درون‌خطی">
 
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // اختیاری
   "tag": "",
   "rules": []
 }
 ```
 
 </Tab>
-<Tab value="Local File">
+<Tab value="فایل محلی">
 
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // یا []
+  "format": "source", // یا binary
   "path": ""
 }
 ```
 
 </Tab>
-<Tab value="Remote File">
+<Tab value="فایل راه دور">
 
 <Callout type="info">
 
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // یا []
+  "format": "source", // یا binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // یا {}
   "update_interval": "",
 
-  // Deprecated
+  // منسوخ‌شده
 
   "download_detour": ""
 }
@@ -99,17 +95,15 @@ tag مربوط به rule-set.
 
 </Callout>
 
-### فیلدهای Inline [#inline-fields]
-
-<Callout type="info" title="از sing-box 1.10.0" />
+### فیلدهای درون‌خطی [#inline-fields]
 
 #### rules
 
 **الزامی**
 
-فهرست [قوانین Headless](/configuration/rule-set/headless-rule/).
+فهرست [قوانین بدون سرآیند](/configuration/rule-set/headless-rule/).
 
-### فیلدهای Local یا Remote [#local-or-remote-fields]
+### فیلدهای فایل محلی یا راه دور [#local-or-remote-fields]
 
 #### format
 
@@ -119,7 +113,7 @@ tag مربوط به rule-set.
 
 وقتی پسوند `path` یا `url` برابر `json` یا `srs` باشد، اختیاری است.
 
-### فیلدهای Local [#local-fields]
+### فیلدهای فایل محلی [#local-fields]
 
 #### path
 
@@ -127,13 +121,13 @@ tag مربوط به rule-set.
 
 <Callout type="info">
 
-از sing-box 1.10.0، در صورت تغییر فایل به‌طور خودکار دوباره بارگذاری می‌شود.
+در صورت تغییر فایل به‌طور خودکار دوباره بارگذاری می‌شود.
 
 </Callout>
 
 مسیر فایل rule-set.
 
-### فیلدهای Remote [#remote-fields]
+### فیلدهای فایل راه دور [#remote-fields]
 
 #### url
 

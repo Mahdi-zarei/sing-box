@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: مجموعة القواعد
 ---
 
 <Callout type="info" title="التغييرات في sing-box 1.14.0">
@@ -17,37 +17,33 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 ### الهيكل [#structure]
 
-<Tabs items={["Inline", "Local File", "Remote File"]}>
-<Tab value="Inline">
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
+<Tabs items={["مضمّن", "ملف محلي", "ملف بعيد"]}>
+<Tab value="مضمّن">
 
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // اختياري
   "tag": "",
   "rules": []
 }
 ```
 
 </Tab>
-<Tab value="Local File">
+<Tab value="ملف محلي">
 
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // أو []
+  "format": "source", // أو binary
   "path": ""
 }
 ```
 
 </Tab>
-<Tab value="Remote File">
+<Tab value="ملف بعيد">
 
 <Callout type="info">
 
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // أو []
+  "format": "source", // أو binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // أو {}
   "update_interval": "",
 
-  // Deprecated
+  // مهمل
 
   "download_detour": ""
 }
@@ -99,17 +95,15 @@ title: rule-set
 
 </Callout>
 
-### حقول Inline [#inline-fields]
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
+### حقول القواعد المضمّنة [#inline-fields]
 
 #### rules
 
 **مطلوب**
 
-قائمة [قواعد Headless](/configuration/rule-set/headless-rule/).
+قائمة [قواعد بلا رأس](/configuration/rule-set/headless-rule/).
 
-### حقول Local أو Remote [#local-or-remote-fields]
+### حقول الملفات المحلية أو البعيدة [#local-or-remote-fields]
 
 #### format
 
@@ -119,7 +113,7 @@ title: rule-set
 
 اختياري عندما يستخدم `path` أو `url` الامتداد `json` أو `srs`.
 
-### حقول Local [#local-fields]
+### حقول الملفات المحلية [#local-fields]
 
 #### path
 
@@ -127,13 +121,13 @@ title: rule-set
 
 <Callout type="info">
 
-منذ sing-box 1.10.0، سيُعاد تحميله تلقائيًا عند تعديل الملف.
+سيُعاد تحميله تلقائيًا عند تعديل الملف.
 
 </Callout>
 
 مسار ملف مجموعة القواعد.
 
-### حقول Remote [#remote-fields]
+### حقول الملفات البعيدة [#remote-fields]
 
 #### url
 

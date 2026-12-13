@@ -26,8 +26,6 @@ title: Автономне правило
 
 ### Структура [#structure]
 
-<Callout type="info" title="Починаючи з sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ title: Автономне правило
 Стандартне правило використовує таку логіку зіставлення:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`інші поля`
 
 </Callout>
 
@@ -231,8 +230,6 @@ title: Автономне правило
 
 #### process_path_regex
 
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
-
 <Callout type="info">
 
 Підтримується лише в Linux, Windows і macOS.
@@ -253,8 +250,6 @@ title: Автономне правило
 
 #### network_type
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -267,8 +262,6 @@ title: Автономне правило
 
 #### network_is_expensive
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -280,8 +273,6 @@ title: Автономне правило
 
 #### network_is_constrained
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для платформ Apple.
@@ -292,8 +283,6 @@ title: Автономне правило
 
 #### network_interface_address
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -303,8 +292,6 @@ title: Автономне правило
 Зіставляти адресу мережевого інтерфейсу (значення ті самі, що й у `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 

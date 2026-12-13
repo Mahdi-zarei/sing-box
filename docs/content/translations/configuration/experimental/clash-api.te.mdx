@@ -35,7 +35,7 @@ title: Clash API
   "access_control_allow_origin": [],
   "access_control_allow_private_network": false,
 
-  // Deprecated
+  // వాడుకలో లేదు
 
   "store_mode": false,
   "store_selected": false,
@@ -47,8 +47,6 @@ title: Clash API
 
 </Tab>
 <Tab value="ఉదాహరణ (ఆన్‌లైన్)">
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 ```json
 {
@@ -64,8 +62,6 @@ title: Clash API
 </Tab>
 <Tab value="ఉదాహరణ (డౌన్‌లోడ్)">
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 ```json
 {
   "external_controller": "0.0.0.0:9090",
@@ -79,7 +75,7 @@ title: Clash API
 
 <Callout type="info">
 
-కంటెంట్ కేవలం ఒకే అంశంగా ఉన్నప్పుడు JSON Array [] ట్యాగ్‌ను వదిలివేయవచ్చు
+ఒక్క అంశం మాత్రమే ఉంటే JSON అరేలోని చదరపు బ్రాకెట్లను [] వదిలివేయవచ్చు.
 
 </Callout>
 
@@ -119,15 +115,11 @@ Clash లో డిఫాల్ట్ మోడ్; ఖాళీగా ఉంట
 
 #### access_control_allow_origin
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 CORS అనుమతించబడిన ఆరిజిన్‌లు; ఖాళీగా ఉంటే `*` ఉపయోగించబడుతుంది.
 
 పబ్లిక్ వెబ్‌సైట్ నుండి ప్రైవేట్ నెట్‌వర్క్‌లో ఉన్న Clash API ని యాక్సెస్ చేయడానికి, `*` ఉపయోగించడానికి బదులుగా దానిని `access_control_allow_origin` లో స్పష్టంగా పేర్కొనాలి.
 
 #### access_control_allow_private_network
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 ప్రైవేట్ నెట్‌వర్క్ నుండి యాక్సెస్ అనుమతించండి.
 

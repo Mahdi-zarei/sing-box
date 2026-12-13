@@ -51,13 +51,13 @@ title: Instradamento
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // o {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Rimossi
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Puoi omettere le parentesi dell’array JSON [] quando il contenuto è un solo e
 Elenco di [Regola di instradamento](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="Da sing-box 1.8.0" />
 
 Elenco di [Set di regole](/configuration/rule-set/)
 
@@ -183,15 +181,11 @@ Se vuoto e `http_clients` è definito, viene usato il primo client HTTP.
 
 #### default_domain_resolver
 
-<Callout type="info" title="Da sing-box 1.12.0" />
-
 Vedi [Campi di connessione](/configuration/shared/dial/#domain_resolver) per i dettagli.
 
 Può essere sovrascritto da `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Da sing-box 1.11.0" />
 
 Vedi [Campi di connessione](/configuration/shared/dial/#network_strategy) per i dettagli.
 
@@ -203,18 +197,12 @@ In conflitto con `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Da sing-box 1.11.0" />
-
 Vedi [Campi di connessione](/configuration/shared/dial/#network_type) per i dettagli.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Da sing-box 1.11.0" />
-
 Vedi [Campi di connessione](/configuration/shared/dial/#fallback_network_type) per i dettagli.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Da sing-box 1.11.0" />
 
 Vedi [Campi di connessione](/configuration/shared/dial/#fallback_delay) per i dettagli.

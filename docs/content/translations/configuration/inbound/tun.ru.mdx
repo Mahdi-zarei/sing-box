@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -251,8 +252,6 @@ title: Tun
 
 #### address
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 Префиксы IPv4 и IPv6 для интерфейса tun.
 
 #### inet4_address
@@ -330,8 +329,6 @@ GSO не дает преимуществ в сценариях прозрачн�
 
 </Callout>
 
-<Callout type="info" title="Начиная с sing-box 1.8.0" />
-
 <Callout type="info">
 
 Поддерживается только в Linux с включенным `auto_route`.
@@ -364,23 +361,17 @@ GSO не дает преимуществ в сценариях прозрачн�
 
 #### iproute2_table_index
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 Индекс таблицы iproute2 в Linux, создаваемой `auto_route`.
 
 По умолчанию используется `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 Начальный индекс правил iproute2 в Linux, создаваемых `auto_route`.
 
 По умолчанию используется `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ GSO не дает преимуществ в сценариях прозрачн�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 Входная метка соединений, используемая `auto_redirect`.
 
 По умолчанию используется `0x2023` (`0x400000` на Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
 
 Выходная метка соединений, используемая `auto_redirect`.
 
@@ -423,23 +410,17 @@ GSO не дает преимуществ в сценариях прозрачн�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Начиная с sing-box 1.13.0" />
-
 Метка сброса соединений, используемая при предварительном сопоставлении `auto_redirect`.
 
 По умолчанию используется `0x2025` (`0x600000` на Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Начиная с sing-box 1.13.0" />
-
 Номер NFQueue, используемый при предварительном сопоставлении `auto_redirect`.
 
 По умолчанию используется `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Начиная с sing-box 1.12.18" />
 
 Индекс резервного правила iproute2 в Linux, создаваемого `auto_redirect`.
 
@@ -449,8 +430,6 @@ GSO не дает преимуществ в сценариях прозрачн�
 По умолчанию используется `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Начиная с sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ MPTCP невозможно прозрачно проксировать из-за
 Если включено, соединения MPTCP обходят sing-box и подключаются напрямую; по умолчанию они отклоняются во избежание ошибок.
 
 #### loopback_address
-
-<Callout type="info" title="Начиная с sing-box 1.12.0" />
 
 Адреса обратной петли: TCP-соединения с указанным адресом подключаются к адресу источника.
 
@@ -496,8 +473,6 @@ MPTCP невозможно прозрачно проксировать из-за
 
 #### route_address
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 Использовать пользовательские маршруты вместо маршрута по умолчанию при включенном `auto_route`.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ MPTCP невозможно прозрачно проксировать из-за
 Использовать пользовательские маршруты вместо маршрута по умолчанию при включенном `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
 
 Исключать пользовательские маршруты при включенном `auto_route`.
 
@@ -555,8 +528,6 @@ MPTCP невозможно прозрачно проксировать из-за
 <Tabs items={["С включенным auto_redirect", "Без включенного auto_redirect"]}>
 <Tab value="С включенным auto_redirect">
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 <Callout type="info">
 
 Поддерживается только в Linux; требуются включенные `auto_route` и `auto_redirect`.
@@ -570,8 +541,6 @@ MPTCP невозможно прозрачно проксировать из-за
 
 </Tab>
 <Tab value="Без включенного auto_redirect">
-
-<Callout type="info" title="Начиная с sing-box 1.11.0" />
 
 Добавить правила IP CIDR назначения из указанных наборов правил в маршруты; эквивалентно добавлению в `route_address`.
 Несовпавший трафик обходит маршруты sing-box.
@@ -588,8 +557,6 @@ MPTCP невозможно прозрачно проксировать из-за
 <Tabs items={["С включенным auto_redirect", "Без включенного auto_redirect"]}>
 <Tab value="С включенным auto_redirect">
 
-<Callout type="info" title="Начиная с sing-box 1.10.0" />
-
 <Callout type="info">
 
 Поддерживается только в Linux; требуются включенные `auto_route` и `auto_redirect`.
@@ -601,8 +568,6 @@ MPTCP невозможно прозрачно проксировать из-за
 
 </Tab>
 <Tab value="Без включенного auto_redirect">
-
-<Callout type="info" title="Начиная с sing-box 1.11.0" />
 
 Добавить правила IP CIDR назначения из указанных наборов правил в маршруты; эквивалентно добавлению в `route_exclude_address`.
 Совпавший трафик обходит маршруты sing-box.
@@ -616,7 +581,7 @@ MPTCP невозможно прозрачно проксировать из-за
 
 #### endpoint_independent_nat
 
-Начиная с sing-box 1.11.0 этот параметр ни на что не влияет и может быть удален из конфигурации.
+Этот параметр ни на что не влияет и может быть удален из конфигурации.
 
 Начиная с sing-box 1.14.0, для настройки поведения сопоставления и фильтрации используйте
 [поля UDP NAT](/configuration/shared/udp-nat/).

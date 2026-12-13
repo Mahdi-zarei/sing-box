@@ -205,7 +205,7 @@ title: Pravilo usmjeravanja
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Zastarjelo
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Otkriveni protokol; pojedinosti potražite u [Otkrivanje protokola](/configurati
 
 #### client
 
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
-
 Otkrivena vrsta klijenta; pojedinosti potražite u [Otkrivanje protokola](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="Promjene u verziji sing-box 1.13.0">
 
-Od verzije sing-box 1.13.0 možete podudarati ICMP echo (ping) zahtjeve putem nove mreže `icmp`.
+Možete podudarati ICMP echo (ping) zahtjeve putem nove mreže `icmp`.
 
 Takav promet potječe iz dolaznih veza `TUN`, `WireGuard` i `Tailscale` i može se usmjeravati na odlazne veze `Direct`, `WireGuard` i `Tailscale`.
 
@@ -337,8 +335,6 @@ Podudara izvorišni IP CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
-
 Podudara nejavnu IP adresu.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Podudara nejavnu IP adresu.
 Podudara IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
 
 Podudara nejavnu izvorišnu IP adresu.
 
@@ -388,8 +382,6 @@ Podržano samo na sustavima Linux, Windows i macOS.
 Podudara putanju procesa.
 
 #### process_path_regex
-
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Podudara način rada Clash.
 
 #### network_type
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima na platformama Android i Apple.
@@ -449,8 +439,6 @@ Dostupne vrijednosti: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima na platformama Android i Apple.
@@ -462,8 +450,6 @@ kao što su mobilna mreža ili osobna pristupna točka (na platformama Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima na platformama Apple.
@@ -473,8 +459,6 @@ Podržano samo u grafičkim klijentima na platformama Apple.
 Podudara ako je mreža u načinu male potrošnje podataka (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Podudara adresu sučelja.
 
 #### network_interface_address
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podržano samo u grafičkim klijentima na platformama Android i Apple.
@@ -497,8 +479,6 @@ Podržano samo u grafičkim klijentima na platformama Android i Apple.
 Podudara adresu mrežnog sučelja (iste vrijednosti kao `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Podudara Wi-Fi BSSID.
 Pojedinosti potražite u [Stanje Wi-Fi mreže](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 Podudara preferirane rute navedenih odlaznih veza.
 
@@ -592,13 +570,9 @@ Podudara naziv glavnog računala izvorišnog uređaja iz DHCP zakupa.
 
 #### rule_set
 
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
-
 Podudara [skup pravila](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
 
 <Callout type="error" title="Zastarjelo u verziji sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Podudara [skup pravila](/configuration/route/#rule_set).
 Uzrokuje da `ip_cidr` u skupovima pravila podudara izvorišnu IP adresu.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Od verzije sing-box 1.10.0" />
 
 Uzrokuje da `ip_cidr` u skupovima pravila podudara izvorišnu IP adresu.
 

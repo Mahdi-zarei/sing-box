@@ -205,7 +205,7 @@ title: ரூட்டிங் விதி
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // வழக்கொழிந்தது
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: ரூட்டிங் விதி
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
-
 கண்டறியப்பட்ட கிளையன்ட் வகை; விவரங்களுக்கு [நெறிமுறை கண்டறிதல்](/configuration/route/sniff/) ஐப் பார்க்கவும்.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 இல் மாற்றங்கள்">
 
-sing-box 1.13.0 முதல், புதிய `icmp` பிணையம் வழியாக ICMP echo (ping) கோரிக்கைகளைப் பொருத்தலாம்.
+புதிய `icmp` பிணையம் வழியாக ICMP echo (ping) கோரிக்கைகளைப் பொருத்தலாம்.
 
 இத்தகைய போக்குவரத்து `TUN`, `WireGuard` மற்றும் `Tailscale` உள்வரும் அமைப்புகளிலிருந்து உருவாகி `Direct`, `WireGuard` மற்றும் `Tailscale` வெளிச்செல்லும் அமைப்புகளுக்கு வழிநடத்தப்படலாம்.
 
@@ -337,8 +335,6 @@ geoip ஐப் பொருத்து.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 பொது அல்லாத IP ஐப் பொருத்து.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip ஐப் பொருத்து.
 IP CIDR ஐப் பொருத்து.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
 
 பொது அல்லாத மூல IP ஐப் பொருத்து.
 
@@ -388,8 +382,6 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 செயல்முறைப் பாதையைப் பொருத்து.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash பயன்முறையைப் பொருத்து.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -449,8 +439,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -460,8 +448,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 பிணையம் அளவிடப்பட்டதாக (Android இல்) அல்லது செல்லுலார் அல்லது தனிப்பட்ட ஹாட்ஸ்பாட் போன்ற செலவு மிகுந்ததாக (Apple இயங்குதளங்களில்) கருதப்பட்டால் பொருத்து.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Apple இயங்குதளங்களின் வரைகலை கிள
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 Linux, Windows மற்றும் macOS இல் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -485,8 +469,6 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -496,8 +478,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 பிணைய இடைமுக (`network_type` மதிப்புகளைப் போன்ற) முகவரியைப் பொருத்துகிறது.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ WiFi BSSID ஐப் பொருத்து.
 விவரங்களுக்கு [Wi-Fi நிலை](/configuration/shared/wifi-state/) ஐப் பார்க்கவும்.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 குறிப்பிட்ட வெளிச்செல்லும் அமைப்புகளின் விருப்ப வழித்தடங்களைப் பொருத்து.
 
@@ -591,13 +569,9 @@ DHCP குத்தகைகளிலிருந்து மூல சாத�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 [விதித் தொகுப்பு](/configuration/route/#rule_set) ஐப் பொருத்து.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
 
 <Callout type="error" title="sing-box 1.10.0 இல் வழக்கொழிந்தது">
 
@@ -608,8 +582,6 @@ DHCP குத்தகைகளிலிருந்து மூல சாத�
 விதித் தொகுப்புகளில் உள்ள `ip_cidr` ஐ மூல IP உடன் பொருத்தச் செய்.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 விதித் தொகுப்புகளில் உள்ள `ip_cidr` ஐ மூல IP உடன் பொருத்தச் செய்.
 

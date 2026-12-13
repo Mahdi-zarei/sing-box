@@ -52,7 +52,7 @@ title: TLS
 
 </Callout>
 
-### Inbound
+### Innkommende [#inbound]
 
 ```json
 {
@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Utgått
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Utgått
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial-felt
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -122,7 +122,7 @@ title: TLS
 }
 ```
 
-### Outbound
+### Utgående [#outbound]
 
 ```json
 {
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Utgått
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ Hvis feltet er tomt, brukes en sikker standardliste. Standard chifferpakker kan 
 
 #### curve_preferences
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 Sett med støttede nøkkelutvekslingsmekanismer. Rekkefølgen i listen ignoreres, og nøkkelutvekslingsmekanismer velges
 fra listen etter Golangs interne prioritetsrekkefølge.
 
@@ -353,16 +351,14 @@ Hashen beregnes over hele det DER-kodede sertifikatet. Bruk `certificate_public_
 Bruk følgende kommandoer for å generere SHA-256-hashen for et sertifikat:
 
 ```bash
-# For a certificate file
+# For en sertifikatfil
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# For et sertifikat fra en ekstern server
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 **Kun klient**
 
@@ -371,16 +367,14 @@ Liste over SHA-256-hasher av de offentlige nøklene til serversertifikater i bas
 Bruk følgende kommandoer for å generere SHA-256-hashen for et sertifikats offentlige nøkkel:
 
 ```bash
-# For a certificate file
+# For en sertifikatfil
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# For et sertifikat fra en ekstern server
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 **Kun klient**
 
@@ -388,23 +382,17 @@ Klientsertifikatkjeden som en matrise av linjer i PEM-format.
 
 #### client_certificate_path
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun klient**
 
 Banen til klientsertifikatkjeden i PEM-format.
 
 #### client_key
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun klient**
 
 Klientens private nøkkel som en matrise av linjer i PEM-format.
 
 #### client_key_path
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 **Kun klient**
 
@@ -430,8 +418,6 @@ Banen til serverens private nøkkel i PEM-format.
 
 #### client_authentication
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun server**
 
 Typen klientautentisering som skal brukes.
@@ -449,15 +435,11 @@ hvis dette alternativet er satt til `verify-if-given` eller `require-and-verify`
 
 #### client_certificate
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun server**
 
 Klientsertifikatkjeden som en matrise av linjer i PEM-format.
 
 #### client_certificate_path
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 **Kun server**
 
@@ -481,8 +463,6 @@ Hashen beregnes over hele det DER-kodede sertifikatet, se [certificate_sha256](#
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun server**
 
 Liste over SHA-256-hasher av de offentlige nøklene til klientsertifikater i base64-format.
@@ -490,16 +470,14 @@ Liste over SHA-256-hasher av de offentlige nøklene til klientsertifikater i bas
 Bruk følgende kommandoer for å generere SHA-256-hashen for et sertifikats offentlige nøkkel:
 
 ```bash
-# For a certificate file
+# For en sertifikatfil
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# For et sertifikat fra en ekstern server
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX kan bare forbedre ytelsen når `splice(2)` er tilgjengelig (begge ender 
 Aktiver støtte for sending med kjerne-TLS.
 
 #### kernel_rx
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ Hvis feltet er tomt, forsøkes innlasting fra DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 **Kun klient**
 
 Overstyrer domenenavnet som brukes for spørringer etter ECH HTTPS-poster.
@@ -696,8 +670,6 @@ Overstyrer domenenavnet som brukes for spørringer etter ECH HTTPS-poster.
 Hvis feltet er tomt, brukes `server_name` for spørringene.
 
 #### fragment
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 **Kun klient**
 
@@ -717,8 +689,6 @@ fordi målet da anses å være lokalt eller bak en transparent proxy.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Siden sing-box 1.12.0" />
-
 **Kun klient**
 
 Reserveverdien som brukes når TLS-segmenteringen ikke automatisk kan avgjøre ventetiden.
@@ -726,8 +696,6 @@ Reserveverdien som brukes når TLS-segmenteringen ikke automatisk kan avgjøre v
 `500ms` brukes som standard.
 
 #### record_fragment
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 **Kun klient**
 
@@ -801,7 +769,7 @@ ACME-CA-leverandøren som skal brukes.
 
 | Verdi | Leverandør |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (standard) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...` | Egendefinert |
 

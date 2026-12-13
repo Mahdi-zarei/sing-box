@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 ### Struktura [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // Polja za UDP NAT
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // Polja za povezivanje
 }
 ```
 
@@ -72,7 +70,7 @@ Prilagođeni naziv sistemskog sučelja.
 
 #### mtu
 
-WireGuard MTU.
+MTU sučelja WireGuard.
 
 Zadano se koristi `1408`.
 

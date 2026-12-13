@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="منذ sing-box 1.12.0" />
-
 خدمة DERP هي خادم Tailscale DERP، مشابهة لـ [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### الهيكل [#structure]
@@ -12,7 +10,7 @@ title: DERP
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // حقول الاستماع
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ title: DERP
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // حقول عميل HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ title: DERP
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // حقول الاتصال
 }
 ```
 
@@ -109,7 +107,7 @@ title: DERP
 - `server_port`: **مطلوب** منفذ خادم DERP.
 - `host`: اسم مضيف DERP مخصص.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [حقول الاتصال](/configuration/shared/dial/)
+- `حقول الاتصال`: [حقول الاتصال](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ title: DERP
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // حقول الاستماع
 }
 ```
 

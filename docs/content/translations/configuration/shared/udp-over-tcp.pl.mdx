@@ -53,11 +53,11 @@ Klient żąda od protokołu proxy wyższej warstwy magicznego adresu, aby zasygn
 
 #### Format strumienia [#stream-format]
 
-| ATYP | address | port | length | data |
+| ATYP | adres | port | długość | dane |
 |---|---|---|---|---|
 | u8 | zmienny | u16be | u16be | zmienny |
 
-**ATYP / address / port**: używa formatu adresu SOCKS, ale z innymi typami adresów:
+**ATYP / adres / port**: używa formatu adresu SOCKS, ale z innymi typami adresów:
 
 | ATYP | Typ adresu |
 |---|---|
@@ -71,17 +71,17 @@ Protokół w wersji 2 używa nowego magicznego adresu: `sp.v2.udp-over-tcp.arpa`
 
 ##### Format żądania [#request-format]
 
-| isConnect | ATYP | address | port |
+| isConnect | ATYP | adres | port |
 |---|---|---|---|
 | u8 | u8 | zmienny | u16be |
 
 **isConnect**: ustaw na 1, aby wskazać, że strumień używa formatu connect, lub 0, aby to wyłączyć.
 
-**ATYP / address / port**: cel żądania, używa formatu adresu SOCKS.
+**ATYP / adres / port**: cel żądania, używa formatu adresu SOCKS.
 
 ##### Format strumienia connect [#connect-stream-format]
 
-| length | data |
+| długość | dane |
 |---|---|
 | u16be | zmienny |
 

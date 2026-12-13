@@ -55,8 +55,8 @@ HTTP वर आधारित नसलेले अनेक TCP क्ला�
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN इंटरफेस]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. रूट .-> tun
+    linux -. iproute2 रूट/नियम .-> tun
     tun --> stack[sing-tun TCP/IP स्टॅक]
     assemble([L3 ते L4 असेंब्ली])
     stack --> assemble
@@ -103,7 +103,7 @@ HTTP वर आधारित नसलेले अनेक TCP क्ला�
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux वर
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ HTTP वर आधारित नसलेले अनेक TCP क्ला�
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux वर
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ HTTP वर आधारित नसलेले अनेक TCP क्ला�
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux वर
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ HTTP वर आधारित नसलेले अनेक TCP क्ला�
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // चीनमधील कोणत्याही क्लायंटचा IP पत्ता
       }
     ]
   },

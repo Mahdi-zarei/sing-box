@@ -280,7 +280,7 @@ title: Правило DNS
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`інші поля`
 
 Якщо набір правил містить лише одне стандартне правило без `invert`, його поля вважаються обʼєднаними із зовнішнім правилом відповідно до наведеної вище логіки; інакше він зіставляється як `other field`; різні набори правил завжди зберігають семантику АБО.
 
@@ -404,8 +404,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### source_ip_is_private
 
-<Callout type="info" title="Починаючи з sing-box 1.8.0" />
-
 Зіставляти непублічну IP-адресу джерела.
 
 #### source_port
@@ -445,8 +443,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 Зіставляти шлях процесу.
 
 #### process_path_regex
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### network_type
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -506,8 +500,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### network_is_expensive
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -519,8 +511,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### network_is_constrained
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для платформ Apple.
@@ -530,8 +520,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 Збігається, якщо мережа перебуває в режимі економії даних.
 
 #### interface_address
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### network_interface_address
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 <Callout type="info">
 
 Підтримується лише в графічних клієнтах для Android і платформ Apple.
@@ -554,8 +540,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 Зіставляти адресу мережевого інтерфейсу (значення ті самі, що й у `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 | `local`       | Записи hosts, хости, розвʼязані через сусідів, і локальні домени mDNS |
 | `mdns`        | Локальні домени mDNS (`*.local.` і зворотні зони IPv4/IPv6 link-local) |
 | `tailscale`   | Хости MagicDNS і суфікси маршрутів DNS |
+| `openvpn`     | Домени розділеного DNS і домени пошуку, передані VPN-сервером |
 | `openconnect` | Домени розділеного DNS і домени пошуку, передані VPN-сервером |
 | `ikev2`       | Домени розділеного DNS, передані VPN-сервером |
 | `resolved`    | Домени розділеного DNS і домени пошуку з каналів systemd-resolved |
@@ -659,13 +644,9 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 
 #### rule_set
 
-<Callout type="info" title="Починаючи з sing-box 1.8.0" />
-
 Зіставляти [набір правил](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Починаючи з sing-box 1.9.0" />
 
 <Callout type="error" title="Застаріло в sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 Зіставляти елементи правил `ip_cidr` у наборах правил з IP-адресою джерела.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 Зіставляти елементи правил `ip_cidr` у наборах правил з IP-адресою джерела.
 
@@ -699,8 +678,6 @@ GeoIP застарів і буде видалений у sing-box 1.12.0, див
 Також потрібно для `ip_cidr`, `ip_is_private` і `ip_accept_any` під час використання з `evaluate` або полями зіставлення відповіді.
 
 #### ip_accept_any
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 Збігається, якщо відповідь на DNS-запит містить щонайменше одну адресу.
 
@@ -793,8 +770,6 @@ GeoIP оголошено застарілим у sing-box 1.8.0 і видале�
 
 #### ip_cidr
 
-<Callout type="info" title="Починаючи з sing-box 1.9.0" />
-
 Зіставляти IP CIDR з відповіддю на запит.
 
 Як застаріле поле фільтрації адрес, не рекомендується. Натомість використовуйте разом із `match_response`,
@@ -802,16 +777,12 @@ GeoIP оголошено застарілим у sing-box 1.8.0 і видале�
 
 #### ip_is_private
 
-<Callout type="info" title="Починаючи з sing-box 1.9.0" />
-
 Зіставляти приватну IP-адресу з відповіддю на запит.
 
 Як застаріле поле фільтрації адрес, не рекомендується. Натомість використовуйте разом із `match_response`,
 див. розділ [Міграція](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Починаючи з sing-box 1.10.0" />
 
 <Callout type="error" title="Застаріло в sing-box 1.14.0">
 

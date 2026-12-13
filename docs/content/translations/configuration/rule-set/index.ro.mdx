@@ -17,18 +17,14 @@ title: Set de reguli
 
 </Callout>
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 ### Structură [#structure]
 
 <Tabs items={["Integrat", "Fișier local", "Fișier la distanță"]}>
 <Tab value="Integrat">
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // opțional
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Set de reguli
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // sau []
+  "format": "source", // sau binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Setul de reguli la distanță va fi stocat în cache dacă este activat `experim
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // sau []
+  "format": "source", // sau binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // sau {}
   "update_interval": "",
 
-  // Deprecated
+  // Învechit
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Mai multe etichete intră în conflict cu `type: inline`.
 
 ### Câmpuri integrate [#inline-fields]
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 #### rules
 
 **Obligatoriu**
@@ -127,7 +121,7 @@ Opțional atunci când `path` sau `url` folosește extensia `json` ori `srs`.
 
 <Callout type="info">
 
-Se reîncarcă automat dacă fișierul este modificat începând cu sing-box 1.10.0.
+Se reîncarcă automat dacă fișierul este modificat.
 
 </Callout>
 

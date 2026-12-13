@@ -4,7 +4,7 @@ title: MASQUE sunucusu
 
 <Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
 
-`masque-server` endpoint’i, HTTP üzerinden IP proxy’leme ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) sunucusudur.
+`masque-server` uç noktası, HTTP üzerinden IP trafiğini ileten bir sunucudur ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## Yapı [#structure]
 
@@ -13,7 +13,7 @@ title: MASQUE sunucusu
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // Listen alanları
 
   "version": [],
   "users": [
@@ -30,8 +30,8 @@ title: MASQUE sunucusu
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // HTTP2 alanları / QUIC alanları
+  ... // UDP NAT alanları
 }
 ```
 
@@ -67,11 +67,11 @@ Boş bırakılırsa kimlik doğrulaması gerekmez.
 
 TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#inbound).
 
-IP proxy’leme TLS veya QUIC üzerinden çalıştırılmalıdır. Yalnızca sunucu TLS’i sonlandıran bir HTTP aracısının arkasındaysa devre dışı bırakın.
+IP trafiği için vekil sunucu TLS veya QUIC üzerinden çalıştırılmalıdır. Yalnızca sunucu TLS’i sonlandıran bir HTTP aracısının arkasındaysa devre dışı bırakın.
 
 ### path
 
-IP proxy’leme kaynağının URI şablonu yolu; `target` ve `ipproto` değişkenlerini içerebilir.
+IP vekil sunucu kaynağının URI şablonu yolu. Bu yol `target` ve `ipproto` değişkenlerini içerebilir.
 
 Varsayılan olarak `/.well-known/masque/ip/{target}/{ipproto}/` kullanılır.
 

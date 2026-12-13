@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 Dịch vụ DERP là một máy chủ Tailscale DERP, tương tự như [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Cấu trúc [#structure]
@@ -12,7 +10,7 @@ Dịch vụ DERP là một máy chủ Tailscale DERP, tương tự như [derper]
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Trường Listen
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ URL dùng để xác minh ứng dụng khách.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Trường ứng dụng khách HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ Kết nối mạng lưới (mesh) với các máy chủ DERP khác.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Trường Dial
 }
 ```
 
@@ -129,7 +127,7 @@ Tùy chọn lắng nghe của máy chủ STUN.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Trường Listen
 }
 ```
 

@@ -73,12 +73,12 @@ Az RCode átvitelt gyakran lekérdezések blokkolására használják. Szabályo
 
 | RCode             | Leírás                | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Nincs hiba`            |
+| `format_error`    | `Formátumhiba`        |
+| `server_failure`  | `Kiszolgálóhiba`      |
+| `name_error`      | `Nem létező tartomány` |
+| `not_implemented` | `Nincs megvalósítva`     |
+| `refused`         | `Lekérdezés elutasítva`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ A DNS-kiszolgálóhoz való csatlakozáshoz használt outbound címkéje.
 Ha üres, az alapértelmezett outbound lesz használva.
 
 #### client_subnet
-
-<Callout type="info" title="A sing-box 1.9.0 verziója óta" />
 
 Alapértelmezés szerint minden lekérdezéshez hozzáfűz egy `edns0-subnet` OPT kiegészítő rekordot a megadott IP-előtaggal.
 

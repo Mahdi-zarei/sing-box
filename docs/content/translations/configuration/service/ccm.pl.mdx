@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="Od sing-box 1.13.0" />
+<Callout type="error" title="Usunięte w sing-box 1.14.10">
+
+Usługa CCM została usunięta w sing-box 1.14.10. Takie użycie nie ma żadnej wartości; zamiast niej użyj ADE. Usługa od dawna nie może działać prawidłowo i wiąże się z ryzykiem.
+
+</Callout>
 
 Usługa CCM (Claude Code Multiplexer) to usługa multipleksowania umożliwiająca zdalny dostęp do lokalnej subskrypcji Claude Code za pomocą własnych tokenów.
 
@@ -14,7 +18,7 @@ Obsługuje uwierzytelnianie OAuth w API Claude na lokalnej maszynie, pozwalając
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Pola nasłuchiwania
 
   "credential_path": "",
   "usages_path": "",

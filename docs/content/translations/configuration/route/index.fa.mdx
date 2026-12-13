@@ -51,13 +51,13 @@ title: مسیریابی
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // یا {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // حذف‌شده
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ title: مسیریابی
 فهرست [قوانین مسیریابی](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="از sing-box 1.8.0" />
 
 فهرست [rule-setها](/configuration/rule-set/)
 
@@ -157,7 +155,7 @@ tag خروجی پیش‌فرض. اگر خالی باشد، از نخستین خ�
 
 فعال‌سازی تفکیک همسایه (neighbor resolution) برای گزارش‌گیری، وقتی هیچ قانون `source_mac_address` یا `source_hostname` وجود ندارد.
 
-برای راه‌اندازی، [Neighbor Resolution](/configuration/shared/neighbor/) را ببینید.
+برای راه‌اندازی، [تفکیک همسایه](/configuration/shared/neighbor/) را ببینید.
 
 #### dhcp_lease_files
 
@@ -183,15 +181,11 @@ tag [کلاینت HTTP](/configuration/shared/http-client/) پیش‌فرض که
 
 #### default_domain_resolver
 
-<Callout type="info" title="از sing-box 1.12.0" />
-
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/#domain_resolver) را ببینید.
 
 می‌توان آن را با `outbound.domain_resolver` بازنویسی کرد.
 
 #### default_network_strategy
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/#network_strategy) را ببینید.
 
@@ -203,18 +197,12 @@ tag [کلاینت HTTP](/configuration/shared/http-client/) پیش‌فرض که
 
 #### default_network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/#network_type) را ببینید.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/#fallback_network_type) را ببینید.
 
 #### default_fallback_delay
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/#fallback_delay) را ببینید.

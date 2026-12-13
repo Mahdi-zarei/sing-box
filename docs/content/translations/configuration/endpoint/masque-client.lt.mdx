@@ -4,7 +4,7 @@ title: MASQUE klientas
 
 <Callout type="info" title="Nuo sing-box 1.15.0" />
 
-`masque-client` endpoint yra IP tarpinio perdavimo per HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) klientas.
+`masque-client` galinis taškas yra IP tarpinio perdavimo per HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) klientas.
 
 ## Struktūra [#structure]
 
@@ -32,9 +32,9 @@ title: MASQUE klientas
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2 laukai / QUIC laukai
+  ... // UDP NAT laukai
+  ... // Dial laukai
 }
 ```
 
@@ -129,7 +129,7 @@ Be [advertise_routes](#advertise_routes), klientas priima ir paketus, skirtus š
 
 Serveriui skelbiamų IP prefiksų sąrašas.
 
-Serveris šiems prefiksams skirtą srautą nukreipia į šį endpoint, kur jis apdorojamas kaip įeinantis srautas.
+Serveris šiems prefiksams skirtą srautą nukreipia į šį galinį tašką, kur jis apdorojamas kaip įeinantis srautas.
 
 ### system
 
@@ -153,7 +153,7 @@ Numatytoji reikšmė – `1280`.
 
 ### on_demand
 
-Leisti prireikus atjungti endpoint.
+Leisti prireikus atjungti galinį tašką.
 
 ## HTTP2 laukai [#http2-fields]
 

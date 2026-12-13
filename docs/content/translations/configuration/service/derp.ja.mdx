@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0以降" />
-
 DERPサービスは、[derper](https://pkg.go.dev/tailscale.com/cmd/derper)に似たTailscale DERPサーバです。
 
 ### 構造
@@ -12,7 +10,7 @@ DERPサービスは、[derper](https://pkg.go.dev/tailscale.com/cmd/derper)に�
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // リッスンフィールド
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper設定ファイルのパス。
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTPクライアントフィールド
 }
 ```
 
@@ -99,7 +97,7 @@ Derper設定ファイルのパス。
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ダイヤルフィールド
 }
 ```
 
@@ -109,7 +107,7 @@ Derper設定ファイルのパス。
 - `server_port`: **必須** DERPサーバのポート。
 - `host`: カスタムDERPホスト名。
 - `tls`: [TLS](/configuration/shared/tls/#アウトバウンド)
-- `Dial Fields`: [ダイヤルフィールド](/configuration/shared/dial/)
+- `ダイヤルフィールド`: [ダイヤルフィールド](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUNサーバのリッスンオプション。
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // リッスンフィールド
 }
 ```
 
@@ -138,7 +136,7 @@ STUNサーバのリッスンオプション。
 - `enabled`: **必須** STUNサーバを有効にします。
 - `listen`: **必須** STUNサーバのリッスンアドレス。デフォルトは`::`です。
 - `listen_port`: **必須** STUNサーバのリッスンポート。デフォルトは`3478`です。
-- `other Listen Fields`: [リッスンフィールド](/configuration/shared/listen/)
+- `その他のリッスンフィールド`: [リッスンフィールド](/configuration/shared/listen/)
 
 `stun`の値を数値`__PORT__`に設定することは、次の設定と同等です:
 

@@ -55,13 +55,13 @@ title: Dial-kentät
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // tai {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Vanhentunut
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ IPv6-osoite, johon sidotaan.
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Linuxissa.
@@ -124,8 +122,6 @@ Kokonaislukuja (esim. `1234`) ja heksadesimaalisia merkkijonoja (esim. `"0x1234"
 Käytä kuuntelijan osoitetta uudelleen.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Ota TCP Multi Path käyttöön.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 Poista TCP keep alive käytöstä.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen">
+<Callout type="info">
 
 Oletusarvo muutettiin arvosta `10m` arvoon `5m`.
 
@@ -180,8 +174,6 @@ TCP keep alive -toiminnon alkujakso.
 Oletuksena käytetään arvoa `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 TCP keep alive -toiminnon väli.
 
@@ -211,14 +203,12 @@ Tämä asetus käyttää samaa muotoa kuin [DNS-säännön route-toiminto](/conf
 
 Asetuksen määrittäminen suoraan merkkijonoksi vastaa sen `server`-kentän määrittämistä.
 
-| Outboundit/endpointit | Koskee verkkotunnuksia |
+| Lähtevät yhteydet/päätepisteet | Koskee verkkotunnuksia |
 |--------------------|--------------------------|
 | `direct` | Pyynnön verkkotunnus |
 | muut | Palvelinosoitteen verkkotunnus, ECH-määrityskyselyn verkkotunnus |
 
 #### network_strategy
-
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Ristiriidassa kenttien `bind_interface`, `inet4_bind_address` ja `inet6_bind_add
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa, kun `auto_detect_interface` on käytössä.
@@ -259,8 +247,6 @@ Oletuksena käytetään laitteen oletusverkkoa.
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Androidin ja Apple-alustojen graafisissa asiakasohjelmissa, kun `auto_detect_interface` on käytössä.
@@ -272,8 +258,6 @@ Varaverkkotyypit, joita käytetään verkkostrategiassa `fallback`, kun ensisija
 Oletuksena käytetään kaikkia muita kuin ensisijaisia verkkoja.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Käytettävissä olevat arvot: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_
 
 Jos tämä on määritetty, pyydetty verkkotunnus selvitetään IP-osoitteeksi ennen yhteyden muodostamista.
 
-| Outbound | Koskee verkkotunnuksia |
+| Lähtevä yhteys | Koskee verkkotunnuksia |
 |----------|--------------------------|
 | `direct` | Pyynnön verkkotunnus |
 | muut | Palvelinosoitteen verkkotunnus |

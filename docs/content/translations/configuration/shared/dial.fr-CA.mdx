@@ -55,13 +55,13 @@ title: Champs de connexion
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // ou {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Obsolète
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Adresse IPv6 à laquelle se lier.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement sur Linux.
@@ -124,8 +122,6 @@ Les entiers (par exemple `1234`) et les chaînes hexadécimales (par exemple `"0
 Réutilise l’adresse de l’écouteur.
 
 #### netns
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Active TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 Désactive le maintien de connexion TCP.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Depuis sing-box 1.13.0">
+<Callout type="info">
 
 Valeur par défaut modifiée de `10m` à `5m`.
 
@@ -180,8 +174,6 @@ Période initiale du maintien de connexion TCP.
 `5m` est utilisé par défaut.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Depuis sing-box 1.13.0" />
 
 Intervalle du maintien de connexion TCP.
 
@@ -218,8 +210,6 @@ Définir directement cette option sur une chaîne équivaut à définir le champ
 
 #### network_strategy
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple, avec `auto_detect_interface` activé.
@@ -242,8 +232,6 @@ Incompatible avec `bind_interface`, `inet4_bind_address` et `inet6_bind_address`
 
 #### network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple, avec `auto_detect_interface` activé.
@@ -259,8 +247,6 @@ Le réseau par défaut de l’appareil est utilisé par défaut.
 
 #### fallback_network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple, avec `auto_detect_interface` activé.
@@ -272,8 +258,6 @@ Types de réseau de repli lorsque les réseaux préférés sont indisponibles ou
 Tous les réseaux autres que les réseaux préférés sont utilisés par défaut.
 
 #### fallback_delay
-
-<Callout type="info" title="Depuis sing-box 1.11.0" />
 
 <Callout type="info">
 

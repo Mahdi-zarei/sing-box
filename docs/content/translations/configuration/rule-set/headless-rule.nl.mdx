@@ -26,8 +26,6 @@ title: Headless-regel
 
 ### Structuur [#structure]
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Je kunt de haken [] van de JSON-array weglaten als de inhoud uit één item best
 De standaardregel gebruikt de volgende vergelijkingslogica:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `overige velden`
 
@@ -231,8 +230,6 @@ Komt overeen met procespad.
 
 #### process_path_regex
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 <Callout type="info">
 
 Alleen ondersteund op Linux, Windows en macOS.
@@ -253,8 +250,6 @@ Komt overeen met Android-pakketnaam via een reguliere expressie.
 
 #### network_type
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -267,8 +262,6 @@ Beschikbare waarden: `wifi`, `cellular`, `ethernet` en `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -280,8 +273,6 @@ zoals mobiel netwerk of een persoonlijke hotspot (op Apple-platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sinds sing-box 1.11.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Apple-platforms.
@@ -292,8 +283,6 @@ Komt overeen als het netwerk zich in de databesparingsmodus bevindt.
 
 #### network_interface_address
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 <Callout type="info">
 
 Alleen ondersteund in grafische clients op Android en Apple-platforms.
@@ -303,8 +292,6 @@ Alleen ondersteund in grafische clients op Android en Apple-platforms.
 Komt overeen met het adres van de netwerkinterface (dezelfde waarden als `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 

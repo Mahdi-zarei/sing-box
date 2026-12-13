@@ -31,7 +31,7 @@ title: Полета за DNS01 предизвикателство
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Полета на доставчика
 }
 ```
 
@@ -91,8 +91,6 @@ DNS доставчикът. Вижте по-долу полетата, спец�
 
 ##### security_token
 
-<Callout type="info" title="От версия sing-box 1.13.0" />
-
 Токен за сигурност за временни STS идентификационни данни.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ DNS доставчикът. Вижте по-долу полетата, спец�
 
 ##### zone_token
 
-<Callout type="info" title="От версия sing-box 1.13.0" />
-
 Незадължителен API токен с разрешение `Zone:Read`.
 
 Когато е предоставен, позволява `api_token` да бъде ограничен до една зона.
 
 #### ACME-DNS [#acme-dns]
-
-<Callout type="info" title="От версия sing-box 1.13.0" />
 
 ```json
 {

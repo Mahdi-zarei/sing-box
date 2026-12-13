@@ -73,12 +73,12 @@ Transport RCode sering digunakan untuk memblokir kueri. Gunakan bersama aturan d
 
 | RCode             | Deskripsi           |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Tidak ada kesalahan`            |
+| `format_error`    | `Kesalahan format`        |
+| `server_failure`  | `Kegagalan server`      |
+| `name_error`      | `Domain tidak ada` |
+| `not_implemented` | `Tidak diimplementasikan`     |
+| `refused`         | `Kueri ditolak`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Tag outbound untuk terhubung ke server DNS.
 Outbound default akan digunakan jika kosong.
 
 #### client_subnet
-
-<Callout type="info" title="Sejak sing-box 1.9.0" />
 
 Menambahkan record tambahan OPT `edns0-subnet` dengan prefiks IP yang ditentukan ke setiap kueri secara default.
 

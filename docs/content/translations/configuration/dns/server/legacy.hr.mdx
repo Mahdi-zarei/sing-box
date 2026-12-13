@@ -73,12 +73,12 @@ Prijenos RCode često se koristi za blokiranje upita. Koristite ga s pravilima i
 
 | RCode             | Opis                  | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Nema pogreške`            |
+| `format_error`    | `Pogreška formata`        |
+| `server_failure`  | `Pogreška poslužitelja`      |
+| `name_error`      | `Domena ne postoji` |
+| `not_implemented` | `Nije implementirano`     |
+| `refused`         | `Upit odbijen`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Oznaka izlazne veze za povezivanje s DNS poslužiteljem.
 Ako je prazno, koristi se zadana izlazna veza.
 
 #### client_subnet
-
-<Callout type="info" title="Od verzije sing-box 1.9.0" />
 
 Prema zadanim postavkama svakom upitu dodaje dodatni OPT zapis `edns0-subnet` s navedenim IP prefiksom.
 

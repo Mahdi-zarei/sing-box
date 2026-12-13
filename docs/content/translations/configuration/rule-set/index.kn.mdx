@@ -1,5 +1,5 @@
 ---
-title: rule-set
+title: ನಿಯಮ ಸೆಟ್
 ---
 
 <Callout type="info" title="sing-box 1.14.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
@@ -17,18 +17,14 @@ title: rule-set
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 ### ರಚನೆ [#structure]
 
 <Tabs items={["ಇನ್‌ಲೈನ್", "ಸ್ಥಳೀಯ ಫೈಲ್", "ರಿಮೋಟ್ ಫೈಲ್"]}>
 <Tab value="ಇನ್‌ಲೈನ್">
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // ಐಚ್ಛಿಕ
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: rule-set
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ಅಥವಾ []
+  "format": "source", // ಅಥವಾ binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: rule-set
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ಅಥವಾ []
+  "format": "source", // ಅಥವಾ binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ಅಥವಾ {}
   "update_interval": "",
 
-  // Deprecated
+  // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ title: rule-set
 
 ### ಇನ್‌ಲೈನ್ ಕ್ಷೇತ್ರಗಳು [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 #### rules
 
 **ಅಗತ್ಯವಿದೆ**
@@ -126,7 +120,7 @@ title: rule-set
 
 <Callout type="info">
 
-sing-box 1.10.0 ರಿಂದ ಫೈಲ್ ಮಾರ್ಪಡಿಸಿದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ.
+ಫೈಲ್ ಮಾರ್ಪಡಿಸಿದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ.
 
 </Callout>
 

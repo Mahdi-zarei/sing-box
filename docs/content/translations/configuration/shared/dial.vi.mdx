@@ -55,13 +55,13 @@ title: Trường Dial
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // hoặc {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Không còn khuyến nghị sử dụng
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Giao diện mạng cần gắn kết.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trên Linux.
@@ -124,8 +122,6 @@ Hỗ trợ số nguyên (ví dụ: `1234`) và chuỗi thập lục phân (ví d
 Tái sử dụng địa chỉ bộ lắng nghe.
 
 #### netns
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Bật TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Tắt TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Kể từ sing-box 1.13.0">
+<Callout type="info">
 
 Giá trị mặc định đã thay đổi từ `10m` sang `5m`.
 
@@ -180,8 +174,6 @@ Chu kỳ ban đầu của TCP keep alive.
 Mặc định sử dụng `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 Khoảng thời gian TCP keep alive.
 
@@ -211,14 +203,12 @@ Tùy chọn này sử dụng cùng định dạng với [hành động quy tắc
 
 Đặt trực tiếp tùy chọn này thành một chuỗi tương đương với việc đặt `server` của tùy chọn này.
 
-| Outbound/Endpoint | Các tên miền bị ảnh hưởng |
+| Đầu ra/điểm cuối | Các tên miền bị ảnh hưởng |
 |-------------------|---------------------------|
 | `direct`          | Tên miền trong yêu cầu    | 
 | loại khác         | Tên miền trong địa chỉ máy chủ, tên miền của truy vấn cấu hình ECH |
 
 #### network_strategy
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Xung đột với `bind_interface`, `inet4_bind_address` và `inet6_bind_address
 
 #### network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple khi bật `auto_detect_interface`.
@@ -259,8 +247,6 @@ Mặc định sử dụng mạng mặc định của thiết bị.
 
 #### fallback_network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple khi bật `auto_detect_interface`.
@@ -272,8 +258,6 @@ Các loại mạng dự phòng khi các mạng ưu tiên không khả dụng ho�
 Mặc định sử dụng tất cả các mạng khác ngoại trừ mạng ưu tiên.
 
 #### fallback_delay
-
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Các giá trị khả dụng: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_o
 
 Nếu đặt, tên miền được yêu cầu sẽ được phân giải thành IP trước khi kết nối.
 
-| Outbound  | Các tên miền bị ảnh hưởng      |
+| Đầu ra | Các tên miền bị ảnh hưởng      |
 |-----------|--------------------------------|
 | `direct`  | Tên miền trong yêu cầu         |
 | loại khác | Tên miền trong địa chỉ máy chủ |

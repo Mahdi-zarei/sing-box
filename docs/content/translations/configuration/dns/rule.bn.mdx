@@ -238,7 +238,7 @@ title: DNS রুল
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // অপ্রচলিত
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS রুল
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`অন্যান্য ফিল্ড`
 
 কোনো রুল-সেটে `invert` ছাড়া শুধুমাত্র একটি ডিফল্ট রুল থাকলে, উপরের লজিক অনুযায়ী এর ফিল্ডগুলি বাইরের রুলের সাথে একীভূত বলে গণ্য হয়; অন্যথায়, এটি একটি `other field` হিসেবে ম্যাচ করা হয়; ভিন্ন ভিন্ন রুল-সেট সবসময় OR অর্থ বজায় রাখে।
 
@@ -398,8 +398,6 @@ GeoIP অপ্রচলিত এবং sing-box 1.12.0-এ সরানো হ
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
-
 নন-পাবলিক সোর্স IP ম্যাচ করে।
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP অপ্রচলিত এবং sing-box 1.12.0-এ সরানো হ
 প্রসেস পাথ ম্যাচ করে।
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -500,8 +494,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -513,8 +505,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -524,8 +514,6 @@ Clash মোড ম্যাচ করে।
 নেটওয়ার্কটি লো ডেটা মোডে থাকলে ম্যাচ করে।
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Clash মোড ম্যাচ করে।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
-
 <Callout type="info">
 
 শুধুমাত্র Android ও Apple প্ল্যাটফর্মের গ্রাফিক্যাল ক্লায়েন্টে সমর্থিত।
@@ -548,8 +534,6 @@ Clash মোড ম্যাচ করে।
 নেটওয়ার্ক ইন্টারফেসের (মান `network_type`-এর মতোই) অ্যাড্রেস ম্যাচ করে।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 থেকে" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ DHCP লিজ থেকে সোর্স ডিভাইসের হোস�
 | `local`       | hosts এন্ট্রি, নেবার-রিজলভড হোস্ট ও mDNS লোকাল ডোমেইন ম্যাচ করে |
 | `mdns`        | mDNS লোকাল ডোমেইন (`*.local.` এবং IPv4/IPv6 link-local রিভার্স জোন) ম্যাচ করে |
 | `tailscale`   | MagicDNS হোস্ট ও DNS রুট সাফিক্স ম্যাচ করে |
+| `openvpn`     | VPN সার্ভার থেকে পুশ করা split DNS ও সার্চ ডোমেইন ম্যাচ করে |
 | `openconnect` | VPN সার্ভার থেকে পুশ করা split DNS ও সার্চ ডোমেইন ম্যাচ করে |
 | `ikev2`       | VPN সার্ভার থেকে পুশ করা split DNS ডোমেইন ম্যাচ করে |
 | `resolved`    | systemd-resolved লিংক থেকে split DNS ও সার্চ ডোমেইন ম্যাচ করে |
@@ -653,13 +638,9 @@ WiFi BSSID ম্যাচ করে।
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 থেকে" />
-
 [রুল-সেট](/configuration/route/#rule_set) ম্যাচ করে।
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 থেকে" />
 
 <Callout type="error" title="sing-box 1.10.0-এ অপ্রচলিত">
 
@@ -670,8 +651,6 @@ WiFi BSSID ম্যাচ করে।
 রুল-সেটের `ip_cidr` রুল আইটেমগুলিকে সোর্স IP-র সাথে ম্যাচ করায়।
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
 
 রুল-সেটের `ip_cidr` রুল আইটেমগুলিকে সোর্স IP-র সাথে ম্যাচ করায়।
 
@@ -692,8 +671,6 @@ WiFi BSSID ম্যাচ করে।
 `evaluate` বা রেসপন্স ম্যাচ ফিল্ডের সাথে ব্যবহৃত হলে `ip_cidr`, `ip_is_private` ও `ip_accept_any`-এর জন্যও আবশ্যক।
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 DNS কোয়েরির রেসপন্সে অন্তত একটি অ্যাড্রেস থাকলে ম্যাচ করে।
 
@@ -786,8 +763,6 @@ GeoIP sing-box 1.8.0-এ অপ্রচলিত এবং sing-box 1.12.0-এ 
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 থেকে" />
-
 কোয়েরির রেসপন্সের সাথে IP CIDR ম্যাচ করে।
 
 লিগ্যাসি অ্যাড্রেস ফিল্টার ফিল্ড হিসেবে অপ্রচলিত। এর পরিবর্তে `match_response`-এর সাথে ব্যবহার করুন,
@@ -795,16 +770,12 @@ GeoIP sing-box 1.8.0-এ অপ্রচলিত এবং sing-box 1.12.0-এ 
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 থেকে" />
-
 কোয়েরির রেসপন্সের সাথে প্রাইভেট IP ম্যাচ করে।
 
 লিগ্যাসি অ্যাড্রেস ফিল্টার ফিল্ড হিসেবে অপ্রচলিত। এর পরিবর্তে `match_response`-এর সাথে ব্যবহার করুন,
 [মাইগ্রেশন](/migration/#migrate-address-filter-fields-to-response-matching) দেখুন।
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 থেকে" />
 
 <Callout type="error" title="sing-box 1.14.0-এ অপ্রচলিত">
 

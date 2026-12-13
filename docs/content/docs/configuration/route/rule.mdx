@@ -269,15 +269,13 @@ Sniffed protocol, see [Protocol Sniff](/configuration/route/sniff/) for details.
 
 #### client
 
-<Callout type="info" title="Since sing-box 1.10.0" />
-
 Sniffed client type, see [Protocol Sniff](/configuration/route/sniff/) for details.
 
 #### network
 
 <Callout type="info" title="Changes in sing-box 1.13.0">
 
-Since sing-box 1.13.0, you can match ICMP echo (ping) requests via the new `icmp` network.
+You can match ICMP echo (ping) requests via the new `icmp` network.
 
 Such traffic originates from `TUN`, `WireGuard`, and `Tailscale` inbounds and can be routed to `Direct`, `WireGuard`, and `Tailscale` outbounds.
 
@@ -339,8 +337,6 @@ Match source IP CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Since sing-box 1.8.0" />
-
 Match non-public IP.
 
 #### ip_cidr
@@ -348,8 +344,6 @@ Match non-public IP.
 Match IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Since sing-box 1.8.0" />
 
 Match non-public source IP.
 
@@ -390,8 +384,6 @@ Only supported on Linux, Windows, and macOS.
 Match process path.
 
 #### process_path_regex
-
-<Callout type="info" title="Since sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -437,8 +429,6 @@ Match Clash mode.
 
 #### network_type
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -451,8 +441,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -464,8 +452,6 @@ such as Cellular or a Personal Hotspot (on Apple platforms).
 
 #### network_is_constrained
 
-<Callout type="info" title="Since sing-box 1.11.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Apple platforms.
@@ -475,8 +461,6 @@ Only supported in graphical clients on Apple platforms.
 Match if network is in Low Data Mode.
 
 #### interface_address
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -488,8 +472,6 @@ Match interface address.
 
 #### network_interface_address
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 <Callout type="info">
 
 Only supported in graphical clients on Android and Apple platforms.
@@ -499,8 +481,6 @@ Only supported in graphical clients on Android and Apple platforms.
 Matches network interface (same values as `network_type`) address.
 
 #### default_interface_address
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -523,8 +503,6 @@ Match WiFi BSSID.
 See [Wi-Fi State](/configuration/shared/wifi-state/) for details.
 
 #### preferred_by
-
-<Callout type="info" title="Since sing-box 1.13.0" />
 
 Match specified outbounds' preferred routes.
 
@@ -594,13 +572,9 @@ Match source device hostname from DHCP leases.
 
 #### rule_set
 
-<Callout type="info" title="Since sing-box 1.8.0" />
-
 Match [rule-set](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Since sing-box 1.8.0" />
 
 <Callout type="error" title="Deprecated in sing-box 1.10.0">
 
@@ -611,8 +585,6 @@ Match [rule-set](/configuration/route/#rule_set).
 Make `ip_cidr` in rule-sets match the source IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Since sing-box 1.10.0" />
 
 Make `ip_cidr` in rule-sets match the source IP.
 

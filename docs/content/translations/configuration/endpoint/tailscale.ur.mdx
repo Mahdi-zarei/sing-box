@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 ### ساخت [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // یا {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // ڈائل فیلڈز
 }
 ```
 
@@ -136,8 +134,6 @@ iOS، tvOS اور Android پر ڈیفالٹ طور پر ڈیوائس کا نام
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 ACL کے نفاذ کے مقاصد کے لیے اس نوڈ کے لیے مشتہر کیے جانے والے ٹیگز۔
 
 مثال: `["tag:server"]`
@@ -152,31 +148,21 @@ WireGuard اور پیئر ٹو پیئر ٹریفک کے لیے سننے والا
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 دوسرے Tailscale نوڈز سے آنے والے ریلے کنکشنز کے لیے سننے والا پورٹ۔
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 ریلے سرور کے لیے مشتہر کیے جانے والے جامد اینڈ پوائنٹس۔
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 Tailscale کے لیے سسٹم TUN انٹرفیس بنائیں۔
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 کسٹم TUN انٹرفیس نام۔ ڈیفالٹ طور پر `tailscale` (یا macOS پر `utun`) استعمال ہوگا۔
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 TUN MTU کو اوور رائیڈ کریں۔ ڈیفالٹ طور پر Tailscale کا اپنا MTU استعمال ہوتا ہے۔
 
@@ -259,4 +245,4 @@ Tailscale اینڈ پوائنٹس میں ڈائل فیلڈز صرف یہ کنٹ�
 
 ### انٹرایکٹو توثیق [#interactive-authentication]
 
-اینڈ پوائنٹ کی توثیق اور انتظام کے لیے sing-box ڈیش بورڈ یا کسی بھی sing-box گرافیکل کلائنٹ میں `Tools` > `Endpoints` استعمال کریں۔
+اینڈ پوائنٹ کی توثیق اور انتظام کے لیے sing-box ڈیش بورڈ یا کسی بھی sing-box گرافیکل کلائنٹ میں `ٹولز` > `اینڈ پوائنٹس` استعمال کریں۔

@@ -99,6 +99,7 @@ Stöds endast på Linux, Windows och macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Stöds endast på Linux, Windows och macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-fält
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Stöds endast på Linux, Windows och macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Föråldrat
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ krävs om namnrymden ägs av den aktuella användaren.
 I konflikt med `platform`.
 
 #### address
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 IPv4- och IPv6-prefix för TUN-gränssnittet.
 
@@ -330,8 +329,6 @@ GSO har inga fördelar i scenarier med transparent proxy, är föråldrat, funge
 
 </Callout>
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux med `auto_route` aktiverat.
@@ -364,23 +361,17 @@ Som standard har VPN företräde framför TUN. Aktivera `route.override_android_
 
 #### iproute2_table_index
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 Linux iproute2-tabellindex som genereras av `auto_route`.
 
 `2022` används som standard.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 Startindex för Linux iproute2-regler som genereras av `auto_route`.
 
 `9000` används som standard.
 
 #### auto_redirect
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ I konflikt med `route.default_mark` och `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 Anslutningens inmatningsmarkering som används av `auto_redirect`.
 
 `0x2023` används som standard (`0x400000` på Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 Anslutningens utmatningsmarkering som används av `auto_redirect`.
 
@@ -423,23 +410,17 @@ Anslutningens utmatningsmarkering som används av `auto_redirect`.
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Anslutningens återställningsmarkering som används av `auto_redirect`-förmatchning.
 
 `0x2025` används som standard (`0x600000` på Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 NFQueue-nummer som används av `auto_redirect`-förmatchning.
 
 `100` används som standard.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Sedan sing-box 1.12.18" />
 
 Linux iproute2-reservregelindex som genereras av `auto_redirect`.
 
@@ -449,8 +430,6 @@ och routar trafik till sing-box-tabellen endast när ingen rutt hittas i systemt
 `32768` används som standard.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Sådan trafik skapas vanligtvis av Apple-system.
 När alternativet är aktiverat kringgår MPTCP-anslutningar sing-box och ansluter direkt; annars avvisas de som standard för att undvika fel.
 
 #### loopback_address
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 Loopback-adresser gör att TCP-anslutningar till den angivna adressen ansluter tillbaka till källadressen.
 
@@ -496,8 +473,6 @@ Det kan i vissa situationer förhindra att vissa Windows-program (som VirtualBox
 
 #### route_address
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 Använd anpassade rutter istället för standardrutterna när `auto_route` är aktiverat.
 
 #### inet4_route_address
@@ -523,8 +498,6 @@ istället.
 Använd anpassade rutter istället för standardrutterna när `auto_route` är aktiverat.
 
 #### route_exclude_address
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 Uteslut anpassade rutter när `auto_route` är aktiverat.
 
@@ -555,8 +528,6 @@ Uteslut anpassade rutter när `auto_route` är aktiverat.
 <Tabs items={["Med auto_redirect aktiverat", "Utan auto_redirect aktiverat"]}>
 <Tab value="Med auto_redirect aktiverat">
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux och kräver att `auto_route` och `auto_redirect` är aktiverade.
@@ -570,8 +541,6 @@ I konflikt med `route.default_mark` och `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Utan auto_redirect aktiverat">
-
-<Callout type="info" title="Sedan sing-box 1.11.0" />
 
 Lägg till mål-IP-CIDR-reglerna i de angivna regeluppsättningarna som rutter, vilket motsvarar att lägga till dem i `route_address`.
 Trafik som inte matchar kringgår sing-box-rutterna.
@@ -588,8 +557,6 @@ men i övrigt fungerar det bra i alla kommandoradsklienter samt de grafiska klie
 <Tabs items={["Med auto_redirect aktiverat", "Utan auto_redirect aktiverat"]}>
 <Tab value="Med auto_redirect aktiverat">
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux och kräver att `auto_route` och `auto_redirect` är aktiverade.
@@ -601,8 +568,6 @@ Matchande trafik kringgår sing-box-rutterna.
 
 </Tab>
 <Tab value="Utan auto_redirect aktiverat">
-
-<Callout type="info" title="Sedan sing-box 1.11.0" />
 
 Lägg till mål-IP-CIDR-reglerna i de angivna regeluppsättningarna som undantagna rutter, vilket motsvarar att lägga till dem i `route_exclude_address`.
 Matchande trafik kringgår sing-box-rutterna.
@@ -616,7 +581,7 @@ men i övrigt fungerar det bra i alla kommandoradsklienter samt de grafiska klie
 
 #### endpoint_independent_nat
 
-Det här alternativet har inte haft någon effekt sedan sing-box 1.11.0 och kan tas bort från konfigurationen.
+Det här alternativet har ingen effekt och kan tas bort från konfigurationen.
 
 Sedan sing-box 1.14.0, använd [UDP NAT-fält](/configuration/shared/udp-nat/)
 för att anpassa mappnings- och filtreringsbeteendet.

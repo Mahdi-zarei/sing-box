@@ -205,7 +205,7 @@ title: റൂട്ട് നിയമം
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // കാലഹരണപ്പെട്ടത്
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: റൂട്ട് നിയമം
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
-
 സ്നിഫ് ചെയ്ത ക്ലയന്റ് തരം, വിശദാംശങ്ങൾക്ക് [പ്രോട്ടോക്കോൾ സ്നിഫ്](/configuration/route/sniff/) കാണുക.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0-ലെ മാറ്റങ്ങൾ">
 
-sing-box 1.13.0 മുതൽ, പുതിയ `icmp` നെറ്റ്‌വർക്ക് വഴി നിങ്ങൾക്ക് ICMP echo (ping) അഭ്യർത്ഥനകൾ പൊരുത്തപ്പെടുത്താം.
+പുതിയ `icmp` നെറ്റ്‌വർക്ക് വഴി നിങ്ങൾക്ക് ICMP echo (ping) അഭ്യർത്ഥനകൾ പൊരുത്തപ്പെടുത്താം.
 
 അത്തരം ട്രാഫിക് `TUN`, `WireGuard`, `Tailscale` ഇൻബൗണ്ടുകളിൽ നിന്നാണ് ഉത്ഭവിക്കുന്നത്, അവ `Direct`, `WireGuard`, `Tailscale` ഔട്ട്‌ബൗണ്ടുകളിലേക്ക് റൂട്ട് ചെയ്യാം.
 
@@ -337,8 +335,6 @@ geoip പൊരുത്തപ്പെടുത്തുക.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
-
 പൊതുവല്ലാത്ത IP പൊരുത്തപ്പെടുത്തുക.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip പൊരുത്തപ്പെടുത്തുക.
 IP CIDR പൊരുത്തപ്പെടുത്തുക.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
 
 പൊതുവല്ലാത്ത സോഴ്സ് IP പൊരുത്തപ്പെടുത്തുക.
 
@@ -388,8 +382,6 @@ Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന�
 പ്രോസസ്സ് പാത പൊരുത്തപ്പെടുത്തുക.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash മോഡ് പൊരുത്തപ്പെടുത്തുക.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 <Callout type="info">
 
 Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -449,8 +439,6 @@ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്ര�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
-
 <Callout type="info">
 
 Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -460,8 +448,6 @@ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്ര�
 നെറ്റ്‌വർക്ക് മീറ്റർ ചെയ്തതായി (Android-ൽ) അല്ലെങ്കിൽ ചെലവേറിയതായി (Apple പ്ലാറ്റ്‌ഫോമുകളിൽ Cellular അല്ലെങ്കിൽ Personal Hotspot പോലുള്ളവ) കണക്കാക്കുന്നുവെങ്കിൽ പൊരുത്തപ്പെടുത്തുക.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫി�
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 <Callout type="info">
 
 Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -485,8 +469,6 @@ Linux, Windows, macOS എന്നിവയിൽ മാത്രം പിന�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 <Callout type="info">
 
 Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്രാഫിക്കൽ ക്ലയന്റുകളിൽ മാത്രം പിന്തുണയ്ക്കുന്നു.
@@ -496,8 +478,6 @@ Android, Apple പ്ലാറ്റ്‌ഫോമുകളിലെ ഗ്ര�
 നെറ്റ്‌വർക്ക് ഇന്റർഫേസ് (`network_type`-ന്റെ അതേ മൂല്യങ്ങൾ) വിലാസം പൊരുത്തപ്പെടുത്തുന്നു.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ WiFi BSSID പൊരുത്തപ്പെടുത്തുക.
 വിശദാംശങ്ങൾക്ക് [Wi-Fi സ്റ്റേറ്റ്](/configuration/shared/wifi-state/) കാണുക.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 നിർദ്ദിഷ്ട ഔട്ട്‌ബൗണ്ടുകളുടെ മുൻഗണനാ റൂട്ടുകൾ പൊരുത്തപ്പെടുത്തുക.
 
@@ -591,13 +569,9 @@ DHCP ലീസുകളിൽ നിന്ന് സോഴ്സ് ഉപകര
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
-
 [റൂൾ സെറ്റ്](/configuration/route/#rule_set) പൊരുത്തപ്പെടുത്തുക.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 മുതൽ" />
 
 <Callout type="error" title="sing-box 1.10.0-ൽ ഒഴിവാക്കി">
 
@@ -608,8 +582,6 @@ DHCP ലീസുകളിൽ നിന്ന് സോഴ്സ് ഉപകര
 റൂൾ സെറ്റുകളിലെ `ip_cidr` സോഴ്സ് IP-യുമായി പൊരുത്തപ്പെടുത്തുക.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 മുതൽ" />
 
 റൂൾ സെറ്റുകളിലെ `ip_cidr` സോഴ്സ് IP-യുമായി പൊരുത്തപ്പെടുത്തുക.
 

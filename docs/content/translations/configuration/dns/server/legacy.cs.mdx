@@ -73,12 +73,12 @@ Přenos RCode se často používá k blokování dotazů. Používejte jej s pra
 
 | RCode | Popis |
 |---|---|
-| `success` | `No error` |
-| `format_error` | `Format error` |
-| `server_failure` | `Server failure` |
-| `name_error` | `Non-existent domain` |
-| `not_implemented` | `Not implemented` |
-| `refused` | `Query refused` |
+| `success` | `Bez chyby` |
+| `format_error` | `Chyba formátu` |
+| `server_failure` | `Chyba serveru` |
+| `name_error` | `Neexistující doména` |
+| `not_implemented` | `Neimplementováno` |
+| `refused` | `Dotaz odmítnut` |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Značka odchozího spojení pro připojení k DNS serveru.
 Pokud je prázdná, použije se výchozí odchozí spojení.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 Ve výchozím stavu připojí ke každému dotazu doplňkový záznam OPT `edns0-subnet` se zadaným IP prefixem.
 

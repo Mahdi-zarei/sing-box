@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // ଅପ୍ରଚଳିତ
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ title: Tun
 `platform` ସହ ବିରୋଧ କରେ।
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 tun ଇଣ୍ଟରଫେସ୍ ପାଇଁ IPv4 ଏବଂ IPv6 ପ୍ରିଫିକ୍ସ।
 
@@ -320,8 +319,6 @@ TUN ଇଣ୍ଟରଫେସ୍‌ରେ DNS କିପରି ପରିଚାଳ�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ `auto_route` ସକ୍ଷମ ଥିବା Linux ରେ ସମର୍ଥିତ।
@@ -354,23 +351,17 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 `auto_route` ଦ୍ୱାରା ଉତ୍ପନ୍ନ Linux iproute2 ଟେବୁଲ୍ ଇଣ୍ଡେକ୍ସ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `2022` ବ୍ୟବହୃତ ହୁଏ।
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 `auto_route` ଦ୍ୱାରା ଉତ୍ପନ୍ନ Linux iproute2 ନିୟମ ଆରମ୍ଭ ଇଣ୍ଡେକ୍ସ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `9000` ବ୍ୟବହୃତ ହୁଏ।
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 <Callout type="info">
 
@@ -395,15 +386,11 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 `auto_redirect` ଦ୍ୱାରା ବ୍ୟବହୃତ ସଂଯୋଗ ଇନପୁଟ୍ ମାର୍କ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `0x2023` ବ୍ୟବହୃତ ହୁଏ (Android ରେ `0x400000`)।
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 `auto_redirect` ଦ୍ୱାରା ବ୍ୟବହୃତ ସଂଯୋଗ ଆଉଟପୁଟ୍ ମାର୍କ।
 
@@ -411,23 +398,17 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 `auto_redirect` ପ୍ରି-ମ୍ୟାଚିଂ ଦ୍ୱାରା ବ୍ୟବହୃତ ସଂଯୋଗ ରିସେଟ୍ ମାର୍କ।
 
 ଡିଫଲ୍ଟ ଭାବରେ `0x2025` ବ୍ୟବହୃତ ହୁଏ (Android ରେ `0x600000`)।
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 `auto_redirect` ପ୍ରି-ମ୍ୟାଚିଂ ଦ୍ୱାରା ବ୍ୟବହୃତ NFQueue ସଂଖ୍ୟା।
 
 ଡିଫଲ୍ଟ ଭାବରେ `100` ବ୍ୟବହୃତ ହୁଏ।
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 ଠାରୁ" />
 
 `auto_redirect` ଦ୍ୱାରା ଉତ୍ପନ୍ନ Linux iproute2 ଫଲବ୍ୟାକ୍ ନିୟମ ଇଣ୍ଡେକ୍ସ।
 
@@ -437,8 +418,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 ଡିଫଲ୍ଟ ଭାବରେ `32768` ବ୍ୟବହୃତ ହୁଏ।
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 <Callout type="info">
 
@@ -453,8 +432,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 ସକ୍ଷମ ହେଲେ, MPTCP ସଂଯୋଗଗୁଡ଼ିକ sing-box କୁ ବାଇପାସ୍ କରି ସିଧାସଳଖ ସଂଯୋଗ ହେବ, ଅନ୍ୟଥା ତ୍ରୁଟି ଏଡ଼ାଇବା ପାଇଁ ଡିଫଲ୍ଟ ଭାବରେ ପ୍ରତ୍ୟାଖ୍ୟାନ ହେବ।
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
 
 ଲୁପବ୍ୟାକ୍ ଠିକଣାଗୁଡ଼ିକ ନିର୍ଦ୍ଦିଷ୍ଟ ଠିକଣାକୁ TCP ସଂଯୋଗଗୁଡ଼ିକୁ ଉତ୍ସ ଠିକଣା ସହ ସଂଯୋଗ କରାଏ।
 
@@ -484,8 +461,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 `auto_route` ସକ୍ଷମ ଥିଲେ ଡିଫଲ୍ଟ ପରିବର୍ତ୍ତେ କଷ୍ଟମ୍ ରୁଟ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
 #### inet4_route_address
@@ -511,8 +486,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 `auto_route` ସକ୍ଷମ ଥିଲେ ଡିଫଲ୍ଟ ପରିବର୍ତ୍ତେ କଷ୍ଟମ୍ ରୁଟ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 `auto_route` ସକ୍ଷମ ଥିଲେ କଷ୍ଟମ୍ ରୁଟ୍ ବାଦ୍ ଦିଅନ୍ତୁ।
 
@@ -543,8 +516,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 <Tabs items={["auto_redirect ସକ୍ଷମ ଥିଲେ", "auto_redirect ସକ୍ଷମ ନଥିଲେ"]}>
 <Tab value="auto_redirect ସକ୍ଷମ ଥିଲେ">
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Linux ରେ ସମର୍ଥିତ ଏବଂ `auto_route` ଓ `auto_redirect` ସକ୍ଷମ ହେବା ଆବଶ୍ୟକ।
@@ -558,8 +529,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 </Tab>
 <Tab value="auto_redirect ସକ୍ଷମ ନଥିଲେ">
-
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
 
 ନିର୍ଦ୍ଦିଷ୍ଟ ନିୟମ ସେଟ୍‌ରେ ଥିବା ଗନ୍ତବ୍ୟସ୍ଥଳ IP CIDR ନିୟମଗୁଡ଼ିକୁ ରୁଟ୍‌ରେ ଯୋଡ଼ନ୍ତୁ, ଯାହା `route_address` ରେ ଯୋଡ଼ିବା ସହ ସମାନ।
 ମେଳ ନଖାଇଥିବା ଟ୍ରାଫିକ୍ sing-box ରୁଟ୍ ବାଇପାସ୍ କରିବ।
@@ -576,8 +545,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 <Tabs items={["auto_redirect ସକ୍ଷମ ଥିଲେ", "auto_redirect ସକ୍ଷମ ନଥିଲେ"]}>
 <Tab value="auto_redirect ସକ୍ଷମ ଥିଲେ">
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Linux ରେ ସମର୍ଥିତ ଏବଂ `auto_route` ଓ `auto_redirect` ସକ୍ଷମ ହେବା ଆବଶ୍ୟକ।
@@ -589,8 +556,6 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 </Tab>
 <Tab value="auto_redirect ସକ୍ଷମ ନଥିଲେ">
-
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
 
 ନିର୍ଦ୍ଦିଷ୍ଟ ନିୟମ ସେଟ୍‌ରେ ଥିବା ଗନ୍ତବ୍ୟସ୍ଥଳ IP CIDR ନିୟମଗୁଡ଼ିକୁ ରୁଟ୍‌ରେ ଯୋଡ଼ନ୍ତୁ, ଯାହା `route_exclude_address` ରେ ଯୋଡ଼ିବା ସହ ସମାନ।
 ମେଳ ଖାଇଥିବା ଟ୍ରାଫିକ୍ sing-box ରୁଟ୍ ବାଇପାସ୍ କରିବ।
@@ -604,7 +569,7 @@ Linux ରେ ସର୍ବଦା `auto_redirect` ସୁପାରିଶ କରା�
 
 #### endpoint_independent_nat
 
-sing-box 1.11.0 ଠାରୁ ଏହି ବିକଳ୍ପର କୌଣସି ପ୍ରଭାବ ନାହିଁ ଏବଂ କନଫିଗରେସନ୍‌ରୁ ହଟାଯାଇପାରିବ।
+ଏହି ବିକଳ୍ପର କୌଣସି ପ୍ରଭାବ ନାହିଁ ଏବଂ କନଫିଗରେସନ୍‌ରୁ ହଟାଯାଇପାରିବ।
 
 sing-box 1.14.0 ଠାରୁ, ମ୍ୟାପିଂ ଏବଂ ଫିଲ୍ଟରିଂ ଆଚରଣ କଷ୍ଟମାଇଜ୍ କରିବାକୁ [UDP NAT ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/udp-nat/) ବ୍ୟବହାର କରନ୍ତୁ।
 

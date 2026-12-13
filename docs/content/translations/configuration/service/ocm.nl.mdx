@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
+<Callout type="error" title="Verwijderd in sing-box 1.14.10">
+
+De OCM-service is verwijderd in sing-box 1.14.10. Dit gebruik heeft geen waarde; gebruik in plaats daarvan ADE. De service kan al geruime tijd niet goed werken en brengt risico’s met zich mee.
+
+</Callout>
 
 De OCM-service (OpenAI Codex Multiplexer) is een multiplexingservice waarmee je op afstand toegang krijgt tot je lokale OpenAI Codex-abonnement via aangepaste tokens.
 
@@ -14,7 +18,7 @@ Deze handelt OAuth-verificatie met de OpenAI-API af op je lokale machine, terwij
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Luistervelden
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS-configuratie, zie [TLS](/configuration/shared/tls/#inbound).
 Voeg toe aan `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # instellen als standaardprofiel
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # als het nieuwste model nog niet openbaar beschikbaar is
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Voeg toe aan `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # instellen als standaardprofiel
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # als het nieuwste model nog niet openbaar beschikbaar is
 # model_reasoning_effort = "xhigh"
 ```
 

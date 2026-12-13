@@ -26,8 +26,6 @@ title: ہیڈلیس اصول
 
 ### ساخت [#structure]
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: ہیڈلیس اصول
 ڈیفالٹ اصول درج ذیل میچنگ منطق استعمال کرتا ہے:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `دیگر فیلڈز`
 
@@ -230,8 +229,6 @@ IP CIDR میچ کریں۔
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0 سے" />
-
 <Callout type="info">
 
 صرف Linux، Windows اور macOS پر حمایت یافتہ۔
@@ -252,8 +249,6 @@ Android پیکیج نام میچ کریں۔
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -266,8 +261,6 @@ Android پیکیج نام میچ کریں۔
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -279,8 +272,6 @@ Android پیکیج نام میچ کریں۔
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 سے" />
-
 <Callout type="info">
 
 صرف Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -291,8 +282,6 @@ Android پیکیج نام میچ کریں۔
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 <Callout type="info">
 
 صرف Android اور Apple پلیٹ فارمز پر گرافیکل کلائنٹس میں حمایت یافتہ۔
@@ -302,8 +291,6 @@ Android پیکیج نام میچ کریں۔
 نیٹ ورک انٹرفیس (`network_type` جیسی اقدار) کے پتے سے میچ ہوتا ہے۔
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 

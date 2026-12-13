@@ -55,13 +55,13 @@ title: Πεδία Dial
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // ή {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Παρωχημένο
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: Πεδία Dial
 
 #### bind_address_no_port
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux.
@@ -124,8 +122,6 @@ title: Πεδία Dial
 Επαναχρησιμοποίηση διεύθυνσης listener.
 
 #### netns
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -161,13 +157,11 @@ title: Πεδία Dial
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Απενεργοποίηση TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Από το sing-box 1.13.0">
+<Callout type="info">
 
 Η προεπιλεγμένη τιμή άλλαξε από `10m` σε `5m`.
 
@@ -178,8 +172,6 @@ title: Πεδία Dial
 Από προεπιλογή χρησιμοποιείται `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 Διάστημα TCP keep-alive.
 
@@ -209,14 +201,12 @@ title: Πεδία Dial
 
 Ο απευθείας ορισμός αυτής της επιλογής σε συμβολοσειρά ισοδυναμεί με τον ορισμό του `server` αυτής της επιλογής.
 
-| Outbound/Endpoints | Επηρεαζόμενοι τομείς                                     |
+| Εξερχόμενες συνδέσεις/τελικά σημεία | Επηρεαζόμενοι τομείς                                     |
 |--------------------|----------------------------------------------------------|
 | `direct`           | Τομέας στο αίτημα                                        |
 | άλλα               | Τομέας στη διεύθυνση διακομιστή, τομέας ερωτήματος ECH   |
 
 #### network_strategy
-
-<Callout type="info" title="Από το sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -238,8 +228,6 @@ title: Πεδία Dial
 
 #### network_type
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple με ενεργοποιημένο το `auto_detect_interface`.
@@ -254,8 +242,6 @@ title: Πεδία Dial
 
 #### fallback_network_type
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο στα γραφικά προγράμματα-πελάτες σε Android και πλατφόρμες Apple με ενεργοποιημένο το `auto_detect_interface`.
@@ -267,8 +253,6 @@ title: Πεδία Dial
 Από προεπιλογή χρησιμοποιούνται όλα τα άλλα δίκτυα εκτός των προτιμώμενων.
 
 #### fallback_delay
-
-<Callout type="info" title="Από το sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -298,7 +282,7 @@ title: Πεδία Dial
 
 Αν έχει οριστεί, το ζητούμενο όνομα τομέα επιλύεται σε IP πριν από τη σύνδεση.
 
-| Outbound | Επηρεαζόμενοι τομείς             |
+| Εξερχόμενη σύνδεση | Επηρεαζόμενοι τομείς             |
 |----------|----------------------------------|
 | `direct` | Τομέας στο αίτημα                |
 | άλλα     | Τομέας στη διεύθυνση διακομιστή  |

@@ -53,11 +53,11 @@ Il client richiede l’indirizzo magico al protocollo proxy di livello superiore
 
 #### Formato dello stream [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | indirizzo | porta | lunghezza | dati |
 |------|----------|-------|--------|----------|
 | u8   | variabile | u16be | u16be  | variabile |
 
-**ATYP / address / port**: usa il formato degli indirizzi SOCKS, ma con tipi di indirizzo diversi:
+**ATYP / indirizzo / porta**: usa il formato degli indirizzi SOCKS, ma con tipi di indirizzo diversi:
 
 | ATYP   | Tipo di indirizzo |
 |--------|--------------|
@@ -71,17 +71,17 @@ La versione 2 del protocollo usa un nuovo indirizzo magico: `sp.v2.udp-over-tcp.
 
 ##### Formato della richiesta [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | indirizzo | porta |
 |-----------|------|----------|-------|
 | u8        | u8   | variabile | u16be |
 
 **isConnect**: imposta a 1 per indicare che lo stream usa il formato connect, a 0 per disabilitarlo.
 
-**ATYP / address / port**: destinazione della richiesta, usa il formato degli indirizzi SOCKS.
+**ATYP / indirizzo / porta**: destinazione della richiesta, usa il formato degli indirizzi SOCKS.
 
 ##### Formato dello stream connect [#connect-stream-format]
 
-| length | data     |
+| lunghezza | dati |
 |--------|----------|
 | u16be  | variabile |
 

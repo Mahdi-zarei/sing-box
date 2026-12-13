@@ -4,7 +4,7 @@ title: MASQUE 客户端
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-`masque-client` endpoint 是一个基于 HTTP 的 IP 代理（[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)，CONNECT-IP）客户端。
+`masque-client` 端点是一个基于 HTTP 的 IP 代理（[RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484)，CONNECT-IP）客户端。
 
 ## 结构
 
@@ -60,11 +60,11 @@ title: MASQUE 客户端
 
 ### username
 
-Basic 认证用户名。
+HTTP 基本认证的用户名。
 
 ### password
 
-Basic 认证密码。
+HTTP 基本认证的密码。
 
 ### protocol
 
@@ -129,7 +129,7 @@ HTTP/3 需要 TLS。
 
 向服务器声明的 IP 前缀列表。
 
-服务器会把发往这些前缀的流量路由到此 endpoint，并在此作为入站流量处理。
+服务器会把发往这些前缀的流量路由到此端点，并将其作为入站流量处理。
 
 ### system
 
@@ -153,7 +153,7 @@ HTTP/3 需要 TLS。
 
 ### on_demand
 
-允许该 endpoint 在需要时断开连接。
+允许该端点在需要时断开连接。
 
 ## HTTP2 字段
 

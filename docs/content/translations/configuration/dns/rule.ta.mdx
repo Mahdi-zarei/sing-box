@@ -238,7 +238,7 @@ title: DNS விதி
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // வழக்கொழிந்தது
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -386,8 +386,6 @@ GeoIP வழக்கொழிந்தது, sing-box 1.12.0 இல் அக�
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 பொது அல்லாத மூல IP ஐப் பொருத்து.
 
 #### source_port
@@ -427,8 +425,6 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 செயல்முறைப் பாதையைப் பொருத்து.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 <Callout type="info">
 
@@ -474,8 +470,6 @@ Clash பயன்முறையைப் பொருத்து.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -488,8 +482,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -499,8 +491,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 பிணையம் அளவிடப்பட்டதாக (Android இல்) அல்லது செல்லுலார் அல்லது தனிப்பட்ட ஹாட்ஸ்பாட் போன்ற செலவு மிகுந்ததாக (Apple இயங்குதளங்களில்) கருதப்பட்டால் பொருத்து.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
 
 <Callout type="info">
 
@@ -512,8 +502,6 @@ Apple இயங்குதளங்களின் வரைகலை கிள
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 Linux, Windows மற்றும் macOS இல் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -524,8 +512,6 @@ Linux, Windows மற்றும் macOS இல் மட்டுமே ஆ�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -535,8 +521,6 @@ Android மற்றும் Apple இயங்குதளங்களின�
 பிணைய இடைமுக (`network_type` மதிப்புகளைப் போன்ற) முகவரியைப் பொருத்துகிறது.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 <Callout type="info">
 
@@ -582,6 +566,7 @@ DHCP குத்தகைகளிலிருந்து மூல சாத�
 | `local`       | hosts உள்ளீடுகள், அண்டை முகவரித் தீர்வில் கண்டறிந்த ஹோஸ்ட்கள் மற்றும் mDNS உள்ளூர் டொமைன்களைப் பொருத்து |
 | `mdns`        | mDNS உள்ளூர் டொமைன்களைப் பொருத்து (`*.local.` மற்றும் IPv4/IPv6 இணைப்பு-உள்ளூர் தலைகீழ் மண்டலங்கள்) |
 | `tailscale`   | MagicDNS ஹோஸ்ட்கள் மற்றும் DNS வழித்தடப் பின்னொட்டுகளைப் பொருத்து                              |
+| `openvpn`     | VPN சர்வர் அனுப்பிய பிளவு DNS மற்றும் தேடல் டொமைன்களைப் பொருத்து                              |
 | `openconnect` | VPN சர்வர் அனுப்பிய பிளவு DNS மற்றும் தேடல் டொமைன்களைப் பொருத்து                              |
 | `ikev2`       | VPN சர்வர் அனுப்பிய பிளவு DNS டொமைன்களைப் பொருத்து                                           |
 | `resolved`    | systemd-resolved இணைப்புகளிலிருந்து பிளவு DNS மற்றும் தேடல் டொமைன்களைப் பொருத்து              |
@@ -640,13 +625,9 @@ WiFi BSSID ஐப் பொருத்து.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 முதல்" />
-
 [விதித் தொகுப்பு](/configuration/route/#rule_set) ஐப் பொருத்து.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 முதல்" />
 
 <Callout type="error" title="sing-box 1.10.0 இல் வழக்கொழிந்தது">
 
@@ -657,8 +638,6 @@ WiFi BSSID ஐப் பொருத்து.
 விதித் தொகுப்புகளில் உள்ள `ip_cidr` விதி உருப்படிகளை மூல IP உடன் பொருத்தச் செய்.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 விதித் தொகுப்புகளில் உள்ள `ip_cidr` விதி உருப்படிகளை மூல IP உடன் பொருத்தச் செய்.
 
@@ -675,8 +654,6 @@ WiFi BSSID ஐப் பொருத்து.
 பதில் பொருத்தப் புலங்களுக்கு (`response_rcode`, `response_answer`, `response_ns`, `response_extra`) அவசியம். `evaluate` அல்லது பதில் பொருத்தப் புலங்களுடன் பயன்படுத்தப்படும்போது `ip_cidr`, `ip_is_private` மற்றும் `ip_accept_any` ஆகியவற்றிற்கும் அவசியம்.
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 DNS வினவல் பதிலில் குறைந்தது ஒரு முகவரியாவது இருக்கும்போது பொருத்து.
 
@@ -768,23 +745,17 @@ GeoIP sing-box 1.8.0 இல் வழக்கொழிந்தது மற்
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 முதல்" />
-
 வினவல் பதிலுடன் IP CIDR ஐப் பொருத்து.
 
 பழைய முகவரி வடிகட்டிப் புலமாக வழக்கொழிந்தது. இதற்குப் பதிலாக `match_response` உடன் பயன்படுத்தவும்; [இடம்பெயர்வு](/migration/#migrate-address-filter-fields-to-response-matching) ஐப் பார்க்கவும்.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 முதல்" />
-
 வினவல் பதிலுடன் தனிப்பட்ட IP ஐப் பொருத்து.
 
 பழைய முகவரி வடிகட்டிப் புலமாக வழக்கொழிந்தது. இதற்குப் பதிலாக `match_response` உடன் பயன்படுத்தவும்; [இடம்பெயர்வு](/migration/#migrate-address-filter-fields-to-response-matching) ஐப் பார்க்கவும்.
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 முதல்" />
 
 <Callout type="error" title="sing-box 1.14.0 இல் வழக்கொழிந்தது">
 

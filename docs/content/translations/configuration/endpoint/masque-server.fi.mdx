@@ -4,7 +4,7 @@ title: MASQUE-palvelin
 
 <Callout type="info" title="sing-box 1.15.0:sta alkaen" />
 
-`masque-server`-endpoint on IP-välityksen HTTP:n yli toteuttava palvelin ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
+`masque-server`-päätepiste on IP-välityksen HTTP:n yli toteuttava palvelin ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## Rakenne [#structure]
 
@@ -13,7 +13,7 @@ title: MASQUE-palvelin
   "type": "masque-server",
   "tag": "masque-server",
 
-  ... // Listen Fields
+  ... // Listen-kentät
 
   "version": [],
   "users": [
@@ -30,8 +30,8 @@ title: MASQUE-palvelin
   "name": "",
   "mtu": 1280,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
+  ... // HTTP2-kentät / QUIC-kentät
+  ... // UDP NAT -kentät
 }
 ```
 

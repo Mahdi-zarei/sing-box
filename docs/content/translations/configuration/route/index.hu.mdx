@@ -51,13 +51,13 @@ title: Útválasztás
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // vagy {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Eltávolítva
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ A JSON-tömb [] jelölése elhagyható, ha a tartalom csak egyetlen elemből ál
 [Útválasztási szabályok](/configuration/route/rule/) listája.
 
 #### rule_set
-
-<Callout type="info" title="A sing-box 1.8.0 verziója óta" />
 
 [Szabálykészletek](/configuration/rule-set/) listája.
 
@@ -183,15 +181,11 @@ Ha üres és a `http_clients` definiálva van, az első HTTP-kliens kerül felha
 
 #### default_domain_resolver
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/#domain_resolver).
 
 Felülbírálható az `outbound.domain_resolver` mezővel.
 
 #### default_network_strategy
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/#network_strategy).
 
@@ -203,18 +197,12 @@ Felülbírálható az `outbound.network_strategy` mezővel.
 
 #### default_network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/#network_type).
 
 #### default_fallback_network_type
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/#fallback_network_type).
 
 #### default_fallback_delay
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 Részletekért lásd: [Dial-mezők](/configuration/shared/dial/#fallback_delay).

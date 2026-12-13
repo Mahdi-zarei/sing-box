@@ -31,7 +31,7 @@ title: שדות אתגר DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // שדות ספק
 }
 ```
 
@@ -91,8 +91,6 @@ title: שדות אתגר DNS01
 
 ##### security_token
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 אסימון האבטחה (Security Token) עבור פרטי אימות זמניים של STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ title: שדות אתגר DNS01
 
 ##### zone_token
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 אסימון API אופציונלי עם הרשאת `Zone:Read`.
 
 כאשר מסופק, מאפשר להגביל את היקף `api_token` לאזור (zone) יחיד.
 
 #### ACME-DNS
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 ```json
 {

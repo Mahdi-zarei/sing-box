@@ -4,7 +4,7 @@ title: MASQUE-kliens
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-A `masque-client` endpoint egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kliens.
+A `masque-client` végpont egy HTTP feletti IP-proxyzás ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) kliens.
 
 ## Szerkezet [#structure]
 
@@ -32,9 +32,9 @@ A `masque-client` endpoint egy HTTP feletti IP-proxyzás ([RFC 9484](https://dat
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2-mezők / QUIC-mezők
+  ... // UDP NAT-mezők
+  ... // Dial-mezők
 }
 ```
 
@@ -129,7 +129,7 @@ A kliens az [advertise_routes](#advertise_routes) mellett az ezekre az előtagok
 
 A kiszolgálónak meghirdetendő IP-előtagok listája.
 
-A kiszolgáló az ezekre az előtagokra irányuló forgalmat ebbe az endpointba irányítja, ahol az bejövő forgalomként kerül kezelésre.
+A kiszolgáló az ezekre az előtagokra irányuló forgalmat ebbe a végpontba irányítja, ahol az bejövő forgalomként kerül kezelésre.
 
 ### system
 
@@ -153,7 +153,7 @@ Alapértelmezés szerint `1280`.
 
 ### on_demand
 
-Lehetővé teszi az endpoint szükség szerinti bontását.
+Lehetővé teszi a végpont szükség szerinti bontását.
 
 ## HTTP2-mezők [#http2-fields]
 

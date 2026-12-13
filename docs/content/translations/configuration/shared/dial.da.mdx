@@ -55,13 +55,13 @@ title: Dial-felter
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // eller {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Forældet
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Den IPv6-adresse, der skal bindes til.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 <Callout type="info">
 
 Understøttes kun på Linux.
@@ -124,8 +122,6 @@ Heltal (f.eks. `1234`) og hexadecimale strenge (f.eks. `"0x1234"`) understøttes
 Genbrug lytteradressen.
 
 #### netns
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Aktivér TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 Deaktiver TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Siden sing-box 1.13.0">
+<Callout type="info">
 
 Standardværdien er ændret fra `10m` til `5m`.
 
@@ -180,8 +174,6 @@ Indledende periode for TCP keep alive.
 `5m` bruges som standard.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 Interval for TCP keep alive.
 
@@ -211,14 +203,12 @@ Indstillingen bruger samme format som [DNS-regelhandlingen route](/configuration
 
 At angive indstillingen direkte som en streng svarer til at angive dens `server`.
 
-| Outbounds/endpoints | Berørte domæner |
+| Udgående forbindelser/slutpunkter | Berørte domæner |
 |--------------------|--------------------------|
 | `direct` | Domæne i anmodningen |
 | øvrige | Domæne i serveradressen, domæne for ECH-konfigurationsforespørgslen |
 
 #### network_strategy
-
-<Callout type="info" title="Siden sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Er i konflikt med `bind_interface`, `inet4_bind_address` og `inet6_bind_address`
 
 #### network_type
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Android- og Apple-platforme, når `auto_detect_interface` er aktiveret.
@@ -259,8 +247,6 @@ Enhedens standardnetværk bruges som standard.
 
 #### fallback_network_type
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Android- og Apple-platforme, når `auto_detect_interface` er aktiveret.
@@ -272,8 +258,6 @@ Reservenetværkstyper, når foretrukne netværk er utilgængelige eller får tim
 Som standard bruges alle andre netværk end de foretrukne.
 
 #### fallback_delay
-
-<Callout type="info" title="Siden sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Tilgængelige værdier: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Hvis det er angivet, slås det ønskede domænenavn op til en IP-adresse, før der oprettes forbindelse.
 
-| Outbound | Berørte domæner |
+| Udgående forbindelse | Berørte domæner |
 |----------|--------------------------|
 | `direct` | Domæne i anmodningen |
 | øvrige | Domæne i serveradressen |

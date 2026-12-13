@@ -54,11 +54,11 @@ title: WireGuard
   "mtu": 1408,
   "network": "tcp",
 
-  // Deprecated
+  // Остаряло
   
   "gso": false,
 
-  ... // Dial Fields
+  ... // Полета за свързване
 }
 ```
 
@@ -90,11 +90,9 @@ title: WireGuard
 
 <Callout type="error" title="Остаряло в sing-box 1.11.0">
 
-GSO се активира автоматично, когато е налично, от sing-box 1.11.0.
+GSO се активира автоматично, когато е налично.
 
 </Callout>
-
-<Callout type="info" title="От sing-box 1.8.0" />
 
 <Callout type="info">
 
@@ -159,7 +157,7 @@ echo "private key" | wg pubkey
 
 #### mtu
 
-WireGuard MTU.
+MTU на WireGuard.
 
 Ако е празно, се използва 1408.
 

@@ -26,8 +26,6 @@ title: 无头规则
 
 ### 结构
 
-<Callout type="info" title="自 sing-box 1.8.0 起" />
-
 ```json
 {
   "rules": [
@@ -129,15 +127,16 @@ title: 无头规则
 
 </Callout>
 
-### Default Fields
+### 默认字段 [#default-fields]
 
 <Callout type="info">
 
 默认规则使用以下匹配逻辑：  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`其他字段`
 
 </Callout>
 
@@ -229,8 +228,6 @@ DNS 查询类型。值可以为整数或者类型名称字符串。
 
 #### process_path_regex
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 <Callout type="info">
 
 仅支持 Linux、Windows 和 macOS。
@@ -251,8 +248,6 @@ DNS 查询类型。值可以为整数或者类型名称字符串。
 
 #### network_type
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 仅在 Android 与 Apple 平台图形客户端中支持。
@@ -261,11 +256,9 @@ DNS 查询类型。值可以为整数或者类型名称字符串。
 
 匹配网络类型。
 
-Available values: `wifi`, `cellular`, `ethernet` and `other`.
+可用值：`wifi`、`cellular`、`ethernet` 和 `other`。
 
 #### network_is_expensive
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 <Callout type="info">
 
@@ -278,8 +271,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_is_constrained
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 <Callout type="info">
 
 仅在 Apple 平台图形客户端中支持。
@@ -290,8 +281,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 
 #### network_interface_address
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 <Callout type="info">
 
 仅在 Android 与 Apple 平台图形客户端中支持。
@@ -301,8 +290,6 @@ Available values: `wifi`, `cellular`, `ethernet` and `other`.
 匹配网络接口（可用值同 `network_type`）地址。
 
 #### default_interface_address
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 <Callout type="info">
 

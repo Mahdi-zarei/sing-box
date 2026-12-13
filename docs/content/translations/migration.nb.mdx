@@ -742,7 +742,7 @@ DNS-servere er omstrukturert for bedre ytelse og skalerbarhet.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // andre regler
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ De eldre utgående DNS-reglene er avviklet og kan erstattes av nye alternativer 
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // eller "domain_resolver": "local",
     }
   ],
 
-  // or
+  // eller
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Felt for overstyring av mål i direct-outbound er avviklet og kan erstattes av r
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // eller route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ noe som vil påvirke eksisterende bruk av `process_path` i Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // standardverdi
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ noe som vil påvirke eksisterende bruk av `process_path` i Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // standardverdi
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Kommandoer i `sing-box geoip` kan hjelpe deg med å konvertere tilpassede GeoIP-
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // kreves for å lagre hurtigbufferen for regelsett
     }
   }
 }
@@ -1676,7 +1676,7 @@ Kommandoer i `sing-box geosite` kan hjelpe deg med å konvertere tilpassede Geos
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // kreves for å lagre hurtigbufferen for regelsett
     }
   }
 }

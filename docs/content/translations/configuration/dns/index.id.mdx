@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // atau {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Usang
+
+    "independent_cache": false,
+
+    // Dihapus
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Bertentangan dengan `optimistic`.
 Membuat cache setiap server DNS independen untuk keperluan khusus. Jika diaktifkan, performa akan sedikit menurun.
 
 #### cache_capacity
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 Kapasitas cache LRU.
 
@@ -141,8 +145,6 @@ Karena proses ini bergantung pada tindakan me-resolve nama domain oleh aplikasi 
 bermasalah di lingkungan seperti macOS, di mana DNS diproksikan dan di-cache oleh sistem.
 
 #### client_subnet
-
-<Callout type="info" title="Sejak sing-box 1.9.0" />
 
 Menambahkan record tambahan OPT `edns0-subnet` dengan prefiks IP yang ditentukan ke setiap kueri secara default.
 

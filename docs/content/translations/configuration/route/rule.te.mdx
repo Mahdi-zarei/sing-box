@@ -205,7 +205,7 @@ title: రూట్ నియమం
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // వాడుకలో లేదు
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: రూట్ నియమం
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 స్నిఫ్ చేసిన క్లయెంట్ రకం, వివరాల కోసం [ప్రోటోకాల్ స్నిఫ్](/configuration/route/sniff/) చూడండి.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 లో మార్పులు">
 
-sing-box 1.13.0 నుండి, కొత్త `icmp` నెట్‌వర్క్ ద్వారా ICMP echo (ping) అభ్యర్థనలను మ్యాచ్ చేయవచ్చు.
+కొత్త `icmp` నెట్‌వర్క్ ద్వారా ICMP echo (ping) అభ్యర్థనలను మ్యాచ్ చేయవచ్చు.
 
 ఇటువంటి ట్రాఫిక్ `TUN`, `WireGuard` మరియు `Tailscale` ఇన్‌బౌండ్‌ల నుండి ఉద్భవిస్తుంది మరియు `Direct`, `WireGuard` మరియు `Tailscale` అవుట్‌బౌండ్‌లకు రూట్ చేయవచ్చు.
 
@@ -337,8 +335,6 @@ geoip ని మ్యాచ్ చేయండి.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 పబ్లిక్ కాని IP ని మ్యాచ్ చేయండి.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip ని మ్యాచ్ చేయండి.
 IP CIDR ని మ్యాచ్ చేయండి.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
 
 పబ్లిక్ కాని సోర్స్ IP ని మ్యాచ్ చేయండి.
 
@@ -388,8 +382,6 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 ప్రాసెస్ మార్గాన్ని మ్యాచ్ చేయండి.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash మోడ్‌ను మ్యాచ్ చేయండి.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -449,8 +439,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -460,8 +448,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ మీటర్డ్‌గా (Android లో) లేదా సెల్యులార్ లేదా పర్సనల్ హాట్‌స్పాట్ వంటి ఖరీదైనదిగా (Apple ప్లాట్‌ఫామ్‌లలో) పరిగణించబడితే మ్యాచ్ చేయండి.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Linux, Windows మరియు macOS లో మాత్రమే మద్దతు ఉంది.
@@ -485,8 +469,6 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 <Callout type="info">
 
 Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్రాఫికల్ క్లయెంట్‌లలో మాత్రమే మద్దతు ఉంది.
@@ -496,8 +478,6 @@ Android మరియు Apple ప్లాట్‌ఫామ్‌ల గ్ర�
 నెట్‌వర్క్ ఇంటర్‌ఫేస్ (`network_type` విలువల మాదిరిగానే) అడ్రస్‌ను మ్యాచ్ చేస్తుంది.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ WiFi BSSID ని మ్యాచ్ చేయండి.
 వివరాల కోసం [Wi-Fi స్థితి](/configuration/shared/wifi-state/) చూడండి.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 నిర్దేశించిన అవుట్‌బౌండ్‌ల ప్రాధాన్య రూట్‌లను మ్యాచ్ చేయండి.
 
@@ -591,13 +569,9 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 [రూల్ సెట్](/configuration/route/#rule_set) ను మ్యాచ్ చేయండి.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
 
 <Callout type="error" title="sing-box 1.10.0 లో నిలిపివేయబడింది">
 
@@ -608,8 +582,6 @@ DHCP లీజుల నుండి సోర్స్ డివైజ్ హ�
 రూల్ సెట్‌లలోని `ip_cidr` ను సోర్స్ IP తో మ్యాచ్ చేయండి.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 రూల్ సెట్‌లలోని `ip_cidr` ను సోర్స్ IP తో మ్యాచ్ చేయండి.
 

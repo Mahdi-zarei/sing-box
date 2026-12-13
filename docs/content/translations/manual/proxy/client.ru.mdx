@@ -56,7 +56,7 @@ sing-box наследует и развивает входящий TUN из clas
     packet --> linux[Linux]
     tun[Интерфейс TUN]
     windows -. маршрут .-> tun
-    linux -. iproute2 route/rule .-> tun
+    linux -. iproute2 маршрут/правило .-> tun
     tun --> stack[Стек TCP/IP sing-tun]
     assemble([Сборка L3 в L4])
     stack --> assemble

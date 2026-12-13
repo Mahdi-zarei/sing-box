@@ -26,8 +26,6 @@ title: Правило без заглавка
 
 ### Структура [#structure]
 
-<Callout type="info" title="От версия sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ title: Правило без заглавка
 Правилото по подразбиране използва следната логика на съвпадение:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `други полета`
 
@@ -231,8 +230,6 @@ title: Правило без заглавка
 
 #### process_path_regex
 
-<Callout type="info" title="От версия sing-box 1.10.0" />
-
 <Callout type="info">
 
 Поддържа се само на Linux, Windows и macOS.
@@ -253,8 +250,6 @@ title: Правило без заглавка
 
 #### network_type
 
-<Callout type="info" title="От версия sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -267,8 +262,6 @@ title: Правило без заглавка
 
 #### network_is_expensive
 
-<Callout type="info" title="От версия sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -280,8 +273,6 @@ title: Правило без заглавка
 
 #### network_is_constrained
 
-<Callout type="info" title="От версия sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за платформите на Apple.
@@ -292,8 +283,6 @@ title: Правило без заглавка
 
 #### network_interface_address
 
-<Callout type="info" title="От версия sing-box 1.13.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -303,8 +292,6 @@ title: Правило без заглавка
 Съвпада с адреса на мрежовия интерфейс (същите стойности като `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="От версия sing-box 1.13.0" />
 
 <Callout type="info">
 

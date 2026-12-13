@@ -205,7 +205,7 @@ title: כלל ניתוב
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // הוצא משימוש
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: כלל ניתוב
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`שדות אחרים`
 
 כאשר rule-set מכיל רק כלל ברירת מחדל יחיד ללא `invert`, השדות שלו נחשבים כממוזגים לתוך הכלל החיצוני לפי הלוגיקה שלעיל; אחרת, הוא מותאם כ-`other field`; rule-sets שונים שומרים תמיד על סמנטיקת OR.
 
@@ -267,15 +267,13 @@ title: כלל ניתוב
 
 #### client
 
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
-
 סוג הלקוח שזוהה; לפרטים ראו [זיהוי פרוטוקול](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="שינויים ב-sing-box 1.13.0">
 
-החל מ-sing-box 1.13.0, ניתן להתאים בקשות ICMP echo ‏(ping) באמצעות הרשת החדשה `icmp`.
+ניתן להתאים בקשות ICMP echo ‏(ping) באמצעות הרשת החדשה `icmp`.
 
 תעבורה כזו מגיעה מ-Inbounds מסוג `TUN`, ‏`WireGuard` ו-`Tailscale`, וניתן לנתב אותה ל-Outbounds מסוג `Direct`, ‏`WireGuard` ו-`Tailscale`.
 
@@ -337,8 +335,6 @@ title: כלל ניתוב
 
 #### ip_is_private
 
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
-
 התאמה לכתובת IP שאינה ציבורית.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ title: כלל ניתוב
 התאמה ל-IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
 
 התאמה לכתובת IP של מקור שאינה ציבורית.
 
@@ -388,8 +382,6 @@ title: כלל ניתוב
 התאמה לנתיב התהליך.
 
 #### process_path_regex
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ title: כלל ניתוב
 
 #### network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -449,8 +439,6 @@ title: כלל ניתוב
 
 #### network_is_expensive
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -462,8 +450,6 @@ title: כלל ניתוב
 
 #### network_is_constrained
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים לפלטפורמות Apple.
@@ -473,8 +459,6 @@ title: כלל ניתוב
 התאמה אם הרשת נמצאת במצב Low Data Mode.
 
 #### interface_address
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ title: כלל ניתוב
 
 #### network_interface_address
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 <Callout type="info">
 
 נתמך רק בלקוחות הגרפיים ל-Android ולפלטפורמות Apple.
@@ -497,8 +479,6 @@ title: כלל ניתוב
 התאמה לכתובת של ממשק הרשת (אותם ערכים כמו ב-`network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ title: כלל ניתוב
 לפרטים ראו [מצב Wi-Fi](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 התאמה לנתיבים המועדפים של ה-Outbounds שצוינו.
 
@@ -572,7 +550,7 @@ title: כלל ניתוב
 
 <Callout type="info">
 
-נתמך רק ב-Linux, ב-macOS, או בלקוחות הגרפיים ל-Android ול-macOS. להגדרה ראו [Neighbor Resolution](/configuration/shared/neighbor/).
+נתמך רק ב-Linux, ב-macOS, או בלקוחות הגרפיים ל-Android ול-macOS. להגדרה ראו [פתרון שכנים](/configuration/shared/neighbor/).
 
 </Callout>
 
@@ -584,7 +562,7 @@ title: כלל ניתוב
 
 <Callout type="info">
 
-נתמך רק ב-Linux, ב-macOS, או בלקוחות הגרפיים ל-Android ול-macOS. להגדרה ראו [Neighbor Resolution](/configuration/shared/neighbor/).
+נתמך רק ב-Linux, ב-macOS, או בלקוחות הגרפיים ל-Android ול-macOS. להגדרה ראו [פתרון שכנים](/configuration/shared/neighbor/).
 
 </Callout>
 
@@ -592,13 +570,9 @@ title: כלל ניתוב
 
 #### rule_set
 
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
-
-התאמה ל-[rule-set](/configuration/route/#rule_set).
+התאמה ל-[ערכת כללים](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
 
 <Callout type="error" title="הוצא משימוש ב-sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ title: כלל ניתוב
 גורם ל-`ip_cidr` ב-rule-sets להתאים לכתובת ה-IP של המקור.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="החל מ-sing-box 1.10.0" />
 
 גורם ל-`ip_cidr` ב-rule-sets להתאים לכתובת ה-IP של המקור.
 

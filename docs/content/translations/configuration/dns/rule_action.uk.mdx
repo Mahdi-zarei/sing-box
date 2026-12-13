@@ -22,8 +22,6 @@ title: Дія правила DNS
 
 </Callout>
 
-<Callout type="info" title="Починаючи з sing-box 1.11.0" />
-
 ### Структура [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: Дія правила DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Поля дії
 }
 ```
 
@@ -65,7 +63,7 @@ title: Дія правила DNS
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // за замовчуванням
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ title: Дія правила DNS
 race-правилами, що очікують; його відповідь використовується лише після того, як жодне з race-правил не збіглося.
 
 #### strategy
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 <Callout type="error" title="Застаріло в sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ race-правилами, що очікують, і зіставлення пра
 Недоступно, якщо `method` має значення drop.
 
 ### predefined
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 ```json
 {

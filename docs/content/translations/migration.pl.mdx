@@ -342,8 +342,8 @@ Serwery DNS zostały przebudowane w celu poprawy wydajności i skalowalności.
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Serwery z adresem domenowym", "Serwery ze strategią", "Serwery z podsiecią klienta"]}>
-<Tab value="Local">
+<Tabs items={["Lokalny", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Serwery z adresem domenowym", "Serwery ze strategią", "Serwery z podsiecią klienta"]}>
+<Tab value="Lokalny">
 
 <Tabs items={["Przestarzałe", "Nowe"]}>
 <Tab value="Przestarzałe">
@@ -742,7 +742,7 @@ Serwery DNS zostały przebudowane w celu poprawy wydajności i skalowalności.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // inne reguły
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ Starsze reguły DNS outbound są przestarzałe i mogą zostać zastąpione nowym
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // lub "domain_resolver": "local",
     }
   ],
 
-  // or
+  // lub
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Pola nadpisywania celu w połączeniu wychodzącym direct są przestarzałe i mo
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // lub route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ co zaburzy istniejące zastosowania `process_path` w systemie Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // wartość domyślna
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ co zaburzy istniejące zastosowania `process_path` w systemie Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // wartość domyślna
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Polecenia `sing-box geoip` mogą pomóc w konwersji własnych baz GeoIP na zesta
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // wymagane do zapisania pamięci podręcznej zestawów reguł
     }
   }
 }
@@ -1676,7 +1676,7 @@ Polecenia `sing-box geosite` mogą pomóc w konwersji własnych baz Geosite na z
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // wymagane do zapisania pamięci podręcznej zestawów reguł
     }
   }
 }

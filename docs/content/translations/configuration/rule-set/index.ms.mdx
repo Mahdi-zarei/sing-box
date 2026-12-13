@@ -17,18 +17,14 @@ title: Set Peraturan
 
 </Callout>
 
-<Callout type="info" title="Sejak sing-box 1.8.0" />
-
 ### Struktur [#structure]
 
 <Tabs items={["Sebaris", "Fail Setempat", "Fail Jauh"]}>
 <Tab value="Sebaris">
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // pilihan
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Set Peraturan
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // atau []
+  "format": "source", // atau binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Set peraturan jauh akan dicache jika `experimental.cache_file.enabled` didayakan
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // atau []
+  "format": "source", // atau binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // atau {}
   "update_interval": "",
 
-  // Deprecated
+  // Tidak lagi disarankan
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Berbilang tag bercanggah dengan `type: inline`.
 
 ### Medan Sebaris [#inline-fields]
 
-<Callout type="info" title="Sejak sing-box 1.10.0" />
-
 #### rules
 
 **Wajib**
@@ -127,7 +121,7 @@ Pilihan apabila `path` atau `url` menggunakan sambungan `json` atau `srs`.
 
 <Callout type="info">
 
-Akan dimuat semula secara automatik jika fail diubah suai sejak sing-box 1.10.0.
+Akan dimuat semula secara automatik jika fail diubah suai.
 
 </Callout>
 

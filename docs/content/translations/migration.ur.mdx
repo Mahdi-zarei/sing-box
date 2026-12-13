@@ -735,7 +735,7 @@ sing-box 1.14.0 میں، DNS اصولوں میں [`ip_version`](/configuration/d
         "domain": [
           "example.com"
         ],
-        // other rules
+        // دیگر قواعد
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -979,11 +979,11 @@ sing-box 1.14.0 میں، DNS اصولوں میں [`ip_version`](/configuration/d
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // یا "domain_resolver": "local",
     }
   ],
 
-  // or
+  // یا
 
   "route": {
     "default_domain_resolver": {
@@ -1269,7 +1269,7 @@ sing-box 1.14.0 میں، DNS اصولوں میں [`ip_version`](/configuration/d
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // یا route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1485,7 +1485,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW سے Win32 پاتھ (جیسے `C:\fold
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // ڈیفالٹ قدر
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1503,7 +1503,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW سے Win32 پاتھ (جیسے `C:\fold
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // ڈیفالٹ قدر
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1599,7 +1599,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW سے Win32 پاتھ (جیسے `C:\fold
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // رول سیٹ کا کیش محفوظ کرنے کے لیے ضروری ہے
     }
   }
 }
@@ -1669,7 +1669,7 @@ sing-box 1.9.0 QueryFullProcessImageNameW سے Win32 پاتھ (جیسے `C:\fold
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // رول سیٹ کا کیش محفوظ کرنے کے لیے ضروری ہے
     }
   }
 }

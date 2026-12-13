@@ -55,13 +55,13 @@ title: Dial-fält
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // eller {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Föråldrat
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ IPv6-adressen att binda till.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 <Callout type="info">
 
 Stöds endast på Linux.
@@ -124,8 +122,6 @@ Heltal (t.ex. `1234`) och hexadecimala strängar (t.ex. `"0x1234"`) stöds.
 Återanvänd lyssnaradressen.
 
 #### netns
-
-<Callout type="info" title="Sedan sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Aktivera TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Inaktivera TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Sedan sing-box 1.13.0">
+<Callout type="info">
 
 Standardvärdet ändrades från `10m` till `5m`.
 
@@ -180,8 +174,6 @@ Inledande period för TCP keep alive.
 `5m` används som standard.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 Intervall för TCP keep alive.
 
@@ -211,14 +203,12 @@ Alternativet använder samma format som [DNS-regelåtgärden route](/configurati
 
 Att ange alternativet direkt som en sträng motsvarar att ange dess `server`.
 
-| Outbounds/endpoints | Berörda domäner |
+| Utgående anslutningar/slutpunkter | Berörda domäner |
 |--------------------|--------------------------|
 | `direct` | Domän i förfrågan |
 | övriga | Domän i serveradressen, domän för ECH-konfigurationsfrågan |
 
 #### network_strategy
-
-<Callout type="info" title="Sedan sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Står i konflikt med `bind_interface`, `inet4_bind_address` och `inet6_bind_addr
 
 #### network_type
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android- och Apple-plattformar när `auto_detect_interface` är aktiverat.
@@ -259,8 +247,6 @@ Enhetens standardnätverk används som standard.
 
 #### fallback_network_type
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android- och Apple-plattformar när `auto_detect_interface` är aktiverat.
@@ -272,8 +258,6 @@ Reservnätverkstyper när föredragna nätverk är otillgängliga eller når tid
 Som standard används alla andra nätverk utom de föredragna.
 
 #### fallback_delay
-
-<Callout type="info" title="Sedan sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Tillgängliga värden: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Om det är angivet slås det begärda domännamnet upp till en IP-adress innan anslutningen görs.
 
-| Outbound | Berörda domäner |
+| Utgående anslutning | Berörda domäner |
 |----------|--------------------------|
 | `direct` | Domän i förfrågan |
 | övriga | Domän i serveradressen |

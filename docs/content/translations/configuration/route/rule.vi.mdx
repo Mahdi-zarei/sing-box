@@ -205,7 +205,7 @@ title: Quy tắc định tuyến
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Không còn khuyến nghị sử dụng
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Giao thức đã nhận diện, xem [Nhận diện giao thức](/configuration/r
 
 #### client
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Loại ứng dụng khách đã nhận diện, xem [Nhận diện giao thức](/configuration/route/sniff/) để biết chi tiết.
 
 #### network
 
 <Callout type="info" title="Thay đổi trong sing-box 1.13.0">
 
-Kể từ sing-box 1.13.0, bạn có thể khớp các yêu cầu ICMP echo (ping) thông qua mạng `icmp` mới.
+Bạn có thể khớp các yêu cầu ICMP echo (ping) thông qua mạng `icmp` mới.
 
 Lưu lượng này bắt nguồn từ các inbound `TUN`, `WireGuard` và `Tailscale` và có thể được định tuyến tới các outbound `Direct`, `WireGuard` và `Tailscale`.
 
@@ -337,8 +335,6 @@ Khớp IP CIDR nguồn.
 
 #### ip_is_private
 
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
-
 Khớp IP không công khai.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Khớp IP không công khai.
 Khớp IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
 
 Khớp IP nguồn không công khai.
 
@@ -388,8 +382,6 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
 Khớp đường dẫn tiến trình.
 
 #### process_path_regex
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Khớp chế độ Clash.
 
 #### network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -449,8 +439,6 @@ Các giá trị khả dụng: `wifi`, `cellular`, `ethernet` và `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -462,8 +450,6 @@ chẳng hạn như mạng di động hoặc điểm phát sóng cá nhân (trên
 
 #### network_is_constrained
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Apple.
@@ -473,8 +459,6 @@ Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng A
 Khớp nếu mạng đang ở Chế độ dữ liệu thấp.
 
 #### interface_address
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Khớp địa chỉ giao diện.
 
 #### network_interface_address
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -497,8 +479,6 @@ Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng A
 Khớp địa chỉ giao diện mạng (cùng các giá trị như `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Khớp WiFi BSSID.
 Xem [Trạng thái Wi-Fi](/configuration/shared/wifi-state/) để biết chi tiết.
 
 #### preferred_by
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 Khớp các tuyến ưu tiên của những outbound được chỉ định.
 
@@ -592,13 +570,9 @@ Khớp tên máy chủ của thiết bị nguồn từ tệp cấp phát DHCP.
 
 #### rule_set
 
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
-
 Khớp [bộ quy tắc](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
 
 <Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Khớp [bộ quy tắc](/configuration/route/#rule_set).
 Làm cho `ip_cidr` trong bộ quy tắc khớp với IP nguồn.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Làm cho `ip_cidr` trong bộ quy tắc khớp với IP nguồn.
 

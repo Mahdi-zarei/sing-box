@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // QUIC-Felder
 
-  ... // Dial Fields
+  ... // Dial-Felder
 
-  // Deprecated
+  // Veraltet
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ Der Serverport.
 
 #### server_ports
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Liste der Serverportbereiche.
 
 Nicht kombinierbar mit `server_port`.
 
 #### hop_interval
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Intervall für Port-Hopping.
 
@@ -78,7 +74,7 @@ Standardmäßig wird `30s` verwendet.
 
 **Erforderlich**
 
-Format: `[Integer] [Unit]`, z. B. `100 Mbps, 640 KBps, 2 Gbps`
+Format: `[Ganzzahl] [Einheit]`, z. B. `100 Mbps, 640 KBps, 2 Gbps`
 
 Unterstützte Einheiten (Groß-/Kleinschreibung beachten, b = Bit, B = Byte, 8b=1B):
 

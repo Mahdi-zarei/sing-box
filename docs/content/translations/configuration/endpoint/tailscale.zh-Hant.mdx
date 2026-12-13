@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 ### 結構
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // 或 {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -89,7 +87,7 @@ title: Tailscale
 
 #### ephemeral
 
-是否將此實例註冊為暫時節點（https://tailscale.com/s/ephemeral-nodes）。
+是否將此實例註冊為[暫時節點](https://tailscale.com/s/ephemeral-nodes)。
 
 #### hostname
 
@@ -135,8 +133,6 @@ title: Tailscale
 
 #### advertise_tags
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 要為此節點通告的標籤，用於執行 ACL。
 
 範例：`["tag:server"]`
@@ -151,31 +147,21 @@ title: Tailscale
 
 #### relay_server_port
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 監聽其他 Tailscale 節點傳入中繼連線的連接埠。
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 要為中繼伺服器通告的靜態端點。
 
 #### system_interface
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 為 Tailscale 建立系統 TUN 介面。
 
 #### system_interface_name
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 自訂 TUN 介面名稱。預設使用 `tailscale`（macOS 上為 `utun`）。
 
 #### system_interface_mtu
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 覆寫 TUN MTU。預設使用 Tailscale 本身的 MTU。
 
@@ -257,4 +243,4 @@ Tailscale 端點中的撥號欄位只控制其如何連線至控制平面，與�
 
 ### 互動式驗證
 
-在 sing-box dashboard 或任何 sing-box 圖形化用戶端中，使用 `工具` > `端點` 來驗證並管理端點。
+在 sing-box 儀表板或任何 sing-box 圖形化用戶端中，使用 `工具` > `端點` 來驗證並管理端點。

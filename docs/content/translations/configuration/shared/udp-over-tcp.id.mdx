@@ -53,11 +53,11 @@ Klien meminta alamat ajaib ke protokol proxy lapisan atas untuk menandakan permi
 
 #### Format stream [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | alamat | port  | panjang | data     |
 |------|----------|-------|--------|----------|
 | u8   | variabel | u16be | u16be  | variabel |
 
-**ATYP / address / port**: Menggunakan format alamat SOCKS, tetapi dengan jenis alamat yang berbeda:
+**ATYP / alamat / port**: Menggunakan format alamat SOCKS, tetapi dengan jenis alamat yang berbeda:
 
 | ATYP   | Jenis alamat |
 |--------|--------------|
@@ -71,17 +71,17 @@ Versi protokol 2 menggunakan alamat ajaib baru: `sp.v2.udp-over-tcp.arpa`
 
 ##### Format permintaan [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | alamat | port  |
 |-----------|------|----------|-------|
 | u8        | u8   | variabel | u16be |
 
 **isConnect**: Atur ke 1 untuk menandakan bahwa stream menggunakan format connect, 0 untuk menonaktifkan.
 
-**ATYP / address / port**: Tujuan permintaan, menggunakan format alamat SOCKS.
+**ATYP / alamat / port**: Tujuan permintaan, menggunakan format alamat SOCKS.
 
 ##### Format stream connect [#connect-stream-format]
 
-| length | data     |
+| panjang | data     |
 |--------|----------|
 | u16be  | variabel |
 

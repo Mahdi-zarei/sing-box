@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.12.0 ଠାରୁ" />
-
 ### ଗଠନ
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // କିମ୍ବା {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // ଡାଏଲ୍ ଫିଲ୍ଡଗୁଡ଼ିକ
 }
 ```
 
@@ -75,11 +73,11 @@ Tailscale ସ୍ଥିତି ସଂରକ୍ଷିତ ହୋଇଥିବା ଡ�
 
 <Callout type="info">
 
-Auth key ଆବଶ୍ୟକ ନୁହେଁ। ଡିଫଲ୍ଟ ଭାବରେ, sing-box ଲଗଇନ୍ URL ଲଗ୍ କରିବ।
+ପ୍ରମାଣୀକରଣ କୀ ଆବଶ୍ୟକ ନୁହେଁ। ଡିଫଲ୍ଟ ଭାବରେ, sing-box ଲଗଇନ୍ URL ଲଗ୍ କରିବ।
 
 </Callout>
 
-ନୋଡ୍ ତିଆରି କରିବା ପାଇଁ auth key। ଯଦି ନୋଡ୍ ପୂର୍ବରୁ ତିଆରି ହୋଇସାରିଛି (ପୂର୍ବରୁ ସଂରକ୍ଷିତ ସ୍ଥିତିରୁ), ତେବେ ଏହି ଫିଲ୍ଡ ବ୍ୟବହୃତ ହୁଏ ନାହିଁ।
+ନୋଡ୍ ତିଆରି କରିବା ପାଇଁ ପ୍ରମାଣୀକରଣ କୀ। ଯଦି ନୋଡ୍ ପୂର୍ବରୁ ତିଆରି ହୋଇସାରିଛି (ପୂର୍ବରୁ ସଂରକ୍ଷିତ ସ୍ଥିତିରୁ), ତେବେ ଏହି ଫିଲ୍ଡ ବ୍ୟବହୃତ ହୁଏ ନାହିଁ।
 
 #### control_url
 
@@ -89,7 +87,7 @@ Auth key ଆବଶ୍ୟକ ନୁହେଁ। ଡିଫଲ୍ଟ ଭାବର�
 
 #### ephemeral
 
-ଇନଷ୍ଟାନ୍ସ ଏକ Ephemeral ନୋଡ୍ ଭାବରେ ପଞ୍ଜୀକରଣ ହେବା ଉଚିତ କି ନାହିଁ ସୂଚାଏ (https://tailscale.com/s/ephemeral-nodes)।
+ଇନଷ୍ଟାନ୍ସକୁ ଏକ [ଅସ୍ଥାୟୀ ନୋଡ୍](https://tailscale.com/s/ephemeral-nodes) ଭାବରେ ପଞ୍ଜୀକୃତ କରାଯିବ କି ନାହିଁ ତାହା ସୂଚାଏ।
 
 #### hostname
 
@@ -135,8 +133,6 @@ iOS, tvOS ଏବଂ Android ରେ, ଡିଫଲ୍ଟ ଭାବରେ ଡିଭ
 
 #### advertise_tags
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 ACL ଲାଗୁ କରିବା ଉଦ୍ଦେଶ୍ୟରେ ଏହି ନୋଡ୍ ପାଇଁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା ଟ୍ୟାଗ୍।
 
 ଉଦାହରଣ: `["tag:server"]`
@@ -151,31 +147,21 @@ WireGuard ଏବଂ ପିଅର୍-ଟୁ-ପିଅର୍ ଟ୍ରାଫିକ
 
 #### relay_server_port
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 ଅନ୍ୟ Tailscale ନୋଡ୍‌ରୁ ଆସୁଥିବା ରିଲେ ସଂଯୋଗ ପାଇଁ ଶୁଣିବାକୁ ଥିବା ପୋର୍ଟ।
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 ରିଲେ ସର୍ଭର ପାଇଁ ବିଜ୍ଞାପିତ କରିବାକୁ ଥିବା ଷ୍ଟାଟିକ୍ ଏଣ୍ଡପଏଣ୍ଟ।
 
 #### system_interface
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 Tailscale ପାଇଁ ଏକ ସିଷ୍ଟମ୍ TUN ଇଣ୍ଟରଫେସ୍ ତିଆରି କରନ୍ତୁ।
 
 #### system_interface_name
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 କଷ୍ଟମ୍ TUN ଇଣ୍ଟରଫେସ୍ ନାମ। ଡିଫଲ୍ଟ ଭାବରେ, `tailscale` (କିମ୍ବା macOS ରେ `utun`) ବ୍ୟବହୃତ ହେବ।
 
 #### system_interface_mtu
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 TUN MTU ଓଭରରାଇଡ୍ କରନ୍ତୁ। ଡିଫଲ୍ଟ ଭାବରେ, Tailscale ର ନିଜସ୍ୱ MTU ବ୍ୟବହୃତ ହୁଏ।
 
@@ -257,4 +243,4 @@ Tailscale ଏଣ୍ଡପଏଣ୍ଟରେ ଥିବା ଡାଏଲ୍ ଫି�
 
 ### ଇଣ୍ଟରାକ୍ଟିଭ୍ ପ୍ରମାଣୀକରଣ
 
-ଏଣ୍ଡପଏଣ୍ଟ ପ୍ରମାଣୀକରଣ ଏବଂ ପରିଚାଳନା କରିବାକୁ sing-box ଡ୍ୟାସବୋର୍ଡ କିମ୍ବା ଯେକୌଣସି sing-box ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ `Tools` > `Endpoints` ବ୍ୟବହାର କରନ୍ତୁ।
+ଏଣ୍ଡପଏଣ୍ଟ ପ୍ରମାଣୀକରଣ ଏବଂ ପରିଚାଳନା କରିବାକୁ sing-box ଡ୍ୟାସବୋର୍ଡ କିମ୍ବା ଯେକୌଣସି sing-box ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ `ଟୁଲ୍` > `ଏଣ୍ଡପଏଣ୍ଟ` ବ୍ୟବହାର କରନ୍ତୁ।

@@ -35,10 +35,10 @@ title: Regelhandling
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // standard
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Felt for route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Se feltene for `route-options` nedenfor.
 
 ### bypass
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 <Callout type="info">
 
 Støttes bare på Linux med `auto_redirect` aktivert.
@@ -69,7 +67,7 @@ Støttes bare på Linux med `auto_redirect` aktivert.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Felt for route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Se feltene for `route-options` nedenfor.
 
 <Callout type="info" title="Endringer i sing-box 1.13.0">
 
-Siden sing-box 1.13.0 kan du avvise (eller svare direkte på) ICMP-ekkoforespørsler (ping) med handlingen `reject`.
+Du kan avvise (eller svare direkte på) ICMP-ekkoforespørsler (ping) med handlingen `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // standard
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Hvis ingen protokoll er avlyttet, gjenkjennes følgende porter som protokoller s
 
 #### tls_fragment
 
-<Callout type="info" title="Siden sing-box 1.12.0" />
-
 Fragmenter TLS-håndtrykk for å omgå brannmurer.
 
 Denne funksjonen er ment for å omgå enkle brannmurer basert på **pakkematching i klartekst**
@@ -238,15 +234,11 @@ fordi målet da regnes som lokalt eller bak en transparent proxy.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Siden sing-box 1.12.0" />
-
 Reserveverdi som brukes når TLS-segmentering ikke kan avgjøre ventetiden automatisk.
 
 `500ms` brukes som standard.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 Fragmenter TLS-håndtrykket i flere TLS-poster for å omgå brannmurer.
 
@@ -329,8 +321,6 @@ DNS-oppslagsstrategi; tilgjengelige verdier er `prefer_ipv4`, `prefer_ipv6`, `ip
 
 #### disable_cache
 
-<Callout type="info" title="Siden sing-box 1.12.0" />
-
 Deaktiver hurtigbuffer og lagring i hurtigbuffer for denne spørringen.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Deaktiver hurtigbuffer og lagring i hurtigbuffer for denne spørringen.
 Deaktiver optimistisk DNS-hurtigbufring for denne spørringen.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 Skriv om TTL i DNS-svar.
 
@@ -354,8 +342,6 @@ Overstyr tidsavbruddet for DNS-spørringen ved dette oppslaget.
 Overstyrer `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Siden sing-box 1.12.0" />
 
 Legg til en ekstra `edns0-subnet` OPT-post med angitt IP-prefiks til hver spørring som standard.
 

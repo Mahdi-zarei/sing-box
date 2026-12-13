@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT өрістері
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // Ескірген
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ tun интерфейсін көрсетілген желілік атаулар 
 `platform` өрісімен үйлеспейді.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 tun интерфейсіне арналған IPv4 және IPv6 префиксі.
 
@@ -318,8 +317,6 @@ GSO мөлдір прокси сценарийлерінде ешқандай а
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек `auto_route` қосулы Linux жүйесінде қолдау көрсетіледі.
@@ -352,23 +349,17 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 `auto_route` жасайтын Linux iproute2 кесте индексі.
 
 Әдепкі бойынша `2022` қолданылады.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 `auto_route` жасайтын Linux iproute2 ережелерінің бастапқы индексі.
 
 Әдепкі бойынша `9000` қолданылады.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 `auto_redirect` пайдаланатын қосылым кіріс белгісі.
 
 Әдепкі бойынша `0x2023` қолданылады (Android жүйесінде `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 `auto_redirect` пайдаланатын қосылым шығыс белгісі.
 
@@ -406,23 +393,17 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 `auto_redirect` алдын ала сәйкестендіруі пайдаланатын қосылымды қалпына келтіру белгісі.
 
 Әдепкі бойынша `0x2025` қолданылады (Android жүйесінде `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 `auto_redirect` алдын ала сәйкестендіруі пайдаланатын NFQueue нөмірі.
 
 Әдепкі бойынша `100` қолданылады.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 нұсқасынан бастап" />
 
 `auto_redirect` жасайтын Linux iproute2 қосалқы ереже индексі.
 
@@ -431,8 +412,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 Әдепкі бойынша `32768` қолданылады.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 Қосылған кезде MPTCP қосылымдары sing-box-ты айналып өтіп тікелей қосылады, әйтпесе қателерді болдырмау үшін әдепкі бойынша қабылданбайды.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 Кері ілмек (loopback) мекенжайлары көрсетілген мекенжайға жасалған TCP қосылымдарын бастапқы мекенжайға қосады.
 
@@ -477,8 +454,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 `auto_route` қосулы кезде әдепкі маршруттың орнына теңшелетін маршруттарды пайдалану.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 `auto_route` қосулы кезде әдепкі маршруттың орнына теңшелетін маршруттарды пайдалану.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
 
 `auto_route` қосулы кезде теңшелетін маршруттарды алып тастау.
 
@@ -532,8 +505,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 <Tabs items={["auto_redirect қосулы кезде", "auto_redirect өшірулі кезде"]}>
 <Tab value="auto_redirect қосулы кезде">
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Linux жүйесінде қолдау көрсетіледі және `auto_route` мен `auto_redirect` қосулы болуын қажет етеді.
@@ -548,8 +519,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 </Tab>
 <Tab value="auto_redirect өшірулі кезде">
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 Көрсетілген ережелер жинағындағы мақсатты IP CIDR ережелерін маршруттарға қосу (`route_address` өрісіне қосуға баламалы).
 Сәйкес келмеген трафик sing-box маршруттарын айналып өтеді.
 
@@ -563,8 +532,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 <Tabs items={["auto_redirect қосулы кезде", "auto_redirect өшірулі кезде"]}>
 <Tab value="auto_redirect қосулы кезде">
 
-<Callout type="info" title="sing-box 1.10.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек Linux жүйесінде қолдау көрсетіледі және `auto_route` мен `auto_redirect` қосулы болуын қажет етеді.
@@ -577,8 +544,6 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 </Tab>
 <Tab value="auto_redirect өшірулі кезде">
 
-<Callout type="info" title="sing-box 1.11.0 нұсқасынан бастап" />
-
 Көрсетілген ережелер жинағындағы мақсатты IP CIDR ережелерін маршруттарға қосу (`route_exclude_address` өрісіне қосуға баламалы).
 Сәйкес келген трафик sing-box маршруттарын айналып өтеді.
 
@@ -589,7 +554,7 @@ Linux жүйесінде `auto_redirect` әрқашан ұсынылады: ол
 
 #### endpoint_independent_nat
 
-Бұл параметрдің sing-box 1.11.0 нұсқасынан бері ешқандай әсері жоқ және оны конфигурациядан алып тастауға болады.
+Бұл параметрдің ешқандай әсері жоқ және оны конфигурациядан алып тастауға болады.
 
 sing-box 1.14.0 нұсқасынан бастап сәйкестендіру және сүзгілеу мінез-құлқын теңшеу үшін [UDP NAT өрістерін](/configuration/shared/udp-nat/) пайдаланыңыз.
 

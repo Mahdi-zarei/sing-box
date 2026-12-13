@@ -53,11 +53,11 @@ UDP over TCPプロトコルを有効にします。
 
 #### ストリーム形式
 
-| ATYP | address  | port  | length | data     |
+| ATYP | アドレス | ポート | 長さ | データ |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | 可変長 | u16be | u16be  | 可変長 |
 
-**ATYP / address / port**: SOCKSアドレス形式を使用しますが、アドレスタイプが異なります:
+**ATYP / アドレス / ポート**: SOCKSアドレス形式を使用しますが、アドレスタイプが異なります:
 
 | ATYP   | アドレスタイプ |
 |--------|--------------|
@@ -71,19 +71,19 @@ UDP over TCPプロトコルを有効にします。
 
 ##### リクエスト形式
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | アドレス | ポート |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | 可変長 | u16be |
 
 **isConnect**: 1に設定するとストリームがconnect形式を使用することを示し、0に設定すると無効になります。
 
-**ATYP / address / port**: リクエストの宛先。SOCKSアドレス形式を使用します。
+**ATYP / アドレス / ポート**: リクエストの宛先。SOCKSアドレス形式を使用します。
 
 ##### connectストリーム形式
 
-| length | data     |
+| 長さ | データ |
 |--------|----------|
-| u16be  | variable |
+| u16be  | 可変長 |
 
 ##### 非connectストリーム形式
 

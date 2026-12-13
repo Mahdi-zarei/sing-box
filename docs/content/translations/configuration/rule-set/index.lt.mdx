@@ -17,18 +17,14 @@ title: Taisyklių rinkinys
 
 </Callout>
 
-<Callout type="info" title="Nuo sing-box 1.8.0" />
-
 ### Struktūra [#structure]
 
 <Tabs items={["Įterptasis", "Vietinis failas", "Nuotolinis failas"]}>
 <Tab value="Įterptasis">
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // neprivaloma
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Taisyklių rinkinys
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // arba []
+  "format": "source", // arba binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Nuotolinis taisyklių rinkinys bus saugomas podėlyje, jei įjungta `experimenta
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // arba []
+  "format": "source", // arba binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // arba {}
   "update_interval": "",
 
-  // Deprecated
+  // Pasenę
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Kelios žymės nesuderinamos su `type: inline`.
 
 ### Įterptieji laukai [#inline-fields]
 
-<Callout type="info" title="Nuo sing-box 1.10.0" />
-
 #### rules
 
 **Privaloma**
@@ -127,7 +121,7 @@ Neprivaloma, kai `path` arba `url` naudoja `json` arba `srs` plėtinį.
 
 <Callout type="info">
 
-Nuo sing-box 1.10.0 bus automatiškai įkeltas iš naujo, jei failas pakeistas.
+Bus automatiškai įkeltas iš naujo, jei failas pakeistas.
 
 </Callout>
 

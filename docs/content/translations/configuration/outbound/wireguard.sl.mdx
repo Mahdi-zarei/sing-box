@@ -54,11 +54,11 @@ Odhodna povezava WireGuard je opuščena in bo odstranjena v različici sing-box
   "mtu": 1408,
   "network": "tcp",
 
-  // Deprecated
+  // Zastarelo
   
   "gso": false,
 
-  ... // Dial Fields
+  ... // Polja za povezovanje
 }
 ```
 
@@ -90,11 +90,9 @@ Ime sistemskega vmesnika po meri.
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.11.0">
 
-Od različice sing-box 1.11.0 je GSO samodejno omogočen, kadar je na voljo.
+GSO je samodejno omogočen, kadar je na voljo.
 
 </Callout>
-
-<Callout type="info" title="Od različice sing-box 1.8.0" />
 
 <Callout type="info">
 
@@ -159,7 +157,7 @@ Privzeto se uporablja število jeder procesorja.
 
 #### mtu
 
-WireGuard MTU.
+MTU za WireGuard.
 
 Če je prazno, se uporabi 1408.
 

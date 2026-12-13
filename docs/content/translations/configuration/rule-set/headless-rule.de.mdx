@@ -26,8 +26,6 @@ title: Headless-Regel
 
 ### Struktur [#structure]
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ Die JSON-Array-Klammern [] können weggelassen werden, wenn der Inhalt nur ein E
 Die Standardregel verwendet die folgende Abgleichslogik:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`weitere Felder`
 
 </Callout>
 
@@ -231,8 +230,6 @@ Gleicht den Prozesspfad ab.
 
 #### process_path_regex
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 <Callout type="info">
 
 Nur unter Linux, Windows und macOS unterstützt.
@@ -253,8 +250,6 @@ Gleicht den Android-Paketnamen anhand eines regulären Ausdrucks ab.
 
 #### network_type
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -267,8 +262,6 @@ Verfügbare Werte: `wifi`, `cellular`, `ethernet` und `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -280,8 +273,6 @@ etwa Mobilfunk oder ein persönlicher Hotspot (auf Apple-Plattformen).
 
 #### network_is_constrained
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients auf Apple-Plattformen unterstützt.
@@ -292,8 +283,6 @@ Trifft zu, wenn sich das Netzwerk im Modus für geringen Datenverbrauch befindet
 
 #### network_interface_address
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -303,8 +292,6 @@ Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
 Gleicht die Adresse der Netzwerkschnittstelle ab (gleiche Werte wie `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 

@@ -53,11 +53,11 @@ UDP over TCP 프로토콜을 활성화합니다.
 
 #### 스트림 형식
 
-| ATYP | address  | port  | length | data     |
+| ATYP | 주소 | 포트 | 길이 | 데이터 |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | 가변 길이 | u16be | u16be  | 가변 길이 |
 
-**ATYP / address / port**: SOCKS 주소 형식을 사용하지만 주소 유형이 다릅니다.
+**ATYP / 주소 / 포트**: SOCKS 주소 형식을 사용하지만 주소 유형이 다릅니다.
 
 | ATYP   | 주소 유형    |
 |--------|--------------|
@@ -71,19 +71,19 @@ UDP over TCP 프로토콜을 활성화합니다.
 
 ##### 요청 형식
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | 주소 | 포트 |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | 가변 길이 | u16be |
 
 **isConnect**: 스트림이 connect 형식을 사용함을 나타내려면 1로, 사용하지 않으려면 0으로 설정합니다.
 
-**ATYP / address / port**: 요청 대상이며, SOCKS 주소 형식을 사용합니다.
+**ATYP / 주소 / 포트**: 요청 대상이며, SOCKS 주소 형식을 사용합니다.
 
 ##### Connect 스트림 형식
 
-| length | data     |
+| 길이 | 데이터 |
 |--------|----------|
-| u16be  | variable |
+| u16be  | 가변 길이 |
 
 ##### 비 Connect 스트림 형식
 

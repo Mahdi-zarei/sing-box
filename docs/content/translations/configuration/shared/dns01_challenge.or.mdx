@@ -31,7 +31,7 @@ title: DNS01 ଚ୍ୟାଲେଞ୍ଜ ଫିଲ୍ଡଗୁଡ଼ିକ
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // ପ୍ରଦାନକାରୀ ଫିଲ୍ଡଗୁଡ଼ିକ
 }
 ```
 
@@ -91,8 +91,6 @@ DNS ପ୍ରଦାନକାରୀ। ପ୍ରଦାନକାରୀ-ନିର�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 STS ଅସ୍ଥାୟୀ କ୍ରେଡେନସିଆଲ୍ ପାଇଁ ସୁରକ୍ଷା ଟୋକେନ୍।
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS ଅସ୍ଥାୟୀ କ୍ରେଡେନସିଆଲ୍ ପାଇଁ ସ�
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 `Zone:Read` ଅନୁମତି ସହ ବୈକଳ୍ପିକ API ଟୋକେନ୍।
 
 ପ୍ରଦାନ କରାଗଲେ, `api_token` କୁ ଏକକ ଜୋନ୍‌ରେ ସୀମିତ କରିବାକୁ ଅନୁମତି ଦିଏ।
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 ```json
 {

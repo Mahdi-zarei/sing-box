@@ -73,12 +73,12 @@ title: Παλαιού τύπου
 
 | RCode             | Περιγραφή             | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Χωρίς σφάλμα`            |
+| `format_error`    | `Σφάλμα μορφής`        |
+| `server_failure`  | `Αποτυχία διακομιστή`      |
+| `name_error`      | `Ανύπαρκτος τομέας` |
+| `not_implemented` | `Δεν έχει υλοποιηθεί`     |
+| `refused`         | `Το ερώτημα απορρίφθηκε`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Tag ενός outbound για τη σύνδεση με τον διακομιστ�
 Αν είναι κενό, χρησιμοποιείται το προεπιλεγμένο outbound.
 
 #### client_subnet
-
-<Callout type="info" title="Από το sing-box 1.9.0" />
 
 Προσθέτει από προεπιλογή σε κάθε ερώτημα μια πρόσθετη εγγραφή OPT `edns0-subnet` με το καθορισμένο πρόθεμα IP.
 

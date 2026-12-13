@@ -22,8 +22,6 @@ title: کنش قانون DNS
 
 </Callout>
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 ### ساختار [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: کنش قانون DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // فیلدهای کنش
 }
 ```
 
@@ -65,7 +63,7 @@ title: کنش قانون DNS
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // پیش‌فرض
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ tag سرور مقصد.
 قوانین race در انتظار ارسال می‌شود؛ پاسخ آن فقط پس از آنکه مشخص شود هیچ‌یک از قوانین race تطبیق نیافته‌اند استفاده می‌شود.
 
 #### strategy
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 <Callout type="error" title="منسوخ‌شده در sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ tag پاسخ ارزیابی‌شده.
 وقتی `method` روی drop تنظیم شده باشد در دسترس نیست.
 
 ### predefined
-
-<Callout type="info" title="از sing-box 1.12.0" />
 
 ```json
 {

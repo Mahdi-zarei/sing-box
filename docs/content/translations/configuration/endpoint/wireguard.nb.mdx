@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 ### Struktur [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-felt
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // Dial-felt
 }
 ```
 
@@ -72,7 +70,7 @@ Tilpasset grensesnittnavn for systemgrensesnitt.
 
 #### mtu
 
-WireGuard MTU.
+MTU for WireGuard-grensesnittet.
 
 `1408` brukes som standard.
 

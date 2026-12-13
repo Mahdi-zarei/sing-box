@@ -23,7 +23,7 @@ title: บิลด์จากซอร์สโค้ด
 ### sing-box 1.9
 
 * Go 1.18.5 - 1.22.x
-* Go 1.20.0 - 1.22.x with tag `with_quic`, or `with_utls` enabled
+* Go 1.20.0 - 1.22.x เมื่อเปิดใช้แท็ก `with_quic` หรือ `with_utls`
 
 ## การบิลด์แบบง่าย [#simple-build]
 
@@ -49,12 +49,12 @@ TAGS="tag_a tag_b" make
 go build -tags "tag_a tag_b" ./cmd/sing-box
 ```
 
-## Build Tag [#build-tags]
+## แท็กบิลด์ [#build-tags]
 
-| Build Tag                          | เปิดใช้งานโดยค่าเริ่มต้น | คำอธิบาย                                                                                                                                                                                                                                                                                                                    |
+| แท็กบิลด์                          | เปิดใช้งานโดยค่าเริ่มต้น | คำอธิบาย                                                                                                                                                                                                                                                                                                                    |
 |------------------------------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `with_quic`                        | ✅     | บิลด์พร้อมการรองรับ QUIC ดู [ทรานสปอร์ต DNS แบบ QUIC และ HTTP3](/configuration/dns/server/), [Inbound Naive](/configuration/inbound/naive/), [Inbound Hysteria](/configuration/inbound/hysteria/), [Outbound Hysteria](/configuration/outbound/hysteria/) และ [V2Ray Transport#QUIC](/configuration/shared/v2ray-transport/#quic) |
-| `with_grpc`                        | ❌    | บิลด์พร้อมการรองรับ gRPC มาตรฐาน ดู [V2Ray Transport#gRPC](/configuration/shared/v2ray-transport/#grpc)                                                                                                                                                                                                                      |
+| `with_quic`                        | ✅     | บิลด์พร้อมการรองรับ QUIC ดู [ทรานสปอร์ต DNS แบบ QUIC และ HTTP3](/configuration/dns/server/), [Inbound Naive](/configuration/inbound/naive/), [Inbound Hysteria](/configuration/inbound/hysteria/), [Outbound Hysteria](/configuration/outbound/hysteria/) และ [การรับส่งข้อมูลของ V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic) |
+| `with_grpc`                        | ❌    | บิลด์พร้อมการรองรับ gRPC มาตรฐาน ดู [การรับส่งข้อมูลของ V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc)                                                                                                                                                                                                                      |
 | `with_dhcp`                        | ✅     | บิลด์พร้อมการรองรับ DHCP ดู [ทรานสปอร์ต DNS แบบ DHCP](/configuration/dns/server/)                                                                                                                                                                                                                                                 |
 | `with_wireguard`                   | ✅     | บิลด์พร้อมการรองรับ WireGuard ดู [outbound WireGuard](/configuration/outbound/wireguard/)                                                                                                                                                                                                                                    |
 | `with_ikev2`                       | ✅     | บิลด์พร้อมการรองรับ IKEv2 ดู [ปลายทางไคลเอนต์ IKEv2](/configuration/endpoint/ikev2-client/), [ปลายทางเซิร์ฟเวอร์ IKEv2](/configuration/endpoint/ikev2-server/) และ [เซิร์ฟเวอร์ DNS แบบ IKEv2](/configuration/dns/server/ikev2/)                                                                                                         |
@@ -70,7 +70,7 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `badlinkname`                      | ✅     | เปิดใช้งานการเข้าถึงฟังก์ชันภายในของไลบรารีมาตรฐานผ่าน `go:linkname`                                                                                                                                                                                                                                                            |
 | `tfogo_checklinkname0`             | ✅     | ระบุว่าการบิลด์ใช้แฟล็กลิงเกอร์ `-checklinkname=0` ต้องใช้ร่วมกับ `badlinkname`                                                                                                                                                                                                                            |
 
-ไม่แนะนำให้เปลี่ยนรายการ build tag เริ่มต้น เว้นแต่คุณจะรู้จริงๆ ว่ากำลังเพิ่มอะไร
+ไม่แนะนำให้เปลี่ยนรายการ แท็กบิลด์ เริ่มต้น เว้นแต่คุณจะรู้จริงๆ ว่ากำลังเพิ่มอะไร
 
 ## แฟล็กลิงเกอร์ [#linker-flags]
 
@@ -78,11 +78,11 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 
 | แฟล็ก                                                       | คำอธิบาย                                                                                                                                                                                                             |
 |-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `-checklinkname=0`                                          | ต้องใช้ร่วมกับ build tag `badlinkname`                                                                                                                                                                     |
+| `-checklinkname=0`                                          | ต้องใช้ร่วมกับ แท็กบิลด์ `badlinkname`                                                                                                                                                                     |
 
 ## สำหรับผู้จัดทำแพ็กเกจดาวน์สตรีม [#for-downstream-packagers]
 
-รายการ build tag เริ่มต้นและแฟล็กลิงเกอร์มีให้เป็นไฟล์ในที่เก็บโค้ด เพื่อให้ผู้จัดทำแพ็กเกจดาวน์สตรีมอ้างอิงได้โดยตรง:
+รายการ แท็กบิลด์ เริ่มต้นและแฟล็กลิงเกอร์มีให้เป็นไฟล์ในที่เก็บโค้ด เพื่อให้ผู้จัดทำแพ็กเกจดาวน์สตรีมอ้างอิงได้โดยตรง:
 
 | ไฟล์ | คำอธิบาย |
 |------|-------------|
@@ -100,30 +100,30 @@ outbound NaiveProxy ต้องใช้การกำหนดค่ากา
 | แพลตฟอร์ม       | สถาปัตยกรรม                                            | โหมด   | ข้อกำหนด                                                    |
 |-----------------|--------------------------------------------------------|--------|-----------------------------------------------------------------|
 | Linux           | amd64, arm64                                           | purego | ไม่มี (ไลบรารีรวมอยู่ในรุ่นเผยแพร่อย่างเป็นทางการ)                    |
-| Linux           | 386, amd64, arm, arm64, mipsle, mips64le, riscv64, loong64 | CGO    | Chromium toolchain, glibc >= 2.31 (loong64: >= 2.36) ขณะรันไทม์ |
-| Linux (musl)    | 386, amd64, arm, arm64, mipsle, riscv64, loong64       | CGO    | Chromium toolchain                                              |
+| Linux           | 386, amd64, arm, arm64, mipsle, mips64le, riscv64, loong64 | CGO    | ชุดเครื่องมือ Chromium, glibc >= 2.31 (loong64: >= 2.36) ขณะรันไทม์ |
+| Linux (musl)    | 386, amd64, arm, arm64, mipsle, riscv64, loong64       | CGO    | ชุดเครื่องมือ Chromium                                              |
 | Windows         | amd64, arm64                                           | purego | ไม่มี (ไลบรารีรวมอยู่ในรุ่นเผยแพร่อย่างเป็นทางการ)                    |
 | แพลตฟอร์ม Apple | *                                                      | CGO    | Xcode                                                           |
 | Android         | *                                                      | CGO    | Android NDK                                                     |
 
 ### Windows
 
-ใช้ tag `with_purego`
+ใช้ แท็ก `with_purego`
 
-สำหรับรุ่นเผยแพร่อย่างเป็นทางการ `libcronet.dll` จะรวมอยู่ในไฟล์บีบอัด สำหรับไบนารีที่บิลด์เอง ให้ดาวน์โหลดจาก [cronet-go releases](https://github.com/sagernet/cronet-go/releases) และวางไว้ในไดเรกทอรีเดียวกับ `sing-box.exe` หรือในไดเรกทอรีที่อยู่ใน `PATH`
+สำหรับรุ่นเผยแพร่อย่างเป็นทางการ `libcronet.dll` จะรวมอยู่ในไฟล์บีบอัด สำหรับไบนารีที่บิลด์เอง ให้ดาวน์โหลดจาก [หน้ารุ่นเผยแพร่ของ cronet-go](https://github.com/sagernet/cronet-go/releases) และวางไว้ในไดเรกทอรีเดียวกับ `sing-box.exe` หรือในไดเรกทอรีที่อยู่ใน `PATH`
 
 ### Linux (purego, เฉพาะ amd64/arm64) [#linux-purego-amd64arm64-only]
 
-ใช้ tag `with_purego`
+ใช้ แท็ก `with_purego`
 
-สำหรับรุ่นเผยแพร่อย่างเป็นทางการ `libcronet.so` จะรวมอยู่ในไฟล์บีบอัด สำหรับไบนารีที่บิลด์เอง ให้ดาวน์โหลดจาก [cronet-go releases](https://github.com/sagernet/cronet-go/releases) และวางไว้ในไดเรกทอรีเดียวกับไบนารี sing-box หรือในพาธไลบรารีของระบบ
+สำหรับรุ่นเผยแพร่อย่างเป็นทางการ `libcronet.so` จะรวมอยู่ในไฟล์บีบอัด สำหรับไบนารีที่บิลด์เอง ให้ดาวน์โหลดจาก [หน้ารุ่นเผยแพร่ของ cronet-go](https://github.com/sagernet/cronet-go/releases) และวางไว้ในไดเรกทอรีเดียวกับไบนารี sing-box หรือในพาธไลบรารีของระบบ
 
 ### Linux (CGO)
 
 ดู [cronet-go](https://github.com/sagernet/cronet-go#linux-build-instructions).
 
 - **บิลด์ glibc**: ต้องใช้ glibc >= 2.31 ขณะรันไทม์
-- **บิลด์ musl**: ใช้ tag `with_musl` ลิงก์แบบสแตติก ไม่มีข้อกำหนดขณะรันไทม์
+- **บิลด์ musl**: ใช้ แท็ก `with_musl` ลิงก์แบบสแตติก ไม่มีข้อกำหนดขณะรันไทม์
 
 ### แพลตฟอร์ม Apple / Android [#apple-platforms--android]
 

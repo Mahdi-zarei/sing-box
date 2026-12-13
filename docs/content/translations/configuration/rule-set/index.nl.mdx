@@ -17,18 +17,14 @@ title: Regelset
 
 </Callout>
 
-<Callout type="info" title="Sinds sing-box 1.8.0" />
-
 ### Structuur [#structure]
 
 <Tabs items={["Inline", "Lokaal bestand", "Extern bestand"]}>
 <Tab value="Inline">
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // optioneel
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Regelset
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // of []
+  "format": "source", // of binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Externe regelsets worden gecachet als `experimental.cache_file.enabled` is inges
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // of []
+  "format": "source", // of binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // of {}
   "update_interval": "",
 
-  // Deprecated
+  // Verouderd
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Meerdere tags conflicteren met `type: inline`.
 
 ### Inline-velden [#inline-fields]
 
-<Callout type="info" title="Sinds sing-box 1.10.0" />
-
 #### rules
 
 **Vereist**
@@ -127,7 +121,7 @@ Optioneel wanneer `path` of `url` de extensie `json` of `srs` gebruikt.
 
 <Callout type="info">
 
-Wordt sinds sing-box 1.10.0 automatisch herladen wanneer het bestand wordt gewijzigd.
+Het bestand wordt bij wijzigingen automatisch opnieuw geladen.
 
 </Callout>
 

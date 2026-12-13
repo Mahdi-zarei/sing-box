@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // متروک
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // متروک
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // ڈائل فیلڈز
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // متروک
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ ClientHello میں سرور کا نام نہ بھیجیں۔
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 حمایت یافتہ کلید تبادلہ میکانزم کا سیٹ۔ فہرست کی ترتیب کو نظر انداز کر دیا جاتا ہے اور Golang کی اندرونی ترجیحی ترتیب استعمال کرتے ہوئے
 اس فہرست میں سے کلید تبادلہ میکانزم منتخب کیے جاتے ہیں۔
 
@@ -353,16 +351,14 @@ base64 فارمیٹ میں سرور سرٹیفکیٹس کے SHA-256 ہیشز ک�
 کسی سرٹیفکیٹ کے لیے SHA-256 ہیش تیار کرنے کے لیے، درج ذیل کمانڈز استعمال کریں:
 
 ```bash
-# For a certificate file
+# سرٹیفکیٹ فائل کے لیے
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ریموٹ سرور سے حاصل کردہ سرٹیفکیٹ کے لیے
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 **صرف کلائنٹ**
 
@@ -371,16 +367,14 @@ base64 فارمیٹ میں سرور سرٹیفکیٹ پبلک کلیدوں کے 
 کسی سرٹیفکیٹ کی پبلک کلید کے لیے SHA-256 ہیش تیار کرنے کے لیے، درج ذیل کمانڈز استعمال کریں:
 
 ```bash
-# For a certificate file
+# سرٹیفکیٹ فائل کے لیے
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ریموٹ سرور سے حاصل کردہ سرٹیفکیٹ کے لیے
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 **صرف کلائنٹ**
 
@@ -388,23 +382,17 @@ PEM فارمیٹ میں کلائنٹ سرٹیفکیٹ چین لائن ایرے۔
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف کلائنٹ**
 
 PEM فارمیٹ میں کلائنٹ سرٹیفکیٹ چین کا پاتھ۔
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف کلائنٹ**
 
 PEM فارمیٹ میں کلائنٹ نجی کلید لائن ایرے۔
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 **صرف کلائنٹ**
 
@@ -430,8 +418,6 @@ PEM فارمیٹ میں سرور نجی کلید کا پاتھ۔
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف سرور**
 
 استعمال کرنے کے لیے کلائنٹ توثیق کی قسم۔
@@ -449,15 +435,11 @@ PEM فارمیٹ میں سرور نجی کلید کا پاتھ۔
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف سرور**
 
 PEM فارمیٹ میں کلائنٹ سرٹیفکیٹ چین لائن ایرے۔
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 **صرف سرور**
 
@@ -481,8 +463,6 @@ base64 فارمیٹ میں کلائنٹ سرٹیفکیٹس کے SHA-256 ہیشز
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف سرور**
 
 base64 فارمیٹ میں کلائنٹ سرٹیفکیٹ پبلک کلیدوں کے SHA-256 ہیشز کی فہرست۔
@@ -490,16 +470,14 @@ base64 فارمیٹ میں کلائنٹ سرٹیفکیٹ پبلک کلیدوں �
 کسی سرٹیفکیٹ کی پبلک کلید کے لیے SHA-256 ہیش تیار کرنے کے لیے، درج ذیل کمانڈز استعمال کریں:
 
 ```bash
-# For a certificate file
+# سرٹیفکیٹ فائل کے لیے
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ریموٹ سرور سے حاصل کردہ سرٹیفکیٹ کے لیے
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX صرف اس وقت کارکردگی بہتر بنا سکتا ہے جب `
 کرنل TLS ٹرانسمٹ حمایت فعال کریں۔
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 سے" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ PEM فارمیٹ میں ECH کنفیگریشن کا پاتھ۔
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 **صرف کلائنٹ**
 
 ECH HTTPS ریکارڈ کیوریز کے لیے استعمال ہونے والے ڈومین نام کو اوور رائیڈ کرتا ہے۔
@@ -696,8 +670,6 @@ ECH HTTPS ریکارڈ کیوریز کے لیے استعمال ہونے والے
 خالی ہونے پر کیوریز کے لیے `server_name` استعمال ہوتا ہے۔
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 **صرف کلائنٹ**
 
@@ -717,8 +689,6 @@ Linux، Apple پلیٹ فارمز اور (ایڈمنسٹریٹر اختیارا�
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 **صرف کلائنٹ**
 
 وہ فال بیک قدر جو اس وقت استعمال ہوتی ہے جب TLS سیگمنٹیشن خودکار طور پر انتظار کے وقت کا تعین نہ کر سکے۔
@@ -726,8 +696,6 @@ Linux، Apple پلیٹ فارمز اور (ایڈمنسٹریٹر اختیارا�
 ڈیفالٹ طور پر `500ms` استعمال ہوتا ہے۔
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 **صرف کلائنٹ**
 

@@ -35,10 +35,10 @@ title: Tindakan Peraturan
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // lalai
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Medan route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Lihat medan `route-options` di bawah.
 
 ### bypass
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux dengan `auto_redirect` didayakan.
@@ -69,7 +67,7 @@ Hanya disokong pada Linux dengan `auto_redirect` didayakan.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Medan route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Lihat medan `route-options` di bawah.
 
 <Callout type="info" title="Perubahan dalam sing-box 1.13.0">
 
-Sejak sing-box 1.13.0, anda boleh menolak (atau membalas terus) permintaan gema ICMP (ping) menggunakan tindakan `reject`.
+Anda boleh menolak (atau membalas terus) permintaan gema ICMP (ping) menggunakan tindakan `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // lalai
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Jika tiada protokol dihidu, port berikut akan dikenali sebagai protokol secara l
 
 #### tls_fragment
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Pecahkan jabat tangan TLS untuk memintas tembok api.
 
 Ciri ini bertujuan memintas tembok api ringkas berasaskan **pemadanan paket teks biasa**
@@ -238,15 +234,11 @@ kerana sasaran dianggap setempat atau berada di belakang proksi lutsinar.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Nilai sandaran yang digunakan apabila pembahagian TLS tidak dapat menentukan masa menunggu secara automatik.
 
 `500ms` digunakan secara lalai.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Pecahkan jabat tangan TLS kepada beberapa rekod TLS untuk memintas tembok api.
 
@@ -329,8 +321,6 @@ Strategi penyelesaian DNS, nilai yang tersedia ialah: `prefer_ipv4`, `prefer_ipv
 
 #### disable_cache
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Nyahaktifkan cache dan penyimpanan cache dalam pertanyaan ini.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Nyahaktifkan cache dan penyimpanan cache dalam pertanyaan ini.
 Nyahaktifkan pengcachean DNS optimistik dalam pertanyaan ini.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Tulis semula TTL dalam respons DNS.
 
@@ -354,8 +342,6 @@ Tulis ganti tamat masa pertanyaan DNS untuk carian ini.
 Akan menulis ganti `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Tambahkan rekod tambahan OPT `edns0-subnet` dengan awalan IP yang ditentukan pada setiap pertanyaan secara lalai.
 

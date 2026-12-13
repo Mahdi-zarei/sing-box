@@ -737,7 +737,7 @@ DNS नियम आयटमसोबत यापुढे सुसंगत 
         "domain": [
           "example.com"
         ],
-        // other rules
+        // इतर नियम
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -981,11 +981,11 @@ DNS नियम आयटमसोबत यापुढे सुसंगत 
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // किंवा "domain_resolver": "local",
     }
   ],
 
-  // or
+  // किंवा
 
   "route": {
     "default_domain_resolver": {
@@ -1271,7 +1271,7 @@ direct आउटबाउंडमधील गंतव्य ओव्हर�
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // किंवा route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1487,7 +1487,7 @@ sing-box 1.9.0 मुळे QueryFullProcessImageNameW Win32 पाथ (उद�
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // डीफॉल्ट मूल्य
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1505,7 +1505,7 @@ sing-box 1.9.0 मुळे QueryFullProcessImageNameW Win32 पाथ (उद�
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // डीफॉल्ट मूल्य
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1601,7 +1601,7 @@ sing-box 1.9.0 मुळे QueryFullProcessImageNameW Win32 पाथ (उद�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // नियम संचाची कॅश सेव्ह करण्यासाठी आवश्यक
     }
   }
 }
@@ -1671,7 +1671,7 @@ sing-box 1.9.0 मुळे QueryFullProcessImageNameW Win32 पाथ (उद�
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // नियम संचाची कॅश सेव्ह करण्यासाठी आवश्यक
     }
   }
 }

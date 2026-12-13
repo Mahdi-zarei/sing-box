@@ -52,7 +52,7 @@ title: TLS
 
 </Callout>
 
-### Inbound
+### Inkomend [#inbound]
 
 ```json
 {
@@ -122,7 +122,7 @@ title: TLS
 }
 ```
 
-### Outbound
+### Uitgaand [#outbound]
 
 ```json
 {
@@ -313,8 +313,6 @@ Als dit leeg is, wordt een veilige standaardlijst gebruikt. De standaard-cipher-
 
 #### curve_preferences
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 Verzameling ondersteunde mechanismen voor sleuteluitwisseling. De volgorde van de lijst wordt genegeerd en de mechanismen worden
 uit deze lijst gekozen volgens een interne voorkeursvolgorde van Golang.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen client**
 
 Lijst met SHA-256-hashes van de publieke sleutels van servercertificaten, in base64-indeling.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen client**
 
 Array met regels van de certificaatketen van de client, in PEM-indeling.
 
 #### client_certificate_path
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 **Alleen client**
 
@@ -396,15 +388,11 @@ Het pad naar de certificaatketen van de client, in PEM-indeling.
 
 #### client_key
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen client**
 
 Array met regels van de privésleutel van de client, in PEM-indeling.
 
 #### client_key_path
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 **Alleen client**
 
@@ -430,8 +418,6 @@ Het pad naar de privésleutel van de server, in PEM-indeling.
 
 #### client_authentication
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen server**
 
 Het type clientverificatie dat wordt gebruikt.
@@ -449,15 +435,11 @@ Als deze optie is ingesteld op `verify-if-given` of `require-and-verify`, is een
 
 #### client_certificate
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen server**
 
 Array met regels van de certificaatketen van de client, in PEM-indeling.
 
 #### client_certificate_path
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 **Alleen server**
 
@@ -481,8 +463,6 @@ De hash wordt berekend over het volledige DER-gecodeerde certificaat, zie [certi
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen server**
 
 Lijst met SHA-256-hashes van de publieke sleutels van clientcertificaten, in base64-indeling.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX kan de prestaties alleen verbeteren als `splice(2)` beschikbaar is (beid
 Schakel ondersteuning voor TLS-verzending in de kernel in.
 
 #### kernel_rx
-
-<Callout type="info" title="Sinds sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ Als dit leeg is, wordt geprobeerd deze via DNS te laden.
 
 #### query_server_name
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
-
 **Alleen client**
 
 Overschrijft de domeinnaam die voor query’s naar ECH-HTTPS-records wordt gebruikt.
@@ -696,8 +670,6 @@ Overschrijft de domeinnaam die voor query’s naar ECH-HTTPS-records wordt gebru
 Als dit leeg is, wordt `server_name` voor de query’s gebruikt.
 
 #### fragment
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 **Alleen client**
 
@@ -717,8 +689,6 @@ omdat het doel dan als lokaal of achter een transparante proxy wordt beschouwd.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Sinds sing-box 1.12.0" />
-
 **Alleen client**
 
 De terugvalwaarde die wordt gebruikt als TLS-segmentatie de wachttijd niet automatisch kan bepalen.
@@ -726,8 +696,6 @@ De terugvalwaarde die wordt gebruikt als TLS-segmentatie de wachttijd niet autom
 Standaard wordt `500ms` gebruikt.
 
 #### record_fragment
-
-<Callout type="info" title="Sinds sing-box 1.12.0" />
 
 **Alleen client**
 
@@ -801,7 +769,7 @@ De te gebruiken ACME-CA-provider.
 
 | Waarde                  | Provider      |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (standaard) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Aangepast     |
 

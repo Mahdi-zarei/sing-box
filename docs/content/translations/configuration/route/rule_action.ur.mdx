@@ -35,10 +35,10 @@ title: اصول ایکشن
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ڈیفالٹ
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options فیلڈز
 }
 ```
 
@@ -56,8 +56,6 @@ title: اصول ایکشن
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
-
 <Callout type="info">
 
 صرف `auto_redirect` فعال والے Linux پر حمایت یافتہ۔
@@ -69,7 +67,7 @@ title: اصول ایکشن
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options فیلڈز
 }
 ```
 
@@ -94,14 +92,14 @@ title: اصول ایکشن
 
 <Callout type="info" title="sing-box 1.13.0 میں تبدیلیاں">
 
-sing-box 1.13.0 سے، آپ `reject` ایکشن استعمال کرتے ہوئے ICMP ایکو (پنگ) درخواستوں کو مسترد (یا براہ راست جواب) کر سکتے ہیں۔
+آپ `reject` ایکشن استعمال کرتے ہوئے ICMP ایکو (پنگ) درخواستوں کو مسترد (یا براہ راست جواب) کر سکتے ہیں۔
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ڈیفالٹ
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ UDP کنکشنز کے لیے ٹائم آؤٹ۔
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 فائر والز کو بائی پاس کرنے کے لیے TLS ہینڈ شیکس کو ٹکڑوں میں تقسیم کریں۔
 
 یہ خصوصیت **سادہ متن پیکٹ میچنگ** پر مبنی سادہ فائر والز کو بائی پاس کرنے کے لیے ہے،
@@ -238,15 +234,11 @@ Linux، Apple پلیٹ فارمز اور (ایڈمنسٹریٹر اختیارا�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 وہ فال بیک قدر جو اس وقت استعمال ہوتی ہے جب TLS سیگمنٹیشن خودکار طور پر انتظار کے وقت کا تعین نہ کر سکے۔
 
 ڈیفالٹ طور پر `500ms` استعمال ہوتا ہے۔
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 فائر والز کو بائی پاس کرنے کے لیے TLS ہینڈ شیک کو متعدد TLS ریکارڈز میں تقسیم کریں۔
 
@@ -328,8 +320,6 @@ DNS حل کی حکمت عملی، دستیاب اقدار یہ ہیں: `prefer_i
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 سے" />
-
 اس کیوری میں کیش اور کیش محفوظ کرنا غیر فعال کریں۔
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ DNS حل کی حکمت عملی، دستیاب اقدار یہ ہیں: `prefer_i
 اس کیوری میں پرامید DNS کیشنگ غیر فعال کریں۔
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 DNS جوابات میں TTL دوبارہ لکھیں۔
 
@@ -353,8 +341,6 @@ DNS جوابات میں TTL دوبارہ لکھیں۔
 `dns.timeout` کو اوور رائیڈ کرے گا۔
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 سے" />
 
 ڈیفالٹ طور پر ہر کیوری میں متعین IP پریفکس کے ساتھ ایک `edns0-subnet` OPT اضافی ریکارڈ شامل کریں۔
 

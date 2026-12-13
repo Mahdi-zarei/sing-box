@@ -17,18 +17,14 @@ title: Zestaw reguł
 
 </Callout>
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 ### Struktura [#structure]
 
 <Tabs items={["Wbudowany", "Plik lokalny", "Plik zdalny"]}>
 <Tab value="Wbudowany">
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // opcjonalnie
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Zestaw reguł
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // lub []
+  "format": "source", // lub binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Zdalny zestaw reguł będzie buforowany, jeśli włączono `experimental.cache_f
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // lub []
+  "format": "source", // lub binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // lub {}
   "update_interval": "",
 
-  // Deprecated
+  // Przestarzałe
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Wiele tagów koliduje z `type: inline`.
 
 ### Pola wbudowane [#inline-fields]
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 #### rules
 
 **Wymagane**
@@ -127,7 +121,7 @@ Opcjonalne, gdy `path` lub `url` używa rozszerzenia `json` lub `srs`.
 
 <Callout type="info">
 
-Od sing-box 1.10.0 plik będzie automatycznie przeładowywany po jego zmodyfikowaniu.
+Plik będzie automatycznie przeładowywany po jego zmodyfikowaniu.
 
 </Callout>
 

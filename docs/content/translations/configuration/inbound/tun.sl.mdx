@@ -99,6 +99,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // Polja UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Podprto samo v sistemih Linux, Windows in macOS.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Zastarelo
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ potrebne, če je lastnik imenskega prostora trenutni uporabnik.
 V sporu s `platform`.
 
 #### address
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 Predpona IPv4 in IPv6 za vmesnik tun.
 
@@ -330,8 +329,6 @@ GSO nima prednosti za scenarije prosojnega proxyja, je opuščen, ne deluje več
 
 </Callout>
 
-<Callout type="info" title="Od različice sing-box 1.8.0" />
-
 <Callout type="info">
 
 Podprto samo v sistemu Linux z omogočenim `auto_route`.
@@ -364,23 +361,17 @@ Privzeto ima VPN prednost pred tun. Da bo tun potekal prek VPN, omogočite `rout
 
 #### iproute2_table_index
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 Indeks tabele Linux iproute2, ki ga ustvari `auto_route`.
 
 Privzeto se uporablja `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 Začetni indeks pravila Linux iproute2, ki ga ustvari `auto_route`.
 
 Privzeto se uporablja `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ V sporu z `route.default_mark` in `[dialOptions].routing_mark`.
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 Vhodna oznaka povezave, ki jo uporablja `auto_redirect`.
 
 Privzeto se uporablja `0x2023` (`0x400000` v sistemu Android).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 Izhodna oznaka povezave, ki jo uporablja `auto_redirect`.
 
@@ -423,23 +410,17 @@ Privzeto se uporablja `0x2024` (`0x200000` v sistemu Android).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 Oznaka ponastavitve povezave, ki jo uporablja predhodno ujemanje `auto_redirect`.
 
 Privzeto se uporablja `0x2025` (`0x600000` v sistemu Android).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 Številka NFQueue, ki jo uporablja predhodno ujemanje `auto_redirect`.
 
 Privzeto se uporablja `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="Od različice sing-box 1.12.18" />
 
 Indeks nadomestnega pravila Linux iproute2, ki ga ustvari `auto_redirect`.
 
@@ -449,8 +430,6 @@ in usmeri promet v tabelo sing-box samo, če v sistemskih tabelah ni najdene nob
 Privzeto se uporablja `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="Od različice sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Takšen promet običajno ustvarjajo sistemi Apple.
 Ko je omogočeno, bodo povezave MPTCP obšle sing-box in se povezale neposredno; sicer bodo privzeto zavrnjene, da se preprečijo napake.
 
 #### loopback_address
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 Povratni naslovi povzročijo, da se povezave TCP na določeni naslov povežejo na izvorni naslov.
 
@@ -496,8 +473,6 @@ V določenih primerih lahko nekaterim aplikacijam Windows (na primer VirtualBox)
 
 #### route_address
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 Uporabi poti po meri namesto privzetih, ko je omogočeno `auto_route`.
 
 #### inet4_route_address
@@ -521,8 +496,6 @@ Uporabi poti po meri namesto privzetih, ko je omogočeno `auto_route`.
 Uporabi poti po meri namesto privzetih, ko je omogočeno `auto_route`.
 
 #### route_exclude_address
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 Izključi poti po meri, ko je omogočeno `auto_route`.
 
@@ -551,8 +524,6 @@ Izključi poti po meri, ko je omogočeno `auto_route`.
 <Tabs items={["Z omogočenim auto_redirect", "Brez omogočenega auto_redirect"]}>
 <Tab value="Z omogočenim auto_redirect">
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podprto samo v sistemu Linux in zahteva omogočeni `auto_route` ter `auto_redirect`.
@@ -566,8 +537,6 @@ V sporu z `route.default_mark` in `[dialOptions].routing_mark`.
 
 </Tab>
 <Tab value="Brez omogočenega auto_redirect">
-
-<Callout type="info" title="Od različice sing-box 1.11.0" />
 
 Doda pravila ciljnih IP CIDR v navedenih naborih pravil med poti, kar je enakovredno dodajanju v `route_address`.
 Neujemajoči se promet bo obšel poti sing-box.
@@ -584,8 +553,6 @@ sicer pa deluje brez težav v vseh odjemalcih ukazne vrstice ter grafičnih odje
 <Tabs items={["Z omogočenim auto_redirect", "Brez omogočenega auto_redirect"]}>
 <Tab value="Z omogočenim auto_redirect">
 
-<Callout type="info" title="Od različice sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podprto samo v sistemu Linux in zahteva omogočeni `auto_route` ter `auto_redirect`.
@@ -597,8 +564,6 @@ Ujemajoči se promet bo obšel poti sing-box.
 
 </Tab>
 <Tab value="Brez omogočenega auto_redirect">
-
-<Callout type="info" title="Od različice sing-box 1.11.0" />
 
 Doda pravila ciljnih IP CIDR v navedenih naborih pravil med poti, kar je enakovredno dodajanju v `route_exclude_address`.
 Ujemajoči se promet bo obšel poti sing-box.
@@ -612,7 +577,7 @@ sicer pa deluje brez težav v vseh odjemalcih ukazne vrstice ter grafičnih odje
 
 #### endpoint_independent_nat
 
-Ta možnost od različice sing-box 1.11.0 nima več učinka in jo lahko odstranite iz konfiguracije.
+Ta možnost nima več učinka in jo lahko odstranite iz konfiguracije.
 
 Od različice sing-box 1.14.0 uporabite [Polja UDP NAT](/configuration/shared/udp-nat/)
 za prilagoditev vedenja preslikave in filtriranja.

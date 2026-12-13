@@ -71,7 +71,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
 
 ### ಚೀನೀ ಬಳಕೆದಾರರಿಗಾಗಿ ಮೂಲ TUN ಬಳಕೆ [#basic-tun-usage-for-chinese-users]
 
-<Tabs items={["IPv4 ಮಾತ್ರ", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["IPv4 ಮಾತ್ರ", "IPv4 ಮತ್ತು IPv6", "FakeIP"]}>
 <Tab value="IPv4 ಮಾತ್ರ">
 
 ```json
@@ -96,7 +96,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ನಲ್ಲಿ
       "strict_route": true
     }
   ],
@@ -128,7 +128,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 ಮತ್ತು IPv6">
 
 ```json
 {
@@ -151,7 +151,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ನಲ್ಲಿ
       "strict_route": true
     }
   ],
@@ -222,7 +222,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux ನಲ್ಲಿ
       "strict_route": true
     }
   ],
@@ -371,7 +371,7 @@ HTTP ಆಧಾರಿತವಲ್ಲದ ಹಲವು TCP ಕ್ಲೈಂಟ್‌
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // ಚೀನಾದಲ್ಲಿರುವ ಯಾವುದೇ ಕ್ಲೈಂಟ್‌ನ IP ವಿಳಾಸ
       }
     ]
   },

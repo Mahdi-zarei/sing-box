@@ -2,11 +2,15 @@
 title: CCM
 ---
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
+<Callout type="error" title="Pašalinta sing-box 1.14.10 versijoje">
+
+CCM paslauga buvo pašalinta sing-box 1.14.10 versijoje. Toks naudojimas neturi jokios vertės; vietoj jo naudokite ADE. Ši paslauga jau seniai negali tinkamai veikti ir kelia riziką.
+
+</Callout>
 
 CCM (Claude Code Multiplexer) paslauga yra tankinimo paslauga, leidžianti nuotoliniu būdu pasiekti savo vietinę Claude Code prenumeratą naudojant pasirinktinius žetonus.
 
-Ji atlieka OAuth autentifikavimą su Claude API jūsų vietiniame kompiuteryje, kartu leisdama nuotoliniam Claude Code autentifikuotis naudojant Auth Tokens per `ANTHROPIC_AUTH_TOKEN` aplinkos kintamąjį.
+Ji atlieka OAuth autentifikavimą su Claude API jūsų vietiniame kompiuteryje, kartu leisdama nuotoliniam Claude Code autentifikuotis naudojant autentifikavimo prieigos raktus per `ANTHROPIC_AUTH_TOKEN` aplinkos kintamąjį.
 
 ### Struktūra [#structure]
 
@@ -14,7 +18,7 @@ Ji atlieka OAuth autentifikavimą su Claude API jūsų vietiniame kompiuteryje, 
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Listen laukai
 
   "credential_path": "",
   "usages_path": "",

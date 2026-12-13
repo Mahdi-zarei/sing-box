@@ -205,7 +205,7 @@ title: Routningsregel
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Föråldrat
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Avlyssnat protokoll, se [Protokollavlyssning](/configuration/route/sniff/) för 
 
 #### client
 
-<Callout type="info" title="Sedan sing-box 1.10.0" />
-
 Avlyssnad klienttyp, se [Protokollavlyssning](/configuration/route/sniff/) för mer information.
 
 #### network
 
 <Callout type="info" title="Ändringar i sing-box 1.13.0">
 
-Sedan sing-box 1.13.0 kan du matcha ICMP-ekobegäranden (ping) via den nya nätverkstypen `icmp`.
+Du kan matcha ICMP-ekobegäranden (ping) via den nya nätverkstypen `icmp`.
 
 Sådan trafik kommer från `TUN`-, `WireGuard`- och `Tailscale`-inbounds och kan routas till `Direct`-, `WireGuard`- och `Tailscale`-outbounds.
 
@@ -337,8 +335,6 @@ Matcha käll-IP-CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 Matcha icke-publik IP-adress.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Matcha icke-publik IP-adress.
 Matcha IP-CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Sedan sing-box 1.8.0" />
 
 Matcha icke-publik käll-IP-adress.
 
@@ -388,8 +382,6 @@ Stöds endast på Linux, Windows och macOS.
 Matcha processökväg.
 
 #### process_path_regex
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Matcha Clash-läge.
 
 #### network_type
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -449,8 +439,6 @@ Tillgängliga värden: `wifi`, `cellular`, `ethernet` och `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -462,8 +450,6 @@ t.ex. mobilnät eller internetdelning (på Apple-plattformar).
 
 #### network_is_constrained
 
-<Callout type="info" title="Sedan sing-box 1.11.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Apple-plattformar.
@@ -473,8 +459,6 @@ Stöds endast i grafiska klienter på Apple-plattformar.
 Matcha om nätverket är i läget Låg dataförbrukning.
 
 #### interface_address
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Matcha gränssnittsadress.
 
 #### network_interface_address
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 <Callout type="info">
 
 Stöds endast i grafiska klienter på Android och Apple-plattformar.
@@ -497,8 +479,6 @@ Stöds endast i grafiska klienter på Android och Apple-plattformar.
 Matchar adress för nätverksgränssnitt (samma värden som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Matcha Wi-Fi-BSSID.
 Se [Wi-Fi-status](/configuration/shared/wifi-state/) för mer information.
 
 #### preferred_by
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 Matcha föredragna rutter för angivna outbounds.
 
@@ -592,13 +570,9 @@ Matcha källenhetens värdnamn från DHCP-leaser.
 
 #### rule_set
 
-<Callout type="info" title="Sedan sing-box 1.8.0" />
-
 Matcha [regeluppsättning](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Sedan sing-box 1.8.0" />
 
 <Callout type="error" title="Föråldrat i sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Matcha [regeluppsättning](/configuration/route/#rule_set).
 Låt `ip_cidr` i regeluppsättningar matcha käll-IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Sedan sing-box 1.10.0" />
 
 Låt `ip_cidr` i regeluppsättningar matcha käll-IP.
 

@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
-
 DERP ਸੇਵਾ ਇੱਕ Tailscale DERP ਸਰਵਰ ਹੈ, ਜੋ [derper](https://pkg.go.dev/tailscale.com/cmd/derper) ਵਰਗਾ ਹੈ।
 
 ### ਢਾਂਚਾ [#structure]
@@ -12,7 +10,7 @@ DERP ਸੇਵਾ ਇੱਕ Tailscale DERP ਸਰਵਰ ਹੈ, ਜੋ [derper](
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // ਲਿਸਨ ਫ਼ੀਲਡ
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper ਸੰਰਚਨਾ ਫ਼ਾਈਲ ਪਾਥ।
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP ਕਲਾਇੰਟ ਫ਼ੀਲਡ
 }
 ```
 
@@ -99,7 +97,7 @@ Derper ਸੰਰਚਨਾ ਫ਼ਾਈਲ ਪਾਥ।
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ਡਾਇਲ ਫ਼ੀਲਡ
 }
 ```
 
@@ -109,7 +107,7 @@ Derper ਸੰਰਚਨਾ ਫ਼ਾਈਲ ਪਾਥ।
 - `server_port`: **ਲੋੜੀਂਦਾ** DERP ਸਰਵਰ ਪੋਰਟ।
 - `host`: ਕਸਟਮ DERP ਹੋਸਟਨਾਮ।
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/)
+- `ਡਾਇਲ ਫ਼ੀਲਡ`: [ਡਾਇਲ ਫ਼ੀਲਡ](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN ਸਰਵਰ ਸੁਣਨ ਦੇ ਵਿਕਲਪ।
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // ਲਿਸਨ ਫ਼ੀਲਡ
 }
 ```
 
@@ -138,7 +136,7 @@ STUN ਸਰਵਰ ਸੁਣਨ ਦੇ ਵਿਕਲਪ।
 - `enabled`: **ਲੋੜੀਂਦਾ** STUN ਸਰਵਰ ਸਮਰੱਥ ਕਰੋ।
 - `listen`: **ਲੋੜੀਂਦਾ** STUN ਸਰਵਰ ਸੁਣਨ ਵਾਲਾ ਪਤਾ, ਡਿਫ਼ੌਲਟ `::`।
 - `listen_port`: **ਲੋੜੀਂਦਾ** STUN ਸਰਵਰ ਸੁਣਨ ਵਾਲਾ ਪੋਰਟ, ਡਿਫ਼ੌਲਟ `3478`।
-- `other Listen Fields`: [ਲਿਸਨ ਫ਼ੀਲਡ](/configuration/shared/listen/)
+- `ਹੋਰ ਲਿਸਨ ਫ਼ੀਲਡ`: [ਲਿਸਨ ਫ਼ੀਲਡ](/configuration/shared/listen/)
 
 `stun` ਮੁੱਲ ਨੂੰ `__PORT__` ਨੰਬਰ 'ਤੇ ਸੈੱਟ ਕਰਨਾ ਇਹ ਸੰਰਚਿਤ ਕਰਨ ਦੇ ਬਰਾਬਰ ਹੈ:
 

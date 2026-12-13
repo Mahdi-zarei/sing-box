@@ -55,13 +55,13 @@ title: டயல் புலங்கள்
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // அல்லது {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // வழக்கொழிந்தது
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: டயல் புலங்கள்
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 <Callout type="info">
 
 Linux இல் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -124,8 +122,6 @@ netfilter ரூட்டிங் குறியை அமை.
 கேட்பாளர் முகவரியை மீண்டும் பயன்படுத்து.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 முதல்" />
 
 <Callout type="info">
 
@@ -159,13 +155,11 @@ TCP Multi Path ஐ இயக்கு.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
-
 TCP keep alive ஐ முடக்கு.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 முதல்">
+<Callout type="info">
 
 இயல்புநிலை மதிப்பு `10m` இலிருந்து `5m` ஆக மாற்றப்பட்டது.
 
@@ -176,8 +170,6 @@ TCP keep alive தொடக்கக் காலம்.
 இயல்புநிலையாக `5m` பயன்படுத்தப்படும்.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 முதல்" />
 
 TCP keep alive இடைவெளி.
 
@@ -214,8 +206,6 @@ UDP துண்டாக்கலை இயக்கு.
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 `auto_detect_interface` இயக்கப்பட்ட Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -236,8 +226,6 @@ fallback க்கு, விருப்ப இடைமுகங்கள் �
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 `auto_detect_interface` இயக்கப்பட்ட Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -252,8 +240,6 @@ fallback க்கு, விருப்ப இடைமுகங்கள் �
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
-
 <Callout type="info">
 
 `auto_detect_interface` இயக்கப்பட்ட Android மற்றும் Apple இயங்குதளங்களின் வரைகலை கிளையன்ட்களில் மட்டுமே ஆதரிக்கப்படுகிறது.
@@ -265,8 +251,6 @@ fallback க்கு, விருப்ப இடைமுகங்கள் �
 இயல்புநிலையாக விருப்ப பிணையங்களைத் தவிர பிற அனைத்து பிணையங்களும் பயன்படுத்தப்படும்.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 முதல்" />
 
 <Callout type="info">
 

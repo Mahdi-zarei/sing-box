@@ -99,6 +99,7 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-kentät
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Tuettu vain Linuxissa, Windowsissa ja macOS:ssä.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Vanhentunut
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -250,8 +251,6 @@ vaadita, jos nimiavaruus kuuluu nykyiselle käyttäjälle.
 Ristiriidassa kentän `platform` kanssa.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 IPv4- ja IPv6-etuliite TUN-liitännälle.
 
@@ -330,8 +329,6 @@ GSO:sta ei ole hyötyä läpinäkyvän välityspalvelimen käytössä; se on van
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Linuxissa, kun `auto_route` on käytössä.
@@ -364,23 +361,17 @@ Oletuksena VPN on ensisijainen TUN:iin nähden. Jos haluat TUN-liikenteen kulkev
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 `auto_route`-asetuksen generoima Linuxin iproute2-taulukkoindeksi.
 
 Oletuksena käytetään arvoa `2022`.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 `auto_route`-asetuksen generoima Linuxin iproute2-sääntöjen aloitusindeksi.
 
 Oletuksena käytetään arvoa `9000`.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -407,15 +398,11 @@ Ristiriidassa kenttien `route.default_mark` ja `[dialOptions].routing_mark` kans
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 `auto_redirect`-asetuksen käyttämä yhteyden tulomerkintä.
 
 Oletuksena käytetään arvoa `0x2023` (Androidissa `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 `auto_redirect`-asetuksen käyttämä yhteyden lähtömerkintä.
 
@@ -423,23 +410,17 @@ Oletuksena käytetään arvoa `0x2024` (Androidissa `0x200000`).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 `auto_redirect`-esitäsmäyksen käyttämä yhteyden nollausmerkintä.
 
 Oletuksena käytetään arvoa `0x2025` (Androidissa `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 `auto_redirect`-esitäsmäyksen käyttämä NFQueue-numero.
 
 Oletuksena käytetään arvoa `100`.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18:sta alkaen" />
 
 `auto_redirect`-asetuksen generoima Linuxin iproute2-varasääntöindeksi.
 
@@ -449,8 +430,6 @@ ja se reitittää liikenteen sing-box-taulukkoon vain, jos järjestelmän tauluk
 Oletuksena käytetään arvoa `32768`.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 <Callout type="info">
 
@@ -465,8 +444,6 @@ Tällaista liikennettä tuottavat yleensä Apple-järjestelmät.
 Kun valinta on käytössä, MPTCP-yhteydet ohittavat sing-boxin ja yhdistävät suoraan; muuten ne hylätään oletuksena virheiden välttämiseksi.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 Silmukkaosoitteet (loopback) saavat määritettyyn osoitteeseen suuntautuvat TCP-yhteydet yhdistämään takaisin lähdeosoitteeseen.
 
@@ -496,8 +473,6 @@ Tämä voi joissakin tilanteissa estää joidenkin Windows-sovellusten (kuten Vi
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 Käytä mukautettuja reittejä oletusreittien sijaan, kun `auto_route` on käytössä.
 
 #### inet4_route_address
@@ -521,8 +496,6 @@ Käytä mukautettuja reittejä oletusreittien sijaan, kun `auto_route` on käyt�
 Käytä mukautettuja reittejä oletusreittien sijaan, kun `auto_route` on käytössä.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
 
 Jätä mukautetut reitit pois, kun `auto_route` on käytössä.
 
@@ -553,8 +526,6 @@ Jätä mukautetut reitit pois, kun `auto_route` on käytössä.
 <Tabs items={["Kun auto_redirect on käytössä", "Ilman auto_redirect-asetusta"]}>
 <Tab value="Kun auto_redirect on käytössä">
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Linuxissa, ja vaatii asetusten `auto_route` ja `auto_redirect` käyttöönoton.
@@ -568,8 +539,6 @@ Ristiriidassa kenttien `route.default_mark` ja `[dialOptions].routing_mark` kans
 
 </Tab>
 <Tab value="Ilman auto_redirect-asetusta">
-
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
 
 Lisää määritettyjen sääntöjoukkojen kohde-IP:n CIDR-säännöt reitteihin, mikä vastaa niiden lisäämistä kenttään `route_address`.
 Täsmäämätön liikenne ohittaa sing-boxin reitit.
@@ -586,8 +555,6 @@ mutta muutoin se toimii hyvin kaikissa komentoriviasiakkaissa sekä Linuxin ja W
 <Tabs items={["Kun auto_redirect on käytössä", "Ilman auto_redirect-asetusta"]}>
 <Tab value="Kun auto_redirect on käytössä">
 
-<Callout type="info" title="sing-box 1.10.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Linuxissa, ja vaatii asetusten `auto_route` ja `auto_redirect` käyttöönoton.
@@ -599,8 +566,6 @@ Täsmäävä liikenne ohittaa sing-boxin reitit.
 
 </Tab>
 <Tab value="Ilman auto_redirect-asetusta">
-
-<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
 
 Lisää määritettyjen sääntöjoukkojen kohde-IP:n CIDR-säännöt pois jätettyihin reitteihin, mikä vastaa niiden lisäämistä kenttään `route_exclude_address`.
 Täsmäävä liikenne ohittaa sing-boxin reitit.
@@ -614,7 +579,7 @@ mutta muutoin se toimii hyvin kaikissa komentoriviasiakkaissa sekä Linuxin ja W
 
 #### endpoint_independent_nat
 
-Tällä valinnalla ei ole ollut vaikutusta sing-box 1.11.0:sta alkaen, ja sen voi poistaa määrityksestä.
+Tällä valinnalla ei ole vaikutusta, ja sen voi poistaa määrityksestä.
 
 Versiosta sing-box 1.14.0 alkaen käytä [UDP NAT -kenttiä](/configuration/shared/udp-nat/)
 ohjaus- ja suodatustoiminnan mukauttamiseen.

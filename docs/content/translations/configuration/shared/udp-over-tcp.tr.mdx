@@ -53,11 +53,11 @@ Varsayılan olarak 2 kullanılır.
 
 #### Akış biçimi [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | adres | bağlantı noktası | uzunluk | veri |
 |------|----------|-------|--------|----------|
 | u8   | değişken | u16be | u16be  | değişken |
 
-**ATYP / address / port**: SOCKS adres biçimini kullanır ancak farklı adres türlerine sahiptir:
+**ATYP / adres / bağlantı noktası**: SOCKS adres biçimini kullanır ancak farklı adres türlerine sahiptir:
 
 | ATYP   | Adres türü   |
 |--------|--------------|
@@ -71,17 +71,17 @@ Protokol sürümü 2 yeni bir sihirli adres kullanır: `sp.v2.udp-over-tcp.arpa`
 
 ##### İstek biçimi [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | adres | bağlantı noktası |
 |-----------|------|----------|-------|
 | u8        | u8   | değişken | u16be |
 
 **isConnect**: Akışın connect biçimini kullandığını belirtmek için 1, devre dışı bırakmak için 0 olarak ayarlanır.
 
-**ATYP / address / port**: İstek hedefi; SOCKS adres biçimini kullanır.
+**ATYP / adres / bağlantı noktası**: İstek hedefi; SOCKS adres biçimini kullanır.
 
 ##### Connect akış biçimi [#connect-stream-format]
 
-| length | data     |
+| uzunluk | veri |
 |--------|----------|
 | u16be  | değişken |
 

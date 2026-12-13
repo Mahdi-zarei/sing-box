@@ -35,10 +35,10 @@ title: Aksi Aturan
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // bawaan
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Field route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Lihat field `route-options` di bawah.
 
 ### bypass
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya didukung di Linux dengan `auto_redirect` diaktifkan.
@@ -69,7 +67,7 @@ Hanya didukung di Linux dengan `auto_redirect` diaktifkan.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Field route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Lihat field `route-options` di bawah.
 
 <Callout type="info" title="Perubahan di sing-box 1.13.0">
 
-Sejak sing-box 1.13.0, Anda dapat menolak (atau langsung membalas) permintaan ICMP echo (ping) menggunakan aksi `reject`.
+Anda dapat menolak (atau langsung membalas) permintaan ICMP echo (ping) menggunakan aksi `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // bawaan
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Jika tidak ada protokol yang terdeteksi sniff, port berikut akan dikenali sebaga
 
 #### tls_fragment
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Memecah jabat tangan TLS untuk melewati firewall.
 
 Fitur ini ditujukan untuk melewati firewall sederhana berbasis **pencocokan paket teks biasa**,
@@ -238,15 +234,11 @@ karena target dianggap lokal atau berada di balik proxy transparan.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Nilai cadangan yang digunakan saat segmentasi TLS tidak dapat menentukan waktu tunggu secara otomatis.
 
 `500ms` digunakan secara default.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Memecah jabat tangan TLS menjadi beberapa catatan TLS untuk melewati firewall.
 
@@ -329,8 +321,6 @@ Strategi resolusi DNS, nilai yang tersedia: `prefer_ipv4`, `prefer_ipv6`, `ipv4_
 
 #### disable_cache
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Menonaktifkan cache dan penyimpanan cache pada kueri ini.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Menonaktifkan cache dan penyimpanan cache pada kueri ini.
 Menonaktifkan caching DNS optimistik pada kueri ini.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Menulis ulang TTL pada respons DNS.
 
@@ -354,8 +342,6 @@ Menimpa batas waktu kueri DNS untuk pencarian ini.
 Akan menimpa `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 Menambahkan catatan tambahan OPT `edns0-subnet` dengan prefiks IP yang ditentukan ke setiap kueri secara default.
 

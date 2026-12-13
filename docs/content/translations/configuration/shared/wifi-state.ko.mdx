@@ -23,19 +23,15 @@ sing-box는 Wi-Fi 상태를 모니터링하여 `wifi_ssid` 및 `wifi_bssid` 기�
 
 ### Linux
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 다음 백엔드가 지원되며 우선순위에 따라 자동으로 감지됩니다.
 
 | 백엔드           | 인터페이스  |
 |------------------|-------------|
 | NetworkManager   | D-Bus       |
 | IWD              | D-Bus       |
-| wpa_supplicant   | Unix socket |
+| wpa_supplicant   | Unix 소켓 |
 | ConnMan          | D-Bus       |
 
 ### Windows
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 Windows WLAN API를 사용합니다.

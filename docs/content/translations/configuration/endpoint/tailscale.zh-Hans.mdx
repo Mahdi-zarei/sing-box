@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.12.0 起" />
-
 ### 结构
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // 或 {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -89,7 +87,7 @@ title: Tailscale
 
 #### ephemeral
 
-指示实例是否应注册为临时节点 (https://tailscale.com/s/ephemeral-nodes)。
+是否将此实例注册为[临时节点](https://tailscale.com/s/ephemeral-nodes)。
 
 #### hostname
 
@@ -135,8 +133,6 @@ title: Tailscale
 
 #### advertise_tags
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 为此节点通告的标签，用于 ACL 执行。
 
 示例：`["tag:server"]`
@@ -151,31 +147,21 @@ title: Tailscale
 
 #### relay_server_port
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 监听来自其他 Tailscale 节点的中继连接的端口。
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 为中继服务器通告的静态端点。
 
 #### system_interface
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 为 Tailscale 创建系统 TUN 接口。
 
 #### system_interface_name
 
-<Callout type="info" title="自 sing-box 1.13.0 起" />
-
 自定义 TUN 接口名。默认使用 `tailscale`（macOS 上为 `utun`）。
 
 #### system_interface_mtu
-
-<Callout type="info" title="自 sing-box 1.13.0 起" />
 
 覆盖 TUN 的 MTU。默认使用 Tailscale 自己的 MTU。
 
@@ -227,7 +213,7 @@ UDP NAT 过期时间。
 
 #### ssh_server.disable_forwarding
 
-拒绝本地和远程的 TCP 与 Unix 套接字转发，包括 SSH agent 转发。
+拒绝本地和远程的 TCP 与 Unix 套接字转发，包括 SSH 代理转发。
 
 #### taildrop_directory
 
@@ -243,7 +229,7 @@ UDP NAT 过期时间。
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-允许该 endpoint 在需要时断开连接。
+允许该端点在需要时断开连接。
 
 ### 拨号字段
 
@@ -257,4 +243,4 @@ Tailscale 端点中的拨号字段仅控制它如何连接到控制平面，与�
 
 ### 交互式认证
 
-在 sing-box dashboard 或任意 sing-box 图形客户端的 `工具` > `端点` 中认证和管理 endpoint。
+在 sing-box 仪表板或任意 sing-box 图形客户端中，通过 `工具` > `端点` 进行端点认证和管理。

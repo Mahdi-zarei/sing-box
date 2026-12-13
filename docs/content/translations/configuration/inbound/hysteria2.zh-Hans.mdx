@@ -65,7 +65,7 @@ title: Hysteria2
 
 <Callout type="warn" title="与官方 Hysteria2 的区别">
 
-官方程序支持一种名为 **userpass** 的验证方式，
+官方 Hysteria2 支持一种名为 **userpass** 的验证方式，
 本质上是将用户名与密码的组合 `<username>:<password>` 作为实际上的密码，而 sing-box 不提供此别名。
 要将 sing-box 与官方程序一起使用， 您需要填写该组合作为实际密码。
 
@@ -79,7 +79,9 @@ title: Hysteria2
 
 #### up_mbps, down_mbps
 
-支持的速率，默认不限制。
+最大带宽，单位为 Mbps。
+
+留空时不限制带宽。
 
 与 `ignore_client_bandwidth` 冲突。
 
@@ -111,7 +113,7 @@ QUIC 流量混淆器密码。
 
 #### users
 
-Hysteria 用户
+Hysteria2 用户
 
 #### users.password
 
@@ -141,7 +143,7 @@ TLS 配置, 参阅 [TLS](/configuration/shared/tls/#入站)。
 
 HTTP3 服务器认证失败时的行为 （URL 字符串配置）。
 
-| Scheme       | 示例                      | 描述      |
+| 协议         | 示例                      | 描述      |
 |--------------|-------------------------|---------|
 | `file`       | `file:///var/www`       | 作为文件服务器 |
 | `http/https` | `http://127.0.0.1:8080` | 作为反向代理  |
@@ -154,7 +156,7 @@ HTTP3 服务器认证失败时的行为 （URL 字符串配置）。
 
 HTTP3 服务器认证失败时的行为 （对象配置）。
 
-| Type     | 描述      | 字段                                  |
+| 类型     | 描述      | 字段                                  |
 |----------|---------|-------------------------------------|
 | `file`   | 作为文件服务器 | `directory`                         |
 | `proxy`  | 作为反向代理  | `url`, `rewrite_host`               |
@@ -174,7 +176,7 @@ HTTP3 服务器认证失败时的行为 （对象配置）。
 
 #### masquerade.rewrite_host
 
-重写请求头中的 Host 字段到目标 URL。
+将请求头中的 `Host` 改写为目标 URL 的主机名。
 
 #### masquerade.status_code
 

@@ -22,8 +22,6 @@ title: DNS রুল অ্যাকশন
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 থেকে" />
-
 ### গঠন [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS রুল অ্যাকশন
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // অ্যাকশন ফিল্ড
 }
 ```
 
@@ -63,7 +61,7 @@ title: DNS রুল অ্যাকশন
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // ডিফল্ট
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ title: DNS রুল অ্যাকশন
 এর রেসপন্স ব্যবহার করা হয় শুধুমাত্র তখনই যখন কোনো race রুল ম্যাচ করেনি।
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 <Callout type="error" title="sing-box 1.14.0-এ অপ্রচলিত">
 
@@ -294,8 +290,6 @@ DNS রেসপন্সে TTL পুনর্লিখন করে।
 `method` drop-এ সেট থাকলে উপলব্ধ নয়।
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
 
 ```json
 {

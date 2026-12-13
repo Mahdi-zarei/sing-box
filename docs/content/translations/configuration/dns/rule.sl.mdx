@@ -238,7 +238,7 @@ title: Pravilo DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Zastarelo
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ Privzeto pravilo uporablja naslednjo logiko ujemanja:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`druga polja`
 
 Kadar nabor pravil vsebuje samo eno privzeto pravilo brez `invert`, se njegova polja po zgornji logiki štejejo za združena z zunanjim pravilom; sicer se ujema kot `other field`; različni nabori pravil vedno ohranijo semantiko ALI.
 
@@ -404,8 +404,6 @@ Ujemanje z izvornim IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Od različice sing-box 1.8.0" />
-
 Ujemanje z nejavnim izvornim naslovom IP.
 
 #### source_port
@@ -445,8 +443,6 @@ Podprto samo v sistemih Linux, Windows in macOS.
 Ujemanje s potjo procesa.
 
 #### process_path_regex
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Ujemanje z načinom Clash.
 
 #### network_type
 
-<Callout type="info" title="Od različice sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
@@ -506,8 +500,6 @@ Razpoložljive vrednosti: `wifi`, `cellular`, `ethernet` in `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od različice sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
@@ -519,8 +511,6 @@ na primer mobilno omrežje ali osebna dostopna točka (na platformah Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od različice sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podprto samo v grafičnih odjemalcih za platforme Apple.
@@ -530,8 +520,6 @@ Podprto samo v grafičnih odjemalcih za platforme Apple.
 Ujema se, če je omrežje v načinu nizke porabe podatkov.
 
 #### interface_address
-
-<Callout type="info" title="Od različice sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Ujemanje z naslovom vmesnika.
 
 #### network_interface_address
 
-<Callout type="info" title="Od različice sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
@@ -554,8 +540,6 @@ Podprto samo v grafičnih odjemalcih za Android in platforme Apple.
 Ujemanje z naslovom omrežnega vmesnika (enake vrednosti kot `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od različice sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Ujemanje s prednostnimi domenami navedenih strežnikov DNS.
 | `local`       | Ujema vnose hosts, gostitelje, razrešene prek sosedov, in lokalne domene mDNS |
 | `mdns`        | Ujema lokalne domene mDNS (`*.local.` in povratne cone IPv4/IPv6 link-local) |
 | `tailscale`   | Ujema gostitelje MagicDNS in pripone poti DNS                                |
+| `openvpn`     | Ujema split DNS in iskalne domene, ki jih potisne strežnik VPN               |
 | `openconnect` | Ujema split DNS in iskalne domene, ki jih potisne strežnik VPN               |
 | `ikev2`       | Ujema domene split DNS, ki jih potisne strežnik VPN                          |
 | `resolved`    | Ujema split DNS in iskalne domene iz povezav systemd-resolved                |
@@ -659,13 +644,9 @@ Ujemanje z BSSID omrežja WiFi.
 
 #### rule_set
 
-<Callout type="info" title="Od različice sing-box 1.8.0" />
-
 Ujemanje z [naborom pravil](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Od različice sing-box 1.9.0" />
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Ujemanje z [naborom pravil](/configuration/route/#rule_set).
 Elementi pravil `ip_cidr` v naborih pravil se ujemajo z izvornim naslovom IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 Elementi pravil `ip_cidr` v naborih pravil se ujemajo z izvornim naslovom IP.
 
@@ -699,8 +678,6 @@ Zahtevano za polja ujemanja odgovora (`response_rcode`, `response_answer`, `resp
 Zahtevano tudi za `ip_cidr`, `ip_is_private` in `ip_accept_any`, kadar se uporabljajo z `evaluate` ali s polji ujemanja odgovora.
 
 #### ip_accept_any
-
-<Callout type="info" title="Od različice sing-box 1.12.0" />
 
 Ujema se, kadar odgovor na poizvedbo DNS vsebuje vsaj en naslov.
 
@@ -793,8 +770,6 @@ Ujemanje GeoIP z odgovorom na poizvedbo.
 
 #### ip_cidr
 
-<Callout type="info" title="Od različice sing-box 1.9.0" />
-
 Ujemanje IP CIDR z odgovorom na poizvedbo.
 
 Kot staro polje filtra naslovov je opuščeno. Namesto tega ga uporabite z `match_response`,
@@ -802,16 +777,12 @@ glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matchin
 
 #### ip_is_private
 
-<Callout type="info" title="Od različice sing-box 1.9.0" />
-
 Ujemanje zasebnega naslova IP z odgovorom na poizvedbo.
 
 Kot staro polje filtra naslovov je opuščeno. Namesto tega ga uporabite z `match_response`,
 glejte [Migracija](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Od različice sing-box 1.10.0" />
 
 <Callout type="error" title="Opuščeno v različici sing-box 1.14.0">
 

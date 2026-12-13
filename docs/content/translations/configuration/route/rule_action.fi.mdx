@@ -35,10 +35,10 @@ title: Sääntötoiminto
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // oletus
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options-kentät
 }
 ```
 
@@ -56,8 +56,6 @@ Katso `route-options`-kentät alta.
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 <Callout type="info">
 
 Tuettu vain Linuxissa, kun `auto_redirect` on käytössä.
@@ -69,7 +67,7 @@ Tuettu vain Linuxissa, kun `auto_redirect` on käytössä.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options-kentät
 }
 ```
 
@@ -94,14 +92,14 @@ Katso `route-options`-kentät alta.
 
 <Callout type="info" title="Muutokset sing-box 1.13.0:ssa">
 
-sing-box 1.13.0:sta alkaen voit hylätä ICMP-kaikupyyntöjä (ping) (tai vastata niihin suoraan) `reject`-toiminnolla.
+Voit hylätä ICMP-kaikupyyntöjä (ping) (tai vastata niihin suoraan) `reject`-toiminnolla.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // oletus
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Jos protokollaa ei ole tunnistettu, seuraavat portit tunnistetaan oletuksena pro
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
-
 Pilko TLS-kättelyt palomuurien ohittamiseksi.
 
 Tämä ominaisuus on tarkoitettu **selväkieliseen pakettitäsmäykseen** perustuvien yksinkertaisten palomuurien kiertämiseen,
@@ -238,15 +234,11 @@ koska kohde katsotaan paikalliseksi tai läpinäkyvän välityspalvelimen takana
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
-
 Vara-arvo, jota käytetään, kun TLS-pilkonta ei pysty määrittämään odotusaikaa automaattisesti.
 
 Oletuksena käytetään arvoa `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 Pilko TLS-kättely useiksi TLS-tietueiksi palomuurien ohittamiseksi.
 
@@ -328,8 +320,6 @@ Oletuksena käytetään arvoa `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
-
 Poista välimuisti ja välimuistiin tallentaminen käytöstä tässä kyselyssä.
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ Poista välimuisti ja välimuistiin tallentaminen käytöstä tässä kyselyssä
 Poista optimistinen DNS-välimuisti käytöstä tässä kyselyssä.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 Kirjoita DNS-vastausten TTL uudelleen.
 
@@ -353,8 +341,6 @@ Ohita DNS-kyselyn aikakatkaisu tässä haussa.
 Ohittaa kentän `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 Liitä jokaiseen kyselyyn oletuksena `edns0-subnet` OPT -lisätietue määritetyllä IP-etuliitteellä.
 

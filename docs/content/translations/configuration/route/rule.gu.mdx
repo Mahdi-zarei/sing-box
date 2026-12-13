@@ -205,7 +205,7 @@ title: રૂટ નિયમ
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // અપ્રચલિત
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: રૂટ નિયમ
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`અન્ય ફીલ્ડ`
 
 જ્યારે કોઈ રૂલ-સેટમાં `invert` વિના ફક્ત એક જ ડિફૉલ્ટ નિયમ હોય, ત્યારે ઉપરના લૉજિક મુજબ તેનાં ફીલ્ડ બાહ્ય નિયમમાં મર્જ થયેલાં ગણાય છે; અન્યથા, તેને `other field` તરીકે મૅચ કરાય છે; અલગ રૂલ-સેટ હંમેશાં OR અર્થ જાળવી રાખે છે.
 
@@ -267,15 +267,13 @@ title: રૂટ નિયમ
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 થી" />
-
 સ્નિફ કરેલો ક્લાયન્ટ પ્રકાર, વિગતો માટે [પ્રોટોકૉલ સ્નિફ](/configuration/route/sniff/) જુઓ.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 માં ફેરફારો">
 
-sing-box 1.13.0 થી, તમે નવા `icmp` નેટવર્ક દ્વારા ICMP ઇકો (પિંગ) વિનંતીઓ મૅચ કરી શકો છો.
+તમે નવા `icmp` નેટવર્ક દ્વારા ICMP ઇકો (પિંગ) વિનંતીઓ મૅચ કરી શકો છો.
 
 આવો ટ્રૅફિક `TUN`, `WireGuard` અને `Tailscale` ઇનબાઉન્ડમાંથી ઉદ્ભવે છે અને તેને `Direct`, `WireGuard` અને `Tailscale` આઉટબાઉન્ડ પર રૂટ કરી શકાય છે.
 
@@ -337,8 +335,6 @@ geoip મૅચ કરો.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 નૉન-પબ્લિક IP મૅચ કરો.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip મૅચ કરો.
 IP CIDR મૅચ કરો.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 થી" />
 
 નૉન-પબ્લિક સોર્સ IP મૅચ કરો.
 
@@ -388,8 +382,6 @@ IP CIDR મૅચ કરો.
 પ્રોસેસ પાથ મૅચ કરો.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 થી" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -449,8 +439,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -462,8 +450,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -473,8 +459,6 @@ Clash મોડ મૅચ કરો.
 જો નેટવર્ક લો ડેટા મોડમાં હોય તો મૅચ કરો.
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Clash મોડ મૅચ કરો.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -497,8 +479,6 @@ Clash મોડ મૅચ કરો.
 નેટવર્ક ઇન્ટરફેસ (`network_type` જેવાં જ મૂલ્યો)ના ઍડ્રેસ સાથે મૅચ થાય છે.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ WiFi BSSID મૅચ કરો.
 વિગતો માટે [Wi-Fi સ્થિતિ](/configuration/shared/wifi-state/) જુઓ.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 નિર્દિષ્ટ આઉટબાઉન્ડના પસંદગીના રૂટ મૅચ કરો.
 
@@ -592,13 +570,9 @@ DHCP લીઝમાંથી સોર્સ ડિવાઇસનું હો
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 થી" />
-
 [રૂલ-સેટ](/configuration/route/#rule_set) મૅચ કરો.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 થી" />
 
 <Callout type="error" title="sing-box 1.10.0 માં અપ્રચલિત">
 
@@ -609,8 +583,6 @@ DHCP લીઝમાંથી સોર્સ ડિવાઇસનું હો
 રૂલ-સેટમાં `ip_cidr`ને સોર્સ IP સાથે મૅચ કરાવો.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 થી" />
 
 રૂલ-સેટમાં `ip_cidr`ને સોર્સ IP સાથે મૅચ કરાવો.
 

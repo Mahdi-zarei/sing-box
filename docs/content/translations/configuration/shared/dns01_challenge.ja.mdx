@@ -31,7 +31,7 @@ title: DNS01チャレンジフィールド
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // プロバイダフィールド
 }
 ```
 
@@ -91,8 +91,6 @@ DNSプロバイダ。プロバイダ固有のフィールドについては以�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 STS一時認証情報のセキュリティトークン。
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS一時認証情報のセキュリティトークン。
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 `Zone:Read`権限を持つAPIトークン（任意）。
 
 指定すると、`api_token`のスコープを単一のゾーンに限定できます。
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 ```json
 {

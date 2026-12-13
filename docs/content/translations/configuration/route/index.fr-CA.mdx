@@ -51,13 +51,13 @@ title: Routage
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // ou {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Supprimés
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Vous pouvez omettre les crochets de tableau JSON [] lorsque le contenu ne compor
 Liste de [règles de routage](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="Depuis sing-box 1.8.0" />
 
 Liste d’[ensembles de règles](/configuration/rule-set/)
 
@@ -183,15 +181,11 @@ Si ce champ est vide et que `http_clients` est défini, le premier client HTTP e
 
 #### default_domain_resolver
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Voir [Champs de connexion](/configuration/shared/dial/#domain_resolver) pour plus de détails.
 
 Peut être remplacé par `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Depuis sing-box 1.11.0" />
 
 Voir [Champs de connexion](/configuration/shared/dial/#network_strategy) pour plus de détails.
 
@@ -203,18 +197,12 @@ Incompatible avec `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 Voir [Champs de connexion](/configuration/shared/dial/#network_type) pour plus de détails.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 Voir [Champs de connexion](/configuration/shared/dial/#fallback_network_type) pour plus de détails.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Depuis sing-box 1.11.0" />
 
 Voir [Champs de connexion](/configuration/shared/dial/#fallback_delay) pour plus de détails.

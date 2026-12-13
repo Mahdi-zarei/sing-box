@@ -53,11 +53,11 @@ Mặc định sử dụng 2.
 
 #### Định dạng luồng [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | địa chỉ | cổng | độ dài | dữ liệu |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | thay đổi | u16be | u16be  | thay đổi |
 
-**ATYP / address / port**: Sử dụng định dạng địa chỉ SOCKS nhưng có các loại địa chỉ khác nhau:
+**ATYP / địa chỉ / cổng**: Sử dụng định dạng địa chỉ SOCKS nhưng có các loại địa chỉ khác nhau:
 
 | ATYP   | Loại địa chỉ |
 |--------|--------------|
@@ -71,19 +71,19 @@ Phiên bản giao thức 2 sử dụng địa chỉ đặc biệt mới: `sp.v2.
 
 ##### Định dạng yêu cầu [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | địa chỉ | cổng |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | thay đổi | u16be |
 
 **isConnect**: Đặt thành 1 để báo hiệu luồng sử dụng định dạng connect, 0 để tắt.
 
-**ATYP / address / port**: Đích yêu cầu, sử dụng định dạng địa chỉ SOCKS.
+**ATYP / địa chỉ / cổng**: Đích yêu cầu, sử dụng định dạng địa chỉ SOCKS.
 
 ##### Định dạng luồng connect [#connect-stream-format]
 
-| length | data     |
+| độ dài | dữ liệu |
 |--------|----------|
-| u16be  | variable |
+| u16be  | thay đổi |
 
 ##### Định dạng luồng không connect [#non-connect-stream-format]
 

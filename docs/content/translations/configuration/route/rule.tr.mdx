@@ -205,7 +205,7 @@ title: Yönlendirme Kuralı
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Kullanımdan kaldırıldı
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Algılanan protokol; ayrıntılar için [Protokol Algılama](/configuration/rout
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 Algılanan istemci türü; ayrıntılar için [Protokol Algılama](/configuration/route/sniff/) bölümüne bakın.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 sürümündeki değişiklikler">
 
-sing-box 1.13.0 sürümünden itibaren yeni `icmp` ağı aracılığıyla ICMP yankı (ping) isteklerini eşleştirebilirsiniz.
+Yeni `icmp` ağı aracılığıyla ICMP yankı (ping) isteklerini eşleştirebilirsiniz.
 
 Bu tür trafik `TUN`, `WireGuard` ve `Tailscale` gelen bağlantılarından kaynaklanır ve `Direct`, `WireGuard` ile `Tailscale` giden bağlantılarına yönlendirilebilir.
 
@@ -337,8 +335,6 @@ Kaynak IP CIDR eşleştirir.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 Genel olmayan IP’yi eşleştirir.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Genel olmayan IP’yi eşleştirir.
 IP CIDR eşleştirir.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
 
 Genel olmayan kaynak IP’yi eşleştirir.
 
@@ -388,8 +382,6 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
 İşlem yolunu eşleştirir.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash modunu eşleştirir.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -449,8 +439,6 @@ Kullanılabilir değerler: `wifi`, `cellular`, `ethernet` ve `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -460,8 +448,6 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ tarifeli (Android’de) veya Hücresel ya da Kişisel Erişim Noktası gibi maliyetli (Apple platformlarında) kabul ediliyorsa eşleşir.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Ağ Düşük Veri Modu’ndaysa eşleşir.
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Linux, Windows ve macOS’te desteklenir.
@@ -485,8 +469,6 @@ Arabirim adresini eşleştirir.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -496,8 +478,6 @@ Yalnızca Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
 Ağ arabirimi (`network_type` ile aynı değerler) adresini eşleştirir.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ Wi-Fi BSSID değerini eşleştirir.
 Ayrıntılar için [Wi-Fi Durumu](/configuration/shared/wifi-state/) bölümüne bakın.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 Belirtilen giden bağlantıların tercih edilen rotalarını eşleştirir.
 
@@ -591,13 +569,9 @@ DHCP kiralarından kaynak aygıtın ana bilgisayar adını eşleştirir.
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 [Kural seti](/configuration/route/#rule_set) eşleştirir.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
 
 <Callout type="error" title="sing-box 1.10.0 sürümünde kullanımdan kaldırıldı">
 
@@ -608,8 +582,6 @@ DHCP kiralarından kaynak aygıtın ana bilgisayar adını eşleştirir.
 Kural setlerindeki `ip_cidr` alanının kaynak IP ile eşleşmesini sağlar.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 Kural setlerindeki `ip_cidr` alanının kaynak IP ile eşleşmesini sağlar.
 

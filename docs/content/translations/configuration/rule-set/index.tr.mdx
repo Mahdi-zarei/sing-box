@@ -17,18 +17,14 @@ title: Kural Seti
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 ### Yapı [#structure]
 
 <Tabs items={["Satır İçi", "Yerel Dosya", "Uzak Dosya"]}>
 <Tab value="Satır İçi">
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // isteğe bağlı
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Kural Seti
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // veya []
+  "format": "source", // veya binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: Kural Seti
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // veya []
+  "format": "source", // veya binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // veya {}
   "update_interval": "",
 
-  // Deprecated
+  // Kullanımdan kaldırıldı
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ Birden fazla etiket `type: inline` ile çakışır.
 
 ### Satır İçi Alanları [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 #### rules
 
 **Zorunlu**
@@ -126,7 +120,7 @@ Kural seti dosyasının biçimi: `source` veya `binary`.
 
 <Callout type="info">
 
-sing-box 1.10.0 sürümünden itibaren dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
+Dosya değiştirildiğinde otomatik olarak yeniden yüklenir.
 
 </Callout>
 

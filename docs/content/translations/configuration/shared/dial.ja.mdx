@@ -55,13 +55,13 @@ title: ダイヤルフィールド
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // または {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // 非推奨
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ダイヤルフィールド
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 <Callout type="info">
 
 Linuxでのみサポートされます。
@@ -124,8 +122,6 @@ netfilterのルーティングマークを設定します。
 リスナーのアドレスを再利用します。
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ TCP Multi Pathを有効にします。
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 TCPキープアライブを無効にします。
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0以降">
+<Callout type="info">
 
 デフォルト値が`10m`から`5m`に変更されました。
 
@@ -180,8 +174,6 @@ TCPキープアライブの初回待機時間。
 デフォルトでは`5m`が使用されます。
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 TCPキープアライブの間隔。
 
@@ -218,8 +210,6 @@ DNSサーバが1つだけ構成されている場合、`domain_resolver`また�
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 `auto_detect_interface`が有効になっている、AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされます。
@@ -242,8 +232,6 @@ fallbackでは、優先インターフェイスが失敗またはタイムアウ
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 `auto_detect_interface`が有効になっている、AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされます。
@@ -259,8 +247,6 @@ fallbackでは、優先インターフェイスが失敗またはタイムアウ
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 `auto_detect_interface`が有効になっている、AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされます。
@@ -272,8 +258,6 @@ fallbackでは、優先インターフェイスが失敗またはタイムアウ
 デフォルトでは、優先ネットワーク以外のすべてのネットワークが使用されます。
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0以降" />
 
 <Callout type="info">
 

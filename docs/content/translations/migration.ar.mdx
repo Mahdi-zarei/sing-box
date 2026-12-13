@@ -323,7 +323,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 <Callout type="info" title="المراجع">
 
 [قاعدة DNS](/configuration/dns/rule/) /
-[قاعدة Headless](/configuration/rule-set/headless-rule/) /
+[قاعدة بلا ترويسة](/configuration/rule-set/headless-rule/) /
 [إجراء قاعدة التوجيه](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -341,7 +341,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 </Callout>
 
-<Tabs items={["محلي", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "خوادم بعنوان نطاق", "خوادم مع strategy", "خوادم مع client subnet"]}>
+<Tabs items={["محلي", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "خوادم بعنوان نطاق", "خوادم تستخدم استراتيجية", "خوادم تستخدم الشبكة الفرعية للعميل"]}>
 <Tab value="محلي">
 
 <Tabs items={["مُهمَل", "جديد"]}>
@@ -741,7 +741,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "domain": [
           "example.com"
         ],
-        // other rules
+        // قواعد أخرى
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -803,7 +803,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tabs>
 
 </Tab>
-<Tab value="خوادم مع strategy">
+<Tab value="خوادم تستخدم استراتيجية">
 
 <Tabs items={["مُهمَل", "جديد"]}>
 <Tab value="مُهمَل">
@@ -865,7 +865,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tabs>
 
 </Tab>
-<Tab value="خوادم مع client subnet">
+<Tab value="خوادم تستخدم الشبكة الفرعية للعميل">
 
 <Tabs items={["مُهمَل", "جديد"]}>
 <Tab value="مُهمَل">
@@ -921,9 +921,9 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### ترحيل عناصر outbound في قواعد DNS إلى domain resolver [#migrate-outbound-dns-rule-items-to-domain-resolver]
+### ترحيل عناصر `outbound` في قواعد DNS إلى محلّل أسماء النطاقات [#migrate-outbound-dns-rule-items-to-domain-resolver]
 
-قواعد DNS القديمة outbound مُهمَلة ويمكن استبدالها بخيارات domain resolver الجديدة.
+قواعد DNS القديمة التي تستخدم `outbound` مُهمَلة ويمكن استبدالها بخيارات محلّل أسماء النطاقات الجديدة.
 
 <Callout type="info" title="المراجع">
 
@@ -985,11 +985,11 @@ tccutil reset All io.nekohasekai.sfamt.standalone
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // أو "domain_resolver": "local",
     }
   ],
 
-  // or
+  // أو
 
   "route": {
     "default_domain_resolver": {
@@ -1004,7 +1004,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 </Tab>
 </Tabs>
 
-### ترحيل خيار domain strategy في الصادر إلى domain resolver [#migrate-outbound-domain-strategy-option-to-domain-resolver]
+### ترحيل خيار استراتيجية النطاق في الصادر إلى محلّل أسماء النطاقات [#migrate-outbound-domain-strategy-option-to-domain-resolver]
 
 <Callout type="info" title="المراجع">
 
@@ -1012,7 +1012,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 </Callout>
 
-خيار `domain_strategy` في حقول الاتصال (Dial Fields) مُهمَل ويمكن استبداله بخيار domain resolver الجديد.
+خيار `domain_strategy` في حقول الاتصال (Dial Fields) مُهمَل ويمكن استبداله بخيار محلّل أسماء النطاقات الجديد.
 
 لاحظ أنه بسبب استخدام بعض خوادم DNS الجديدة التي قُدّمت في sing-box 1.12 لحقول الاتصال،
 يعتقد بعض الأشخاص خطأً أن `domain_strategy` هي الميزة نفسها الموجودة في خوادم DNS القديمة.
@@ -1275,7 +1275,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // أو route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1293,7 +1293,7 @@ tccutil reset All io.nekohasekai.sfamt.standalone
 
 <Callout type="info" title="المراجع">
 
-[Endpoint](/configuration/endpoint/) /
+[نقطة النهاية](/configuration/endpoint/) /
 [نقطة النهاية WireGuard](/configuration/endpoint/wireguard/) /
 [الصادر WireGuard](/configuration/outbound/wireguard/)
 
@@ -1491,7 +1491,7 @@ cd ~/Library/Group\ Containers && \
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // القيمة الافتراضية
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1509,7 +1509,7 @@ cd ~/Library/Group\ Containers && \
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // القيمة الافتراضية
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1528,7 +1528,7 @@ cd ~/Library/Group\ Containers && \
 [التوجيه](/configuration/route/) / 
 [قاعدة التوجيه](/configuration/route/rule/) / 
 [قاعدة DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[مجموعة القواعد](/configuration/rule-set/)
 
 </Callout>
 
@@ -1605,7 +1605,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // مطلوب لحفظ ذاكرة التخزين المؤقت لمجموعات القواعد
     }
   }
 }
@@ -1622,7 +1622,7 @@ cd ~/Library/Group\ Containers && \
 [التوجيه](/configuration/route/) / 
 [قاعدة التوجيه](/configuration/route/rule/) / 
 [قاعدة DNS](/configuration/dns/rule/) / 
-[rule-set](/configuration/rule-set/)
+[مجموعة القواعد](/configuration/rule-set/)
 
 </Callout>
 
@@ -1675,7 +1675,7 @@ cd ~/Library/Group\ Containers && \
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // مطلوب لحفظ ذاكرة التخزين المؤقت لمجموعات القواعد
     }
   }
 }

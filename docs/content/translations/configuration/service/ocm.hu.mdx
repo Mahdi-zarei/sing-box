@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
+<Callout type="error" title="Eltávolítva a sing-box 1.14.10 verziójában">
+
+Az OCM szolgáltatás a sing-box 1.14.10 verziójában eltávolításra került. Ennek a használatnak nincs értéke; használja helyette az ADE-t. A szolgáltatás régóta nem képes megfelelően működni, és kockázatokkal jár.
+
+</Callout>
 
 Az OCM (OpenAI Codex Multiplexer) egy multiplexelő szolgáltatás, amellyel egyéni tokeneken keresztül távolról is elérheti a helyi OpenAI Codex-előfizetését.
 
@@ -14,7 +18,7 @@ A helyi gépen kezeli az OAuth-hitelesítést az OpenAI API-val, miközben a tá
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS-konfiguráció, lásd: [TLS](/configuration/shared/tls/#inbound).
 Adja hozzá a `~/.codex/config.toml` fájlhoz:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # beállítás alapértelmezett profilként
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ha a legújabb modell még nem érhető el nyilvánosan
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Adja hozzá a `~/.codex/config.toml` fájlhoz:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # beállítás alapértelmezett profilként
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ha a legújabb modell még nem érhető el nyilvánosan
 # model_reasoning_effort = "xhigh"
 ```
 

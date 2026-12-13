@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Field Listen
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Field Dial
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Field Dial
     }
   },
   "strict_mode": false,
@@ -56,7 +56,7 @@ Versi protokol ShadowTLS.
 
 | Nilai         | Versi Protokol                                                                          |
 |---------------|-----------------------------------------------------------------------------------------|
-| `1` (default) | [ShadowTLS v1](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md#v1) |
+| `1` (bawaan) | [ShadowTLS v1](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md#v1) |
 | `2`           | [ShadowTLS v2](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md#v2) |
 | `3`           | [ShadowTLS v3](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md) |
 
@@ -94,13 +94,11 @@ Hanya tersedia pada protokol ShadowTLS 3.
 
 #### wildcard_sni
 
-<Callout type="info" title="Sejak sing-box 1.12.0" />
-
 Mode wildcard SNI ShadowTLS.
 
 Nilai yang tersedia:
 
-* `off`: (default) Dinonaktifkan.
+* `off`: (bawaan) Dinonaktifkan.
 * `authed`: Tujuan koneksi terautentikasi akan ditimpa menjadi `(servername):443`.
 * `all`: Tujuan semua koneksi akan ditimpa menjadi `(servername):443`.
 

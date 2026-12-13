@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // vagy {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Elavult
+
+    "independent_cache": false,
+
+    // Eltávolítva
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Az `independent_cache` elavult, és a sing-box 1.16.0 verziójában eltávolít�
 Különleges célokra az egyes DNS-kiszolgálók gyorsítótárát egymástól függetlenné teszi. Engedélyezése kissé rontja a teljesítményt.
 
 #### cache_capacity
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 Az LRU-gyorsítótár kapacitása.
 
@@ -141,8 +145,6 @@ Mivel ez a folyamat arra épül, hogy az alkalmazás a kérés előtt feloldja a
 környezetekben, mint a macOS, ahol a DNS-t a rendszer proxyzza és gyorsítótárazza.
 
 #### client_subnet
-
-<Callout type="info" title="A sing-box 1.9.0 verziója óta" />
 
 Alapértelmezés szerint minden lekérdezéshez hozzáfűz egy `edns0-subnet` OPT kiegészítő rekordot a megadott IP-előtaggal.
 

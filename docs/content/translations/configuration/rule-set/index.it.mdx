@@ -17,18 +17,14 @@ title: Set di regole
 
 </Callout>
 
-<Callout type="info" title="Da sing-box 1.8.0" />
-
 ### Struttura [#structure]
 
 <Tabs items={["Inline", "File locale", "File remoto"]}>
 <Tab value="Inline">
 
-<Callout type="info" title="Da sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // facoltativo
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Set di regole
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // o []
+  "format": "source", // o binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Il set di regole remoto viene memorizzato nella cache se `experimental.cache_fil
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // o []
+  "format": "source", // o binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // o {}
   "update_interval": "",
 
-  // Deprecated
+  // Deprecati
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Più tag sono in conflitto con `type: inline`.
 
 ### Campi inline [#inline-fields]
 
-<Callout type="info" title="Da sing-box 1.10.0" />
-
 #### rules
 
 **Obbligatorio**
@@ -127,7 +121,7 @@ Facoltativo quando `path` o `url` utilizza `json` o `srs` come estensione.
 
 <Callout type="info">
 
-Viene ricaricato automaticamente se il file viene modificato, a partire da sing-box 1.10.0.
+Viene ricaricato automaticamente se il file viene modificato.
 
 </Callout>
 

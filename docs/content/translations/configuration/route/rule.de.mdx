@@ -205,7 +205,7 @@ title: Routing-Regel
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Veraltet
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ Die Standardregel verwendet die folgende Abgleichslogik:
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`weitere Felder`
 
 Enthält ein Regelsatz nur eine einzige Standardregel ohne `invert`, gelten ihre Felder gemäß obiger Logik als in die äußere Regel eingefügt; andernfalls wird er als `other field` abgeglichen. Verschiedene Regelsätze behalten stets ODER-Semantik.
 
@@ -267,15 +267,13 @@ Erkanntes Protokoll; Details findest du unter [Protokollerkennung](/configuratio
 
 #### client
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 Erkannter Client-Typ; Details findest du unter [Protokollerkennung](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="Änderungen in sing-box 1.13.0">
 
-Seit sing-box 1.13.0 kannst du ICMP-Echo-Anfragen (Ping) über das neue Netzwerk `icmp` abgleichen.
+Du kannst ICMP-Echo-Anfragen (Ping) über das neue Netzwerk `icmp` abgleichen.
 
 Dieser Datenverkehr stammt von den Inbounds `TUN`, `WireGuard` und `Tailscale` und kann an die Outbounds `Direct`, `WireGuard` und `Tailscale` geleitet werden.
 
@@ -337,8 +335,6 @@ Gleicht das CIDR der Quell-IP ab.
 
 #### ip_is_private
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 Gleicht nicht öffentliche IPs ab.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Gleicht nicht öffentliche IPs ab.
 Gleicht IP-CIDR ab.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Seit sing-box 1.8.0" />
 
 Gleicht nicht öffentliche Quell-IPs ab.
 
@@ -388,8 +382,6 @@ Nur unter Linux, Windows und macOS unterstützt.
 Gleicht den Prozesspfad ab.
 
 #### process_path_regex
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Gleicht den Clash-Modus ab.
 
 #### network_type
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -449,8 +439,6 @@ Verfügbare Werte: `wifi`, `cellular`, `ethernet` und `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -462,8 +450,6 @@ etwa Mobilfunk oder ein persönlicher Hotspot (auf Apple-Plattformen).
 
 #### network_is_constrained
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients auf Apple-Plattformen unterstützt.
@@ -473,8 +459,6 @@ Nur in grafischen Clients auf Apple-Plattformen unterstützt.
 Trifft zu, wenn sich das Netzwerk im Modus für geringen Datenverbrauch befindet.
 
 #### interface_address
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Gleicht die Schnittstellenadresse ab.
 
 #### network_interface_address
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
@@ -497,8 +479,6 @@ Nur in grafischen Clients unter Android und auf Apple-Plattformen unterstützt.
 Gleicht die Adresse der Netzwerkschnittstelle ab (gleiche Werte wie `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Gleicht die WLAN-BSSID ab.
 Details findest du unter [WLAN-Status](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 Gleicht die bevorzugten Routen der angegebenen Outbounds ab.
 
@@ -592,13 +570,9 @@ Gleicht den Hostnamen des Quellgeräts aus DHCP-Leases ab.
 
 #### rule_set
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 Gleicht einen [Regelsatz](/configuration/route/#rule_set) ab.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Seit sing-box 1.8.0" />
 
 <Callout type="error" title="Veraltet seit sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Gleicht einen [Regelsatz](/configuration/route/#rule_set) ab.
 Lässt `ip_cidr` in Regelsätzen die Quell-IP abgleichen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 Lässt `ip_cidr` in Regelsätzen die Quell-IP abgleichen.
 

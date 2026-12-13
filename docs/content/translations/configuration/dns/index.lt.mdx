@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // arba {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Pasenę
+
+    "independent_cache": false,
+
+    // Pašalinta
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Nesuderinama su `optimistic`.
 Specialiems tikslams kiekvieno DNS serverio podėlį padaro nepriklausomą. Įjungus šiek tiek sumažėja našumas.
 
 #### cache_capacity
-
-<Callout type="info" title="Nuo sing-box 1.11.0" />
 
 LRU podėlio talpa.
 
@@ -141,8 +145,6 @@ Kadangi šis procesas priklauso nuo to, ar programa prieš siųsdama užklausą 
 problemų tokiose aplinkose kaip macOS, kur DNS per tarpinį serverį perduoda ir podėlyje laiko sistema.
 
 #### client_subnet
-
-<Callout type="info" title="Nuo sing-box 1.9.0" />
 
 Pagal numatytuosius nustatymus prie kiekvienos užklausos prideda `edns0-subnet` OPT papildomą įrašą su nurodytu IP prefiksu.
 

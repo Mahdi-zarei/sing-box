@@ -55,13 +55,13 @@ title: Dial Alanları
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // veya {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Kullanımdan kaldırıldı
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Bağlanılacak IPv6 adresi.
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Linux’ta desteklenir.
@@ -124,8 +122,6 @@ Tam sayılar (ör. `1234`) ve onaltılık dizeler (ör. `"0x1234"`) desteklenir.
 Dinleyici adresini yeniden kullanır.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -161,13 +157,11 @@ TCP Multi Path’i etkinleştirir.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 TCP canlı tutmayı (keep alive) devre dışı bırakır.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren">
+<Callout type="info">
 
 Varsayılan değer `10m` yerine `5m` olarak değiştirildi.
 
@@ -178,8 +172,6 @@ TCP canlı tutma başlangıç süresi.
 Varsayılan olarak `5m` kullanılır.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 TCP canlı tutma aralığı.
 
@@ -216,8 +208,6 @@ Bu seçeneği doğrudan bir dizeye ayarlamak bu seçeneklerin `server` alanını
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca `auto_detect_interface` etkinleştirilmiş Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -238,8 +228,6 @@ fallback için tercih edilen arabirimler başarısız olduğunda veya zaman aş�
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca `auto_detect_interface` etkinleştirilmiş Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -254,8 +242,6 @@ Varsayılan olarak aygıtın varsayılan ağı kullanılır.
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca `auto_detect_interface` etkinleştirilmiş Android ve Apple platformlarındaki grafik istemcilerde desteklenir.
@@ -267,8 +253,6 @@ Yalnızca `auto_detect_interface` etkinleştirilmiş Android ve Apple platformla
 Varsayılan olarak tercih edilenler dışındaki tüm ağlar kullanılır.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
 
 <Callout type="info">
 

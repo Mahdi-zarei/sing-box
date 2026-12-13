@@ -342,8 +342,8 @@ Servery DNS byly přepracovány pro lepší výkon a škálovatelnost.
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Servery s doménovou adresou", "Servery se strategií", "Servery s podsítí klienta"]}>
-<Tab value="Local">
+<Tabs items={["Místní", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "Servery s doménovou adresou", "Servery se strategií", "Servery s podsítí klienta"]}>
+<Tab value="Místní">
 
 <Tabs items={["Zastaralé", "Nové"]}>
 <Tab value="Zastaralé">
@@ -742,7 +742,7 @@ Servery DNS byly přepracovány pro lepší výkon a škálovatelnost.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // další pravidla
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -985,11 +985,11 @@ Starší pravidla DNS outbound jsou zastaralá a lze je nahradit novými volbami
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // nebo "domain_resolver": "local",
     }
   ],
 
-  // or
+  // nebo
 
   "route": {
     "default_domain_resolver": {
@@ -1274,7 +1274,7 @@ Pole přepsání cíle v odchozím spojení direct jsou zastaralá a lze je nahr
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // nebo route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1490,7 +1490,7 @@ což naruší stávající použití `process_path` ve Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // výchozí hodnota
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1508,7 +1508,7 @@ což naruší stávající použití `process_path` ve Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // výchozí hodnota
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1604,7 +1604,7 @@ Příkazy `sing-box geoip` vám mohou pomoci převést vlastní GeoIP na sady pr
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // nutné k uložení mezipaměti sad pravidel
     }
   }
 }
@@ -1674,7 +1674,7 @@ Příkazy `sing-box geosite` vám mohou pomoci převést vlastní Geosite na sad
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // nutné k uložení mezipaměti sad pravidel
     }
   }
 }

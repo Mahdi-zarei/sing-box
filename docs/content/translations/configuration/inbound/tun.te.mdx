@@ -99,6 +99,7 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ఫీల్డ్‌లు
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Linux, Windows మరియు macOS లో మాత్రమే మద్ద�
       "match_domain": []
     }
   },
-  // Deprecated
+  // వాడుకలో లేదు
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Linux లో మాత్రమే మద్దతు ఉంది.
 `platform` తో విరుద్ధం.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 tun ఇంటర్‌ఫేస్ కోసం IPv4 మరియు IPv6 ప్రిఫిక్స్.
 
@@ -318,8 +317,6 @@ TUN ఇంటర్‌ఫేస్‌లో DNS ఎలా నిర్వహి�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 నుండి" />
-
 <Callout type="info">
 
 `auto_route` ప్రారంభించబడిన Linux లో మాత్రమే మద్దతు ఉంది.
@@ -352,23 +349,17 @@ Linux లో `auto_redirect` ఎల్లప్పుడూ సిఫార్�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 `auto_route` రూపొందించే Linux iproute2 టేబుల్ ఇండెక్స్.
 
 డిఫాల్ట్‌గా `2022` ఉపయోగించబడుతుంది.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 `auto_route` రూపొందించే Linux iproute2 నియమ ప్రారంభ ఇండెక్స్.
 
 డిఫాల్ట్‌గా `9000` ఉపయోగించబడుతుంది.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux లో `auto_redirect` ఎల్లప్పుడూ సిఫార్�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 `auto_redirect` ఉపయోగించే కనెక్షన్ ఇన్‌పుట్ మార్క్.
 
 డిఫాల్ట్‌గా `0x2023` ఉపయోగించబడుతుంది (Android లో `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 `auto_redirect` ఉపయోగించే కనెక్షన్ అవుట్‌పుట్ మార్క్.
 
@@ -406,23 +393,17 @@ Linux లో `auto_redirect` ఎల్లప్పుడూ సిఫార్�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 `auto_redirect` ప్రీ-మ్యాచింగ్ ఉపయోగించే కనెక్షన్ రీసెట్ మార్క్.
 
 డిఫాల్ట్‌గా `0x2025` ఉపయోగించబడుతుంది (Android లో `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 `auto_redirect` ప్రీ-మ్యాచింగ్ ఉపయోగించే NFQueue సంఖ్య.
 
 డిఫాల్ట్‌గా `100` ఉపయోగించబడుతుంది.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 నుండి" />
 
 `auto_redirect` రూపొందించే Linux iproute2 ఫాల్‌బ్యాక్ నియమ ఇండెక్స్.
 
@@ -431,8 +412,6 @@ Linux లో `auto_redirect` ఎల్లప్పుడూ సిఫార్�
 డిఫాల్ట్‌గా `32768` ఉపయోగించబడుతుంది.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ nftables ఉన్న Linux లో మాత్రమే మద్దతు ఉ�
 ప్రారంభించినప్పుడు, MPTCP కనెక్షన్‌లు sing-box ను బైపాస్ చేసి నేరుగా కనెక్ట్ అవుతాయి; లేకపోతే లోపాలను నివారించడానికి డిఫాల్ట్‌గా తిరస్కరించబడతాయి.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 లూప్‌బ్యాక్ అడ్రస్‌లు నిర్దేశించిన అడ్రస్‌కు వచ్చే TCP కనెక్షన్‌లను సోర్స్ అడ్రస్‌కు కనెక్ట్ అయ్యేలా చేస్తాయి.
 
@@ -477,8 +454,6 @@ nftables ఉన్న Linux లో మాత్రమే మద్దతు ఉ�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 `auto_route` ప్రారంభించబడినప్పుడు డిఫాల్ట్‌కు బదులుగా కస్టమ్ రూట్‌లను ఉపయోగించండి.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ nftables ఉన్న Linux లో మాత్రమే మద్దతు ఉ�
 `auto_route` ప్రారంభించబడినప్పుడు డిఫాల్ట్‌కు బదులుగా కస్టమ్ రూట్‌లను ఉపయోగించండి.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
 
 `auto_route` ప్రారంభించబడినప్పుడు కస్టమ్ రూట్‌లను మినహాయించండి.
 
@@ -532,8 +505,6 @@ nftables ఉన్న Linux లో మాత్రమే మద్దతు ఉ�
 <Tabs items={["auto_redirect ప్రారంభించబడినప్పుడు", "auto_redirect ప్రారంభించబడనప్పుడు"]}>
 <Tab value="auto_redirect ప్రారంభించబడినప్పుడు">
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 <Callout type="info">
 
 Linux లో మాత్రమే మద్దతు ఉంది మరియు `auto_route`, `auto_redirect` ప్రారంభించబడాలి.
@@ -547,8 +518,6 @@ Linux లో మాత్రమే మద్దతు ఉంది మరియ�
 </Tab>
 <Tab value="auto_redirect ప్రారంభించబడనప్పుడు">
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 నిర్దేశించిన రూల్ సెట్‌లలోని గమ్యస్థాన IP CIDR నియమాలను రూట్‌లకు జోడించండి; ఇది `route_address` కు జోడించడానికి సమానం. మ్యాచ్ కాని ట్రాఫిక్ sing-box రూట్‌లను బైపాస్ చేస్తుంది.
 
 పెద్ద సంఖ్యలో రూట్‌లను నిర్వహించలేనందున ఇది **Android మరియు Apple గ్రాఫికల్ క్లయెంట్‌లలో పని చేయదు** అని గమనించండి; అయితే అన్ని కమాండ్ లైన్ క్లయెంట్‌లు మరియు Linux, Windows గ్రాఫికల్ క్లయెంట్‌లలో బాగా పనిచేస్తుంది.
@@ -561,8 +530,6 @@ Linux లో మాత్రమే మద్దతు ఉంది మరియ�
 <Tabs items={["auto_redirect ప్రారంభించబడినప్పుడు", "auto_redirect ప్రారంభించబడనప్పుడు"]}>
 <Tab value="auto_redirect ప్రారంభించబడినప్పుడు">
 
-<Callout type="info" title="sing-box 1.10.0 నుండి" />
-
 <Callout type="info">
 
 Linux లో మాత్రమే మద్దతు ఉంది మరియు `auto_route`, `auto_redirect` ప్రారంభించబడాలి.
@@ -574,8 +541,6 @@ Linux లో మాత్రమే మద్దతు ఉంది మరియ�
 </Tab>
 <Tab value="auto_redirect ప్రారంభించబడనప్పుడు">
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 నిర్దేశించిన రూల్ సెట్‌లలోని గమ్యస్థాన IP CIDR నియమాలను రూట్‌లకు జోడించండి; ఇది `route_exclude_address` కు జోడించడానికి సమానం. మ్యాచ్ అయిన ట్రాఫిక్ sing-box రూట్‌లను బైపాస్ చేస్తుంది.
 
 పెద్ద సంఖ్యలో రూట్‌లను నిర్వహించలేనందున ఇది **Android మరియు Apple గ్రాఫికల్ క్లయెంట్‌లలో పని చేయదు** అని గమనించండి; అయితే అన్ని కమాండ్ లైన్ క్లయెంట్‌లు మరియు Linux, Windows గ్రాఫికల్ క్లయెంట్‌లలో బాగా పనిచేస్తుంది.
@@ -585,7 +550,7 @@ Linux లో మాత్రమే మద్దతు ఉంది మరియ�
 
 #### endpoint_independent_nat
 
-ఈ ఎంపికకు sing-box 1.11.0 నుండి ఎలాంటి ప్రభావం లేదు మరియు కాన్ఫిగరేషన్ నుండి తొలగించవచ్చు.
+ఈ ఎంపికకు ఎలాంటి ప్రభావం లేదు మరియు కాన్ఫిగరేషన్ నుండి తొలగించవచ్చు.
 
 sing-box 1.14.0 నుండి, మ్యాపింగ్ మరియు ఫిల్టరింగ్ ప్రవర్తనను అనుకూలీకరించడానికి [UDP NAT ఫీల్డ్‌లు](/configuration/shared/udp-nat/) ఉపయోగించండి.
 

@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0 থেকে" />
-
 DERP সার্ভিস হলো একটি Tailscale DERP সার্ভার, [derper](https://pkg.go.dev/tailscale.com/cmd/derper)-এর মতো।
 
 ### গঠন [#structure]
@@ -12,7 +10,7 @@ DERP সার্ভিস হলো একটি Tailscale DERP সার্ভ
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // লিসেন ফিল্ড
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper কনফিগারেশন ফাইলের পাথ।
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP ক্লায়েন্ট ফিল্ড
 }
 ```
 
@@ -99,7 +97,7 @@ Derper কনফিগারেশন ফাইলের পাথ।
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // ডায়াল ফিল্ড
 }
 ```
 
@@ -109,7 +107,7 @@ Derper কনফিগারেশন ফাইলের পাথ।
 - `server_port`: **আবশ্যক** DERP সার্ভারের পোর্ট।
 - `host`: কাস্টম DERP হোস্টনেম।
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [ডায়াল ফিল্ড](/configuration/shared/dial/)
+- `ডায়াল ফিল্ড`: [ডায়াল ফিল্ড](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN সার্ভারের লিসেন অপশন।
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // লিসেন ফিল্ড
 }
 ```
 
@@ -138,7 +136,7 @@ STUN সার্ভারের লিসেন অপশন।
 - `enabled`: **আবশ্যক** STUN সার্ভার চালু করে।
 - `listen`: **আবশ্যক** STUN সার্ভারের লিসেন অ্যাড্রেস, ডিফল্ট `::`।
 - `listen_port`: **আবশ্যক** STUN সার্ভারের লিসেন পোর্ট, ডিফল্ট `3478`।
-- `other Listen Fields`: [লিসেন ফিল্ড](/configuration/shared/listen/)
+- `অন্যান্য লিসেন ফিল্ড`: [লিসেন ফিল্ড](/configuration/shared/listen/)
 
 `stun`-এর মান হিসেবে একটি সংখ্যা `__PORT__` সেট করা নিম্নলিখিত কনফিগারেশনের সমতুল্য:
 

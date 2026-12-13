@@ -35,10 +35,10 @@ title: Ереже әрекеті
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // әдепкі
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options өрістері
 }
 ```
 
@@ -56,8 +56,6 @@ title: Ереже әрекеті
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
-
 <Callout type="info">
 
 Тек `auto_redirect` қосулы Linux жүйесінде қолдау көрсетіледі.
@@ -69,7 +67,7 @@ title: Ереже әрекеті
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options өрістері
 }
 ```
 
@@ -91,14 +89,14 @@ title: Ереже әрекеті
 
 <Callout type="info" title="sing-box 1.13.0 нұсқасындағы өзгерістер">
 
-sing-box 1.13.0 нұсқасынан бастап `reject` әрекетін пайдаланып ICMP echo (ping) сұрауларын қабылдамауға (немесе тікелей жауап беруге) болады.
+`reject` әрекетін пайдаланып ICMP echo (ping) сұрауларын қабылдамауға (немесе тікелей жауап беруге) болады.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // әдепкі
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP қосылымдарының күту уақыты.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
-
 Брандмауэрлерді айналып өту үшін TLS қол алысуларын фрагменттеу.
 
 Бұл мүмкіндік **ашық мәтінді пакет сәйкестендіруіне** негізделген қарапайым брандмауэрлерді айналып өтуге арналған және нақты цензураны айналып өту үшін пайдаланылмауы керек.
@@ -228,15 +224,11 @@ Linux, Apple платформалары және (әкімші артықшыл�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
-
 TLS сегменттеуі күту уақытын автоматты түрде анықтай алмағанда пайдаланылатын қосалқы мән.
 
 Әдепкі бойынша `500ms` қолданылады.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 Брандмауэрлерді айналып өту үшін TLS қол алысуын бірнеше TLS жазбасына бөлу.
 
@@ -315,8 +307,6 @@ DNS шешу стратегиясы; қолжетімді мәндер: `prefer_
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
-
 Бұл сұрауда кэшті және кэшті сақтауды өшіру.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS шешу стратегиясы; қолжетімді мәндер: `prefer_
 Бұл сұрауда оптимистік DNS кэштеуді өшіру.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 DNS жауаптарындағы TTL мәнін қайта жазу.
 
@@ -340,8 +328,6 @@ DNS жауаптарындағы TTL мәнін қайта жазу.
 `dns.timeout` мәнін қайта анықтайды.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 нұсқасынан бастап" />
 
 Әдепкі бойынша әр сұрауға көрсетілген IP префиксі бар `edns0-subnet` OPT қосымша жазбасын қосады.
 

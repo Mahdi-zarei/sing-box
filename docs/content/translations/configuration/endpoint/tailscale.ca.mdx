@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="Des de sing-box 1.12.0" />
-
 ### Estructura [#structure]
 
 ```json
@@ -53,7 +51,7 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // o {}
   "taildrop_directory": "",
   "on_demand": false,
 
@@ -135,8 +133,6 @@ Indica si el node s’ha d’anunciar com a node de sortida.
 
 #### advertise_tags
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Etiquetes que s’anuncien per a aquest node, a efectes d’aplicació de les ACL.
 
 Exemple: `["tag:server"]`
@@ -151,31 +147,21 @@ Per defecte es tria un port automàticament.
 
 #### relay_server_port
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 El port on s’escolten les connexions de retransmissió entrants d’altres nodes de Tailscale.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 Punts finals estàtics que s’anuncien per al servidor de retransmissió.
 
 #### system_interface
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Crea una interfície TUN del sistema per a Tailscale.
 
 #### system_interface_name
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 Nom personalitzat de la interfície TUN. Per defecte s’utilitza `tailscale` (o `utun` a macOS).
 
 #### system_interface_mtu
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 Substitueix l’MTU del TUN. Per defecte s’utilitza l’MTU pròpia de Tailscale.
 
@@ -257,4 +243,4 @@ Consulta [Camps de connexió](/configuration/shared/dial/) per a més detalls.
 
 ### Autenticació interactiva [#interactive-authentication]
 
-Utilitza `Tools` > `Endpoints` al tauler de sing-box o a qualsevol client gràfic de sing-box per autenticar i gestionar el punt final.
+Utilitza `Eines` > `Punts finals` al tauler de sing-box o a qualsevol client gràfic de sing-box per autenticar i gestionar el punt final.

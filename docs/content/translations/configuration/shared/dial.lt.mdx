@@ -55,13 +55,13 @@ title: Dial laukai
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // arba {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Pasenę
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ IPv6 adresas, su kuriuo susieti ryšį.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 <Callout type="info">
 
 Palaikoma tik Linux sistemoje.
@@ -124,8 +122,6 @@ Palaikomi sveikieji skaičiai (pvz., `1234`) ir šešioliktainės eilutės (pvz.
 Pakartotinai naudoti klausyklės adresą.
 
 #### netns
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -162,13 +158,11 @@ Reikia Go 1.21.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Išjungti TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Nuo sing-box 1.13.0">
+<Callout type="info">
 
 Numatytoji reikšmė pakeista iš `10m` į `5m`.
 
@@ -179,8 +173,6 @@ Pradinis TCP keep-alive laikotarpis.
 Numatytoji reikšmė – `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 TCP keep-alive intervalas.
 
@@ -217,8 +209,6 @@ Nustačius šią parinktį tiesiogiai į eilutę, tai atitinka šios parinkties 
 
 #### network_strategy
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik Android ir „Apple” platformų grafinėse programose su įjungta `auto_detect_interface`.
@@ -241,8 +231,6 @@ Nesuderinama su `bind_interface`, `inet4_bind_address` ir `inet6_bind_address`.
 
 #### network_type
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik Android ir „Apple” platformų grafinėse programose su įjungta `auto_detect_interface`.
@@ -258,8 +246,6 @@ Pagal numatytuosius nustatymus naudojamas numatytasis įrenginio tinklas.
 
 #### fallback_network_type
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 <Callout type="info">
 
 Palaikoma tik Android ir „Apple” platformų grafinėse programose su įjungta `auto_detect_interface`.
@@ -271,8 +257,6 @@ Atsarginių tinklų tipai, kai naudojant `fallback` tinklo strategiją pageidauj
 Pagal numatytuosius nustatymus naudojami visi kiti tinklai, išskyrus pageidaujamus.
 
 #### fallback_delay
-
-<Callout type="info" title="Nuo sing-box 1.11.0" />
 
 <Callout type="info">
 

@@ -26,8 +26,6 @@ title: 헤드리스 규칙
 
 ### 구조
 
-<Callout type="info" title="sing-box 1.8.0부터" />
-
 ```json
 {
   "rules": [
@@ -136,8 +134,9 @@ title: 헤드리스 규칙
 기본 규칙은 다음 매칭 로직을 사용합니다.  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`기타 필드`
 
 </Callout>
 
@@ -226,8 +225,6 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 #### process_path_regex
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 <Callout type="info">
 
 Linux, Windows 및 macOS에서만 지원됩니다.
@@ -248,8 +245,6 @@ Android 패키지 이름을 매칭합니다.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -262,8 +257,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -273,8 +266,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 네트워크가 데이터 통신 제한 네트워크(Android)로 간주되거나, 셀룰러 또는 개인용 핫스팟과 같이 비용이 많이 드는 네트워크(Apple 플랫폼)로 간주되는 경우 매칭됩니다.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 <Callout type="info">
 
@@ -286,8 +277,6 @@ Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -297,8 +286,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 네트워크 인터페이스(값은 `network_type`과 동일) 주소를 매칭합니다.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 <Callout type="info">
 

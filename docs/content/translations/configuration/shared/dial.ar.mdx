@@ -55,13 +55,13 @@ title: حقول الاتصال
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // أو {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // مهمل
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: حقول الاتصال
 
 #### bind_address_no_port
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 <Callout type="info">
 
 مدعوم فقط على Linux.
@@ -124,8 +122,6 @@ title: حقول الاتصال
 إعادة استخدام عنوان المستمع.
 
 #### netns
-
-<Callout type="info" title="منذ sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ title: حقول الاتصال
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 تعطيل TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="منذ sing-box 1.13.0">
+<Callout type="info">
 
 تغيّرت القيمة الافتراضية من `10m` إلى `5m`.
 
@@ -180,8 +174,6 @@ title: حقول الاتصال
 يُستخدم `5m` افتراضيًا.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 الفاصل الزمني لـ TCP keep alive.
 
@@ -218,8 +210,6 @@ title: حقول الاتصال
 
 #### network_strategy
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسوميين على Android ومنصات Apple مع تمكين `auto_detect_interface`.
@@ -242,8 +232,6 @@ title: حقول الاتصال
 
 #### network_type
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسوميين على Android ومنصات Apple مع تمكين `auto_detect_interface`.
@@ -259,8 +247,6 @@ title: حقول الاتصال
 
 #### fallback_network_type
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسوميين على Android ومنصات Apple مع تمكين `auto_detect_interface`.
@@ -272,8 +258,6 @@ title: حقول الاتصال
 تُستخدم جميع الشبكات الأخرى باستثناء المفضّلة افتراضيًا.
 
 #### fallback_delay
-
-<Callout type="info" title="منذ sing-box 1.11.0" />
 
 <Callout type="info">
 

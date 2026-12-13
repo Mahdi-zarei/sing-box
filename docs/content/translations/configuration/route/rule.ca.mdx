@@ -205,7 +205,7 @@ title: Regla d’encaminament
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Obsolets
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Protocol detectat; consulta [Detecció de protocols](/configuration/route/sniff/
 
 #### client
 
-<Callout type="info" title="Des de sing-box 1.10.0" />
-
 Tipus de client detectat; consulta [Detecció de protocols](/configuration/route/sniff/) per obtenir més detalls.
 
 #### network
 
 <Callout type="info" title="Canvis a sing-box 1.13.0">
 
-Des de sing-box 1.13.0, pots fer coincidir peticions ICMP echo (ping) mitjançant la nova xarxa `icmp`.
+Pots fer coincidir peticions ICMP echo (ping) mitjançant la nova xarxa `icmp`.
 
 Aquest trànsit s’origina a les entrades `TUN`, `WireGuard` i `Tailscale` i es pot encaminar cap a les sortides `Direct`, `WireGuard` i `Tailscale`.
 
@@ -337,8 +335,6 @@ Coincideix amb el CIDR IP d’origen.
 
 #### ip_is_private
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 Coincideix amb una IP no pública.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Coincideix amb una IP no pública.
 Coincideix amb l’IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Des de sing-box 1.8.0" />
 
 Coincideix amb una IP d’origen no pública.
 
@@ -388,8 +382,6 @@ Només compatible amb Linux, Windows i macOS.
 Coincideix amb el camí del procés.
 
 #### process_path_regex
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Coincideix amb el mode Clash.
 
 #### network_type
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -449,8 +439,6 @@ Valors disponibles: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -462,8 +450,6 @@ com ara dades mòbils o un punt d’accés personal (a les plataformes d’Apple
 
 #### network_is_constrained
 
-<Callout type="info" title="Des de sing-box 1.11.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes d’Apple.
@@ -473,8 +459,6 @@ Només compatible amb clients gràfics en plataformes d’Apple.
 Coincideix si la xarxa està en mode de dades reduïdes.
 
 #### interface_address
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Coincideix amb l’adreça de la interfície.
 
 #### network_interface_address
 
-<Callout type="info" title="Des de sing-box 1.13.0" />
-
 <Callout type="info">
 
 Només compatible amb clients gràfics en plataformes Android i d’Apple.
@@ -497,8 +479,6 @@ Només compatible amb clients gràfics en plataformes Android i d’Apple.
 Coincideix amb l’adreça de la interfície de xarxa (els mateixos valors que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Coincideix amb el BSSID Wi‑Fi.
 Consulta [Estat Wi‑Fi](/configuration/shared/wifi-state/) per obtenir més detalls.
 
 #### preferred_by
-
-<Callout type="info" title="Des de sing-box 1.13.0" />
 
 Coincideix amb les rutes preferides de les sortides especificades.
 
@@ -592,13 +570,9 @@ Coincideix amb el nom d’amfitrió del dispositiu d’origen obtingut dels arre
 
 #### rule_set
 
-<Callout type="info" title="Des de sing-box 1.8.0" />
-
 Coincideix amb el [conjunt de regles](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Des de sing-box 1.8.0" />
 
 <Callout type="error" title="Obsolet a sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Coincideix amb el [conjunt de regles](/configuration/route/#rule_set).
 Fa que `ip_cidr` als conjunts de regles coincideixi amb la IP d’origen.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Des de sing-box 1.10.0" />
 
 Fa que `ip_cidr` als conjunts de regles coincideixi amb la IP d’origen.
 

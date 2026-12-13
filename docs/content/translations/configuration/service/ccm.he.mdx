@@ -2,11 +2,15 @@
 title: CCM
 ---
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
+<Callout type="error" title="הוסר ב-sing-box 1.14.10">
+
+שירות CCM הוסר ב-sing-box 1.14.10. לשימוש זה אין ערך; יש להשתמש ב-ADE במקום זאת. השירות אינו מסוגל לפעול כראוי מזה זמן רב וטומן בחובו סיכונים.
+
+</Callout>
 
 שירות CCM (‏Claude Code Multiplexer) הוא שירות ריבוב המאפשר גישה מרחוק למנוי Claude Code המקומי באמצעות אסימונים מותאמים אישית.
 
-הוא מטפל באימות OAuth מול ה-API של Claude במחשב המקומי, ובמקביל מאפשר ל-Claude Code מרוחק להתאמת באמצעות Auth Tokens דרך משתנה הסביבה `ANTHROPIC_AUTH_TOKEN`.
+הוא מטפל באימות OAuth מול ה-API של Claude במחשב המקומי, ובמקביל מאפשר ל-Claude Code מרוחק להתאמת באמצעות אסימוני אימות דרך משתנה הסביבה `ANTHROPIC_AUTH_TOKEN`.
 
 ### מבנה [#structure]
 
@@ -14,7 +18,7 @@ title: CCM
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // שדות האזנה
 
   "credential_path": "",
   "usages_path": "",

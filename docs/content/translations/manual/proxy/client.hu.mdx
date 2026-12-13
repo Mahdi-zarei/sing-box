@@ -62,9 +62,9 @@ mint a transzparens proxizás legésszerűbb módszerét.
     stack --> assemble
     assemble --> conn[TCP- és UDP-kapcsolatok]
     conn --> router[sing-box útválasztó]
-    router --> direct[Direct outbound]
-    router --> proxy[Proxy outboundok]
-    router -- DNS-eltérítés --> dns_out[DNS outbound]
+    router --> direct[Közvetlen kimenet]
+    router --> proxy[Proxykimenetek]
+    router -- DNS-eltérítés --> dns_out[DNS-kimenet]
     dns_out --> dns_router[DNS-útválasztó]
     dns_router --> router
     direct --> adi([automatikus interfészészlelés])
@@ -103,7 +103,7 @@ mint a transzparens proxizás legésszerűbb módszerét.
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxon
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ mint a transzparens proxizás legésszerűbb módszerét.
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxon
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ mint a transzparens proxizás legésszerűbb módszerét.
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linuxon
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ mint a transzparens proxizás legésszerűbb módszerét.
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // Bármely kínai ügyfél IP-címe
       }
     ]
   },

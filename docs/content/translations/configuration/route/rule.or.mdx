@@ -205,7 +205,7 @@ title: ରୁଟ୍ ନିୟମ
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // ଅପ୍ରଚଳିତ
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: ରୁଟ୍ ନିୟମ
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
-
 ସ୍ନିଫ୍ ହୋଇଥିବା କ୍ଲାଏଣ୍ଟ ପ୍ରକାର, ବିବରଣୀ ପାଇଁ [ପ୍ରୋଟୋକଲ୍ ସ୍ନିଫ୍](/configuration/route/sniff/) ଦେଖନ୍ତୁ।
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 ରେ ପରିବର୍ତ୍ତନ">
 
-sing-box 1.13.0 ଠାରୁ, ଆପଣ ନୂତନ `icmp` ନେଟୱର୍କ ମାଧ୍ୟମରେ ICMP echo (ping) ଅନୁରୋଧଗୁଡ଼ିକୁ ମ୍ୟାଚ୍ କରିପାରିବେ।
+ଆପଣ ନୂତନ `icmp` ନେଟୱର୍କ ମାଧ୍ୟମରେ ICMP echo (ping) ଅନୁରୋଧଗୁଡ଼ିକୁ ମ୍ୟାଚ୍ କରିପାରିବେ।
 
 ଏପରି ଟ୍ରାଫିକ୍ `TUN`, `WireGuard` ଏବଂ `Tailscale` ଇନବାଉଣ୍ଡରୁ ଉତ୍ପନ୍ନ ହୁଏ ଏବଂ `Direct`, `WireGuard` ଏବଂ `Tailscale` ଆଉଟବାଉଣ୍ଡକୁ ରୁଟ୍ କରାଯାଇପାରିବ।
 
@@ -337,8 +335,6 @@ geoip ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
-
 ଅଣ-ସାର୍ବଜନୀନ IP ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip ମ୍ୟାଚ୍ କରନ୍ତୁ।
 IP CIDR ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
 
 ଅଣ-ସାର୍ବଜନୀନ ଉତ୍ସ IP ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
@@ -388,8 +382,6 @@ IP CIDR ମ୍ୟାଚ୍ କରନ୍ତୁ।
 ପ୍ରୋସେସ୍ ପଥ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Android ଓ Apple ପ୍ଲାଟଫର୍ମର ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ ସମର୍ଥିତ।
@@ -449,8 +439,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Android ଓ Apple ପ୍ଲାଟଫର୍ମର ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ ସମର୍ଥିତ।
@@ -462,8 +450,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Apple ପ୍ଲାଟଫର୍ମର ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ ସମର୍ଥିତ।
@@ -473,8 +459,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 ଯଦି ନେଟୱର୍କ ଲୋ ଡାଟା ମୋଡ୍‌ରେ ଥାଏ ତେବେ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
-
 <Callout type="info">
 
 କେବଳ Android ଓ Apple ପ୍ଲାଟଫର୍ମର ଗ୍ରାଫିକାଲ୍ କ୍ଲାଏଣ୍ଟରେ ସମର୍ଥିତ।
@@ -497,8 +479,6 @@ Clash ମୋଡ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 ନେଟୱର୍କ ଇଣ୍ଟରଫେସ୍ (`network_type` ସହ ସମାନ ମୂଲ୍ୟ) ଠିକଣା ମ୍ୟାଚ୍ କରେ।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ WiFi BSSID ମ୍ୟାଚ୍ କରନ୍ତୁ।
 ବିବରଣୀ ପାଇଁ [Wi-Fi ସ୍ଥିତି](/configuration/shared/wifi-state/) ଦେଖନ୍ତୁ।
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 ଠାରୁ" />
 
 ନିର୍ଦ୍ଦିଷ୍ଟ ଆଉଟବାଉଣ୍ଡଗୁଡ଼ିକର ପସନ୍ଦର ରୁଟ୍ ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
@@ -592,13 +570,9 @@ DHCP ଲିଜ୍‌ରୁ ଉତ୍ସ ଡିଭାଇସ୍‌ର ହୋଷ୍
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
-
 [ନିୟମ ସେଟ୍](/configuration/route/#rule_set) ମ୍ୟାଚ୍ କରନ୍ତୁ।
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 ଠାରୁ" />
 
 <Callout type="error" title="sing-box 1.10.0 ରେ ଅପ୍ରଚଳିତ">
 
@@ -609,8 +583,6 @@ DHCP ଲିଜ୍‌ରୁ ଉତ୍ସ ଡିଭାଇସ୍‌ର ହୋଷ୍
 ନିୟମ ସେଟ୍‌ରେ ଥିବା `ip_cidr` କୁ ଉତ୍ସ IP ସହ ମ୍ୟାଚ୍ କରାନ୍ତୁ।
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 ଠାରୁ" />
 
 ନିୟମ ସେଟ୍‌ରେ ଥିବା `ip_cidr` କୁ ଉତ୍ସ IP ସହ ମ୍ୟାଚ୍ କରାନ୍ତୁ।
 

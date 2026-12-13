@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // eller {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Forældet
+
+    "independent_cache": false,
+
+    // Fjernet
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Er i konflikt med `optimistic`.
 Gør hver DNS-servers cache uafhængig til særlige formål. Hvis det er aktiveret, forringes ydeevnen en smule.
 
 #### cache_capacity
-
-<Callout type="info" title="Siden sing-box 1.11.0" />
 
 LRU-cachens kapacitet.
 
@@ -141,8 +145,6 @@ Da dette forudsætter, at en app slår domænenavne op, før den sender en anmod
 problematisk i miljøer som macOS, hvor DNS sendes via proxy og caches af systemet.
 
 #### client_subnet
-
-<Callout type="info" title="Siden sing-box 1.9.0" />
 
 Tilføj som standard en ekstra OPT-post af typen `edns0-subnet` med det angivne IP-præfiks til hver forespørgsel.
 

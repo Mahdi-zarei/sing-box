@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
+<Callout type="error" title="أُزيل في sing-box 1.14.10">
+
+أُزيلت خدمة OCM في sing-box 1.14.10. لا قيمة لهذا الاستخدام؛ استخدم ADE بدلًا منه. لم تعد الخدمة قادرة على العمل بشكل صحيح منذ فترة طويلة وتنطوي على مخاطر.
+
+</Callout>
 
 خدمة OCM (مُجمِّع OpenAI Codex) هي خدمة تجميع تتيح لك الوصول إلى اشتراك OpenAI Codex المحلي عن بُعد عبر رموز مخصصة.
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // حقول الاستماع
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ title: OCM
 أضف ما يلي إلى `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # تعيين هذا الملف كملف تعريف افتراضي
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # إذا لم يكن أحدث نموذج متاحًا للعامة بعد
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 أضف ما يلي إلى `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # تعيين هذا الملف كملف تعريف افتراضي
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # إذا لم يكن أحدث نموذج متاحًا للعامة بعد
 # model_reasoning_effort = "xhigh"
 ```
 

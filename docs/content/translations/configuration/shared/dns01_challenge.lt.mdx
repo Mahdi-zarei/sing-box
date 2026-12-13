@@ -31,7 +31,7 @@ title: DNS01 iššūkio laukai
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Teikėjo laukai
 }
 ```
 
@@ -91,8 +91,6 @@ DNS teikėjas. Konkretaus teikėjo laukus žr. žemiau.
 
 ##### security_token
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Saugos žetonas STS laikiniems prisijungimo duomenims.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Saugos žetonas STS laikiniems prisijungimo duomenims.
 
 ##### zone_token
 
-<Callout type="info" title="Nuo sing-box 1.13.0" />
-
 Neprivalomas API žetonas su `Zone:Read` leidimu.
 
 Nurodžius, leidžia `api_token` apriboti vienai zonai.
 
 #### ACME-DNS
-
-<Callout type="info" title="Nuo sing-box 1.13.0" />
 
 ```json
 {

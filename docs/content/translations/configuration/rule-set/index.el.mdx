@@ -17,18 +17,14 @@ title: Σύνολο κανόνων
 
 </Callout>
 
-<Callout type="info" title="Από το sing-box 1.8.0" />
-
 ### Δομή [#structure]
 
 <Tabs items={["Ενσωματωμένο", "Τοπικό αρχείο", "Απομακρυσμένο αρχείο"]}>
 <Tab value="Ενσωματωμένο">
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // προαιρετικό
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Σύνολο κανόνων
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ή []
+  "format": "source", // ή binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: Σύνολο κανόνων
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // ή []
+  "format": "source", // ή binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // ή {}
   "update_interval": "",
 
-  // Deprecated
+  // Παρωχημένο
 
   "download_detour": ""
 }
@@ -100,8 +96,6 @@ title: Σύνολο κανόνων
 
 ### Ενσωματωμένα πεδία [#inline-fields]
 
-<Callout type="info" title="Από το sing-box 1.10.0" />
-
 #### rules
 
 **Υποχρεωτικό**
@@ -126,7 +120,7 @@ title: Σύνολο κανόνων
 
 <Callout type="info">
 
-Επαναφορτώνεται αυτόματα αν τροποποιηθεί το αρχείο από το sing-box 1.10.0.
+Επαναφορτώνεται αυτόματα αν τροποποιηθεί το αρχείο.
 
 </Callout>
 

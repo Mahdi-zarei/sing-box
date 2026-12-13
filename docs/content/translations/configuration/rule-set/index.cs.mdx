@@ -17,18 +17,14 @@ title: Sada pravidel
 
 </Callout>
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 ### Struktura [#structure]
 
 <Tabs items={["Vložená", "Místní soubor", "Vzdálený soubor"]}>
 <Tab value="Vložená">
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // volitelné
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Sada pravidel
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // nebo []
+  "format": "source", // nebo binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Vzdálená sada pravidel bude ukládána do mezipaměti, pokud je povoleno `expe
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // nebo []
+  "format": "source", // nebo binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // nebo {}
   "update_interval": "",
 
-  // Deprecated
+  // Zastaralé
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Více značek je v konfliktu s `type: inline`.
 
 ### Vložená pole [#inline-fields]
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 #### rules
 
 **Povinné**
@@ -127,7 +121,7 @@ Volitelné, pokud `path` nebo `url` používá příponu `json` nebo `srs`.
 
 <Callout type="info">
 
-Od sing-box 1.10.0 se soubor automaticky znovu načte, jakmile je upraven.
+Soubor se při změně automaticky znovu načte.
 
 </Callout>
 

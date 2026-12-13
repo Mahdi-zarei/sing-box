@@ -52,7 +52,7 @@ title: TLS
 
 </Callout>
 
-### Inbound
+### Đầu vào [#inbound]
 
 ```json
 {
@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // Không còn khuyến nghị sử dụng
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // Không còn khuyến nghị sử dụng
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Trường Dial
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -122,7 +122,7 @@ title: TLS
 }
 ```
 
-### Outbound
+### Đầu ra [#outbound]
 
 ```json
 {
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // Không còn khuyến nghị sử dụng
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -313,8 +313,6 @@ Nếu để trống, một danh sách mặc định an toàn sẽ được sử 
 
 #### curve_preferences
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 Tập hợp các cơ chế trao đổi khóa được hỗ trợ. Thứ tự danh sách bị bỏ qua và cơ chế trao đổi khóa sẽ được chọn
 từ danh sách này theo thứ tự ưu tiên nội bộ của Golang.
 
@@ -353,16 +351,14 @@ Mã băm được tính trên toàn bộ chứng chỉ mã hóa DER. Sử dụng
 Để tạo mã băm SHA-256 cho chứng chỉ, hãy sử dụng các lệnh sau:
 
 ```bash
-# For a certificate file
+# Đối với tệp chứng chỉ
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Đối với chứng chỉ từ máy chủ từ xa
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 **Chỉ dành cho ứng dụng khách**
 
@@ -371,16 +367,14 @@ Danh sách mã băm SHA-256 của khóa công khai chứng chỉ máy chủ, ở
 Để tạo mã băm SHA-256 cho khóa công khai của chứng chỉ, hãy sử dụng các lệnh sau:
 
 ```bash
-# For a certificate file
+# Đối với tệp chứng chỉ
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Đối với chứng chỉ từ máy chủ từ xa
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 **Chỉ dành cho ứng dụng khách**
 
@@ -388,23 +382,17 @@ Mảng dòng chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
 #### client_certificate_path
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho ứng dụng khách**
 
 Đường dẫn đến chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
 #### client_key
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho ứng dụng khách**
 
 Mảng dòng khóa riêng tư ứng dụng khách, ở định dạng PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 **Chỉ dành cho ứng dụng khách**
 
@@ -430,8 +418,6 @@ Sẽ tự động tải lại nếu tệp thay đổi.
 
 #### client_authentication
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho máy chủ**
 
 Loại xác thực ứng dụng khách sẽ sử dụng.
@@ -449,15 +435,11 @@ nếu tùy chọn này được đặt thành `verify-if-given` hoặc `require-
 
 #### client_certificate
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho máy chủ**
 
 Mảng dòng chuỗi chứng chỉ ứng dụng khách, ở định dạng PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 **Chỉ dành cho máy chủ**
 
@@ -481,8 +463,6 @@ Mã băm được tính trên toàn bộ chứng chỉ mã hóa DER, xem [certif
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho máy chủ**
 
 Danh sách mã băm SHA-256 của khóa công khai chứng chỉ ứng dụng khách, ở định dạng base64.
@@ -490,16 +470,14 @@ Danh sách mã băm SHA-256 của khóa công khai chứng chỉ ứng dụng kh
 Để tạo mã băm SHA-256 cho khóa công khai của chứng chỉ, hãy sử dụng các lệnh sau:
 
 ```bash
-# For a certificate file
+# Đối với tệp chứng chỉ
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# Đối với chứng chỉ từ máy chủ từ xa
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX chỉ có thể cải thiện hiệu năng khi có `splice(2)` (cả hai
 Bật hỗ trợ truyền TLS trong nhân.
 
 #### kernel_rx
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -686,8 +662,6 @@ Nếu để trống, sẽ thử tải từ DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 **Chỉ dành cho ứng dụng khách**
 
 Ghi đè tên miền dùng cho truy vấn bản ghi ECH HTTPS.
@@ -695,8 +669,6 @@ Ghi đè tên miền dùng cho truy vấn bản ghi ECH HTTPS.
 Nếu để trống, `server_name` sẽ được dùng cho truy vấn.
 
 #### fragment
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 **Chỉ dành cho ứng dụng khách**
 
@@ -716,8 +688,6 @@ vì đích được coi là cục bộ hoặc đứng sau proxy trong suốt.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
-
 **Chỉ dành cho ứng dụng khách**
 
 Giá trị dự phòng được dùng khi phân đoạn TLS không thể tự động xác định thời gian chờ.
@@ -725,8 +695,6 @@ Giá trị dự phòng được dùng khi phân đoạn TLS không thể tự đ
 Mặc định sử dụng `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 **Chỉ dành cho ứng dụng khách**
 

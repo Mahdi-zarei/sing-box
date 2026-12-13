@@ -35,10 +35,10 @@ title: Ενέργεια κανόνα
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // προεπιλογή
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Πεδία route-options
 }
 ```
 
@@ -56,8 +56,6 @@ title: Ενέργεια κανόνα
 
 ### bypass
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 <Callout type="info">
 
 Υποστηρίζεται μόνο σε Linux με ενεργοποιημένο το `auto_redirect`.
@@ -69,7 +67,7 @@ title: Ενέργεια κανόνα
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Πεδία route-options
 }
 ```
 
@@ -91,14 +89,14 @@ title: Ενέργεια κανόνα
 
 <Callout type="info" title="Αλλαγές στο sing-box 1.13.0">
 
-Από το sing-box 1.13.0, μπορείτε να απορρίπτετε (ή να απαντάτε απευθείας σε) αιτήματα ICMP echo (ping) χρησιμοποιώντας την ενέργεια `reject`.
+Μπορείτε να απορρίπτετε (ή να απαντάτε απευθείας σε) αιτήματα ICMP echo (ping) χρησιμοποιώντας την ενέργεια `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // προεπιλογή
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ title: Ενέργεια κανόνα
 
 #### tls_fragment
 
-<Callout type="info" title="Από το sing-box 1.12.0" />
-
 Κατακερματισμός χειραψιών TLS για παράκαμψη τειχών προστασίας.
 
 Αυτή η λειτουργία προορίζεται για παράκαμψη απλών τειχών προστασίας που βασίζονται σε **αντιστοίχιση πακέτων απλού κειμένου** και δεν πρέπει να χρησιμοποιείται για παράκαμψη πραγματικής λογοκρισίας.
@@ -228,15 +224,11 @@ title: Ενέργεια κανόνα
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Από το sing-box 1.12.0" />
-
 Η εφεδρική τιμή που χρησιμοποιείται όταν ο κατακερματισμός TLS δεν μπορεί να προσδιορίσει αυτόματα τον χρόνο αναμονής.
 
 Από προεπιλογή χρησιμοποιείται `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 Κατακερματισμός της χειραψίας TLS σε πολλαπλές εγγραφές TLS για παράκαμψη τειχών προστασίας.
 
@@ -315,8 +307,6 @@ title: Ενέργεια κανόνα
 
 #### disable_cache
 
-<Callout type="info" title="Από το sing-box 1.12.0" />
-
 Απενεργοποίηση χρήσης και αποθήκευσης στην προσωρινή μνήμη για αυτό το ερώτημα.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ title: Ενέργεια κανόνα
 Απενεργοποίηση αισιόδοξης προσωρινής αποθήκευσης DNS για αυτό το ερώτημα.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 Επανεγγραφή TTL στις αποκρίσεις DNS.
 
@@ -340,8 +328,6 @@ title: Ενέργεια κανόνα
 Υπερισχύει του `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 Προσάρτηση πρόσθετης εγγραφής OPT `edns0-subnet` με το καθορισμένο πρόθεμα IP σε κάθε ερώτημα από προεπιλογή.
 

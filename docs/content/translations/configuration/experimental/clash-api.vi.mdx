@@ -35,7 +35,7 @@ title: Clash API
   "access_control_allow_origin": [],
   "access_control_allow_private_network": false,
 
-  // Deprecated
+  // Không còn khuyến nghị sử dụng
 
   "store_mode": false,
   "store_selected": false,
@@ -47,8 +47,6 @@ title: Clash API
 
 </Tab>
 <Tab value="Ví dụ (trực tuyến)">
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 ```json
 {
@@ -63,8 +61,6 @@ title: Clash API
 
 </Tab>
 <Tab value="Ví dụ (tải xuống)">
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 ```json
 {
@@ -121,15 +117,11 @@ Cài đặt này không có tác dụng trực tiếp nhưng có thể dùng tro
 
 #### access_control_allow_origin
 
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
-
 Các nguồn CORS được phép, mặc định sử dụng `*` nếu để trống.
 
 Để truy cập Clash API trên mạng riêng từ trang web công khai, bạn phải chỉ định rõ trong `access_control_allow_origin` thay vì sử dụng `*`.
 
 #### access_control_allow_private_network
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Cho phép truy cập từ mạng riêng.
 

@@ -55,13 +55,13 @@ title: שדות חיוג
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // או {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // הוצא משימוש
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: שדות חיוג
 
 #### bind_address_no_port
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 <Callout type="info">
 
 נתמך ב-Linux בלבד.
@@ -124,8 +122,6 @@ title: שדות חיוג
 שימוש חוזר בכתובת המאזין.
 
 #### netns
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ title: שדות חיוג
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
-
 השבתת TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="החל מ-sing-box 1.13.0">
+<Callout type="info">
 
 ערך ברירת המחדל שונה מ-`10m` ל-`5m`.
 
@@ -180,8 +174,6 @@ title: שדות חיוג
 כברירת מחדל נעשה שימוש ב-`5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="החל מ-sing-box 1.13.0" />
 
 מרווח TCP keep alive.
 
@@ -211,14 +203,12 @@ title: שדות חיוג
 
 הגדרת אפשרות זו ישירות למחרוזת שקולה להגדרת `server` בתוך אפשרות זו.
 
-| Outbound/Endpoints | דומיינים מושפעים                                   |
+| חיבורים יוצאים/נקודות קצה | דומיינים מושפעים                                   |
 |--------------------|----------------------------------------------------|
 | `direct`           | הדומיין בבקשה                                      |
 | אחרים              | הדומיין בכתובת השרת, דומיין שאילתת תצורת ה-ECH      |
 
 #### network_strategy
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ title: שדות חיוג
 
 #### network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך בלקוחות גרפיים ב-Android ובפלטפורמות Apple בלבד כאשר `auto_detect_interface` מופעל.
@@ -259,8 +247,6 @@ title: שדות חיוג
 
 #### fallback_network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 <Callout type="info">
 
 נתמך בלקוחות גרפיים ב-Android ובפלטפורמות Apple בלבד כאשר `auto_detect_interface` מופעל.
@@ -272,8 +258,6 @@ title: שדות חיוג
 כברירת מחדל נעשה שימוש בכל שאר הרשתות מלבד המועדפות.
 
 #### fallback_delay
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ title: שדות חיוג
 
 אם מוגדר, שם הדומיין המבוקש ייפתר ל-IP לפני ההתחברות.
 
-| Outbound | דומיינים מושפעים    |
+| חיבור יוצא | דומיינים מושפעים    |
 |----------|---------------------|
 | `direct` | הדומיין בבקשה       |
 | אחרים    | הדומיין בכתובת השרת |

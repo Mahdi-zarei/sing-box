@@ -2,11 +2,15 @@
 title: CCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0 سے" />
+<Callout type="error" title="sing-box 1.14.10 میں ہٹا دیا گیا">
+
+CCM سروس کو sing-box 1.14.10 میں ہٹا دیا گیا تھا۔ اس استعمال کی کوئی قدر نہیں ہے؛ اس کے بجائے ADE استعمال کریں۔ یہ سروس طویل عرصے سے درست طریقے سے کام کرنے سے قاصر ہے اور اس میں خطرات لاحق ہیں۔
+
+</Callout>
 
 CCM (Claude Code Multiplexer) سروس ایک ملٹی پلیکسنگ سروس ہے جو آپ کو کسٹم ٹوکنز کے ذریعے دور سے اپنی مقامی Claude Code سبسکرپشن تک رسائی کی اجازت دیتی ہے۔
 
-یہ آپ کی مقامی مشین پر Claude کے API کے ساتھ OAuth توثیق سنبھالتی ہے جبکہ ریموٹ Claude Code کو `ANTHROPIC_AUTH_TOKEN` ماحولیاتی متغیر کے ذریعے Auth Tokens استعمال کر کے توثیق کی اجازت دیتی ہے۔
+یہ آپ کی مقامی مشین پر Claude کے API کے ساتھ OAuth توثیق سنبھالتی ہے جبکہ ریموٹ Claude Code کو `ANTHROPIC_AUTH_TOKEN` ماحولیاتی متغیر کے ذریعے توثیقی ٹوکن استعمال کر کے توثیق کی اجازت دیتی ہے۔
 
 ### ساخت [#structure]
 
@@ -14,7 +18,7 @@ CCM (Claude Code Multiplexer) سروس ایک ملٹی پلیکسنگ سروس �
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // لسن فیلڈز
 
   "credential_path": "",
   "usages_path": "",

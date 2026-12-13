@@ -51,13 +51,13 @@ title: Rutare
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // sau {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Eliminate
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ Puteți omite eticheta de matrice JSON `[]` atunci când conținutul are un sing
 Lista de [reguli de rutare](/configuration/route/rule/).
 
 #### rule_set
-
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
 
 Lista de [seturi de reguli](/configuration/rule-set/).
 
@@ -183,15 +181,11 @@ Dacă este gol și `http_clients` este definit, se folosește primul client HTTP
 
 #### default_domain_resolver
 
-<Callout type="info" title="Începând cu sing-box 1.12.0" />
-
 Consultați [Câmpuri de conectare](/configuration/shared/dial/#domain_resolver) pentru detalii.
 
 Poate fi suprascris de `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/#network_strategy) pentru detalii.
 
@@ -203,18 +197,12 @@ Intră în conflict cu `default_interface`.
 
 #### default_network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 Consultați [Câmpuri de conectare](/configuration/shared/dial/#network_type) pentru detalii.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 Consultați [Câmpuri de conectare](/configuration/shared/dial/#fallback_network_type) pentru detalii.
 
 #### default_fallback_delay
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Consultați [Câmpuri de conectare](/configuration/shared/dial/#fallback_delay) pentru detalii.

@@ -6,7 +6,7 @@ title: sing-box API
 
 sing-box API 服务是用于观察与控制正在运行的 sing-box 实例的 gRPC 服务器。
 
-它可以由 iOS、macOS 和 Android 上的 [sing-box 图形客户端](/clients/)（通过 Remote Control 功能）或 [sing-box dashboard](https://github.com/SagerNet/sing-box-dashboard) 访问。
+在 iOS、macOS 和 Android 上，可使用 [sing-box 图形客户端](/clients/) 的「远程控制」功能访问该服务。也可通过 [sing-box 仪表板](https://github.com/SagerNet/sing-box-dashboard) 访问。
 
 服务器同时接受 [gRPC-Web](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md) 请求。
 
@@ -42,13 +42,13 @@ sing-box API 服务是用于观察与控制正在运行的 sing-box 实例的 gR
 
 API 密钥。
 
-客户端通过标准的 `authorization: Bearer <secret>` gRPC metadata 头认证。
+客户端通过标准的 `authorization: Bearer <secret>` gRPC 元数据标头进行身份验证。
 
-默认无需认证。
+如果为空，则禁用身份验证。
 
 #### access_control_allow_origin
 
-允许的 CORS 来源,默认使用 `*`。
+允许的 CORS 来源，默认使用 `*`。
 
 #### access_control_allow_private_network
 
@@ -97,4 +97,4 @@ API 密钥。
 
 #### tls
 
-TLS 配置,参阅 [TLS](/configuration/shared/tls/#入站)。
+TLS 配置，参阅 [TLS](/configuration/shared/tls/#入站)。

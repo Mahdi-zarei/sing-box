@@ -53,8 +53,8 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 
 | Тег сборки | Включен по умолчанию | Описание |
 |------------|----------------------|----------|
-| `with_quic` | ✅ | Сборка с поддержкой QUIC, см. [DNS-транспорты QUIC и HTTP3](/configuration/dns/server/), [входящее Naive](/configuration/inbound/naive/), [входящее Hysteria](/configuration/inbound/hysteria/), [исходящее Hysteria](/configuration/outbound/hysteria/) и [V2Ray Transport#QUIC](/configuration/shared/v2ray-transport/#quic). |
-| `with_grpc` | ❌ | Сборка со стандартной поддержкой gRPC, см. [V2Ray Transport#gRPC](/configuration/shared/v2ray-transport/#grpc). |
+| `with_quic` | ✅ | Сборка с поддержкой QUIC, см. [DNS-транспорты QUIC и HTTP3](/configuration/dns/server/), [входящее Naive](/configuration/inbound/naive/), [входящее Hysteria](/configuration/inbound/hysteria/), [исходящее Hysteria](/configuration/outbound/hysteria/) и [Транспорт V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
+| `with_grpc` | ❌ | Сборка со стандартной поддержкой gRPC, см. [Транспорт V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc). |
 | `with_dhcp` | ✅ | Сборка с поддержкой DHCP, см. [DNS-транспорт DHCP](/configuration/dns/server/). |
 | `with_wireguard` | ✅ | Сборка с поддержкой WireGuard, см. [исходящее WireGuard](/configuration/outbound/wireguard/). |
 | `with_ikev2` | ✅ | Сборка с поддержкой IKEv2, см. [конечную точку клиента IKEv2](/configuration/endpoint/ikev2-client/), [конечную точку сервера IKEv2](/configuration/endpoint/ikev2-server/) и [DNS-сервер IKEv2](/configuration/dns/server/ikev2/). |

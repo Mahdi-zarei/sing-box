@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
+<Callout type="error" title="Αφαιρέθηκε στο sing-box 1.14.10">
+
+Η υπηρεσία OCM αφαιρέθηκε στο sing-box 1.14.10. Αυτή η χρήση δεν έχει καμία αξία· χρησιμοποιήστε αντ’ αυτού το ADE. Η υπηρεσία εδώ και καιρό δεν μπορεί να λειτουργήσει σωστά και ενέχει κινδύνους.
+
+</Callout>
 
 Η υπηρεσία OCM (OpenAI Codex Multiplexer) είναι μια υπηρεσία πολυπλεξίας που σας επιτρέπει να έχετε απομακρυσμένη πρόσβαση στην τοπική σας συνδρομή OpenAI Codex μέσω προσαρμοσμένων διακριτικών (tokens).
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Πεδία Listen
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ title: OCM
 Προσθέστε στο `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ορισμός ως προεπιλεγμένου προφίλ
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # αν το νεότερο μοντέλο δεν έχει κυκλοφορήσει ακόμη δημόσια
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Προσθέστε στο `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ορισμός ως προεπιλεγμένου προφίλ
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # αν το νεότερο μοντέλο δεν έχει κυκλοφορήσει ακόμη δημόσια
 # model_reasoning_effort = "xhigh"
 ```
 

@@ -73,12 +73,12 @@ Prenos RCode se pogosto uporablja za blokiranje poizvedb. Uporabite ga s pravili
 
 | RCode             | Opis                  | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Brez napake`            |
+| `format_error`    | `Napaka v obliki`        |
+| `server_failure`  | `Napaka strežnika`      |
+| `name_error`      | `Neobstoječa domena` |
+| `not_implemented` | `Ni implementirano`     |
+| `refused`         | `Poizvedba zavrnjena`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Oznaka izhoda za povezovanje s strežnikom DNS.
 Če je prazno, se uporabi privzeti izhod.
 
 #### client_subnet
-
-<Callout type="info" title="Od različice sing-box 1.9.0" />
 
 Privzeto vsaki poizvedbi doda dodatni zapis OPT `edns0-subnet` z navedeno predpono IP.
 

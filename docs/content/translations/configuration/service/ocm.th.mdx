@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
+<Callout type="error" title="ถูกลบใน sing-box 1.14.10">
+
+บริการ OCM ถูกลบออกแล้วใน sing-box 1.14.10 การใช้งานลักษณะนี้ไม่มีคุณค่า ให้ใช้ ADE แทน บริการนี้ไม่สามารถทำงานได้อย่างถูกต้องมานานแล้วและมีความเสี่ยง
+
+</Callout>
 
 บริการ OCM (OpenAI Codex Multiplexer) เป็นบริการมัลติเพล็กซ์ที่ช่วยให้คุณเข้าถึงการสมัครใช้งาน OpenAI Codex ในเครื่องของคุณจากระยะไกลผ่านโทเคนแบบกำหนดเอง
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // ฟิลด์ Listen
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ tag ของ outbound สำหรับเชื่อมต่อกับ Op
 เพิ่มลงใน `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ตั้งเป็นโปรไฟล์เริ่มต้น
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # หากยังไม่ได้เปิดให้บุคคลทั่วไปใช้โมเดลล่าสุด
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 เพิ่มลงใน `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # ตั้งเป็นโปรไฟล์เริ่มต้น
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # หากยังไม่ได้เปิดให้บุคคลทั่วไปใช้โมเดลล่าสุด
 # model_reasoning_effort = "xhigh"
 ```
 

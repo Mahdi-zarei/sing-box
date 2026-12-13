@@ -31,7 +31,7 @@ title: Medan Cabaran DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Medan Penyedia
 }
 ```
 
@@ -91,8 +91,6 @@ Penyedia DNS. Lihat di bawah untuk medan khusus penyedia.
 
 ##### security_token
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Token Keselamatan untuk kelayakan sementara STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Token Keselamatan untuk kelayakan sementara STS.
 
 ##### zone_token
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Token API pilihan dengan kebenaran `Zone:Read`.
 
 Apabila disediakan, membenarkan `api_token` dihadkan kepada satu zon sahaja.
 
 #### ACME-DNS
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 ```json
 {

@@ -22,8 +22,6 @@ title: DNS నియమ చర్య
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 ### నిర్మాణం
 
 ```json
@@ -31,7 +29,7 @@ title: DNS నియమ చర్య
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // చర్య ఫీల్డ్‌లు
 }
 ```
 
@@ -65,7 +63,7 @@ title: DNS నియమ చర్య
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // డిఫాల్ట్
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ race నియమాలు ఏవీ సరిపోలలేదని తేల
 సమాంతరంగా; race నియమాలు ఏవీ సరిపోలలేదని తేలిన తర్వాత మాత్రమే దాని ప్రతిస్పందన ఉపయోగించబడుతుంది.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 <Callout type="error" title="sing-box 1.14.0 లో నిలిపివేయబడింది">
 
@@ -296,8 +292,6 @@ DNS ప్రతిస్పందనలలో TTL ను తిరిగి వ
 `method` drop కు సెట్ చేసినప్పుడు అందుబాటులో ఉండదు.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 ```json
 {

@@ -35,10 +35,10 @@ title: Action de règle
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // par défaut
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Champs route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Voir les champs `route-options` ci-dessous.
 
 ### bypass
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement sous Linux avec `auto_redirect` activé.
@@ -69,7 +67,7 @@ Pris en charge uniquement sous Linux avec `auto_redirect` activé.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Champs route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Voir les champs `route-options` ci-dessous.
 
 <Callout type="info" title="Modifications dans sing-box 1.13.0">
 
-Depuis sing-box 1.13.0, vous pouvez rejeter les requêtes ICMP echo (ping), ou y répondre directement, avec l’action `reject`.
+Vous pouvez rejeter les requêtes ICMP echo (ping), ou y répondre directement, avec l’action `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // par défaut
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Si aucun protocole n’est détecté, les ports suivants sont reconnus par défa
 
 #### tls_fragment
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Fragmente les poignées de main TLS pour contourner les pare-feu.
 
 Cette fonctionnalité vise à contourner les pare-feu simples fondés sur la **correspondance de paquets en clair**
@@ -238,15 +234,11 @@ car la cible est considérée comme locale ou située derrière un proxy transpa
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Valeur de repli utilisée lorsque la segmentation TLS ne peut pas déterminer automatiquement le temps d’attente.
 
 `500ms` est utilisé par défaut.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Fragmente la poignée de main TLS en plusieurs enregistrements TLS pour contourner les pare-feu.
 
@@ -329,8 +321,6 @@ Stratégie de résolution DNS ; valeurs disponibles : `prefer_ipv4`, `prefer_i
 
 #### disable_cache
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Désactive le cache et l’enregistrement en cache pour cette requête.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Désactive le cache et l’enregistrement en cache pour cette requête.
 Désactive la mise en cache DNS optimiste pour cette requête.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Réécrit le TTL des réponses DNS.
 
@@ -354,8 +342,6 @@ Remplace le délai d’expiration de la requête DNS pour cette résolution.
 Remplace `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Ajoute par défaut à chaque requête un enregistrement supplémentaire OPT `edns0-subnet` avec le préfixe IP indiqué.
 

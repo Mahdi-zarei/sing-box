@@ -238,7 +238,7 @@ title: Reguła DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Przestarzałe
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -358,7 +358,7 @@ Nazwa użytkownika, szczegóły zobacz w opisie poszczególnych połączeń przy
 
 #### protocol
 
-Wykryty protokół, szczegóły zobacz w [Sniff](/configuration/route/sniff/).
+Wykryty protokół, szczegóły zobacz w sekcji [Wykrywanie protokołu](/configuration/route/sniff/).
 
 #### domain
 
@@ -402,8 +402,6 @@ Dopasowuje źródłowy zakres IP CIDR.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Dopasowuje niepubliczny źródłowy adres IP.
 
 #### source_port
@@ -443,8 +441,6 @@ Obsługiwane wyłącznie w systemach Linux, Windows i macOS.
 Dopasowuje ścieżkę procesu.
 
 #### process_path_regex
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -490,8 +486,6 @@ Dopasowuje tryb Clash.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -504,8 +498,6 @@ Dostępne wartości: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -517,8 +509,6 @@ np. sieć komórkowa albo Hotspot osobisty (na platformach Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Apple.
@@ -528,8 +518,6 @@ Obsługiwane wyłącznie w klientach graficznych na platformach Apple.
 Dopasowuje, jeśli sieć działa w trybie niskiego transferu danych (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -541,8 +529,6 @@ Dopasowuje adres interfejsu.
 
 #### network_interface_address
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -552,8 +538,6 @@ Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
 Dopasowuje adres interfejsu sieciowego (te same wartości co w `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -599,6 +583,7 @@ Dopasowuje preferowane domeny wskazanych serwerów DNS.
 | `local` | Dopasowuje wpisy hosts, hosty rozwiązane przez sąsiadów oraz lokalne domeny mDNS |
 | `mdns` | Dopasowuje lokalne domeny mDNS (`*.local.` oraz odwrotne strefy link-local IPv4/IPv6) |
 | `tailscale` | Dopasowuje hosty MagicDNS oraz sufiksy tras DNS |
+| `openvpn`     | Dopasowuje domeny split DNS i wyszukiwania przekazane przez serwer VPN |
 | `openconnect` | Dopasowuje domeny split DNS i wyszukiwania przekazane przez serwer VPN |
 | `ikev2` | Dopasowuje domeny split DNS przekazane przez serwer VPN |
 | `resolved` | Dopasowuje domeny split DNS i wyszukiwania z łączy systemd-resolved |
@@ -657,13 +642,9 @@ Dopasowuje BSSID sieci Wi‑Fi.
 
 #### rule_set
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Dopasowuje [zestaw reguł](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Od sing-box 1.9.0" />
 
 <Callout type="error" title="Przestarzałe w sing-box 1.10.0">
 
@@ -674,8 +655,6 @@ Nazwa `rule_set_ipcidr_match_source` została zmieniona na `rule_set_ip_cidr_mat
 Sprawia, że elementy reguł `ip_cidr` w zestawach reguł dopasowują źródłowy adres IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Sprawia, że elementy reguł `ip_cidr` w zestawach reguł dopasowują źródłowy adres IP.
 
@@ -697,8 +676,6 @@ Wymagane dla pól dopasowania odpowiedzi (`response_rcode`, `response_answer`, `
 Wymagane również dla `ip_cidr`, `ip_is_private` i `ip_accept_any`, gdy są używane z `evaluate` lub polami dopasowania odpowiedzi.
 
 #### ip_accept_any
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Dopasowuje, gdy odpowiedź na zapytanie DNS zawiera co najmniej jeden adres.
 
@@ -791,8 +768,6 @@ Dopasowuje GeoIP do odpowiedzi na zapytanie.
 
 #### ip_cidr
 
-<Callout type="info" title="Od sing-box 1.9.0" />
-
 Dopasowuje IP CIDR do odpowiedzi na zapytanie.
 
 Jako starsze pole filtrowania adresów jest przestarzałe. Użyj zamiast tego z `match_response`,
@@ -800,16 +775,12 @@ zobacz [Migracja](/migration/#migrate-address-filter-fields-to-response-matching
 
 #### ip_is_private
 
-<Callout type="info" title="Od sing-box 1.9.0" />
-
 Dopasowuje prywatny adres IP do odpowiedzi na zapytanie.
 
 Jako starsze pole filtrowania adresów jest przestarzałe. Użyj zamiast tego z `match_response`,
 zobacz [Migracja](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="error" title="Przestarzałe w sing-box 1.14.0">
 

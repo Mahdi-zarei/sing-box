@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 ### Szerkezet [#structure]
 
 ```json
@@ -43,12 +41,12 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-mezők
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -72,7 +70,7 @@ A rendszerinterfész egyéni neve.
 
 #### mtu
 
-WireGuard MTU.
+WireGuard interfész MTU értéke.
 
 Alapértelmezés szerint `1408`.
 
@@ -145,7 +143,7 @@ Alapértelmezés szerint a CPU-k száma.
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-Lehetővé teszi az endpoint szükség szerinti bontását.
+Lehetővé teszi a végpont szükség szerinti bontását.
 
 ### UDP NAT-mezők [#udp-nat-fields]
 

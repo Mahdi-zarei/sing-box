@@ -1,11 +1,9 @@
 ---
-title: AdGuard DNS Filter
+title: AdGuard DNS 过滤器
 ---
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 sing-box 支持其他项目的一些规则集格式，这些格式无法完全转换为 sing-box，
-目前只有 AdGuard DNS Filter。
+目前只有 AdGuard DNS 过滤器。
 
 这些格式不直接作为源格式支持，
 而是需要将它们转换为二进制规则集。
@@ -28,7 +26,7 @@ AdGuard 将所有规则保存在内存中并按顺序匹配，
 
 ## 支持的格式
 
-### AdGuard Filter
+### AdGuard 过滤器 [#adguard-filter]
 
 #### 基本规则语法
 
@@ -44,19 +42,19 @@ AdGuard 将所有规则保存在内存中并按顺序匹配，
 
 | 语法          | 示例                       | 支持                       |
 |-------------|--------------------------|--------------------------|
-| Scheme      | `https://`               | ⚠️ Ignored |
-| Domain Host | `example.org`            | ✅         |
-| IP Host     | `1.1.1.1`, `10.0.0.`     | ❌         |
-| Regexp      | `/regexp/`               | ✅         |
-| Port        | `example.org:80`         | ❌         |
-| Path        | `example.org/path/ad.js` | ❌         |
+| 协议      | `https://`               | ⚠️ 忽略 |
+| 域名 | `example.org`            | ✅         |
+| IP 地址     | `1.1.1.1`, `10.0.0.`     | ❌         |
+| 正则表达式      | `/regexp/`               | ✅         |
+| 端口        | `example.org:80`         | ❌         |
+| 路径        | `example.org/path/ad.js` | ❌         |
 
 #### 描述符语法
 
 | 描述符                   | 支持                       |
 |-----------------------|--------------------------|
 | `$important`          | ✅         |
-| `$dnsrewrite=0.0.0.0` | ⚠️ Ignored |
+| `$dnsrewrite=0.0.0.0` | ⚠️ 忽略 |
 | 任何其他描述符               | ❌         |
 
 ### Hosts

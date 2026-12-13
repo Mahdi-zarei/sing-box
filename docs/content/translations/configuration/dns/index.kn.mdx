@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // ಅಥವಾ {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
+
+    "independent_cache": false,
+
+    // ತೆಗೆದುಹಾಕಲಾಗಿದೆ
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS ಕ್ಯಾಶ್ ಅವಧಿ ಮುಗಿಯುವುದನ್ನು ನ�
 ವಿಶೇಷ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಪ್ರತಿ DNS ಸರ್ವರ್‌ನ ಕ್ಯಾಶ್ ಅನ್ನು ಸ್ವತಂತ್ರಗೊಳಿಸಿ. ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ, ಕಾರ್ಯಕ್ಷಮತೆ ಸ್ವಲ್ಪ ಕುಸಿಯುತ್ತದೆ.
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
 
 LRU ಕ್ಯಾಶ್ ಸಾಮರ್ಥ್ಯ.
 
@@ -141,8 +145,6 @@ boolean ಅಥವಾ object ಅನ್ನು ಸ್ವೀಕರಿಸುತ್ತ
 ಸಿಸ್ಟಮ್ ಪ್ರಾಕ್ಸಿ ಮತ್ತು ಕ್ಯಾಶ್ ಮಾಡುವ macOS ನಂತಹ ಪರಿಸರಗಳಲ್ಲಿ ಇದು ಸಮಸ್ಯಾತ್ಮಕವಾಗಬಹುದು.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ರಿಂದ" />
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ನಿರ್ದಿಷ್ಟ IP ಪ್ರಿಫಿಕ್ಸ್‌ನೊಂದಿಗೆ `edns0-subnet` OPT ಹೆಚ್ಚುವರಿ ದಾಖಲೆಯನ್ನು ಸೇರಿಸಿ.
 

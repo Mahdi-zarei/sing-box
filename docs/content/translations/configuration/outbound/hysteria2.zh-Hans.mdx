@@ -74,7 +74,7 @@ title: Hysteria2
 
 <Callout type="warn" title="与官方 Hysteria2 的区别">
 
-官方程序支持一种名为 **userpass** 的验证方式，
+官方 Hysteria2 支持一种名为 **userpass** 的验证方式，
 本质上是将用户名与密码的组合 `<username>:<password>` 作为实际上的密码，而 sing-box 不提供此别名。
 要将 sing-box 与官方程序一起使用， 您需要填写该组合作为实际密码。
 
@@ -102,15 +102,11 @@ title: Hysteria2
 
 #### server_ports
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 服务器端口范围列表。
 
 与 `server_port` 和 `realm` 冲突。
 
 #### hop_interval
-
-<Callout type="info" title="自 sing-box 1.11.0 起" />
 
 端口跳跃间隔。
 
@@ -126,7 +122,7 @@ title: Hysteria2
 
 #### up_mbps, down_mbps
 
-最大带宽。
+最大带宽，单位为 Mbps。
 
 如果为空，将使用 BBR 拥塞控制算法而不是 Hysteria CC。
 

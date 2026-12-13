@@ -73,12 +73,12 @@ RCode тасымалы көбінесе сұрауларды бұғаттау ү
 
 | RCode             | Сипаттамасы           | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Қате жоқ`            |
+| `format_error`    | `Пішім қатесі`        |
+| `server_failure`  | `Сервер қатесі`      |
+| `name_error`      | `Домен жоқ` |
+| `not_implemented` | `Іске асырылмаған`     |
+| `refused`         | `Сұрау қабылданбады`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ DNS серверіне қосылуға арналған outbound тегі.
 Бос болса, әдепкі outbound қолданылады.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 нұсқасынан бастап" />
 
 Әдепкі бойынша әр сұрауға көрсетілген IP префиксі бар `edns0-subnet` OPT қосымша жазбасын қосады.
 

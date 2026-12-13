@@ -56,8 +56,6 @@ See `route-options` fields below.
 
 ### bypass
 
-<Callout type="info" title="Since sing-box 1.13.0" />
-
 <Callout type="info">
 
 Only supported on Linux with `auto_redirect` enabled.
@@ -94,7 +92,7 @@ See `route-options` fields below.
 
 <Callout type="info" title="Changes in sing-box 1.13.0">
 
-Since sing-box 1.13.0, you can reject (or directly reply to) ICMP echo (ping) requests using `reject` action.
+You can reject (or directly reply to) ICMP echo (ping) requests using the `reject` action.
 
 </Callout>
 
@@ -220,8 +218,6 @@ If no protocol is sniffed, the following ports will be recognized as protocols b
 
 #### tls_fragment
 
-<Callout type="info" title="Since sing-box 1.12.0" />
-
 Fragment TLS handshakes to bypass firewalls.
 
 This feature is intended to circumvent simple firewalls based on **plaintext packet matching**,
@@ -238,15 +234,11 @@ because the target is considered to be local or behind a transparent proxy.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Since sing-box 1.12.0" />
-
 The fallback value used when TLS segmentation cannot automatically determine the wait time.
 
 `500ms` is used by default.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 Fragment TLS handshake into multiple TLS records to bypass firewalls.
 
@@ -329,8 +321,6 @@ DNS resolution strategy, available values are: `prefer_ipv4`, `prefer_ipv6`, `ip
 
 #### disable_cache
 
-<Callout type="info" title="Since sing-box 1.12.0" />
-
 Disable cache and save cache in this query.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ Disable cache and save cache in this query.
 Disable optimistic DNS caching in this query.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 Rewrite TTL in DNS responses.
 
@@ -354,8 +342,6 @@ Override the DNS query timeout for this lookup.
 Will override `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Since sing-box 1.12.0" />
 
 Append a `edns0-subnet` OPT extra record with the specified IP prefix to every query by default.
 

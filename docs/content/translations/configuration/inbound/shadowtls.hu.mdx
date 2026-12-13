@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Dial-mezők
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial-mezők
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ ShadowTLS szigorú mód.
 Csak a ShadowTLS 3-as protokollban érhető el.
 
 #### wildcard_sni
-
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
 
 ShadowTLS helyettesítő karakteres (wildcard) SNI mód.
 

@@ -55,13 +55,13 @@ title: Medan Dail
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // atau {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Tidak lagi disarankan
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Alamat IPv6 untuk diikat.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 <Callout type="info">
 
 Hanya disokong pada Linux.
@@ -124,8 +122,6 @@ Integer (contohnya `1234`) dan rentetan perenambelasan (contohnya `"0x1234"`) di
 Gunakan semula alamat pendengar.
 
 #### netns
-
-<Callout type="info" title="Sejak sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Dayakan TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Sejak sing-box 1.13.0" />
-
 Nyahaktifkan TCP keep-alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Sejak sing-box 1.13.0">
+<Callout type="info">
 
 Nilai lalai berubah daripada `10m` kepada `5m`.
 
@@ -180,8 +174,6 @@ Tempoh awal TCP keep-alive.
 `5m` akan digunakan secara lalai.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Sejak sing-box 1.13.0" />
 
 Selang TCP keep-alive.
 
@@ -211,14 +203,12 @@ Pilihan ini menggunakan format yang sama seperti [tindakan peraturan DNS route](
 
 Menetapkan pilihan ini terus kepada rentetan adalah bersamaan dengan menetapkan `server` bagi pilihan ini.
 
-| Outbound/Titik Akhir | Domain yang terjejas                                 |
+| Sambungan keluar/titik akhir | Domain yang terjejas                                 |
 |----------------------|------------------------------------------------------|
 | `direct`             | Domain dalam permintaan                              |
 | lain-lain            | Domain dalam alamat pelayan, domain pertanyaan konfigurasi ECH |
 
 #### network_strategy
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Bercanggah dengan `bind_interface`, `inet4_bind_address` dan `inet6_bind_address
 
 #### network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple dengan `auto_detect_interface` didayakan.
@@ -259,8 +247,6 @@ Rangkaian lalai peranti digunakan secara lalai.
 
 #### fallback_network_type
 
-<Callout type="info" title="Sejak sing-box 1.11.0" />
-
 <Callout type="info">
 
 Hanya disokong dalam klien grafik pada Android dan platform Apple dengan `auto_detect_interface` didayakan.
@@ -272,8 +258,6 @@ Jenis rangkaian sandaran apabila rangkaian pilihan tidak tersedia atau tamat mas
 Semua rangkaian lain selain rangkaian pilihan digunakan secara lalai.
 
 #### fallback_delay
-
-<Callout type="info" title="Sejak sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Nilai yang tersedia: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Jika ditetapkan, nama domain yang diminta akan diselesaikan kepada IP sebelum bersambung.
 
-| Outbound  | Domain yang terjejas        |
+| Sambungan keluar | Domain yang terjejas        |
 |-----------|-----------------------------|
 | `direct`  | Domain dalam permintaan     |
 | lain-lain | Domain dalam alamat pelayan |

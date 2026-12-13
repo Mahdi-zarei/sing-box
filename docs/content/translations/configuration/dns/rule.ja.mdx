@@ -238,7 +238,7 @@ title: DNSルール
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // 非推奨
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -281,7 +281,7 @@ title: DNSルール
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`その他のフィールド`
 
 ルールセットに`invert`のないデフォルトルールが1つだけ含まれる場合、そのフィールドは上記のロジックに従って外側のルールにマージされたものとみなされます。それ以外の場合は`other field`としてマッチングされます。異なるルールセット同士は常にORのセマンティクスを維持します。
 
@@ -401,8 +401,6 @@ GeoIPは非推奨であり、sing-box 1.12.0で削除される予定です。[�
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0以降" />
-
 非パブリックの送信元IPにマッチします。
 
 #### source_port
@@ -442,8 +440,6 @@ Linux、Windows、およびmacOSでのみサポートされています。
 プロセスパスにマッチします。
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 <Callout type="info">
 
@@ -489,8 +485,6 @@ Clashモードにマッチします。
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -503,8 +497,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -516,8 +508,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0以降" />
-
 <Callout type="info">
 
 Appleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -527,8 +517,6 @@ Appleプラットフォームのグラフィカルクライアントでのみサ
 ネットワークが省データモードの場合にマッチします。
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 <Callout type="info">
 
@@ -540,8 +528,6 @@ Linux、Windows、およびmacOSでのみサポートされています。
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0以降" />
-
 <Callout type="info">
 
 AndroidおよびAppleプラットフォームのグラフィカルクライアントでのみサポートされています。
@@ -551,8 +537,6 @@ AndroidおよびAppleプラットフォームのグラフィカルクライア�
 ネットワークインターフェイス（値は`network_type`と同じ）のアドレスにマッチします。
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0以降" />
 
 <Callout type="info">
 
@@ -598,6 +582,7 @@ DHCPリースから取得した送信元デバイスのホスト名にマッチ�
 | `local`       | hostsエントリ、ネイバー解決されたホスト、およびmDNSローカルドメインにマッチ   |
 | `mdns`        | mDNSローカルドメイン（`*.local.`およびIPv4/IPv6リンクローカルの逆引きゾーン）にマッチ |
 | `tailscale`   | MagicDNSホストおよびDNSルートサフィックスにマッチ                            |
+| `openvpn`     | VPNサーバからプッシュされたスプリットDNSドメインおよび検索ドメインにマッチ   |
 | `openconnect` | VPNサーバからプッシュされたスプリットDNSドメインおよび検索ドメインにマッチ   |
 | `ikev2`       | VPNサーバからプッシュされたスプリットDNSドメインにマッチ                     |
 | `resolved`    | systemd-resolvedリンクのスプリットDNSドメインおよび検索ドメインにマッチ      |
@@ -656,13 +641,9 @@ Wi-FiのBSSIDにマッチします。
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0以降" />
-
 [ルールセット](/configuration/route/#rule_set)にマッチします。
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0以降" />
 
 <Callout type="error" title="sing-box 1.10.0で非推奨">
 
@@ -673,8 +654,6 @@ Wi-FiのBSSIDにマッチします。
 ルールセット内の`ip_cidr`ルール項目を送信元IPにマッチさせます。
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 ルールセット内の`ip_cidr`ルール項目を送信元IPにマッチさせます。
 
@@ -695,8 +674,6 @@ Wi-FiのBSSIDにマッチします。
 `evaluate`またはレスポンスマッチフィールドと併用する場合は、`ip_cidr`、`ip_is_private`、および`ip_accept_any`にも必要です。
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0以降" />
 
 DNSクエリの応答に少なくとも1つのアドレスが含まれる場合にマッチします。
 
@@ -789,8 +766,6 @@ GeoIPはsing-box 1.8.0で非推奨となり、sing-box 1.12.0で削除されま�
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0以降" />
-
 クエリの応答をIP CIDRとマッチングします。
 
 レガシーアドレスフィルタフィールドとしては非推奨です。代わりに`match_response`と組み合わせて使用してください。
@@ -798,16 +773,12 @@ GeoIPはsing-box 1.8.0で非推奨となり、sing-box 1.12.0で削除されま�
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0以降" />
-
 クエリの応答をプライベートIPとマッチングします。
 
 レガシーアドレスフィルタフィールドとしては非推奨です。代わりに`match_response`と組み合わせて使用してください。
 [移行](/migration/#アドレスフィルタフィールドからレスポンスマッチングへの移行)を参照してください。
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0以降" />
 
 <Callout type="error" title="sing-box 1.14.0で非推奨">
 

@@ -71,7 +71,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
 
 ### ചൈനീസ് ഉപയോക്താക്കൾക്കുള്ള അടിസ്ഥാന TUN ഉപയോഗം [#basic-tun-usage-for-chinese-users]
 
-<Tabs items={["IPv4 മാത്രം", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["IPv4 മാത്രം", "IPv4-ഉം IPv6-ഉം", "FakeIP"]}>
 <Tab value="IPv4 മാത്രം">
 
 ```json
@@ -96,7 +96,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux-ൽ
       "strict_route": true
     }
   ],
@@ -128,7 +128,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4-ഉം IPv6-ഉം">
 
 ```json
 {
@@ -151,7 +151,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux-ൽ
       "strict_route": true
     }
   ],
@@ -222,7 +222,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux-ൽ
       "strict_route": true
     }
   ],
@@ -371,7 +371,7 @@ HTTP അടിസ്ഥാനമാക്കാത്ത പല TCP ക്ലയ
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // ചൈനയിലെ ഏതെങ്കിലും ക്ലയന്റിന്റെ IP വിലാസം
       }
     ]
   },

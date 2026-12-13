@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Polja za osluškivanje
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Polja za povezivanje
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Polja za povezivanje
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ Strogi način rada za ShadowTLS.
 Dostupno samo u protokolu ShadowTLS 3.
 
 #### wildcard_sni
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 Način zamjenskog SNI-ja (wildcard SNI) za ShadowTLS.
 

@@ -55,13 +55,13 @@ title: Dial-Felder
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // oder {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Veraltet
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ IPv6-Adresse, an die gebunden wird.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 <Callout type="info">
 
 Nur unter Linux unterstützt.
@@ -124,8 +122,6 @@ Ganzzahlen (z. B. `1234`) und hexadezimale Zeichenketten (z. B. `"0x1234"`) werd
 Verwendet die Listener-Adresse wieder.
 
 #### netns
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Aktiviert TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 Deaktiviert TCP-Keepalive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Seit sing-box 1.13.0">
+<Callout type="info">
 
 Standardwert von `10m` auf `5m` geändert.
 
@@ -180,8 +174,6 @@ Anfängliche Wartezeit für TCP-Keepalive.
 Standardmäßig wird `5m` verwendet.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Seit sing-box 1.13.0" />
 
 TCP-Keepalive-Intervall.
 
@@ -211,14 +203,12 @@ Diese Option verwendet dasselbe Format wie die [DNS-Regelaktion route](/configur
 
 Diese Option direkt auf einen String zu setzen, entspricht dem Setzen von `server` dieser Optionen.
 
-| Outbounds/Endpunkte | Betroffene Domains      |
+| Ausgehende Verbindungen/Endpunkte | Betroffene Domains      |
 |--------------------|--------------------------|
 | `direct`           | Domain in der Anfrage    | 
 | andere             | Domain in der Serveradresse, Domain der ECH-Konfigurationsabfrage |
 
 #### network_strategy
-
-<Callout type="info" title="Seit sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -242,8 +232,6 @@ Nicht kombinierbar mit `bind_interface`, `inet4_bind_address` und `inet6_bind_ad
 
 #### network_type
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen mit aktiviertem `auto_detect_interface` unterstützt.
@@ -259,8 +247,6 @@ Standardmäßig wird das Standardnetzwerk des Geräts verwendet.
 
 #### fallback_network_type
 
-<Callout type="info" title="Seit sing-box 1.11.0" />
-
 <Callout type="info">
 
 Nur in grafischen Clients unter Android und auf Apple-Plattformen mit aktiviertem `auto_detect_interface` unterstützt.
@@ -272,8 +258,6 @@ Ausweich-Netzwerktypen bei der Netzwerkstrategie `fallback`, wenn die bevorzugte
 Standardmäßig werden alle Netzwerke außer den bevorzugten verwendet.
 
 #### fallback_delay
-
-<Callout type="info" title="Seit sing-box 1.11.0" />
 
 <Callout type="info">
 
@@ -305,7 +289,7 @@ Verfügbare Werte: `prefer_ipv4`, `prefer_ipv6`, `ipv4_only`, `ipv6_only`.
 
 Ist dies gesetzt, wird der angeforderte Domainname vor dem Verbindungsaufbau in eine IP aufgelöst.
 
-| Outbound | Betroffene Domains       |
+| Ausgehende Verbindung | Betroffene Domains       |
 |----------|--------------------------|
 | `direct` | Domain in der Anfrage    |
 | andere   | Domain in der Serveradresse |

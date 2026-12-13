@@ -54,11 +54,11 @@ Odlazna veza WireGuard je zastarjela i bit će uklonjena u verziji sing-box 1.13
   "mtu": 1408,
   "network": "tcp",
 
-  // Deprecated
+  // Zastarjelo
   
   "gso": false,
 
-  ... // Dial Fields
+  ... // Polja za povezivanje
 }
 ```
 
@@ -90,11 +90,9 @@ Prilagođeni naziv sistemskog sučelja.
 
 <Callout type="error" title="Zastarjelo u verziji sing-box 1.11.0">
 
-GSO se automatski omogućuje kada je dostupan od verzije sing-box 1.11.0.
+GSO se automatski omogućuje kada je dostupan.
 
 </Callout>
-
-<Callout type="info" title="Od verzije sing-box 1.8.0" />
 
 <Callout type="info">
 
@@ -159,7 +157,7 @@ Zadano se koristi broj CPU jezgri.
 
 #### mtu
 
-WireGuard MTU.
+MTU za WireGuard.
 
 Ako je prazno, koristit će se 1408.
 

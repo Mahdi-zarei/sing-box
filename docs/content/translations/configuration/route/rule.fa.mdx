@@ -205,7 +205,7 @@ title: قانون مسیریابی
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // منسوخ‌شده
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: قانون مسیریابی
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`سایر فیلدها`
 
 وقتی یک rule-set فقط شامل یک قانون پیش‌فرض بدون `invert` باشد، فیلدهای آن طبق منطق بالا در قانون بیرونی ادغام‌شده در نظر گرفته می‌شوند؛ در غیر این صورت، به‌عنوان یک `other field` تطبیق داده می‌شود؛ rule-setهای مختلف همواره معنای OR را حفظ می‌کنند.
 
@@ -267,15 +267,13 @@ tagهای [ورودی](/configuration/inbound/).
 
 #### client
 
-<Callout type="info" title="از sing-box 1.10.0" />
-
 نوع کلاینت شناسایی‌شده؛ برای جزئیات، [شناسایی پروتکل](/configuration/route/sniff/) را ببینید.
 
 #### network
 
 <Callout type="info" title="تغییرات در sing-box 1.13.0">
 
-از sing-box 1.13.0، می‌توانید درخواست‌های ICMP echo (ping) را از طریق شبکهٔ جدید `icmp` تطبیق دهید.
+می‌توانید درخواست‌های ICMP echo (ping) را از طریق شبکهٔ جدید `icmp` تطبیق دهید.
 
 چنین ترافیکی از ورودی‌های `TUN`، `WireGuard` و `Tailscale` سرچشمه می‌گیرد و می‌تواند به خروجی‌های `Direct`، `WireGuard` و `Tailscale` هدایت شود.
 
@@ -337,8 +335,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### ip_is_private
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
 تطبیق IP غیرعمومی.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="از sing-box 1.8.0" />
 
 تطبیق IP مبدأ غیرعمومی.
 
@@ -388,8 +382,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق مسیر فرایند.
 
 #### process_path_regex
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_type
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -449,8 +439,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_is_expensive
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -462,8 +450,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_is_constrained
 
-<Callout type="info" title="از sing-box 1.11.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی سکوهای Apple پشتیبانی می‌شود.
@@ -473,8 +459,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق در صورتی که شبکه در حالت Low Data Mode باشد.
 
 #### interface_address
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### network_interface_address
 
-<Callout type="info" title="از sing-box 1.13.0" />
-
 <Callout type="info">
 
 فقط در کلاینت‌های گرافیکی Android و سکوهای Apple پشتیبانی می‌شود.
@@ -497,8 +479,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 تطبیق آدرس رابط شبکه (با همان مقادیر `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 برای جزئیات، [وضعیت Wi-Fi](/configuration/shared/wifi-state/) را ببینید.
 
 #### preferred_by
-
-<Callout type="info" title="از sing-box 1.13.0" />
 
 تطبیق مسیرهای ترجیحی خروجی‌های مشخص‌شده.
 
@@ -572,7 +550,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 <Callout type="info">
 
-فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [Neighbor Resolution](/configuration/shared/neighbor/) را ببینید.
+فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [تفکیک همسایه](/configuration/shared/neighbor/) را ببینید.
 
 </Callout>
 
@@ -584,7 +562,7 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 <Callout type="info">
 
-فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [Neighbor Resolution](/configuration/shared/neighbor/) را ببینید.
+فقط در Linux، macOS یا در کلاینت‌های گرافیکی Android و macOS پشتیبانی می‌شود. برای راه‌اندازی، [تفکیک همسایه](/configuration/shared/neighbor/) را ببینید.
 
 </Callout>
 
@@ -592,13 +570,9 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 
 #### rule_set
 
-<Callout type="info" title="از sing-box 1.8.0" />
-
-تطبیق [rule-set](/configuration/route/#rule_set).
+تطبیق [مجموعه قوانین](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="از sing-box 1.8.0" />
 
 <Callout type="error" title="منسوخ‌شده در sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ GeoIP منسوخ شده است و در sing-box 1.12.0 حذف خواهد شد؛ 
 باعث می‌شود `ip_cidr` در rule-setها با IP مبدأ تطبیق داده شود.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="از sing-box 1.10.0" />
 
 باعث می‌شود `ip_cidr` در rule-setها با IP مبدأ تطبیق داده شود.
 

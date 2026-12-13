@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
-
 DERP-palvelu on Tailscale DERP -palvelin, joka vastaa [derper](https://pkg.go.dev/tailscale.com/cmd/derper)-palvelinta.
 
 ### Rakenne [#structure]
@@ -12,7 +10,7 @@ DERP-palvelu on Tailscale DERP -palvelin, joka vastaa [derper](https://pkg.go.de
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Listen-kentät
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Objektimuoto:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP-asiakkaan kentät
 }
 ```
 
@@ -99,7 +97,7 @@ Objektimuoto:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Dial-kentät
 }
 ```
 
@@ -109,7 +107,7 @@ Objektikentät:
 - `server_port`: **Pakollinen** DERP-palvelimen portti.
 - `host`: Mukautettu DERP-isäntänimi.
 - `tls`: [TLS](/configuration/shared/tls/#outbound)
-- `Dial Fields`: [Dial-kentät](/configuration/shared/dial/)
+- `Dial-kentät`: [Dial-kentät](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ Objektimuoto:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Listen-kentät
 }
 ```
 

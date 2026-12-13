@@ -22,8 +22,6 @@ title: DNS नियम ॲक्शन
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 पासून" />
-
 ### रचना [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS नियम ॲक्शन
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // ॲक्शन फील्ड
 }
 ```
 
@@ -63,7 +61,7 @@ title: DNS नियम ॲक्शन
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // डीफॉल्ट
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ title: DNS नियम ॲक्शन
 तिचा प्रतिसाद फक्त कोणताही race नियम जुळला नाही तरच वापरला जातो.
 
 #### strategy
-
-<Callout type="info" title="sing-box 1.12.0 पासून" />
 
 <Callout type="error" title="sing-box 1.14.0 मध्ये कालबाह्य">
 
@@ -294,8 +290,6 @@ DNS प्रतिसादांमधील TTL पुन्हा लिह�
 `method` drop वर सेट असताना उपलब्ध नाही.
 
 ### predefined
-
-<Callout type="info" title="sing-box 1.12.0 पासून" />
 
 ```json
 {

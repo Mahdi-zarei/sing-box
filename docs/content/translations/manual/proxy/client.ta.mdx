@@ -43,8 +43,8 @@ title: கிளையன்ட்
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN இடைமுகம்]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. வழித்தடம் .-> tun
+    linux -. iproute2 வழித்தடம்/விதி .-> tun
     tun --> stack[sing-tun TCP/IP அடுக்கு]
     assemble([L3 இலிருந்து L4 தொகுப்பு])
     stack --> assemble
@@ -66,7 +66,7 @@ title: கிளையன்ட்
 
 ### சீனப் பயனர்களுக்கான அடிப்படை TUN பயன்பாடு [#basic-tun-usage-for-chinese-users]
 
-<Tabs items={["IPv4 மட்டும்", "IPv4 & IPv6", "FakeIP"]}>
+<Tabs items={["IPv4 மட்டும்", "IPv4 மற்றும் IPv6", "FakeIP"]}>
 <Tab value="IPv4 மட்டும்">
 
 ```json
@@ -91,7 +91,7 @@ title: கிளையன்ட்
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux இல்
       "strict_route": true
     }
   ],
@@ -123,7 +123,7 @@ title: கிளையன்ட்
 ```
 
 </Tab>
-<Tab value="IPv4 & IPv6">
+<Tab value="IPv4 மற்றும் IPv6">
 
 ```json
 {
@@ -146,7 +146,7 @@ title: கிளையன்ட்
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux இல்
       "strict_route": true
     }
   ],
@@ -217,7 +217,7 @@ title: கிளையன்ட்
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // Linux இல்
       "strict_route": true
     }
   ],
@@ -366,7 +366,7 @@ title: கிளையன்ட்
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // சீனாவில் உள்ள ஏதேனும் ஒரு கிளையன்ட்டின் IP முகவரி
       }
     ]
   },

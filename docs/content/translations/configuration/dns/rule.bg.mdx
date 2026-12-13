@@ -238,7 +238,7 @@ title: DNS правило
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Остаряло
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS правило
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`други полета`
 
 Когато набор от правила съдържа само едно правило по подразбиране без `invert`, неговите полета се считат за обединени във външното правило съгласно горната логика; в противен случай то се съпоставя като `other field`; различните набори от правила винаги запазват семантиката ИЛИ.
 
@@ -404,8 +404,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### source_ip_is_private
 
-<Callout type="info" title="От sing-box 1.8.0" />
-
 Съвпадение с непубличен IP адрес на източника.
 
 #### source_port
@@ -445,8 +443,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 Съвпадение с пътя на процеса.
 
 #### process_path_regex
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### network_type
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -506,8 +500,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### network_is_expensive
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -519,8 +511,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### network_is_constrained
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за платформите на Apple.
@@ -530,8 +520,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 Съвпада, ако мрежата е в режим на икономия на данни.
 
 #### interface_address
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### network_interface_address
 
-<Callout type="info" title="От sing-box 1.13.0" />
-
 <Callout type="info">
 
 Поддържа се само в графичните клиенти за Android и платформите на Apple.
@@ -554,8 +540,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 Съвпадение с адреса на мрежовия интерфейс (същите стойности като `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="От sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 | `local`       | Съвпада със записи hosts, хостове, разрешени чрез съседи, и локални mDNS домейни |
 | `mdns`        | Съвпада с локални mDNS домейни (`*.local.` и обратни зони IPv4/IPv6 link-local) |
 | `tailscale`   | Съвпада с хостове на MagicDNS и суфикси на DNS маршрути                      |
+| `openvpn`     | Съвпада със split DNS и домейни за търсене, изпратени от VPN сървъра         |
 | `openconnect` | Съвпада със split DNS и домейни за търсене, изпратени от VPN сървъра         |
 | `ikev2`       | Съвпада със split DNS домейни, изпратени от VPN сървъра                      |
 | `resolved`    | Съвпада със split DNS и домейни за търсене от връзките на systemd-resolved   |
@@ -659,13 +644,9 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 
 #### rule_set
 
-<Callout type="info" title="От sing-box 1.8.0" />
-
 Съвпадение с [набор от правила](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="От sing-box 1.9.0" />
 
 <Callout type="error" title="Остаряло в sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 Елементите на правила `ip_cidr` в наборите от правила се съпоставят с IP адреса на източника.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 Елементите на правила `ip_cidr` в наборите от правила се съпоставят с IP адреса на източника.
 
@@ -699,8 +678,6 @@ GeoIP е остарял и ще бъде премахнат в sing-box 1.12.0, 
 Задължително е и за `ip_cidr`, `ip_is_private` и `ip_accept_any`, когато се използват с `evaluate` или с полетата за съвпадение на отговора.
 
 #### ip_accept_any
-
-<Callout type="info" title="От sing-box 1.12.0" />
 
 Съвпада, когато отговорът на DNS заявката съдържа поне един адрес.
 
@@ -793,8 +770,6 @@ GeoIP е остарял в sing-box 1.8.0 и е премахнат в sing-box 1
 
 #### ip_cidr
 
-<Callout type="info" title="От sing-box 1.9.0" />
-
 Съвпадение на IP CIDR с отговора на заявката.
 
 Като наследено поле за филтриране на адреси е остаряло. Използвайте го вместо това с `match_response`,
@@ -802,16 +777,12 @@ GeoIP е остарял в sing-box 1.8.0 и е премахнат в sing-box 1
 
 #### ip_is_private
 
-<Callout type="info" title="От sing-box 1.9.0" />
-
 Съвпадение на частен IP адрес с отговора на заявката.
 
 Като наследено поле за филтриране на адреси е остаряло. Използвайте го вместо това с `match_response`,
 вижте [Миграция](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="От sing-box 1.10.0" />
 
 <Callout type="error" title="Остаряло в sing-box 1.14.0">
 

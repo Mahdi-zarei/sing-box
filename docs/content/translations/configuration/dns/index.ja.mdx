@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // または {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // 非推奨
+
+    "independent_cache": false,
+
+    // 削除済み
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNSキャッシュの有効期限切れを無効にします。
 特別な目的のために、各DNSサーバのキャッシュを独立させます。有効にすると、パフォーマンスがわずかに低下します。
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0以降" />
 
 LRUキャッシュの容量。
 
@@ -141,8 +145,6 @@ LRUキャッシュの容量。
 macOSのようにDNSがシステムによってプロキシおよびキャッシュされる環境では問題が生じる可能性があります。
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0以降" />
 
 デフォルトで、指定したIPプレフィックスを含む`edns0-subnet` OPT追加レコードをすべてのクエリに付加します。
 

@@ -31,7 +31,7 @@ title: Polja DNS01 izazova
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Polja pružatelja
 }
 ```
 
@@ -91,8 +91,6 @@ Pružatelj DNS usluge. Polja specifična za pojedinog pružatelja potražite u n
 
 ##### security_token
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 Sigurnosni token za privremene STS vjerodajnice.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ Sigurnosni token za privremene STS vjerodajnice.
 
 ##### zone_token
 
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
-
 Neobavezni API token s dopuštenjem `Zone:Read`.
 
 Kada je naveden, omogućuje ograničavanje polja `api_token` na jednu zonu.
 
 #### ACME-DNS [#acme-dns]
-
-<Callout type="info" title="Od verzije sing-box 1.13.0" />
 
 ```json
 {

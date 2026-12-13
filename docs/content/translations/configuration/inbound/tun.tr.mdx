@@ -99,6 +99,7 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT alanları
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Yalnızca Linux, Windows ve macOS’te desteklenir.
       "match_domain": []
     }
   },
-  // Deprecated
+  // Kullanımdan kaldırıldı
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Ayarlandığında `auto_route` ve `auto_redirect` ad alanı içinde çalışır 
 `platform` ile çakışır.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 tun arabirimi için IPv4 ve IPv6 öneki.
 
@@ -318,8 +317,6 @@ GSO’nun saydam proxy senaryolarında hiçbir avantajı yoktur, kullanımdan ka
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca `auto_route` etkinleştirilmiş Linux sistemlerde desteklenir.
@@ -352,23 +349,17 @@ Linux’ta `auto_redirect` her zaman önerilir; daha iyi yönlendirme, daha yük
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 `auto_route` tarafından oluşturulan Linux iproute2 tablo dizini.
 
 Varsayılan olarak `2022` kullanılır.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 `auto_route` tarafından oluşturulan Linux iproute2 kural başlangıç dizini.
 
 Varsayılan olarak `9000` kullanılır.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux’ta `auto_redirect` her zaman önerilir; daha iyi yönlendirme, daha yük
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 `auto_redirect` tarafından kullanılan bağlantı giriş işareti.
 
 Varsayılan olarak `0x2023` kullanılır (Android’de `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 `auto_redirect` tarafından kullanılan bağlantı çıkış işareti.
 
@@ -406,23 +393,17 @@ Varsayılan olarak `0x2024` kullanılır (Android’de `0x200000`).
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 `auto_redirect` ön eşlemesi tarafından kullanılan bağlantı sıfırlama işareti.
 
 Varsayılan olarak `0x2025` kullanılır (Android’de `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
-
 `auto_redirect` ön eşlemesi tarafından kullanılan NFQueue numarası.
 
 Varsayılan olarak `100` kullanılır.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 sürümünden itibaren" />
 
 `auto_redirect` tarafından oluşturulan Linux iproute2 yedek kural dizini.
 
@@ -431,8 +412,6 @@ Bu kural, sistem varsayılan kurallarından (32766: main, 32767: default) sonra 
 Varsayılan olarak `32768` kullanılır.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ Bu tür trafik genellikle Apple sistemleri tarafından oluşturulur.
 Etkinleştirildiğinde MPTCP bağlantıları sing-box’ı atlayıp doğrudan bağlanır; aksi hâlde hataları önlemek için varsayılan olarak reddedilir.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
 
 Geri döngü adresleri, belirtilen adrese yapılan TCP bağlantılarının kaynak adrese bağlanmasını sağlar.
 
@@ -477,8 +454,6 @@ Bazı durumlarda belirli Windows uygulamalarının (VirtualBox gibi) düzgün ç
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 `auto_route` etkinleştirildiğinde varsayılan yerine özel rotalar kullanır.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ Bazı durumlarda belirli Windows uygulamalarının (VirtualBox gibi) düzgün ç
 `auto_route` etkinleştirildiğinde varsayılan yerine özel rotalar kullanır.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
 
 `auto_route` etkinleştirildiğinde özel rotaları hariç tutar.
 
@@ -532,8 +505,6 @@ Bazı durumlarda belirli Windows uygulamalarının (VirtualBox gibi) düzgün ç
 <Tabs items={["auto_redirect etkinken", "auto_redirect etkin değilken"]}>
 <Tab value="auto_redirect etkinken">
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Linux’ta desteklenir ve `auto_route` ile `auto_redirect` seçeneklerinin etkin olmasını gerektirir.
@@ -548,8 +519,6 @@ Eşleşmeyen trafik sing-box rotalarını atlar.
 </Tab>
 <Tab value="auto_redirect etkin değilken">
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 Belirtilen kural setlerindeki hedef IP CIDR kurallarını rotalara ekler; `route_address` alanına eklemekle eşdeğerdir.
 Eşleşmeyen trafik sing-box rotalarını atlar.
 
@@ -563,8 +532,6 @@ Eşleşmeyen trafik sing-box rotalarını atlar.
 <Tabs items={["auto_redirect etkinken", "auto_redirect etkin değilken"]}>
 <Tab value="auto_redirect etkinken">
 
-<Callout type="info" title="sing-box 1.10.0 sürümünden itibaren" />
-
 <Callout type="info">
 
 Yalnızca Linux’ta desteklenir ve `auto_route` ile `auto_redirect` seçeneklerinin etkin olmasını gerektirir.
@@ -577,8 +544,6 @@ Eşleşen trafik sing-box rotalarını atlar.
 </Tab>
 <Tab value="auto_redirect etkin değilken">
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 Belirtilen kural setlerindeki hedef IP CIDR kurallarını rotalara ekler; `route_exclude_address` alanına eklemekle eşdeğerdir.
 Eşleşen trafik sing-box rotalarını atlar.
 
@@ -589,7 +554,7 @@ Eşleşen trafik sing-box rotalarını atlar.
 
 #### endpoint_independent_nat
 
-Bu seçeneğin sing-box 1.11.0 sürümünden beri bir etkisi yoktur ve yapılandırmadan kaldırılabilir.
+Bu seçeneğin bir etkisi yoktur ve yapılandırmadan kaldırılabilir.
 
 sing-box 1.14.0 sürümünden itibaren eşleme ve filtreleme davranışını özelleştirmek için [UDP NAT alanları](/configuration/shared/udp-nat/) kullanın.
 

@@ -205,7 +205,7 @@ title: قاعدة التوجيه
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // مهمل
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: قاعدة التوجيه
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`الحقول الأخرى`
 
 عندما تحتوي مجموعة قواعد على قاعدة افتراضية واحدة فقط دون `invert`، تُعتبَر حقولها مدمجة في القاعدة الخارجية وفق المنطق أعلاه؛ وإلا فتُطابَق بوصفها `other field`؛ وتحتفظ مجموعات القواعد المختلفة دائمًا بدلالة OR.
 
@@ -267,15 +267,13 @@ title: قاعدة التوجيه
 
 #### client
 
-<Callout type="info" title="منذ sing-box 1.10.0" />
-
 نوع العميل المُستكشَف، راجع [استكشاف البروتوكول](/configuration/route/sniff/) للتفاصيل.
 
 #### network
 
 <Callout type="info" title="التغييرات في sing-box 1.13.0">
 
-منذ sing-box 1.13.0، يمكنك مطابقة طلبات ICMP echo ‏(ping) عبر الشبكة الجديدة `icmp`.
+يمكنك مطابقة طلبات ICMP echo ‏(ping) عبر الشبكة الجديدة `icmp`.
 
 تنشأ هذه الحركة من الواردات `TUN` و`WireGuard` و`Tailscale`، ويمكن توجيهها إلى الصادرات `Direct` و`WireGuard` و`Tailscale`.
 
@@ -337,8 +335,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### ip_is_private
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 مطابقة عناوين IP غير العامة.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطابقة IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="منذ sing-box 1.8.0" />
 
 مطابقة عناوين IP المصدر غير العامة.
 
@@ -388,8 +382,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطابقة مسار العملية.
 
 #### process_path_regex
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_type
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -449,8 +439,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_is_expensive
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -462,8 +450,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_is_constrained
 
-<Callout type="info" title="منذ sing-box 1.11.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على منصات Apple.
@@ -473,8 +459,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 المطابقة إذا كانت الشبكة في وضع البيانات المنخفضة (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### network_interface_address
 
-<Callout type="info" title="منذ sing-box 1.13.0" />
-
 <Callout type="info">
 
 مدعوم فقط في العملاء الرسومية على Android ومنصات Apple.
@@ -497,8 +479,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 مطابقة عنوان واجهة الشبكة (بالقيم نفسها المستخدمة في `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 راجع [حالة Wi-Fi](/configuration/shared/wifi-state/) للتفاصيل.
 
 #### preferred_by
-
-<Callout type="info" title="منذ sing-box 1.13.0" />
 
 مطابقة المسارات المفضلة للصادرات المحددة.
 
@@ -572,7 +550,7 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 <Callout type="info">
 
-مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [Neighbor Resolution](/configuration/shared/neighbor/) للإعداد.
+مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [تحليل الجيران](/configuration/shared/neighbor/) للإعداد.
 
 </Callout>
 
@@ -584,7 +562,7 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 <Callout type="info">
 
-مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [Neighbor Resolution](/configuration/shared/neighbor/) للإعداد.
+مدعوم فقط على Linux وmacOS، أو في العملاء الرسومية على Android وmacOS. راجع [تحليل الجيران](/configuration/shared/neighbor/) للإعداد.
 
 </Callout>
 
@@ -592,13 +570,9 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 
 #### rule_set
 
-<Callout type="info" title="منذ sing-box 1.8.0" />
-
 مطابقة [مجموعة القواعد](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="منذ sing-box 1.8.0" />
 
 <Callout type="error" title="مُهمَل في sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ GeoIP مُهمَل وستتم إزالته في sing-box 1.12.0، راجع [ال
 جعل `ip_cidr` في مجموعات القواعد يطابق عنوان IP المصدر.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="منذ sing-box 1.10.0" />
 
 جعل `ip_cidr` في مجموعات القواعد يطابق عنوان IP المصدر.
 

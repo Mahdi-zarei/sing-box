@@ -42,13 +42,13 @@ title: Cloudflared
 
 #### ha_connections
 
-到 Cloudflare edge 的高可用连接数。
+到 Cloudflare 边缘节点的高可用连接数。
 
-上限为已发现的 edge 地址数量。
+上限为已发现的边缘节点地址数量。
 
 #### protocol
 
-edge 连接使用的传输协议。
+连接边缘节点时使用的传输协议。
 
 `quic` `http2` 之一。
 
@@ -58,7 +58,7 @@ edge 连接使用的传输协议。
 
 #### edge_ip_version
 
-连接 Cloudflare edge 时使用的 IP 版本。
+连接 Cloudflare 边缘节点时使用的 IP 版本。
 
 `0`（自动）`4` `6` 之一。
 
@@ -70,20 +70,20 @@ edge 连接使用的传输协议。
 
 #### grace_period
 
-正在处理的 edge 连接的优雅关闭窗口。
+关闭服务时等待现有边缘节点连接结束的宽限期。
 
 #### region
 
-Cloudflare edge 区域选择器。
+选择 Cloudflare 边缘节点所在的区域。
 
-与 `token` 中嵌入的 endpoint 冲突。
+与 `token` 中嵌入的端点冲突。
 
 #### control_dialer
 
-隧道客户端拨向 Cloudflare 控制面时使用的
+隧道客户端连接 Cloudflare 控制平面时使用的
 [拨号字段](/configuration/shared/dial/)。
 
 #### tunnel_dialer
 
-隧道客户端拨向 Cloudflare edge 数据面时使用的
+隧道客户端连接 Cloudflare 边缘节点的数据平面时使用的
 [拨号字段](/configuration/shared/dial/)。

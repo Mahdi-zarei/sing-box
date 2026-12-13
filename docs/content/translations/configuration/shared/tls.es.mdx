@@ -313,8 +313,6 @@ Si está vacía, se usa una lista predeterminada segura. Los conjuntos de cifrad
 
 #### curve_preferences
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 Conjunto de mecanismos de intercambio de claves compatibles. El orden de la lista se ignora, y los mecanismos de intercambio de claves se eligen
 de esta lista según un orden de preferencia interno de Golang.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo cliente**
 
 Lista de hashes SHA-256 de las claves públicas de los certificados del servidor, en formato base64.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo cliente**
 
 Array de líneas de la cadena de certificados del cliente, en formato PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 **Solo cliente**
 
@@ -396,15 +388,11 @@ La ruta de la cadena de certificados del cliente, en formato PEM.
 
 #### client_key
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo cliente**
 
 Array de líneas de la clave privada del cliente, en formato PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 **Solo cliente**
 
@@ -430,8 +418,6 @@ La ruta de la clave privada del servidor, en formato PEM.
 
 #### client_authentication
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo servidor**
 
 El tipo de autenticación de cliente que se usa.
@@ -449,15 +435,11 @@ si esta opción se establece en `verify-if-given` o `require-and-verify`.
 
 #### client_certificate
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo servidor**
 
 Array de líneas de la cadena de certificados del cliente, en formato PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 **Solo servidor**
 
@@ -481,8 +463,6 @@ El hash se calcula sobre todo el certificado codificado en DER; consulta [certif
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo servidor**
 
 Lista de hashes SHA-256 de las claves públicas de los certificados del cliente, en formato base64.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX solo puede mejorar el rendimiento cuando `splice(2)` está disponible (a
 Activa la compatibilidad con la transmisión TLS del kernel.
 
 #### kernel_rx
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ Si está vacío, se intentará cargar desde DNS.
 
 #### query_server_name
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 **Solo cliente**
 
 Anula el nombre de dominio que se usa para las consultas de registros HTTPS de ECH.
@@ -696,8 +670,6 @@ Anula el nombre de dominio que se usa para las consultas de registros HTTPS de E
 Si está vacío, se usa `server_name` para las consultas.
 
 #### fragment
-
-<Callout type="info" title="Desde sing-box 1.12.0" />
 
 **Solo cliente**
 
@@ -717,8 +689,6 @@ ya que se considera que el destino es local o está detrás de un proxy transpar
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Desde sing-box 1.12.0" />
-
 **Solo cliente**
 
 El valor de respaldo que se usa cuando la fragmentación de TLS no puede determinar automáticamente el tiempo de espera.
@@ -726,8 +696,6 @@ El valor de respaldo que se usa cuando la fragmentación de TLS no puede determi
 Se usa `500ms` de forma predeterminada.
 
 #### record_fragment
-
-<Callout type="info" title="Desde sing-box 1.12.0" />
 
 **Solo cliente**
 
@@ -801,7 +769,7 @@ El proveedor de CA ACME que se usa.
 
 | Valor                   | Proveedor     |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (predeterminado) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Personalizado |
 

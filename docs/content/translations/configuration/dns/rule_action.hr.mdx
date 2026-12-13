@@ -22,8 +22,6 @@ title: Akcija DNS pravila
 
 </Callout>
 
-<Callout type="info" title="Od verzije sing-box 1.11.0" />
-
 ### Struktura
 
 ```json
@@ -31,7 +29,7 @@ title: Akcija DNS pravila
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Polja akcije
 }
 ```
 
@@ -65,7 +63,7 @@ ne podudari.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // zadano
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Kada je `speculative` omogućeno, upit se šalje čim se pravilo podudari, paral
 race pravilima na čekanju; njegov se odgovor koristi tek nakon što se nijedno race pravilo ne podudari.
 
 #### strategy
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 <Callout type="error" title="Zastarjelo u verziji sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Ako nije omogućeno, `method` će se privremeno prepisati na `drop` nakon 50 oki
 Nije dostupno kada je `method` postavljeno na drop.
 
 ### predefined
-
-<Callout type="info" title="Od verzije sing-box 1.12.0" />
 
 ```json
 {

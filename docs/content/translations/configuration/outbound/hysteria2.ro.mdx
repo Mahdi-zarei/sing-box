@@ -43,7 +43,7 @@ title: Hysteria2
   "network": "tcp",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Câmpuri QUIC
 
   "bbr_profile": "",
   "brutal_debug": false,
@@ -62,7 +62,7 @@ title: Hysteria2
     "http_client": {}
   },
 
-  ... // Dial Fields
+  ... // Câmpuri de conectare
 }
 ```
 
@@ -104,15 +104,11 @@ Intră în conflict cu `realm`.
 
 #### server_ports
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 Lista intervalelor de porturi ale serverului.
 
 Intră în conflict cu `server_port` și `realm`.
 
 #### hop_interval
-
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
 
 Intervalul de schimbare a porturilor (port hopping).
 

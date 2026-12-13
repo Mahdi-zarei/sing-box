@@ -205,7 +205,7 @@ title: Regulă de rutare
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Învechit
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Protocol detectat; consultați [Detectare protocol](/configuration/route/sniff/)
 
 #### client
 
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
-
 Tipul de client detectat; consultați [Detectare protocol](/configuration/route/sniff/) pentru detalii.
 
 #### network
 
 <Callout type="info" title="Modificări în sing-box 1.13.0">
 
-Începând cu sing-box 1.13.0, puteți potrivi cererile ICMP echo (ping) prin noua rețea `icmp`.
+Puteți potrivi cererile ICMP echo (ping) prin noua rețea `icmp`.
 
 Acest trafic provine din intrările `TUN`, `WireGuard` și `Tailscale` și poate fi rutat către ieșirile `Direct`, `WireGuard` și `Tailscale`.
 
@@ -337,8 +335,6 @@ Potrivește IP CIDR sursă.
 
 #### ip_is_private
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 Potrivește IP nepublic.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Potrivește IP nepublic.
 Potrivește IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
 
 Potrivește IP sursă nepublic.
 
@@ -388,8 +382,6 @@ Acceptat doar pe Linux, Windows și macOS.
 Potrivește calea procesului.
 
 #### process_path_regex
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Potrivește modul Clash.
 
 #### network_type
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici pe platformele Android și Apple.
@@ -449,8 +439,6 @@ Valori disponibile: `wifi`, `cellular`, `ethernet` și `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici pe platformele Android și Apple.
@@ -462,8 +450,6 @@ cum ar fi rețeaua celulară sau un hotspot personal (pe platformele Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Începând cu sing-box 1.11.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici pe platformele Apple.
@@ -473,8 +459,6 @@ Acceptat doar în clienții grafici pe platformele Apple.
 Potrivește dacă rețeaua este în modul de consum redus de date (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Potrivește adresa interfeței.
 
 #### network_interface_address
 
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
-
 <Callout type="info">
 
 Acceptat doar în clienții grafici pe platformele Android și Apple.
@@ -497,8 +479,6 @@ Acceptat doar în clienții grafici pe platformele Android și Apple.
 Potrivește adresa interfeței de rețea (aceleași valori ca `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Potrivește BSSID-ul Wi-Fi.
 Consultați [Starea Wi-Fi](/configuration/shared/wifi-state/) pentru detalii.
 
 #### preferred_by
-
-<Callout type="info" title="Începând cu sing-box 1.13.0" />
 
 Potrivește rutele preferate ale ieșirilor specificate.
 
@@ -592,13 +570,9 @@ Potrivește numele de gazdă al dispozitivului sursă din alocările DHCP.
 
 #### rule_set
 
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
-
 Potrivește [setul de reguli](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Începând cu sing-box 1.8.0" />
 
 <Callout type="error" title="Învechit în sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Potrivește [setul de reguli](/configuration/route/#rule_set).
 Face ca `ip_cidr` din seturile de reguli să potrivească adresa IP sursă.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Începând cu sing-box 1.10.0" />
 
 Face ca `ip_cidr` din seturile de reguli să potrivească adresa IP sursă.
 

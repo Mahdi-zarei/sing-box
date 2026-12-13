@@ -51,13 +51,13 @@ title: 라우팅
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // 또는 {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // 삭제됨
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ title: 라우팅
 [라우팅 규칙](/configuration/route/rule/) 목록입니다.
 
 #### rule_set
-
-<Callout type="info" title="sing-box 1.8.0부터" />
 
 [규칙 세트](/configuration/rule-set/) 목록입니다.
 
@@ -183,15 +181,11 @@ Linux 및 macOS에서만 지원됩니다.
 
 #### default_domain_resolver
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/#domain_resolver)를 참조하십시오.
 
 `outbound.domain_resolver`로 재정의할 수 있습니다.
 
 #### default_network_strategy
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/#network_strategy)를 참조하십시오.
 
@@ -203,18 +197,12 @@ Linux 및 macOS에서만 지원됩니다.
 
 #### default_network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/#network_type)를 참조하십시오.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/#fallback_network_type)를 참조하십시오.
 
 #### default_fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 자세한 내용은 [다이얼 필드](/configuration/shared/dial/#fallback_delay)를 참조하십시오.

@@ -352,7 +352,7 @@ Sono accettati nomi OpenSSL, identificatori di oggetto e gli alias `server` e `c
 
 Se impostato, questo campo sostituisce il controllo predefinito di `tls.remote_certificate_tls`.
 
-In conflitto con an explicitly configured `tls.remote_certificate_tls`.
+In conflitto con `tls.remote_certificate_tls` se configurato esplicitamente.
 
 ### tls.remote_certificate_tls
 
@@ -499,7 +499,7 @@ Dimensione massima dei pacchetti UDP OpenVPN usata per la frammentazione del can
 
 Disabilitato con `0`. Un valore diverso da zero deve essere almeno `68`.
 
-In conflitto con TCP transport.
+In conflitto con il trasporto TCP.
 
 ### replay_window
 
@@ -529,7 +529,7 @@ Criterio per la compressione inviata dal server, uno tra `no`, `asym` e `yes`.
 
 Per impostazione predefinita viene usato `no`, che consente solo il framing stub della compressione. `asym` accetta pacchetti compressi dal server ma non comprime i pacchetti in uscita. `yes` è un alias legacy di `asym`.
 
-In conflitto con non-stub compression enabled by `compression` o `compression_lzo` when set to `no`.
+Se impostato su `no`, è in conflitto con la compressione diversa da stub abilitata tramite `compression` o `compression_lzo`.
 
 ### route_no_pull
 
@@ -704,4 +704,4 @@ Consulta [Campi di connessione](/configuration/shared/dial/) per i dettagli.
 
 ## Autenticazione interattiva [#interactive-authentication]
 
-Usa `Tools` > `Endpoints` nella dashboard di sing-box o in qualsiasi client grafico di sing-box per autenticare e gestire l’endpoint.
+Usa `Strumenti` > `Endpoint` nella dashboard di sing-box o in qualsiasi client grafico di sing-box per autenticare e gestire l’endpoint.

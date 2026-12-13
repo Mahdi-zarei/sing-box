@@ -53,11 +53,11 @@ title: UDP over TCP
 
 #### פורמט זרם [#stream-format]
 
-| ATYP | address  | port  | length | data     |
+| ATYP | כתובת | יציאה | אורך | נתונים |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | משתנה | u16be | u16be  | משתנה |
 
-**ATYP / address / port**: משתמש בפורמט הכתובת של SOCKS, אך עם סוגי כתובות שונים:
+**ATYP / כתובת / יציאה**: משתמש בפורמט הכתובת של SOCKS, אך עם סוגי כתובות שונים:
 
 | ATYP   | סוג כתובת   |
 |--------|-------------|
@@ -71,19 +71,19 @@ title: UDP over TCP
 
 ##### פורמט בקשה [#request-format]
 
-| isConnect | ATYP | address  | port  |
+| isConnect | ATYP | כתובת | יציאה |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | משתנה | u16be |
 
 **isConnect**: יש להגדיר ל-1 כדי לציין שהזרם משתמש בפורמט connect, ול-0 להשבתה.
 
-**ATYP / address / port**: יעד הבקשה, בפורמט הכתובת של SOCKS.
+**ATYP / כתובת / יציאה**: יעד הבקשה, בפורמט הכתובת של SOCKS.
 
 ##### פורמט זרם Connect [#connect-stream-format]
 
-| length | data     |
+| אורך | נתונים |
 |--------|----------|
-| u16be  | variable |
+| u16be  | משתנה |
 
 ##### פורמט זרם Non-connect [#non-connect-stream-format]
 

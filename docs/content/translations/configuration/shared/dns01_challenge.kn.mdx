@@ -31,7 +31,7 @@ title: DNS01 ಚಾಲೆಂಜ್ ಕ್ಷೇತ್ರಗಳು
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // ಪೂರೈಕೆದಾರ ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -91,8 +91,6 @@ DNS ಪೂರೈಕೆದಾರ. ಪೂರೈಕೆದಾರ-ನಿರ್ದಿ�
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 STS ತಾತ್ಕಾಲಿಕ ರುಜುವಾತುಗಳಿಗಾಗಿ ಸೆಕ್ಯುರಿಟಿ ಟೋಕನ್.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ STS ತಾತ್ಕಾಲಿಕ ರುಜುವಾತುಗಳಿಗಾಗಿ �
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 `Zone:Read` ಅನುಮತಿಯೊಂದಿಗೆ ಐಚ್ಛಿಕ API ಟೋಕನ್.
 
 ಒದಗಿಸಿದಾಗ, `api_token` ಅನ್ನು ಒಂದೇ ವಲಯಕ್ಕೆ ಸೀಮಿತಗೊಳಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 ```json
 {

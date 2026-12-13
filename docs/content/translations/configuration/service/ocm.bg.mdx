@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="От версия sing-box 1.13.0" />
+<Callout type="error" title="Премахнато в sing-box 1.14.10">
+
+Услугата OCM беше премахната в sing-box 1.14.10. Тази употреба няма стойност; използвайте ADE вместо това. Услугата отдавна не може да работи правилно и крие рискове.
+
+</Callout>
 
 Услугата OCM (OpenAI Codex Multiplexer) е услуга за мултиплексиране, която ви позволява отдалечен достъп до локалния ви абонамент за OpenAI Codex чрез персонализирани токени.
 
@@ -14,7 +18,7 @@ title: OCM
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Полета за слушане
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ title: OCM
 Добавете в `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # задаване като профил по подразбиране
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ако последният модел все още не е публично достъпен
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 Добавете в `~/.codex/config.toml`:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # задаване като профил по подразбиране
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ако последният модел все още не е публично достъпен
 # model_reasoning_effort = "xhigh"
 ```
 

@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // یا {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // منسوخ‌شده
+
+    "independent_cache": false,
+
+    // حذف‌شده
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ tag سرور DNS پیش‌فرض.
 حافظهٔ نهان هر سرور DNS را برای اهداف خاص مستقل می‌کند. در صورت فعال بودن، کارایی اندکی کاهش می‌یابد.
 
 #### cache_capacity
-
-<Callout type="info" title="از sing-box 1.11.0" />
 
 ظرفیت حافظهٔ نهان LRU.
 
@@ -141,8 +145,6 @@ tag سرور DNS پیش‌فرض.
 در محیط‌هایی مانند macOS که DNS توسط سیستم پراکسی و در حافظهٔ نهان نگهداری می‌شود، مشکل‌ساز باشد.
 
 #### client_subnet
-
-<Callout type="info" title="از sing-box 1.9.0" />
 
 به‌طور پیش‌فرض یک رکورد اضافی OPT از نوع `edns0-subnet` با پیشوند IP مشخص‌شده به هر پرس‌وجو اضافه می‌کند.
 

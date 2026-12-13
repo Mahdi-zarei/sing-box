@@ -2,11 +2,15 @@
 title: CCM
 ---
 
-<Callout type="info" title="Sinds sing-box 1.13.0" />
+<Callout type="error" title="Verwijderd in sing-box 1.14.10">
+
+De CCM-service is verwijderd in sing-box 1.14.10. Dit gebruik heeft geen waarde; gebruik in plaats daarvan ADE. De service kan al geruime tijd niet goed werken en brengt risico’s met zich mee.
+
+</Callout>
 
 De CCM-service (Claude Code Multiplexer) is een multiplexingservice waarmee je op afstand toegang krijgt tot je lokale Claude Code-abonnement via aangepaste tokens.
 
-Deze handelt OAuth-verificatie met de Claude-API af op je lokale machine, terwijl Claude Code op afstand kan verifiëren met Auth Tokens via de omgevingsvariabele `ANTHROPIC_AUTH_TOKEN`.
+Deze handelt OAuth-verificatie met de Claude-API af op je lokale machine, terwijl Claude Code op afstand kan verifiëren met verificatietokens via de omgevingsvariabele `ANTHROPIC_AUTH_TOKEN`.
 
 ### Structuur [#structure]
 
@@ -14,7 +18,7 @@ Deze handelt OAuth-verificatie met de Claude-API af op je lokale machine, terwij
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Luistervelden
 
   "credential_path": "",
   "usages_path": "",

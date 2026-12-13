@@ -8,11 +8,11 @@ title: 废弃功能列表
 
 TUN 的 `stack` 参数已废弃，并将在 sing-box 1.17.0 中被移除。
 
-自 1.15.0 起，sing-tun 使用自有 TCP/IP stack，极限性能、能效以及内存占用均大幅领先于所有旧实现。
-移除 `stack` 参数以使用，参阅[迁移指南](/migration/#迁移-tun-stack)。
+自 1.15.0 起，sing-tun 使用自有的 TCP/IP 协议栈，与此前的所有实现相比，峰值性能和能效大幅提升，内存占用显著降低。
+移除 `stack` 参数即可使用，参阅[迁移指南](/migration/#迁移-tun-stack)。
 
 `with_gvisor` [构建标记](/installation/build-from-source/#构建标记)已不再默认启用；
-未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP stack。
+未包含该构建标记时配置 `gvisor` 或 `mixed` 将触发废弃警告并自动回退至 sing-tun 自有的 TCP/IP 协议栈。
 
 #### 路由规则动作中的数字 `fallback_delay`
 
@@ -104,7 +104,7 @@ DNS 服务器已重构，
 
 #### 旧的 ECH 字段
 
-ECH 支持已在 sing-box 1.12.0 迁移至使用标准库，但标准库不支持后量子对等证书签名方案，
+ECH 支持已在 sing-box 1.12.0 迁移至使用标准库，但标准库不支持后量子签名方案，
 因此 `pq_signature_schemes_enabled` 已被弃用且不再工作。
 
 另外，`dynamic_record_sizing_disabled` 与 ECH 无关，是错误添加的，现已弃用且不再工作。
@@ -149,7 +149,7 @@ GSO 对透明代理场景没有优势，已废弃且在 TUN 中不再起作用�
 
 ## 1.10.0
 
-#### Match source 规则项已重命名
+#### 匹配源地址的规则项已重命名 [#match-source-规则项已重命名]
 
 `rule_set_ipcidr_match_source` 路由和 DNS 规则项已被重命名为
 `rule_set_ip_cidr_match_source` 且已在 sing-box 1.11.0 中被移除。
@@ -168,7 +168,7 @@ GSO 对透明代理场景没有优势，已废弃且在 TUN 中不再起作用�
 
 ## 1.8.0
 
-#### Clash API 中的 Cache file 及相关功能
+#### Clash API 中的缓存文件及相关功能 [#clash-api-中的-cache-file-及相关功能]
 
 Clash API 中的 `cache_file` 及相关功能已废弃且已迁移到独立的 `cache_file` 设置，
 参阅 [迁移指南](/migration/#将缓存文件从-clash-api-迁移到独立选项)。
@@ -177,8 +177,8 @@ Clash API 中的 `cache_file` 及相关功能已废弃且已迁移到独立的 `
 
 GeoIP 已废弃且已在 sing-box 1.12.0 中被移除。
 
-maxmind GeoIP 国家数据库作为 IP 分类数据库，不完全适合流量绕过，
-且现有的实现均存在内存使用大与管理困难的问题。
+MaxMind GeoIP 国家数据库用于对 IP 地址进行分类，并不完全适合流量分流，
+且现有实现均存在内存占用高、管理困难的问题。
 
 sing-box 1.8.0 引入了[规则集](/configuration/rule-set/)，
 可以完全替代 GeoIP， 参阅 [迁移指南](/migration/#迁移-geoip-到规则集)。
@@ -187,8 +187,8 @@ sing-box 1.8.0 引入了[规则集](/configuration/rule-set/)，
 
 Geosite 已废弃且已在 sing-box 1.12.0 中被移除。
 
-Geosite，即由 V2Ray 维护的 domain-list-community 项目，作为早期流量绕过解决方案，
-存在着包括缺少维护、规则不准确和管理困难内的大量问题。
+Geosite 即由 V2Ray 维护的 `domain-list-community` 项目。作为早期的流量分流方案，
+它存在缺少维护、规则不准确和管理困难等问题。
 
 sing-box 1.8.0 引入了[规则集](/configuration/rule-set/)，
 可以完全替代 Geosite，参阅 [迁移指南](/migration/#迁移-geosite-到规则集)。

@@ -43,7 +43,7 @@ title: Hysteria2
   "network": "tcp",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Полета за QUIC
 
   "bbr_profile": "",
   "brutal_debug": false,
@@ -62,7 +62,7 @@ title: Hysteria2
     "http_client": {}
   },
 
-  ... // Dial Fields
+  ... // Полета за свързване
 }
 ```
 
@@ -104,15 +104,11 @@ title: Hysteria2
 
 #### server_ports
 
-<Callout type="info" title="От sing-box 1.11.0" />
-
 Списък с диапазони от портове на сървъра.
 
 В конфликт със `server_port` и `realm`.
 
 #### hop_interval
-
-<Callout type="info" title="От sing-box 1.11.0" />
 
 Интервал за смяна на портовете (port hopping).
 

@@ -35,10 +35,10 @@ title: Regelaktion
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // Standard
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options-Felder
 }
 ```
 
@@ -56,8 +56,6 @@ Siehe die `route-options`-Felder unten.
 
 ### bypass
 
-<Callout type="info" title="Seit sing-box 1.13.0" />
-
 <Callout type="info">
 
 Nur unter Linux mit aktiviertem `auto_redirect` unterstützt.
@@ -69,7 +67,7 @@ Nur unter Linux mit aktiviertem `auto_redirect` unterstützt.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options-Felder
 }
 ```
 
@@ -94,14 +92,14 @@ Siehe die `route-options`-Felder unten.
 
 <Callout type="info" title="Änderungen in sing-box 1.13.0">
 
-Seit sing-box 1.13.0 kannst du ICMP-Echo-Anfragen (Ping) mit der Aktion `reject` ablehnen (oder direkt beantworten).
+Du kannst ICMP-Echo-Anfragen (Ping) mit der Aktion `reject` ablehnen (oder direkt beantworten).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // Standard
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Wird kein Protokoll erkannt, werden die folgenden Ports standardmäßig als Prot
 
 #### tls_fragment
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Fragmentiert TLS-Handshakes, um Firewalls zu umgehen.
 
 Diese Funktion soll einfache Firewalls umgehen, die auf **Klartext-Paketabgleich** beruhen,
@@ -238,15 +234,11 @@ da das Ziel als lokal oder hinter einem transparenten Proxy gilt.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Ausweichwert, der verwendet wird, wenn die TLS-Segmentierung die Wartezeit nicht automatisch ermitteln kann.
 
 Standardmäßig wird `500ms` verwendet.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Fragmentiert den TLS-Handshake in mehrere TLS-Records, um Firewalls zu umgehen.
 
@@ -328,8 +320,6 @@ Standardmäßig wird `dns.strategy` verwendet.
 
 #### disable_cache
 
-<Callout type="info" title="Seit sing-box 1.12.0" />
-
 Deaktiviert Cache und Zwischenspeicherung für diese Abfrage.
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ Deaktiviert Cache und Zwischenspeicherung für diese Abfrage.
 Deaktiviert optimistisches DNS-Caching für diese Abfrage.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Überschreibt die TTL in DNS-Antworten.
 
@@ -353,8 +341,6 @@ Deaktiviert optimistisches DNS-Caching für diese Abfrage.
 Überschreibt `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Seit sing-box 1.12.0" />
 
 Fügt standardmäßig jeder Anfrage einen zusätzlichen OPT-Eintrag `edns0-subnet` mit dem angegebenen IP-Präfix hinzu.
 

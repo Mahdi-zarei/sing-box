@@ -313,8 +313,6 @@ TLS 1.3 узгоджується лише у Windows 11 або Windows Server 20
 
 #### curve_preferences
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 Набір підтримуваних механізмів обміну ключами. Порядок у списку ігнорується, а механізми обміну ключами вибираються
 з цього списку згідно з внутрішнім порядком пріоритету Go.
 
@@ -362,8 +360,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### certificate_public_key_sha256
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для клієнта**
 
 Список хешів SHA-256 відкритих ключів сертифікатів сервера у форматі base64.
@@ -380,15 +376,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для клієнта**
 
 Масив рядків ланцюжка сертифікатів клієнта у форматі PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 **Лише для клієнта**
 
@@ -396,15 +388,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_key
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для клієнта**
 
 Масив рядків закритого ключа клієнта у форматі PEM.
 
 #### client_key_path
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 **Лише для клієнта**
 
@@ -430,8 +418,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_authentication
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для сервера**
 
 Тип автентифікації клієнта, що використовується.
@@ -449,15 +435,11 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для сервера**
 
 Масив рядків ланцюжка сертифікатів клієнта у форматі PEM.
 
 #### client_certificate_path
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 **Лише для сервера**
 
@@ -481,8 +463,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для сервера**
 
 Список хешів SHA-256 відкритих ключів сертифікатів клієнта у форматі base64.
@@ -498,8 +478,6 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -522,8 +500,6 @@ kTLS TX може підвищити продуктивність, лише як�
 Увімкнути підтримку передавання через TLS ядра.
 
 #### kernel_rx
-
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -687,8 +663,6 @@ ClientHello.
 
 #### query_server_name
 
-<Callout type="info" title="Починаючи з sing-box 1.13.0" />
-
 **Лише для клієнта**
 
 Перевизначає доменне імʼя, що використовується для запитів записів HTTPS для ECH.
@@ -696,8 +670,6 @@ ClientHello.
 Якщо не задано, для запитів використовується `server_name`.
 
 #### fragment
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 **Лише для клієнта**
 
@@ -717,8 +689,6 @@ ClientHello.
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
-
 **Лише для клієнта**
 
 Резервне значення, що використовується, коли під час сегментації TLS не вдається автоматично визначити час очікування.
@@ -726,8 +696,6 @@ ClientHello.
 За замовчуванням використовується `500ms`.
 
 #### record_fragment
-
-<Callout type="info" title="Починаючи з sing-box 1.12.0" />
 
 **Лише для клієнта**
 
@@ -801,7 +769,7 @@ ClientHello.
 
 | Значення                | Постачальник  |
 |-------------------------|---------------|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (за замовчуванням) | Let's Encrypt |
 | `zerossl`               | ZeroSSL       |
 | `https://...`           | Користувацький |
 

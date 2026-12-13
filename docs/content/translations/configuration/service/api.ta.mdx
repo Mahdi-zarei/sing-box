@@ -6,7 +6,7 @@ title: sing-box API
 
 sing-box API சேவை என்பது இயங்கிக்கொண்டிருக்கும் sing-box நிகழ்வைக் கண்காணிக்கவும் கட்டுப்படுத்தவும் பயன்படும் gRPC சர்வர் ஆகும்.
 
-இதை iOS, macOS மற்றும் Android க்கான [sing-box வரைகலை கிளையன்ட்கள்](/clients/) (Remote Control அம்சம் வழியாக) அல்லது [sing-box டாஷ்போர்டு](https://github.com/SagerNet/sing-box-dashboard) மூலம் அணுகலாம்.
+இதை iOS, macOS மற்றும் Android க்கான [sing-box வரைகலை கிளையன்ட்கள்](/clients/) (தொலைநிலைக் கட்டுப்பாடு அம்சம் வழியாக) அல்லது [sing-box டாஷ்போர்டு](https://github.com/SagerNet/sing-box-dashboard) மூலம் அணுகலாம்.
 
 சர்வர் [gRPC-Web](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-WEB.md) கோரிக்கைகளையும் ஏற்றுக்கொள்ளும்.
 
@@ -16,7 +16,7 @@ sing-box API சேவை என்பது இயங்கிக்கொண�
 {
   "type": "api",
   
-  ... // Listen Fields
+  ... // கேட்டல் புலங்கள்
   
   "secret": "",
   "access_control_allow_origin": [],
@@ -25,7 +25,7 @@ sing-box API சேவை என்பது இயங்கிக்கொண�
     "enabled": true,
     "path": "",
     "download_url": "",
-    "http_client": "", // or {}
+    "http_client": "", // அல்லது {}
     "update_interval": ""
   },
   "tls": {}

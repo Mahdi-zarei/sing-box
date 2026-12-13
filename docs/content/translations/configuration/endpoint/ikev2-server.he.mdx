@@ -4,7 +4,7 @@ title: שרת IKEv2
 
 <Callout type="info" title="החל מ-sing-box 1.15.0" />
 
-ה-Endpoint ‏`ikev2-server` הוא שרת IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
+נקודת הקצה ‏`ikev2-server` היא שרת IKEv2/IPsec (‏[RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)).
 
 ## מבנה [#structure]
 
@@ -13,7 +13,7 @@ title: שרת IKEv2
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // שדות האזנה
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ title: שרת IKEv2
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // שדות UDP NAT
 }
 ```
 
@@ -245,7 +245,7 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 דורש הרשאות מוגברות ואינו יכול להתנגש עם ממשקי מערכת קיימים.
 
-ה-Endpoint מגדיר את כתובות הממשק ואת ה-MTU, אך אינו מתקין
+נקודת הקצה מגדירה את כתובות הממשק ואת ה-MTU, אך אינה מתקינה
 נתיבי מערכת הפעלה או הגדרות DNS.
 
 אם מושבת, sing-box משתמש במחסנית הרשת הפנימית.

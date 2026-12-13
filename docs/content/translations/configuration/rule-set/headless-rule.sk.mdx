@@ -26,8 +26,6 @@ title: Pravidlo bez hlavičky
 
 ### Štruktúra [#structure]
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Zátvorky poľa JSON `[]` možno vynechať, ak obsah tvorí iba jedna položka
 Predvolené pravidlo používa nasledujúcu logiku porovnávania:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `ostatné polia`
 
@@ -231,8 +230,6 @@ Porovnáva cestu k procesu.
 
 #### process_path_regex
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 <Callout type="info">
 
 Podporované iba v Linuxe, Windows a macOS.
@@ -253,8 +250,6 @@ Porovnáva názov balíka v Androide pomocou regulárneho výrazu.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -267,8 +262,6 @@ Dostupné hodnoty: `wifi`, `cellular`, `ethernet` a `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -280,8 +273,6 @@ napríklad mobilná sieť či Osobný hotspot (na platformách Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Apple.
@@ -292,8 +283,6 @@ Vyhovuje, ak je sieť v režime nízkych dát (Low Data Mode).
 
 #### network_interface_address
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podporované iba v grafických klientoch na platformách Android a Apple.
@@ -303,8 +292,6 @@ Podporované iba v grafických klientoch na platformách Android a Apple.
 Porovnáva adresu sieťového rozhrania (rovnaké hodnoty ako `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 

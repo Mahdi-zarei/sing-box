@@ -4,7 +4,7 @@ title: 遷移指南
 
 ## 1.15.0
 
-### 遷移 TUN stack
+### 遷移 TUN 堆疊 [#遷移-tun-stack]
 
 自 1.15.0 起，sing-tun 使用自有的 TCP/IP 堆疊，在極限效能、能源效率與記憶體用量上均大幅優於先前所有實作。移除 `stack` 選項即可使用。
 
@@ -213,7 +213,7 @@ DNS 規則中的舊版位址篩選欄位（未搭配 `match_response` 的 `ip_ci
 </Tab>
 </Tabs>
 
-### 遷移 independent DNS cache
+### 遷移獨立 DNS 快取 [#遷移-independent-dns-cache]
 
 `independent_cache` 已棄用，請移除該欄位。
 
@@ -303,7 +303,7 @@ DNS 規則中的舊版位址篩選欄位（未搭配 `match_response` 的 `ip_ci
 <Callout type="info" title="參考">
 
 [DNS 規則](/configuration/dns/rule/) /
-[Headless 規則](/configuration/rule-set/headless-rule/) /
+[無頭規則](/configuration/rule-set/headless-rule/) /
 [路由規則動作](/configuration/route/rule_action/#resolve)
 
 </Callout>
@@ -321,8 +321,8 @@ DNS 伺服器已重構，以提升效能與擴充性。
 
 </Callout>
 
-<Tabs items={["Local", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "使用網域位址的伺服器", "設定策略的伺服器", "設定用戶端子網路的伺服器"]}>
-<Tab value="Local">
+<Tabs items={["本機", "TCP", "UDP", "TLS", "HTTPS", "QUIC", "HTTP3", "DHCP", "FakeIP", "RCode", "使用網域位址的伺服器", "設定策略的伺服器", "設定用戶端子網路的伺服器"]}>
+<Tab value="本機">
 
 <Tabs items={["已棄用", "新版"]}>
 <Tab value="已棄用">
@@ -1436,7 +1436,7 @@ cd ~/Library/Group\ Containers && \
 
 ### `domain_suffix` 行為更新
 
-由於歷史原因，sing-box 的 `domain_suffix` 規則比對的是字面前綴，與其他專案不同。
+在 sing-box 1.9.0 之前，`domain_suffix` 會依字面值比對後綴。
 
 sing-box 1.9.0 修改了 `domain_suffix` 的行為：若規則值以 `.` 為前綴，則行為不變；否則改為比對 `(domain|.+\.domain)`。
 

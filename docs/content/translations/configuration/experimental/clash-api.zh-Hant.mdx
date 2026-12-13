@@ -48,8 +48,6 @@ title: Clash API
 </Tab>
 <Tab value="範例（線上）">
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 ```json
 {
   "external_controller": "127.0.0.1:9090",
@@ -63,8 +61,6 @@ title: Clash API
 
 </Tab>
 <Tab value="範例（下載）">
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 ```json
 {
@@ -119,15 +115,11 @@ Clash 中的預設模式，若為空，則使用 `Rule`。
 
 #### access_control_allow_origin
 
-<Callout type="info" title="自 sing-box 1.10.0 起" />
-
 允許的 CORS 來源，若為空，則使用 `*`。
 
 若要從公開網站存取私人網路上的 Clash API，必須在 `access_control_allow_origin` 中明確指定該網站，而非使用 `*`。
 
 #### access_control_allow_private_network
-
-<Callout type="info" title="自 sing-box 1.10.0 起" />
 
 允許從私人網路存取。
 

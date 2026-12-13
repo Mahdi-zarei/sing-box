@@ -22,8 +22,6 @@ title: DNS taisyklės veiksmas
 
 </Callout>
 
-<Callout type="info" title="Nuo sing-box 1.11.0" />
-
 ### Struktūra [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: DNS taisyklės veiksmas
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Veiksmo laukai
 }
 ```
 
@@ -63,7 +61,7 @@ kitos atitikusios taisyklės veiksmas sulaikomas, kol paaiškėja, kad nė viena
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // numatytoji reikšmė
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -97,8 +95,6 @@ veiksmas sulaiko savo užklausą, kol paaiškėja, kad nė viena race taisyklė 
 jos atsakymas naudojamas tik paaiškėjus, kad nė viena race taisyklė neatitiko.
 
 #### strategy
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 <Callout type="error" title="Nenaudotina nuo sing-box 1.14.0">
 
@@ -294,8 +290,6 @@ Jei neįjungta, po 50 suveikimų per 30 s `method` laikinai pakeičiamas į `dro
 Neprieinama, kai `method` nustatytas į drop.
 
 ### predefined
-
-<Callout type="info" title="Nuo sing-box 1.12.0" />
 
 ```json
 {

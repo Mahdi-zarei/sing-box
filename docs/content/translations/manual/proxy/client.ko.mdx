@@ -55,8 +55,8 @@ clash-premium의 TUN 인바운드(L3에서 L4로 변환)를 계승하고 발전�
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[TUN 인터페이스]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. 경로 .-> tun
+    linux -. iproute2 경로/규칙 .-> tun
     tun --> stack[sing-tun TCP/IP 스택]
     assemble([L3에서 L4로 조립])
     stack --> assemble

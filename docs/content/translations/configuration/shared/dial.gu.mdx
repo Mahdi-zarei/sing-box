@@ -55,13 +55,13 @@ title: ડાયલ ફીલ્ડ
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // અથવા {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // અપ્રચલિત
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: ડાયલ ફીલ્ડ
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 <Callout type="info">
 
 ફક્ત Linux પર સમર્થિત.
@@ -124,8 +122,6 @@ netfilter રૂટિંગ માર્ક સેટ કરો.
 લિસનર ઍડ્રેસનો પુનઃઉપયોગ કરો.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0 થી" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ TCP Multi Path સક્ષમ કરો.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 થી" />
-
 TCP keep alive અક્ષમ કરો.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0 થી">
+<Callout type="info">
 
 ડિફૉલ્ટ મૂલ્ય `10m`થી બદલીને `5m` કરાયું.
 
@@ -180,8 +174,6 @@ TCP keep alive પ્રારંભિક સમયગાળો.
 ડિફૉલ્ટ રૂપે `5m`નો ઉપયોગ થશે.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0 થી" />
 
 TCP keep alive અંતરાલ.
 
@@ -218,8 +210,6 @@ UDP ફ્રૅગમેન્ટેશન સક્ષમ કરો.
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત `auto_detect_interface` સક્ષમ હોય ત્યારે Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -242,8 +232,6 @@ fallback માટે, જ્યારે પસંદગીનાં ઇન્�
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત `auto_detect_interface` સક્ષમ હોય ત્યારે Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -259,8 +247,6 @@ fallback માટે, જ્યારે પસંદગીનાં ઇન્�
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 થી" />
-
 <Callout type="info">
 
 ફક્ત `auto_detect_interface` સક્ષમ હોય ત્યારે Android અને Apple પ્લેટફોર્મના ગ્રાફિકલ ક્લાયન્ટમાં સમર્થિત.
@@ -272,8 +258,6 @@ fallback માટે, જ્યારે પસંદગીનાં ઇન્�
 ડિફૉલ્ટ રૂપે પસંદગીનાં સિવાયનાં અન્ય તમામ નેટવર્ક વપરાય છે.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 થી" />
 
 <Callout type="info">
 

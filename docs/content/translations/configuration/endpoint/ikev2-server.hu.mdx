@@ -4,7 +4,7 @@ title: IKEv2-szerver
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-Az `ikev2-server` endpoint egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) szerver.
+Az `ikev2-server` végpont egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) szerver.
 
 ## Szerkezet [#structure]
 
@@ -13,7 +13,7 @@ Az `ikev2-server` endpoint egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ Az `ikev2-server` endpoint egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-mezők
 }
 ```
 
@@ -244,7 +244,7 @@ Rendszerinterfész használata.
 
 Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
-Az endpoint beállítja az interfész címeit és az MTU értékét, de nem telepít operációsrendszer-szintű útvonalakat vagy DNS-beállításokat.
+A végpont beállítja az interfész címeit és az MTU értékét, de nem telepít operációsrendszer-szintű útvonalakat vagy DNS-beállításokat.
 
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 

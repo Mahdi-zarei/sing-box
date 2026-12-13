@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Champs QUIC
 
-  ... // Dial Fields
+  ... // Champs de connexion
 
-  // Deprecated
+  // Obsolète
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,15 +60,11 @@ Le port du serveur.
 
 #### server_ports
 
-<Callout type="info" title="Depuis sing-box 1.12.0" />
-
 Liste de plages de ports du serveur.
 
 Incompatible avec `server_port`.
 
 #### hop_interval
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Intervalle de saut de port.
 
@@ -78,7 +74,7 @@ Intervalle de saut de port.
 
 **Obligatoire**
 
-Format : `[Integer] [Unit]`, par exemple `100 Mbps, 640 KBps, 2 Gbps`
+Format : `[Entier] [Unité]`, par exemple `100 Mbps, 640 KBps, 2 Gbps`
 
 Unités prises en charge (sensibles à la casse, b = bits, B = octets, 8b=1B) :
 

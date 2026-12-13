@@ -22,8 +22,6 @@ title: פעולת כלל DNS
 
 </Callout>
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 ### מבנה [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: פעולת כלל DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // שדות הפעולה
 }
 ```
 
@@ -65,7 +63,7 @@ title: פעולת כלל DNS
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // ברירת מחדל
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ title: פעולת כלל DNS
 לכללי ה-race הממתינים; התגובה שלה משמשת רק לאחר שמתברר שאף אחד מכללי ה-race לא הותאם.
 
 #### strategy
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 <Callout type="error" title="הוצא משימוש ב-sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ title: פעולת כלל DNS
 לא זמין כאשר `method` מוגדר ל-drop.
 
 ### predefined
-
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
 
 ```json
 {

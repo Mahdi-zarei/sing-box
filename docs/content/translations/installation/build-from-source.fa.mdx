@@ -23,7 +23,7 @@ title: ساخت از کد منبع
 ### sing-box 1.9
 
 * Go 1.18.5 - 1.22.x
-* Go 1.20.0 - 1.22.x در صورت فعال بودن tag `with_quic` یا `with_utls`
+* Go 1.20.0 - 1.22.x در صورت فعال بودن برچسب `with_quic` یا `with_utls`
 
 ## ساخت ساده [#simple-build]
 
@@ -49,12 +49,12 @@ TAGS="tag_a tag_b" make
 go build -tags "tag_a tag_b" ./cmd/sing-box
 ```
 
-## Build Tagها [#build-tags]
+## برچسب‌های ساخت [#build-tags]
 
-| Build Tag                          | فعال به‌صورت پیش‌فرض | توضیحات                                                                                                                                                                                                                                                                                                          |
+| برچسب ساخت                          | فعال به‌صورت پیش‌فرض | توضیحات                                                                                                                                                                                                                                                                                                          |
 |------------------------------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `with_quic`                        | ✅     | ساخت با پشتیبانی از QUIC؛ ببینید: [انتقال‌های DNS از نوع QUIC و HTTP3](/configuration/dns/server/)، [ورودی Naive](/configuration/inbound/naive/)، [ورودی Hysteria](/configuration/inbound/hysteria/)، [خروجی Hysteria](/configuration/outbound/hysteria/) و [V2Ray Transport#QUIC](/configuration/shared/v2ray-transport/#quic). |
-| `with_grpc`                        | ❌    | ساخت با پشتیبانی از gRPC استاندارد؛ ببینید: [V2Ray Transport#gRPC](/configuration/shared/v2ray-transport/#grpc).                                                                                                                                                                                                                      |
+| `with_quic`                        | ✅     | ساخت با پشتیبانی از QUIC؛ ببینید: [انتقال‌های DNS از نوع QUIC و HTTP3](/configuration/dns/server/)، [ورودی Naive](/configuration/inbound/naive/)، [ورودی Hysteria](/configuration/inbound/hysteria/)، [خروجی Hysteria](/configuration/outbound/hysteria/) و [لایهٔ انتقال V2Ray#QUIC](/configuration/shared/v2ray-transport/#quic). |
+| `with_grpc`                        | ❌    | ساخت با پشتیبانی از gRPC استاندارد؛ ببینید: [لایهٔ انتقال V2Ray#gRPC](/configuration/shared/v2ray-transport/#grpc).                                                                                                                                                                                                                      |
 | `with_dhcp`                        | ✅     | ساخت با پشتیبانی از DHCP؛ ببینید: [انتقال DNS از نوع DHCP](/configuration/dns/server/).                                                                                                                                                                                                                                                 |
 | `with_wireguard`                   | ✅     | ساخت با پشتیبانی از WireGuard؛ ببینید: [خروجی WireGuard](/configuration/outbound/wireguard/).                                                                                                                                                                                                                                    |
 | `with_ikev2`                       | ✅     | ساخت با پشتیبانی از IKEv2؛ ببینید: [Endpoint کلاینت IKEv2](/configuration/endpoint/ikev2-client/)، [Endpoint سرور IKEv2](/configuration/endpoint/ikev2-server/) و [سرور DNS از نوع IKEv2](/configuration/dns/server/ikev2/).                                                                                                         |
@@ -70,7 +70,7 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 | `badlinkname`                      | ✅     | فعال‌سازی دسترسی `go:linkname` به توابع داخلی کتابخانهٔ استاندارد.                                                                                                                                                                                                                                                            |
 | `tfogo_checklinkname0`             | ✅     | نشان می‌دهد که ساخت از پرچم لینکر `-checklinkname=0` استفاده می‌کند. همراه با `badlinkname` الزامی است.                                                                                                                                                                                                                            |
 
-تغییر فهرست پیش‌فرض build tagها توصیه نمی‌شود، مگر اینکه واقعاً بدانید چه چیزی را اضافه می‌کنید.
+تغییر فهرست پیش‌فرض برچسب‌های ساخت توصیه نمی‌شود، مگر اینکه واقعاً بدانید چه چیزی را اضافه می‌کنید.
 
 ## پرچم‌های لینکر [#linker-flags]
 
@@ -78,11 +78,11 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 
 | پرچم                                                        | توضیحات                                                                                                                                                                                                           |
 |-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `-checklinkname=0`                                          | همراه با build tag `badlinkname` الزامی است.                                                                                                                                                                     |
+| `-checklinkname=0`                                          | همراه با برچسب ساخت `badlinkname` الزامی است.                                                                                                                                                                     |
 
 ## برای بسته‌سازان downstream [#for-downstream-packagers]
 
-فهرست‌های پیش‌فرض build tag و پرچم‌های لینکر به‌صورت فایل در مخزن موجودند تا بسته‌سازان downstream مستقیماً به آن‌ها ارجاع دهند:
+فهرست‌های پیش‌فرض برچسب ساخت و پرچم‌های لینکر به‌صورت فایل در مخزن موجودند تا بسته‌سازان downstream مستقیماً به آن‌ها ارجاع دهند:
 
 | فایل | توضیحات |
 |------|-------------|
@@ -108,13 +108,13 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 
 ### Windows
 
-از tag `with_purego` استفاده کنید.
+از برچسب `with_purego` استفاده کنید.
 
 در نسخه‌های رسمی، `libcronet.dll` داخل آرشیو قرار دارد. برای فایل‌های اجرایی ساخته‌شده توسط خودتان، آن را از [نسخه‌های cronet-go](https://github.com/sagernet/cronet-go/releases) دانلود کنید و در همان پوشهٔ `sing-box.exe` یا در یکی از پوشه‌های موجود در `PATH` قرار دهید.
 
 ### Linux (purego، فقط amd64/arm64) [#linux-purego-amd64arm64-only]
 
-از tag `with_purego` استفاده کنید.
+از برچسب `with_purego` استفاده کنید.
 
 در نسخه‌های رسمی، `libcronet.so` داخل آرشیو قرار دارد. برای فایل‌های اجرایی ساخته‌شده توسط خودتان، آن را از [نسخه‌های cronet-go](https://github.com/sagernet/cronet-go/releases) دانلود کنید و در همان پوشهٔ فایل اجرایی sing-box یا در مسیر کتابخانه‌های سیستم قرار دهید.
 
@@ -123,7 +123,7 @@ go build -tags "tag_a tag_b" ./cmd/sing-box
 [cronet-go](https://github.com/sagernet/cronet-go#linux-build-instructions) را ببینید.
 
 - **ساخت glibc**: در زمان اجرا به glibc >= 2.31 نیاز دارد
-- **ساخت musl**: از tag `with_musl` استفاده کنید؛ به‌صورت ایستا لینک می‌شود و در زمان اجرا پیش‌نیازی ندارد
+- **ساخت musl**: از برچسب `with_musl` استفاده کنید؛ به‌صورت ایستا لینک می‌شود و در زمان اجرا پیش‌نیازی ندارد
 
 ### سکوهای Apple / Android [#apple-platforms--android]
 

@@ -2,7 +2,11 @@
 title: CCM
 ---
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
+<Callout type="error" title="Eltávolítva a sing-box 1.14.10 verziójában">
+
+A CCM szolgáltatás a sing-box 1.14.10 verziójában eltávolításra került. Ennek a használatnak nincs értéke; használja helyette az ADE-t. A szolgáltatás régóta nem képes megfelelően működni, és kockázatokkal jár.
+
+</Callout>
 
 A CCM (Claude Code Multiplexer) egy multiplexelő szolgáltatás, amellyel egyéni tokeneken keresztül távolról is elérheti a helyi Claude Code-előfizetését.
 
@@ -14,7 +18,7 @@ A helyi gépen kezeli az OAuth-hitelesítést a Claude API-val, miközben a táv
 {
   "type": "ccm",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "credential_path": "",
   "usages_path": "",

@@ -35,10 +35,10 @@ title: Akcia pravidla
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // predvolené
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Polia route-options
 }
 ```
 
@@ -56,8 +56,6 @@ Pozrite polia `route-options` nižšie.
 
 ### bypass
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Podporované iba v Linuxe so zapnutou voľbou `auto_redirect`.
@@ -69,7 +67,7 @@ Podporované iba v Linuxe so zapnutou voľbou `auto_redirect`.
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Polia route-options
 }
 ```
 
@@ -94,14 +92,14 @@ Pozrite polia `route-options` nižšie.
 
 <Callout type="info" title="Zmeny v sing-box 1.13.0">
 
-Od sing-box 1.13.0 môžete pomocou akcie `reject` odmietať požiadavky ICMP echo (ping) alebo na ne priamo odpovedať.
+Môžete pomocou akcie `reject` odmietať požiadavky ICMP echo (ping) alebo na ne priamo odpovedať.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // predvolené
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ Ak nebol detegovaný žiadny protokol, ako príslušné protokoly sa predvolene 
 
 #### tls_fragment
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Fragmentuje TLS handshake na obídenie firewallov.
 
 Táto funkcia je určená na obídenie jednoduchých firewallov založených na **porovnávaní nešifrovaných paketov**
@@ -238,15 +234,11 @@ pretože cieľ sa považuje za lokálny alebo za transparentnou proxy.
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Záložná hodnota použitá v prípade, že segmentácia TLS nedokáže automaticky určiť čas čakania.
 
 Predvolene sa používa `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Fragmentuje TLS handshake do viacerých záznamov TLS na obídenie firewallov.
 
@@ -328,8 +320,6 @@ Predvolene sa použije `dns.strategy`.
 
 #### disable_cache
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Vypne čítanie aj ukladanie do vyrovnávacej pamäte pre tento dopyt.
 
 #### disable_optimistic_cache
@@ -339,8 +329,6 @@ Vypne čítanie aj ukladanie do vyrovnávacej pamäte pre tento dopyt.
 Vypne optimistické ukladanie DNS do vyrovnávacej pamäte pre tento dopyt.
 
 #### rewrite_ttl
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Prepíše hodnotu TTL v odpovediach DNS.
 
@@ -353,8 +341,6 @@ Prepíše časový limit DNS dopytu pre tento preklad.
 Prepíše `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 Predvolene pripojí ku každému dopytu doplnkový záznam OPT `edns0-subnet` so zadaným IP prefixom.
 

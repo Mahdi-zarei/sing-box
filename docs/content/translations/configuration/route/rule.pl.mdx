@@ -205,7 +205,7 @@ title: Reguła routingu
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Przestarzałe
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Wykryty protokół, szczegóły zobacz w [Wykrywanie protokołu](/configuration/
 
 #### client
 
-<Callout type="info" title="Od sing-box 1.10.0" />
-
 Wykryty typ klienta, szczegóły zobacz w [Wykrywanie protokołu](/configuration/route/sniff/).
 
 #### network
 
 <Callout type="info" title="Zmiany w sing-box 1.13.0">
 
-Od sing-box 1.13.0 można dopasowywać żądania ICMP echo (ping) za pomocą nowej sieci `icmp`.
+Można dopasowywać żądania ICMP echo (ping) za pomocą nowej sieci `icmp`.
 
 Taki ruch pochodzi z połączeń przychodzących `TUN`, `WireGuard` i `Tailscale` oraz może być kierowany do połączeń wychodzących `Direct`, `WireGuard` i `Tailscale`.
 
@@ -337,8 +335,6 @@ Dopasowuje źródłowy zakres IP CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Dopasowuje niepubliczny adres IP.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Dopasowuje niepubliczny adres IP.
 Dopasowuje zakres IP CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Od sing-box 1.8.0" />
 
 Dopasowuje niepubliczny źródłowy adres IP.
 
@@ -388,8 +382,6 @@ Obsługiwane wyłącznie w systemach Linux, Windows i macOS.
 Dopasowuje ścieżkę procesu.
 
 #### process_path_regex
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Dopasowuje tryb Clash.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -449,8 +439,6 @@ Dostępne wartości: `wifi`, `cellular`, `ethernet` i `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -462,8 +450,6 @@ np. sieć komórkowa albo Hotspot osobisty (na platformach Apple).
 
 #### network_is_constrained
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Apple.
@@ -473,8 +459,6 @@ Obsługiwane wyłącznie w klientach graficznych na platformach Apple.
 Dopasowuje, jeśli sieć działa w trybie niskiego transferu danych (Low Data Mode).
 
 #### interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Dopasowuje adres interfejsu.
 
 #### network_interface_address
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
@@ -497,8 +479,6 @@ Obsługiwane wyłącznie w klientach graficznych na platformach Android i Apple.
 Dopasowuje adres interfejsu sieciowego (te same wartości co w `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Dopasowuje BSSID sieci Wi‑Fi.
 Szczegóły zobacz w [Stan Wi-Fi](/configuration/shared/wifi-state/).
 
 #### preferred_by
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 Dopasowuje preferowane trasy wskazanych połączeń wychodzących.
 
@@ -592,13 +570,9 @@ Dopasowuje nazwę hosta urządzenia źródłowego z dzierżaw DHCP.
 
 #### rule_set
 
-<Callout type="info" title="Od sing-box 1.8.0" />
-
 Dopasowuje [zestaw reguł](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Od sing-box 1.8.0" />
 
 <Callout type="error" title="Przestarzałe w sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Nazwa `rule_set_ipcidr_match_source` została zmieniona na `rule_set_ip_cidr_mat
 Sprawia, że elementy reguł `ip_cidr` w zestawach reguł dopasowują źródłowy adres IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Od sing-box 1.10.0" />
 
 Sprawia, że elementy reguł `ip_cidr` w zestawach reguł dopasowują źródłowy adres IP.
 

@@ -32,11 +32,11 @@ title: Hysteria
   "network": "",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Polia QUIC
 
-  ... // Dial Fields
+  ... // Polia vytáčania
 
-  // Deprecated
+  // Zastarané
 
   "recv_window_conn": 0,
   "recv_window": 0,
@@ -60,38 +60,34 @@ Port servera.
 
 #### server_ports
 
-<Callout type="info" title="Od sing-box 1.12.0" />
+Zoznam rozsahov portov servera.
 
-Koliduje s
-
-Interval preskakovania portov. `server_port`.
+Koliduje s `server_port`.
 
 #### hop_interval
 
-<Callout type="info" title="Od sing-box 1.12.0" />
+Interval preskakovania portov.
 
 Predvolene sa používa `30s`.
-
-
 
 #### up, down
 
 **Povinné**
 
-Formát: `[Integer] [Unit]` napr. `100 Mbps, 640 KBps, 2 Gbps`
+Formát: `[Celé číslo] [Jednotka]` napr. `100 Mbps, 640 KBps, 2 Gbps`
 
 Podporované jednotky (rozlišujú sa veľké a malé písmená, b = bity, B = bajty, 8b=1B):
 
-    bps (bits per second)
-    Bps (bytes per second)
-    Kbps (kilobits per second)
-    KBps (kilobytes per second)
-    Mbps (megabits per second)
-    MBps (megabytes per second)
-    Gbps (gigabits per second)
-    GBps (gigabytes per second)
-    Tbps (terabits per second)
-    TBps (terabytes per second)
+    bps (bitov za sekundu)
+    Bps (bajtov za sekundu)
+    Kbps (kilobitov za sekundu)
+    KBps (kilobajtov za sekundu)
+    Mbps (megabitov za sekundu)
+    MBps (megabajtov za sekundu)
+    Gbps (gigabitov za sekundu)
+    GBps (gigabajtov za sekundu)
+    Tbps (terabitov za sekundu)
+    TBps (terabajtov za sekundu)
 
 #### up_mbps, down_mbps
 
@@ -133,13 +129,13 @@ Podrobnosti sú uvedené v časti [Polia QUIC](/configuration/shared/quic/).
 
 Podrobnosti sú uvedené v časti [Polia vytáčania](/configuration/shared/dial/).
 
-### Namiesto toho použite pole QUIC [#deprecated-fields]
+### Zastarané polia [#deprecated-fields]
 
 #### recv_window_conn
 
 <Callout type="error" title="Zastarané v sing-box 1.14.0">
 
-. `stream_receive_window`Zoznam rozsahov portov servera.
+Namiesto toho použite pole QUIC `stream_receive_window`.
 
 </Callout>
 
@@ -147,7 +143,7 @@ Podrobnosti sú uvedené v časti [Polia vytáčania](/configuration/shared/dial
 
 <Callout type="error" title="Zastarané v sing-box 1.14.0">
 
-. `connection_receive_window`Zoznam rozsahov portov servera.
+Namiesto toho použite pole QUIC `connection_receive_window`.
 
 </Callout>
 
@@ -155,6 +151,6 @@ Podrobnosti sú uvedené v časti [Polia vytáčania](/configuration/shared/dial
 
 <Callout type="error" title="Zastarané v sing-box 1.14.0">
 
-. `disable_path_mtu_discovery`Zoznam rozsahov portov servera.
+Namiesto toho použite pole QUIC `disable_path_mtu_discovery`.
 
 </Callout>

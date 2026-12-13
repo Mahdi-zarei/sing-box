@@ -22,8 +22,6 @@ title: Hành động quy tắc DNS
 
 </Callout>
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 ### Cấu trúc
 
 ```json
@@ -31,7 +29,7 @@ title: Hành động quy tắc DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Các trường hành động
 }
 ```
 
@@ -65,7 +63,7 @@ khớp.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // mặc định
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ Khi bật `speculative`, truy vấn được gửi ngay khi quy tắc khớp, so
 các quy tắc race đang chờ; phản hồi của nó chỉ được sử dụng sau khi không quy tắc race nào khớp.
 
 #### strategy
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 <Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ Nếu không bật, `method` sẽ tạm thời bị ghi đè thành `drop` sau 5
 Không khả dụng khi `method` được đặt là drop.
 
 ### predefined
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 ```json
 {

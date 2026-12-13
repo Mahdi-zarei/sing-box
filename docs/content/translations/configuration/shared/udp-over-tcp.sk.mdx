@@ -53,11 +53,11 @@ Klient si od proxy protokolu vyššej vrstvy vyžiada magickú adresu, ktorá po
 
 #### Formát streamu [#stream-format]
 
-| ATYP | address | port | length | data |
+| ATYP | adresa | port | dĺžka | údaje |
 |---|---|---|---|---|
 | u8 | premenlivá | u16be | u16be | premenlivá |
 
-**ATYP / address / port**: používa formát adresy SOCKS, ale s inými typmi adries:
+**ATYP / adresa / port**: používa formát adresy SOCKS, ale s inými typmi adries:
 
 | ATYP | Typ adresy |
 |---|---|
@@ -71,17 +71,17 @@ Protokol verzie 2 používa novú magickú adresu: `sp.v2.udp-over-tcp.arpa`
 
 ##### Formát požiadavky [#request-format]
 
-| isConnect | ATYP | address | port |
+| isConnect | ATYP | adresa | port |
 |---|---|---|---|
 | u8 | u8 | premenlivá | u16be |
 
 **isConnect**: nastavením na 1 označíte, že stream používa formát connect, 0 to vypne.
 
-**ATYP / address / port**: cieľ požiadavky, používa formát adresy SOCKS.
+**ATYP / adresa / port**: cieľ požiadavky, používa formát adresy SOCKS.
 
 ##### Formát streamu connect [#connect-stream-format]
 
-| length | data |
+| dĺžka | údaje |
 |---|---|
 | u16be | premenlivá |
 

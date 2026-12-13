@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // ਜਾਂ {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ
+
+    "independent_cache": false,
+
+    // ਹਟਾਏ ਗਏ
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ DNS ਕੈਸ਼ ਦੀ ਮਿਆਦ ਖ਼ਤਮ ਹੋਣਾ ਬੰਦ ਕਰ�
 ਖ਼ਾਸ ਮਕਸਦਾਂ ਲਈ ਹਰ DNS ਸਰਵਰ ਦੀ ਕੈਸ਼ ਵੱਖਰੀ ਰੱਖੋ। ਚਾਲੂ ਕਰਨ 'ਤੇ ਕਾਰਗੁਜ਼ਾਰੀ ਥੋੜ੍ਹੀ ਘਟੇਗੀ।
 
 #### cache_capacity
-
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
 
 LRU ਕੈਸ਼ ਸਮਰੱਥਾ।
 
@@ -141,8 +145,6 @@ LRU ਕੈਸ਼ ਸਮਰੱਥਾ।
 macOS ਵਰਗੇ ਮਾਹੌਲ ਵਿੱਚ, ਜਿੱਥੇ ਸਿਸਟਮ DNS ਨੂੰ ਪ੍ਰੌਕਸੀ ਅਤੇ ਕੈਸ਼ ਕਰਦਾ ਹੈ, ਸਮੱਸਿਆ ਹੋ ਸਕਦੀ ਹੈ।
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 ਤੋਂ" />
 
 ਡਿਫ਼ੌਲਟ ਰੂਪ ਵਿੱਚ ਹਰ ਕੁਐਰੀ ਵਿੱਚ ਦਿੱਤੇ IP ਪ੍ਰੀਫ਼ਿਕਸ ਨਾਲ `edns0-subnet` OPT ਵਾਧੂ ਰਿਕਾਰਡ ਜੋੜੋ।
 

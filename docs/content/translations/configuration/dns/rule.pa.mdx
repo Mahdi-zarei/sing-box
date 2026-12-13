@@ -238,7 +238,7 @@ title: DNS ਨਿਯਮ
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ title: DNS ਨਿਯਮ
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`ਹੋਰ ਫ਼ੀਲਡ`
 
 ਜਦੋਂ ਕਿਸੇ ਰੂਲ-ਸੈੱਟ ਵਿੱਚ `invert` ਤੋਂ ਬਿਨਾਂ ਸਿਰਫ਼ ਇੱਕ ਡਿਫ਼ੌਲਟ ਨਿਯਮ ਹੋਵੇ, ਤਾਂ ਉੱਪਰ ਦਿੱਤੇ ਲਾਜਿਕ ਮੁਤਾਬਕ ਉਸਦੇ ਫ਼ੀਲਡ ਬਾਹਰੀ ਨਿਯਮ ਵਿੱਚ ਮਿਲੇ ਹੋਏ ਮੰਨੇ ਜਾਂਦੇ ਹਨ; ਨਹੀਂ ਤਾਂ, ਉਸਨੂੰ `other field` ਵਜੋਂ ਮੈਚ ਕੀਤਾ ਜਾਂਦਾ ਹੈ; ਵੱਖ-ਵੱਖ ਰੂਲ-ਸੈੱਟ ਹਮੇਸ਼ਾ OR ਅਰਥ ਕਾਇਮ ਰੱਖਦੇ ਹਨ।
 
@@ -398,8 +398,6 @@ GeoIP ਬਰਤਰਫ਼ ਹੈ ਅਤੇ sing-box 1.12.0 ਵਿੱਚ ਹਟਾ
 
 #### source_ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 ਤੋਂ" />
-
 ਗ਼ੈਰ-ਜਨਤਕ ਸੋਰਸ IP ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### source_port
@@ -439,8 +437,6 @@ GeoIP ਬਰਤਰਫ਼ ਹੈ ਅਤੇ sing-box 1.12.0 ਵਿੱਚ ਹਟਾ
 ਪ੍ਰੋਸੈਸ ਪਾਥ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
 
 <Callout type="info">
 
@@ -486,8 +482,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ ਦੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -500,8 +494,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ ਦੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -513,8 +505,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ ਦੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -524,8 +514,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 ਮੇਲ ਕਰੋ ਜੇ ਨੈੱਟਵਰਕ ਲੋ ਡਾਟਾ ਮੋਡ ਵਿੱਚ ਹੈ।
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
 
 <Callout type="info">
 
@@ -537,8 +525,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
-
 <Callout type="info">
 
 ਸਿਰਫ਼ Android ਅਤੇ Apple ਪਲੇਟਫ਼ਾਰਮਾਂ ਦੇ ਗ੍ਰਾਫ਼ਿਕਲ ਕਲਾਇੰਟਾਂ ਵਿੱਚ ਸਮਰਥਿਤ।
@@ -548,8 +534,6 @@ Clash ਮੋਡ ਨਾਲ ਮੇਲ ਕਰੋ।
 ਨੈੱਟਵਰਕ ਇੰਟਰਫ਼ੇਸ (ਮੁੱਲ `network_type` ਵਾਲੇ ਹੀ) ਦੇ ਐਡਰੈੱਸ ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ਤੋਂ" />
 
 <Callout type="info">
 
@@ -595,6 +579,7 @@ DHCP ਲੀਜ਼ਾਂ ਤੋਂ ਸੋਰਸ ਡਿਵਾਈਸ ਦੇ ਹੋ�
 | `local`       | hosts ਐਂਟਰੀਆਂ, ਨੇਬਰ-ਰਿਜ਼ੌਲਵਡ ਹੋਸਟਾਂ ਅਤੇ mDNS ਲੋਕਲ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `mdns`        | mDNS ਲੋਕਲ ਡੋਮੇਨਾਂ (`*.local.` ਅਤੇ IPv4/IPv6 link-local ਰਿਵਰਸ ਜ਼ੋਨਾਂ) ਨਾਲ ਮੇਲ ਕਰੋ |
 | `tailscale`   | MagicDNS ਹੋਸਟਾਂ ਅਤੇ DNS ਰੂਟ ਸਫ਼ਿਕਸਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
+| `openvpn`     | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `openconnect` | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `ikev2`       | VPN ਸਰਵਰ ਵੱਲੋਂ ਪੁਸ਼ ਕੀਤੇ split DNS ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
 | `resolved`    | systemd-resolved ਲਿੰਕਾਂ ਦੇ split DNS ਅਤੇ ਸਰਚ ਡੋਮੇਨਾਂ ਨਾਲ ਮੇਲ ਕਰੋ |
@@ -653,13 +638,9 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 ਤੋਂ" />
-
 [ਰੂਲ-ਸੈੱਟ](/configuration/route/#rule_set) ਨਾਲ ਮੇਲ ਕਰੋ।
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.9.0 ਤੋਂ" />
 
 <Callout type="error" title="sing-box 1.10.0 ਵਿੱਚ ਬਰਤਰਫ਼">
 
@@ -670,8 +651,6 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 ਰੂਲ-ਸੈੱਟਾਂ ਦੀਆਂ `ip_cidr` ਨਿਯਮ ਆਈਟਮਾਂ ਨੂੰ ਸੋਰਸ IP ਨਾਲ ਮੇਲ ਕਰਾਓ।
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
 
 ਰੂਲ-ਸੈੱਟਾਂ ਦੀਆਂ `ip_cidr` ਨਿਯਮ ਆਈਟਮਾਂ ਨੂੰ ਸੋਰਸ IP ਨਾਲ ਮੇਲ ਕਰਾਓ।
 
@@ -692,8 +671,6 @@ WiFi BSSID ਨਾਲ ਮੇਲ ਕਰੋ।
 `evaluate` ਜਾਂ ਰਿਸਪਾਂਸ ਮੈਚ ਫ਼ੀਲਡਾਂ ਨਾਲ ਵਰਤਣ 'ਤੇ `ip_cidr`, `ip_is_private` ਅਤੇ `ip_accept_any` ਲਈ ਵੀ ਲੋੜੀਂਦਾ ਹੈ।
 
 #### ip_accept_any
-
-<Callout type="info" title="sing-box 1.12.0 ਤੋਂ" />
 
 ਮੇਲ ਕਰੋ ਜਦੋਂ DNS ਕੁਐਰੀ ਰਿਸਪਾਂਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਐਡਰੈੱਸ ਹੋਵੇ।
 
@@ -786,8 +763,6 @@ GeoIP sing-box 1.8.0 ਵਿੱਚ ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ ਅ�
 
 #### ip_cidr
 
-<Callout type="info" title="sing-box 1.9.0 ਤੋਂ" />
-
 ਕੁਐਰੀ ਰਿਸਪਾਂਸ ਨਾਲ IP CIDR ਮੇਲ ਕਰੋ।
 
 ਪੁਰਾਣੇ ਐਡਰੈੱਸ ਫ਼ਿਲਟਰ ਫ਼ੀਲਡ ਵਜੋਂ ਬਰਤਰਫ਼। ਇਸਦੀ ਬਜਾਏ `match_response` ਨਾਲ ਵਰਤੋ,
@@ -795,16 +770,12 @@ GeoIP sing-box 1.8.0 ਵਿੱਚ ਬਰਤਰਫ਼ ਕੀਤਾ ਗਿਆ ਅ�
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.9.0 ਤੋਂ" />
-
 ਕੁਐਰੀ ਰਿਸਪਾਂਸ ਨਾਲ ਪ੍ਰਾਈਵੇਟ IP ਮੇਲ ਕਰੋ।
 
 ਪੁਰਾਣੇ ਐਡਰੈੱਸ ਫ਼ਿਲਟਰ ਫ਼ੀਲਡ ਵਜੋਂ ਬਰਤਰਫ਼। ਇਸਦੀ ਬਜਾਏ `match_response` ਨਾਲ ਵਰਤੋ,
 [ਮਾਈਗ੍ਰੇਸ਼ਨ](/migration/#migrate-address-filter-fields-to-response-matching) ਦੇਖੋ।
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="sing-box 1.10.0 ਤੋਂ" />
 
 <Callout type="error" title="sing-box 1.14.0 ਵਿੱਚ ਬਰਤਰਫ਼">
 

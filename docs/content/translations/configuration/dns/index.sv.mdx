@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // eller {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // Föråldrat
+
+    "independent_cache": false,
+
+    // Borttagna
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ Står i konflikt med `optimistic`.
 Gör varje DNS-servers cache oberoende för särskilda ändamål. Om det är aktiverat försämras prestandan något.
 
 #### cache_capacity
-
-<Callout type="info" title="Sedan sing-box 1.11.0" />
 
 LRU-cachens kapacitet.
 
@@ -141,8 +145,6 @@ Eftersom detta förutsätter att en app slår upp domännamn innan den skickar e
 problematiskt i miljöer som macOS, där DNS skickas via proxy och cachas av systemet.
 
 #### client_subnet
-
-<Callout type="info" title="Sedan sing-box 1.9.0" />
 
 Lägg som standard till en extra OPT-post av typen `edns0-subnet` med det angivna IP-prefixet i varje fråga.
 

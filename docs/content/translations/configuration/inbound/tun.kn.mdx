@@ -99,6 +99,7 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ಕ್ಷೇತ್ರಗಳು
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
       "match_domain": []
     }
   },
-  // Deprecated
+  // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
 `platform` ಜೊತೆಗೆ ಸಂಘರ್ಷಿಸುತ್ತದೆ.
 
 #### address
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 tun ಇಂಟರ್‌ಫೇಸ್‌ಗಾಗಿ IPv4 ಮತ್ತು IPv6 ಪೂರ್ವಪ್ರತ್ಯಯ.
 
@@ -318,8 +317,6 @@ TUN ಇಂಟರ್‌ಫೇಸ್‌ನಲ್ಲಿ DNS ಅನ್ನು ಹೇ�
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 <Callout type="info">
 
 `auto_route` ಸಕ್ರಿಯಗೊಳಿಸಿದ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -352,23 +349,17 @@ Linux ನಲ್ಲಿ `auto_redirect` ಅನ್ನು ಯಾವಾಗಲೂ ಶ�
 
 #### iproute2_table_index
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 `auto_route` ರಚಿಸಿದ Linux iproute2 ಟೇಬಲ್ ಸೂಚ್ಯಂಕ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `2022` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### iproute2_rule_index
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 `auto_route` ರಚಿಸಿದ Linux iproute2 ನಿಯಮ ಪ್ರಾರಂಭ ಸೂಚ್ಯಂಕ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `9000` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### auto_redirect
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ Linux ನಲ್ಲಿ `auto_redirect` ಅನ್ನು ಯಾವಾಗಲೂ ಶ�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 `auto_redirect` ಬಳಸುವ ಸಂಪರ್ಕ ಇನ್‌ಪುಟ್ ಮಾರ್ಕ್.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `0x2023` ಬಳಸಲಾಗುತ್ತದೆ (Android ನಲ್ಲಿ `0x400000`).
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 `auto_redirect` ಬಳಸುವ ಸಂಪರ್ಕ ಔಟ್‌ಪುಟ್ ಮಾರ್ಕ್.
 
@@ -406,23 +393,17 @@ Linux ನಲ್ಲಿ `auto_redirect` ಅನ್ನು ಯಾವಾಗಲೂ ಶ�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 `auto_redirect` ಪ್ರೀ-ಮ್ಯಾಚಿಂಗ್ ಬಳಸುವ ಸಂಪರ್ಕ ರೀಸೆಟ್ ಮಾರ್ಕ್.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `0x2025` ಬಳಸಲಾಗುತ್ತದೆ (Android ನಲ್ಲಿ `0x600000`).
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 `auto_redirect` ಪ್ರೀ-ಮ್ಯಾಚಿಂಗ್ ಬಳಸುವ NFQueue ಸಂಖ್ಯೆ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `100` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="sing-box 1.12.18 ರಿಂದ" />
 
 `auto_redirect` ರಚಿಸಿದ Linux iproute2 ಫಾಲ್‌ಬ್ಯಾಕ್ ನಿಯಮ ಸೂಚ್ಯಂಕ.
 
@@ -431,8 +412,6 @@ Linux ನಲ್ಲಿ `auto_redirect` ಅನ್ನು ಯಾವಾಗಲೂ ಶ�
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `32768` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### exclude_mptcp
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ nftables ಹೊಂದಿರುವ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆ�
 ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, MPTCP ಸಂಪರ್ಕಗಳು sing-box ಅನ್ನು ಬೈಪಾಸ್ ಮಾಡಿ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸುತ್ತವೆ, ಇಲ್ಲದಿದ್ದರೆ ದೋಷಗಳನ್ನು ತಪ್ಪಿಸಲು ಡೀಫಾಲ್ಟ್ ಆಗಿ ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ.
 
 #### loopback_address
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 ಲೂಪ್‌ಬ್ಯಾಕ್ ವಿಳಾಸಗಳು ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ವಿಳಾಸಕ್ಕೆ ಹೋಗುವ TCP ಸಂಪರ್ಕಗಳನ್ನು ಮೂಲ ವಿಳಾಸಕ್ಕೆ ಸಂಪರ್ಕಿಸುವಂತೆ ಮಾಡುತ್ತವೆ.
 
@@ -477,8 +454,6 @@ nftables ಹೊಂದಿರುವ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆ�
 
 #### route_address
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 `auto_route` ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಡೀಫಾಲ್ಟ್ ಬದಲಿಗೆ ಕಸ್ಟಮ್ ರೂಟ್‌ಗಳನ್ನು ಬಳಸಿ.
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ nftables ಹೊಂದಿರುವ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆ�
 `auto_route` ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಡೀಫಾಲ್ಟ್ ಬದಲಿಗೆ ಕಸ್ಟಮ್ ರೂಟ್‌ಗಳನ್ನು ಬಳಸಿ.
 
 #### route_exclude_address
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 `auto_route` ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಕಸ್ಟಮ್ ರೂಟ್‌ಗಳನ್ನು ಹೊರತುಪಡಿಸಿ.
 
@@ -532,8 +505,6 @@ nftables ಹೊಂದಿರುವ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆ�
 <Tabs items={["auto_redirect ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ", "auto_redirect ಸಕ್ರಿಯಗೊಳಿಸದಿದ್ದಾಗ"]}>
 <Tab value="auto_redirect ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ">
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ ಮತ್ತು `auto_route` ಹಾಗೂ `auto_redirect` ಸಕ್ರಿಯಗೊಳಿಸಿರಬೇಕು.
@@ -547,8 +518,6 @@ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ �
 </Tab>
 <Tab value="auto_redirect ಸಕ್ರಿಯಗೊಳಿಸದಿದ್ದಾಗ">
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ ಗಮ್ಯಸ್ಥಾನ IP CIDR ನಿಯಮಗಳನ್ನು ರೂಟ್‌ಗಳಿಗೆ ಸೇರಿಸಿ, ಇದು `route_address` ಗೆ ಸೇರಿಸುವುದಕ್ಕೆ ಸಮಾನವಾಗಿದೆ. ಹೊಂದಿಕೆಯಾಗದ ಟ್ರಾಫಿಕ್ sing-box ರೂಟ್‌ಗಳನ್ನು ಬೈಪಾಸ್ ಮಾಡುತ್ತದೆ.
 
 ಇದು **Android ಮತ್ತು Apple ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ** ಎಂಬುದನ್ನು ಗಮನಿಸಿ ಏಕೆಂದರೆ ಅವುಗಳು ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆಯ ರೂಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದರೆ ಎಲ್ಲಾ ಕಮಾಂಡ್ ಲೈನ್ ಕ್ಲೈಂಟ್‌ಗಳು ಮತ್ತು Linux ಹಾಗೂ Windows ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಇದು ಚೆನ್ನಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.
@@ -561,8 +530,6 @@ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ �
 <Tabs items={["auto_redirect ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ", "auto_redirect ಸಕ್ರಿಯಗೊಳಿಸದಿದ್ದಾಗ"]}>
 <Tab value="auto_redirect ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ">
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ ಮತ್ತು `auto_route` ಹಾಗೂ `auto_redirect` ಸಕ್ರಿಯಗೊಳಿಸಿರಬೇಕು.
@@ -574,8 +541,6 @@ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ �
 </Tab>
 <Tab value="auto_redirect ಸಕ್ರಿಯಗೊಳಿಸದಿದ್ದಾಗ">
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ ಗಮ್ಯಸ್ಥಾನ IP CIDR ನಿಯಮಗಳನ್ನು ರೂಟ್‌ಗಳಿಗೆ ಸೇರಿಸಿ, ಇದು `route_exclude_address` ಗೆ ಸೇರಿಸುವುದಕ್ಕೆ ಸಮಾನವಾಗಿದೆ. ಹೊಂದಿಕೆಯಾದ ಟ್ರಾಫಿಕ್ sing-box ರೂಟ್‌ಗಳನ್ನು ಬೈಪಾಸ್ ಮಾಡುತ್ತದೆ.
 
 ಇದು **Android ಮತ್ತು Apple ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ** ಎಂಬುದನ್ನು ಗಮನಿಸಿ ಏಕೆಂದರೆ ಅವುಗಳು ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆಯ ರೂಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದರೆ ಎಲ್ಲಾ ಕಮಾಂಡ್ ಲೈನ್ ಕ್ಲೈಂಟ್‌ಗಳು ಮತ್ತು Linux ಹಾಗೂ Windows ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಇದು ಚೆನ್ನಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.
@@ -585,7 +550,7 @@ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ �
 
 #### endpoint_independent_nat
 
-sing-box 1.11.0 ರಿಂದ ಈ ಆಯ್ಕೆಯು ಯಾವುದೇ ಪರಿಣಾಮವನ್ನು ಹೊಂದಿಲ್ಲ ಮತ್ತು ಕಾನ್ಫಿಗರೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಬಹುದು.
+ಈ ಆಯ್ಕೆಯು ಯಾವುದೇ ಪರಿಣಾಮವನ್ನು ಹೊಂದಿಲ್ಲ ಮತ್ತು ಕಾನ್ಫಿಗರೇಶನ್‌ನಿಂದ ತೆಗೆದುಹಾಕಬಹುದು.
 
 sing-box 1.14.0 ರಿಂದ, ಮ್ಯಾಪಿಂಗ್ ಮತ್ತು ಫಿಲ್ಟರಿಂಗ್ ವರ್ತನೆಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಲು [UDP NAT ಕ್ಷೇತ್ರಗಳು](/configuration/shared/udp-nat/) ಬಳಸಿ.
 

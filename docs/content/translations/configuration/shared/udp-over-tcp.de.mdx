@@ -55,9 +55,9 @@ Der Client fordert beim übergeordneten Proxy-Protokoll die magische Adresse an,
 
 | ATYP | Adresse  | Port  | Länge  | Daten    |
 |------|----------|-------|--------|----------|
-| u8   | variable | u16be | u16be  | variable |
+| u8   | variabel | u16be | u16be  | variabel |
 
-**ATYP / address / port**: Verwendet das SOCKS-Adressformat, jedoch mit anderen Adresstypen:
+**ATYP / Adresse / Port**: Verwendet das SOCKS-Adressformat, jedoch mit anderen Adresstypen:
 
 | ATYP   | Adresstyp    |
 |--------|--------------|
@@ -73,17 +73,17 @@ Protokollversion 2 verwendet eine neue magische Adresse: `sp.v2.udp-over-tcp.arp
 
 | isConnect | ATYP | Adresse  | Port  |
 |-----------|------|----------|-------|
-| u8        | u8   | variable | u16be |
+| u8        | u8   | variabel | u16be |
 
 **isConnect**: Auf 1 setzen, um anzuzeigen, dass der Stream das connect-Format verwendet, auf 0 zum Deaktivieren.
 
-**ATYP / address / port**: Ziel der Anfrage im SOCKS-Adressformat.
+**ATYP / Adresse / Port**: Ziel der Anfrage im SOCKS-Adressformat.
 
 ##### Connect-Stream-Format [#connect-stream-format]
 
 | Länge  | Daten    |
 |--------|----------|
-| u16be  | variable |
+| u16be  | variabel |
 
 ##### Nicht-Connect-Stream-Format [#non-connect-stream-format]
 

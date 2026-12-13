@@ -31,7 +31,7 @@ title: DNS01 ചലഞ്ച് ഫീൽഡുകൾ
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // ദാതാവ് ഫീൽഡുകൾ
 }
 ```
 
@@ -91,8 +91,6 @@ DNS ദാതാവ്. ദാതാവ്-നിർദ്ദിഷ്ട ഫീ
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 STS താൽക്കാലിക ക്രെഡൻഷ്യലുകൾക്കുള്ള സെക്യൂരിറ്റി ടോക്കൺ.
 
 #### Cloudflare [#cloudflare]
@@ -107,15 +105,11 @@ STS താൽക്കാലിക ക്രെഡൻഷ്യലുകൾക്
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
-
 `Zone:Read` അനുമതിയുള്ള ഓപ്ഷണൽ API ടോക്കൺ.
 
 നൽകുമ്പോൾ, `api_token` ഒരൊറ്റ സോണിലേക്ക് പരിമിതപ്പെടുത്താൻ അനുവദിക്കുന്നു.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0 മുതൽ" />
 
 ```json
 {

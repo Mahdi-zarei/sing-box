@@ -99,6 +99,7 @@ title: Tun
   "type": "tun",
   "tag": "tun-in",
   "interface_name": "tun0",
+  "netns": "",
   "address": [
     "172.18.0.1/30",
     "fdfe:dcba:9876::1/126"
@@ -141,7 +142,7 @@ title: Tun
   ],
   "endpoint_independent_nat": false,
 
-  ... // UDP NAT Fields
+  ... // ฟิลด์ UDP NAT
 
   "multi_queue": false,
   "include_interface": [
@@ -187,7 +188,7 @@ title: Tun
       "match_domain": []
     }
   },
-  // Deprecated
+  // เลิกใช้แล้ว
   "stack": "system",
   "gso": false,
   "inet4_address": [
@@ -248,8 +249,6 @@ title: Tun
 ขัดแย้งกับ `platform`
 
 #### address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 คำนำหน้า IPv4 และ IPv6 สำหรับอินเทอร์เฟซ tun
 
@@ -318,8 +317,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 </Callout>
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.8.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะบน Linux เมื่อเปิดใช้งาน `auto_route`
@@ -352,23 +349,17 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 #### iproute2_table_index
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 ดัชนีตาราง iproute2 ของ Linux ที่สร้างโดย `auto_route`
 
 ค่าเริ่มต้นคือ `2022`
 
 #### iproute2_rule_index
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 ดัชนีเริ่มต้นของกฎ iproute2 ของ Linux ที่สร้างโดย `auto_route`
 
 ค่าเริ่มต้นคือ `9000`
 
 #### auto_redirect
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -390,15 +381,11 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 #### auto_redirect_input_mark
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 เครื่องหมายขาเข้าของการเชื่อมต่อที่ใช้โดย `auto_redirect`
 
 ค่าเริ่มต้นคือ `0x2023` (`0x400000` บน Android)
 
 #### auto_redirect_output_mark
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 เครื่องหมายขาออกของการเชื่อมต่อที่ใช้โดย `auto_redirect`
 
@@ -406,23 +393,17 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 #### auto_redirect_reset_mark
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 เครื่องหมายรีเซ็ตการเชื่อมต่อที่ใช้โดยการจับคู่ล่วงหน้าของ `auto_redirect`
 
 ค่าเริ่มต้นคือ `0x2025` (`0x600000` บน Android)
 
 #### auto_redirect_nfqueue
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
-
 หมายเลข NFQueue ที่ใช้โดยการจับคู่ล่วงหน้าของ `auto_redirect`
 
 ค่าเริ่มต้นคือ `100`
 
 #### auto_redirect_iproute2_fallback_rule_index
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.18" />
 
 ดัชนีกฎสำรองของ iproute2 ของ Linux ที่สร้างโดย `auto_redirect`
 
@@ -431,8 +412,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 ค่าเริ่มต้นคือ `32768`
 
 #### exclude_mptcp
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -447,8 +426,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 เมื่อเปิดใช้งาน การเชื่อมต่อ MPTCP จะข้าม sing-box และเชื่อมต่อโดยตรง มิฉะนั้นจะถูกปฏิเสธเป็นค่าเริ่มต้นเพื่อหลีกเลี่ยงข้อผิดพลาด
 
 #### loopback_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 ที่อยู่ลูปแบ็กจะทำให้การเชื่อมต่อ TCP ไปยังที่อยู่ที่ระบุเชื่อมต่อไปยังที่อยู่ต้นทาง
 
@@ -477,8 +454,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 #### route_address
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 ใช้เส้นทางที่กำหนดเองแทนค่าเริ่มต้นเมื่อเปิดใช้งาน `auto_route`
 
 #### inet4_route_address
@@ -502,8 +477,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 ใช้เส้นทางที่กำหนดเองแทนค่าเริ่มต้นเมื่อเปิดใช้งาน `auto_route`
 
 #### route_exclude_address
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
 
 ยกเว้นเส้นทางที่กำหนดเองเมื่อเปิดใช้งาน `auto_route`
 
@@ -532,8 +505,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 <Tabs items={["เมื่อเปิดใช้งาน auto_redirect", "เมื่อไม่เปิดใช้งาน auto_redirect"]}>
 <Tab value="เมื่อเปิดใช้งาน auto_redirect">
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะบน Linux และต้องเปิดใช้งาน `auto_route` และ `auto_redirect`
@@ -548,8 +519,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 </Tab>
 <Tab value="เมื่อไม่เปิดใช้งาน auto_redirect">
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 เพิ่มกฎ IP CIDR ปลายทางในชุดกฎที่ระบุไปยังเส้นทาง ซึ่งเทียบเท่ากับการเพิ่มลงใน `route_address`
 การรับส่งข้อมูลที่ไม่ตรงกันจะข้ามเส้นทางของ sing-box
 
@@ -563,8 +532,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 <Tabs items={["เมื่อเปิดใช้งาน auto_redirect", "เมื่อไม่เปิดใช้งาน auto_redirect"]}>
 <Tab value="เมื่อเปิดใช้งาน auto_redirect">
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.10.0" />
-
 <Callout type="info">
 
 รองรับเฉพาะบน Linux และต้องเปิดใช้งาน `auto_route` และ `auto_redirect`
@@ -577,8 +544,6 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 </Tab>
 <Tab value="เมื่อไม่เปิดใช้งาน auto_redirect">
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 เพิ่มกฎ IP CIDR ปลายทางในชุดกฎที่ระบุไปยังเส้นทาง ซึ่งเทียบเท่ากับการเพิ่มลงใน `route_exclude_address`
 การรับส่งข้อมูลที่ตรงกันจะข้ามเส้นทางของ sing-box
 
@@ -589,7 +554,7 @@ GSO ไม่มีข้อได้เปรียบสำหรับสถ�
 
 #### endpoint_independent_nat
 
-ตัวเลือกนี้ไม่มีผลตั้งแต่ sing-box 1.11.0 และสามารถลบออกจากการกำหนดค่าได้
+ตัวเลือกนี้ไม่มีผล และสามารถลบออกจากการกำหนดค่าได้
 
 ตั้งแต่ sing-box 1.14.0 ให้ใช้[ฟิลด์ UDP NAT](/configuration/shared/udp-nat/) เพื่อปรับแต่งพฤติกรรมการแมปและการกรอง
 

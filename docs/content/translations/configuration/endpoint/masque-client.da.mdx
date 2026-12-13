@@ -4,7 +4,7 @@ title: MASQUE-klient
 
 <Callout type="info" title="Siden sing-box 1.15.0" />
 
-Endpointet `masque-client` er en klient til IP-proxy over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
+Slutpunktet `masque-client` er en klient til IP-proxy over HTTP ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP).
 
 ## Struktur [#structure]
 
@@ -32,9 +32,9 @@ Endpointet `masque-client` er en klient til IP-proxy over HTTP ([RFC 9484](https
   "mtu": 1280,
   "on_demand": false,
 
-  ... // HTTP2 Fields / QUIC Fields
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // HTTP2-felter / QUIC-felter
+  ... // UDP NAT-felter
+  ... // Dial-felter
 }
 ```
 
@@ -129,7 +129,7 @@ Klienten accepterer pakker til disse præfikser ud over [advertise_routes](#adve
 
 Liste over IP-præfikser, der annonceres til serveren.
 
-Serveren router trafik for disse præfikser til dette endpoint, hvor den håndteres som indgående trafik.
+Serveren router trafik for disse præfikser til dette slutpunkt, hvor den håndteres som indgående trafik.
 
 ### system
 
@@ -153,7 +153,7 @@ Tunnelens MTU.
 
 ### on_demand
 
-Tillad, at endpointet afbrydes, når det er nødvendigt.
+Tillad, at slutpunktet afbrydes, når det er nødvendigt.
 
 ## HTTP2-felter [#http2-fields]
 

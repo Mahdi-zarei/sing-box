@@ -35,10 +35,10 @@ title: Действие на правило
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // по подразбиране
   "outbound": "",
  
-  ... // route-options Fields
+  ... // Полета за route-options
 }
 ```
 
@@ -56,8 +56,6 @@ title: Действие на правило
 
 ### bypass
 
-<Callout type="info" title="От sing-box 1.13.0" />
-
 <Callout type="info">
 
 Поддържа се само в Linux с активирано `auto_redirect`.
@@ -69,7 +67,7 @@ title: Действие на правило
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // Полета за route-options
 }
 ```
 
@@ -94,14 +92,14 @@ title: Действие на правило
 
 <Callout type="info" title="Промени в sing-box 1.13.0">
 
-От sing-box 1.13.0 можете да отхвърляте (или да отговаряте директно на) ICMP echo (ping) заявки чрез действието `reject`.
+Можете да отхвърляте (или да отговаряте директно на) ICMP echo (ping) заявки чрез действието `reject`.
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // по подразбиране
   "no_drop": false
 }
 ```
@@ -220,8 +218,6 @@ title: Действие на правило
 
 #### tls_fragment
 
-<Callout type="info" title="От sing-box 1.12.0" />
-
 Фрагментира TLS ръкостисканията за заобикаляне на защитни стени.
 
 Тази функция е предназначена за заобикаляне на прости защитни стени, базирани на **съпоставяне на некриптирани пакети**,
@@ -238,15 +234,11 @@ title: Действие на правило
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="От sing-box 1.12.0" />
-
 Резервна стойност, използвана когато TLS сегментирането не може автоматично да определи времето за изчакване.
 
 По подразбиране се използва `500ms`.
 
 #### tls_record_fragment
-
-<Callout type="info" title="От sing-box 1.12.0" />
 
 Фрагментира TLS ръкостискането в множество TLS записи за заобикаляне на защитни стени.
 
@@ -329,8 +321,6 @@ title: Действие на правило
 
 #### disable_cache
 
-<Callout type="info" title="От sing-box 1.12.0" />
-
 Деактивира използването и записването в кеш за тази заявка.
 
 #### disable_optimistic_cache
@@ -340,8 +330,6 @@ title: Действие на правило
 Деактивира оптимистичното DNS кеширане за тази заявка.
 
 #### rewrite_ttl
-
-<Callout type="info" title="От sing-box 1.12.0" />
 
 Презаписва TTL в DNS отговорите.
 
@@ -354,8 +342,6 @@ title: Действие на правило
 Презаписва `dns.timeout`.
 
 #### client_subnet
-
-<Callout type="info" title="От sing-box 1.12.0" />
 
 По подразбиране добавя допълнителен OPT запис `edns0-subnet` с посочения IP префикс към всяка заявка.
 

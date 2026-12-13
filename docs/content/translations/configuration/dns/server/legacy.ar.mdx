@@ -73,12 +73,12 @@ title: قديم
 
 | RCode             | الوصف                 | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `لا يوجد خطأ`            |
+| `format_error`    | `خطأ في التنسيق`        |
+| `server_failure`  | `فشل الخادم`      |
+| `name_error`      | `النطاق غير موجود` |
+| `not_implemented` | `غير مُنفَّذ`     |
+| `refused`         | `رُفض الاستعلام`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ title: قديم
 سيُستخدم الصادر الافتراضي إذا كان فارغًا.
 
 #### client_subnet
-
-<Callout type="info" title="منذ sing-box 1.9.0" />
 
 إلحاق سجل OPT إضافي من نوع `edns0-subnet` بالبادئة المحددة لعنوان IP بكل استعلام افتراضيًا.
 

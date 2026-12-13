@@ -9,7 +9,7 @@ title: Hysteria
   "type": "hysteria",
   "tag": "hysteria-in",
   
-  ... // Listen Fields
+  ... // Pola nasłuchiwania
 
   "up": "100 Mbps",
   "up_mbps": 100,
@@ -27,9 +27,9 @@ title: Hysteria
   
   "tls": {},
 
-  ... // QUIC Fields
+  ... // Pola QUIC
 
-  // Deprecated
+  // Przestarzałe
 
   "recv_window_conn": 0,
   "recv_window_client": 0,
@@ -48,20 +48,20 @@ Szczegóły w sekcji [Pola nasłuchiwania](/configuration/shared/listen/).
 
 **Wymagane**
 
-Format: `[Integer] [Unit]` np. `100 Mbps, 640 KBps, 2 Gbps`
+Format: `[Liczba całkowita] [Jednostka]` np. `100 Mbps, 640 KBps, 2 Gbps`
 
 Obsługiwane jednostki (wielkość liter ma znaczenie, b = bity, B = bajty, 8b=1B):
 
-    bps (bits per second)
-    Bps (bytes per second)
-    Kbps (kilobits per second)
-    KBps (kilobytes per second)
-    Mbps (megabits per second)
-    MBps (megabytes per second)
-    Gbps (gigabits per second)
-    GBps (gigabytes per second)
-    Tbps (terabits per second)
-    TBps (terabytes per second)
+    bps (bitów na sekundę)
+    Bps (bajtów na sekundę)
+    Kbps (kilobitów na sekundę)
+    KBps (kilobajtów na sekundę)
+    Mbps (megabitów na sekundę)
+    MBps (megabajtów na sekundę)
+    Gbps (gigabitów na sekundę)
+    GBps (gigabajtów na sekundę)
+    Tbps (terabitów na sekundę)
+    TBps (terabajtów na sekundę)
 
 #### up_mbps, down_mbps
 

@@ -742,7 +742,7 @@ Strežniki DNS so prenovljeni za boljšo zmogljivost in razširljivost.
         "domain": [
           "example.com"
         ],
-        // other rules
+        // druga pravila
 
         "action": "predefined",
         "rcode": "REFUSED"
@@ -986,11 +986,11 @@ Stara pravila DNS s poljem `outbound` so opuščena in jih je mogoče nadomestit
         "rewrite_ttl": 60,
         "client_subnet": "1.1.1.1"
       },
-      // or "domain_resolver": "local",
+      // ali "domain_resolver": "local",
     }
   ],
 
-  // or
+  // ali
 
   "route": {
     "default_domain_resolver": {
@@ -1276,7 +1276,7 @@ Polja preglasitve cilja v neposredni odhodni povezavi so opuščena in jih je mo
   "route": {
     "rules": [
       {
-        "action": "route-options", // or route
+        "action": "route-options", // ali route
         "override_address": "1.1.1.1",
         "override_port": 443
       }
@@ -1492,7 +1492,7 @@ kar bo vplivalo na obstoječe primere uporabe `process_path` v sistemu Windows.
 {
   "experimental": {
     "clash_api": {
-      "cache_file": "cache.db", // default value
+      "cache_file": "cache.db", // privzeta vrednost
       "cahce_id": "my_profile2",
       "store_mode": true,
       "store_selected": true,
@@ -1510,7 +1510,7 @@ kar bo vplivalo na obstoječe primere uporabe `process_path` v sistemu Windows.
   "experimental"  : {
     "cache_file": {
       "enabled": true,
-      "path": "cache.db", // default value
+      "path": "cache.db", // privzeta vrednost
       "cache_id": "my_profile2",
       "store_fakeip": true
     }
@@ -1606,7 +1606,7 @@ Ukazi `sing-box geoip` vam lahko pomagajo pretvoriti GeoIP po meri v nabore prav
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // potrebno za shranjevanje predpomnilnika naborov pravil
     }
   }
 }
@@ -1676,7 +1676,7 @@ Ukazi `sing-box geosite` vam lahko pomagajo pretvoriti Geosite po meri v nabore 
   },
   "experimental": {
     "cache_file": {
-      "enabled": true // required to save rule-set cache
+      "enabled": true // potrebno za shranjevanje predpomnilnika naborov pravil
     }
   }
 }

@@ -43,7 +43,7 @@ title: Hysteria2
   "network": "tcp",
   "tls": {},
 
-  ... // QUIC Fields
+  ... // QUIC-mezők
 
   "bbr_profile": "",
   "brutal_debug": false,
@@ -62,7 +62,7 @@ title: Hysteria2
     "http_client": {}
   },
 
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -104,15 +104,11 @@ Figyelmen kívül marad, ha a `server_ports` be van állítva.
 
 #### server_ports
 
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
-
 Szerver porttartomány-lista.
 
 Ütközik a `server_port` és a `realm` mezőkkel.
 
 #### hop_interval
-
-<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
 
 Portváltási (port hopping) időköz.
 

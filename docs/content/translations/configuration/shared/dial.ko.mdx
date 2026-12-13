@@ -55,13 +55,13 @@ title: 다이얼 필드
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // 또는 {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // 사용 중단 예정
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ title: 다이얼 필드
 
 #### bind_address_no_port
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 <Callout type="info">
 
 Linux에서만 지원됩니다.
@@ -124,8 +122,6 @@ netfilter 라우팅 마크를 설정합니다.
 리스너 주소를 재사용합니다.
 
 #### netns
-
-<Callout type="info" title="sing-box 1.12.0부터" />
 
 <Callout type="info">
 
@@ -162,13 +158,11 @@ TCP Multi Path를 활성화합니다.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 TCP keep alive를 비활성화합니다.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="sing-box 1.13.0부터">
+<Callout type="info">
 
 기본값이 `10m`에서 `5m`로 변경되었습니다.
 
@@ -179,8 +173,6 @@ TCP keep alive 초기 주기입니다.
 기본값은 `5m`입니다.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 TCP keep alive 간격입니다.
 
@@ -217,8 +209,6 @@ DNS 서버가 하나만 구성된 경우 `domain_resolver` 또는 `route.default
 
 #### network_strategy
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 `auto_detect_interface`가 활성화된 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -241,8 +231,6 @@ DNS 서버가 하나만 구성된 경우 `domain_resolver` 또는 `route.default
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 `auto_detect_interface`가 활성화된 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -258,8 +246,6 @@ DNS 서버가 하나만 구성된 경우 `domain_resolver` 또는 `route.default
 
 #### fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 `auto_detect_interface`가 활성화된 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -271,8 +257,6 @@ DNS 서버가 하나만 구성된 경우 `domain_resolver` 또는 `route.default
 기본적으로 기본 설정 네트워크를 제외한 다른 모든 네트워크가 사용됩니다.
 
 #### fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 <Callout type="info">
 

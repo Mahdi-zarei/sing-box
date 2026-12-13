@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // ಡಯಲ್ ಕ್ಷೇತ್ರಗಳು
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ TLS 1.3 ಸೈಫರ್ ಸೂಟ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗ�
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 ಬೆಂಬಲಿತ ಕೀ ವಿನಿಮಯ ಕಾರ್ಯವಿಧಾನಗಳ ಸೆಟ್. ಪಟ್ಟಿಯ ಕ್ರಮವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ ಮತ್ತು Golang ನ ಆಂತರಿಕ ಆದ್ಯತೆಯ ಕ್ರಮವನ್ನು ಬಳಸಿ ಈ ಪಟ್ಟಿಯಿಂದ ಕೀ ವಿನಿಮಯ ಕಾರ್ಯವಿಧಾನಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ.
 
 ಲಭ್ಯವಿರುವ ಮೌಲ್ಯಗಳು, ಇದೇ ಡೀಫಾಲ್ಟ್ ಪಟ್ಟಿಯೂ ಆಗಿದೆ:
@@ -351,16 +349,14 @@ base64 ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಸರ್ವರ್ ಪ�
 ಪ್ರಮಾಣಪತ್ರಕ್ಕಾಗಿ SHA-256 ಹ್ಯಾಶ್ ರಚಿಸಲು, ಈ ಕೆಳಗಿನ ಆಜ್ಞೆಗಳನ್ನು ಬಳಸಿ:
 
 ```bash
-# For a certificate file
+# ಪ್ರಮಾಣಪತ್ರದ ಫೈಲ್‌ಗಾಗಿ
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ರಿಮೋಟ್ ಸರ್ವರ್‌ನಿಂದ ಪಡೆದ ಪ್ರಮಾಣಪತ್ರಕ್ಕಾಗಿ
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
@@ -369,16 +365,14 @@ base64 ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಸರ್ವರ್ ಪ�
 ಪ್ರಮಾಣಪತ್ರದ ಸಾರ್ವಜನಿಕ ಕೀಗಾಗಿ SHA-256 ಹ್ಯಾಶ್ ರಚಿಸಲು, ಈ ಕೆಳಗಿನ ಆಜ್ಞೆಗಳನ್ನು ಬಳಸಿ:
 
 ```bash
-# For a certificate file
+# ಪ್ರಮಾಣಪತ್ರದ ಫೈಲ್‌ಗಾಗಿ
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ರಿಮೋಟ್ ಸರ್ವರ್‌ನಿಂದ ಪಡೆದ ಪ್ರಮಾಣಪತ್ರಕ್ಕಾಗಿ
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
@@ -386,23 +380,17 @@ echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
 ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿಯ ಮಾರ್ಗ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
 ಕ್ಲೈಂಟ್ ಖಾಸಗಿ ಕೀ ಲೈನ್ ಅರೇ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
@@ -428,8 +416,6 @@ PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಸರ್ವರ್ ಖಾ�
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಸರ್ವರ್ ಮಾತ್ರ**
 
 ಬಳಸಬೇಕಾದ ಕ್ಲೈಂಟ್ ದೃಢೀಕರಣದ ಪ್ರಕಾರ.
@@ -446,15 +432,11 @@ PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಸರ್ವರ್ ಖಾ�
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಸರ್ವರ್ ಮಾತ್ರ**
 
 ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿ ಲೈನ್ ಅರೇ, PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 **ಸರ್ವರ್ ಮಾತ್ರ**
 
@@ -478,8 +460,6 @@ base64 ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ �
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಸರ್ವರ್ ಮಾತ್ರ**
 
 base64 ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ ಪ್ರಮಾಣಪತ್ರ ಸಾರ್ವಜನಿಕ ಕೀಗಳ SHA-256 ಹ್ಯಾಶ್‌ಗಳ ಪಟ್ಟಿ.
@@ -487,16 +467,14 @@ base64 ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಕ್ಲೈಂಟ್ �
 ಪ್ರಮಾಣಪತ್ರದ ಸಾರ್ವಜನಿಕ ಕೀಗಾಗಿ SHA-256 ಹ್ಯಾಶ್ ರಚಿಸಲು, ಈ ಕೆಳಗಿನ ಆಜ್ಞೆಗಳನ್ನು ಬಳಸಿ:
 
 ```bash
-# For a certificate file
+# ಪ್ರಮಾಣಪತ್ರದ ಫೈಲ್‌ಗಾಗಿ
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# ರಿಮೋಟ್ ಸರ್ವರ್‌ನಿಂದ ಪಡೆದ ಪ್ರಮಾಣಪತ್ರಕ್ಕಾಗಿ
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ TLS 1.3 ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
 ಕರ್ನಲ್ TLS ಟ್ರಾನ್ಸ್‌ಮಿಟ್ ಬೆಂಬಲ ಸಕ್ರಿಯಗೊಳಿಸಿ.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ PEM ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿ ECH ಕಾನ್ಫಿಗ�
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
 ECH HTTPS ದಾಖಲೆ ಪ್ರಶ್ನೆಗಳಿಗೆ ಬಳಸುವ ಡೊಮೇನ್ ಹೆಸರನ್ನು ಓವರ್‌ರೈಡ್ ಮಾಡುತ್ತದೆ.
@@ -688,8 +662,6 @@ ECH HTTPS ದಾಖಲೆ ಪ್ರಶ್ನೆಗಳಿಗೆ ಬಳಸುವ �
 ಖಾಲಿಯಾಗಿದ್ದರೆ, ಪ್ರಶ್ನೆಗಳಿಗೆ `server_name` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
@@ -705,8 +677,6 @@ Linux, Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳು, (ನಿರ್�
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
-
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
 TLS ವಿಭಜನೆಯು ಕಾಯುವ ಸಮಯವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಧರಿಸಲು ಸಾಧ್ಯವಾಗದಿದ್ದಾಗ ಬಳಸುವ ಫಾಲ್‌ಬ್ಯಾಕ್ ಮೌಲ್ಯ.
@@ -714,8 +684,6 @@ TLS ವಿಭಜನೆಯು ಕಾಯುವ ಸಮಯವನ್ನು ಸ್ವ�
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `500ms` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 **ಕ್ಲೈಂಟ್ ಮಾತ್ರ**
 
@@ -787,7 +755,7 @@ ACME ಸರ್ವರ್ ಖಾತೆಯನ್ನು ರಚಿಸುವಾಗ ಅ
 
 | ಮೌಲ್ಯ | ಪೂರೈಕೆದಾರ |
 |---|---|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (ಡೀಫಾಲ್ಟ್) | Let's Encrypt |
 | `zerossl` | ZeroSSL |
 | `https://...` | ಕಸ್ಟಮ್ |
 

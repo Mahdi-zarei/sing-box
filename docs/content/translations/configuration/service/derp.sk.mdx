@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="Od sing-box 1.12.0" />
-
 Služba DERP je Tailscale DERP server podobný [derper](https://pkg.go.dev/tailscale.com/cmd/derper).
 
 ### Štruktúra [#structure]
@@ -12,7 +10,7 @@ Služba DERP je Tailscale DERP server podobný [derper](https://pkg.go.dev/tails
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // Polia počúvania
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Formát objektu:
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // Polia klienta HTTP
 }
 ```
 
@@ -99,7 +97,7 @@ Formát objektu:
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // Polia vytáčania
 }
 ```
 
@@ -129,7 +127,7 @@ Formát objektu:
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // Polia počúvania
 }
 ```
 

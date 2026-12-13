@@ -31,7 +31,7 @@ title: DNS01 kihívás mezők
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Szolgáltatói mezők
 }
 ```
 
@@ -91,8 +91,6 @@ A DNS-szolgáltató. A szolgáltatóspecifikus mezőket lásd alább.
 
 ##### security_token
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Biztonsági token STS ideiglenes hitelesítő adatokhoz.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Biztonsági token STS ideiglenes hitelesítő adatokhoz.
 
 ##### zone_token
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Opcionális API-token `Zone:Read` jogosultsággal.
 
 Megadásakor lehetővé teszi, hogy az `api_token` egyetlen zónára korlátozódjon.
 
 #### ACME-DNS
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 ```json
 {

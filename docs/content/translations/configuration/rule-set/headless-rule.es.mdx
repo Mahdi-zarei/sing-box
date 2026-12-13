@@ -26,8 +26,6 @@ title: Regla headless
 
 ### Estructura
 
-<Callout type="info" title="Desde sing-box 1.8.0" />
-
 ```json
 {
   "rules": [
@@ -136,6 +134,7 @@ Puedes omitir los corchetes del array JSON [] cuando el contenido tiene un solo 
 La regla predeterminada usa la siguiente lógica de coincidencia:  
 (`domain` || `domain_suffix` || `domain_keyword` || `domain_regex` || `ip_cidr`) &&  
 (`port` || `port_range`) &&  
+`source_ip_cidr` &&\
 (`source_port` || `source_port_range`) &&  
 `otros campos`
 
@@ -231,8 +230,6 @@ Coincide con la ruta del proceso.
 
 #### process_path_regex
 
-<Callout type="info" title="Desde sing-box 1.10.0" />
-
 <Callout type="info">
 
 Solo compatible con Linux, Windows y macOS.
@@ -253,8 +250,6 @@ Coincide con el nombre del paquete de Android mediante una expresión regular.
 
 #### network_type
 
-<Callout type="info" title="Desde sing-box 1.11.0" />
-
 <Callout type="info">
 
 Solo compatible con los clientes gráficos de Android y de las plataformas de Apple.
@@ -267,8 +262,6 @@ Valores disponibles: `wifi`, `cellular`, `ethernet` y `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Desde sing-box 1.11.0" />
-
 <Callout type="info">
 
 Solo compatible con los clientes gráficos de Android y de las plataformas de Apple.
@@ -280,8 +273,6 @@ como los datos móviles o un punto de acceso personal (en las plataformas de App
 
 #### network_is_constrained
 
-<Callout type="info" title="Desde sing-box 1.11.0" />
-
 <Callout type="info">
 
 Solo compatible con los clientes gráficos de las plataformas de Apple.
@@ -292,8 +283,6 @@ Coincide si la red está en modo de datos reducidos.
 
 #### network_interface_address
 
-<Callout type="info" title="Desde sing-box 1.13.0" />
-
 <Callout type="info">
 
 Solo compatible con los clientes gráficos de Android y de las plataformas de Apple.
@@ -303,8 +292,6 @@ Solo compatible con los clientes gráficos de Android y de las plataformas de Ap
 Coincide con la dirección de la interfaz de red (mismos valores que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Desde sing-box 1.13.0" />
 
 <Callout type="info">
 

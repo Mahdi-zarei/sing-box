@@ -51,13 +51,13 @@ title: Yönlendirme
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // veya {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // Kaldırıldı
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ title: Yönlendirme
 [Yönlendirme Kuralı](/configuration/route/rule/) listesi.
 
 #### rule_set
-
-<Callout type="info" title="sing-box 1.8.0 sürümünden itibaren" />
 
 [Kural seti](/configuration/rule-set/) listesi.
 
@@ -183,15 +181,11 @@ Boş bırakılırsa ve `http_clients` tanımlanmışsa ilk HTTP istemcisi kullan
 
 #### default_domain_resolver
 
-<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
-
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/#domain_resolver) bölümüne bakın.
 
 `outbound.domain_resolver` tarafından geçersiz kılınabilir.
 
 #### default_network_strategy
-
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/#network_strategy) bölümüne bakın.
 
@@ -203,18 +197,12 @@ Ayrıntılar için [Dial alanları](/configuration/shared/dial/#network_strategy
 
 #### default_network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/#network_type) bölümüne bakın.
 
 #### default_fallback_network_type
 
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
-
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/#fallback_network_type) bölümüne bakın.
 
 #### default_fallback_delay
-
-<Callout type="info" title="sing-box 1.11.0 sürümünden itibaren" />
 
 Ayrıntılar için [Dial alanları](/configuration/shared/dial/#fallback_delay) bölümüne bakın.

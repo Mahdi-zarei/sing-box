@@ -205,7 +205,7 @@ title: Routingregel
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // Forældet
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ Aflyttet protokol, se [Protokolaflytning](/configuration/route/sniff/) for detal
 
 #### client
 
-<Callout type="info" title="Siden sing-box 1.10.0" />
-
 Aflyttet klienttype, se [Protokolaflytning](/configuration/route/sniff/) for detaljer.
 
 #### network
 
 <Callout type="info" title="Ændringer i sing-box 1.13.0">
 
-Siden sing-box 1.13.0 kan du matche ICMP-ekkoanmodninger (ping) via det nye netværk `icmp`.
+Du kan matche ICMP-ekkoanmodninger (ping) via det nye netværk `icmp`.
 
 Sådan trafik stammer fra `TUN`-, `WireGuard`- og `Tailscale`-inbounds og kan routes til `Direct`-, `WireGuard`- og `Tailscale`-outbounds.
 
@@ -337,8 +335,6 @@ Match kilde-IP-CIDR.
 
 #### ip_is_private
 
-<Callout type="info" title="Siden sing-box 1.8.0" />
-
 Match ikke-offentlig IP-adresse.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ Match ikke-offentlig IP-adresse.
 Match IP-CIDR.
 
 #### source_ip_is_private
-
-<Callout type="info" title="Siden sing-box 1.8.0" />
 
 Match ikke-offentlig kilde-IP-adresse.
 
@@ -388,8 +382,6 @@ Understøttes kun på Linux, Windows og macOS.
 Match processti.
 
 #### process_path_regex
-
-<Callout type="info" title="Siden sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Match Clash-tilstand.
 
 #### network_type
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Android og Apple-platforme.
@@ -449,8 +439,6 @@ Tilgængelige værdier: `wifi`, `cellular`, `ethernet` og `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Android og Apple-platforme.
@@ -462,8 +450,6 @@ f.eks. mobilnetværk eller internetdeling (på Apple-platforme).
 
 #### network_is_constrained
 
-<Callout type="info" title="Siden sing-box 1.11.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Apple-platforme.
@@ -473,8 +459,6 @@ Understøttes kun i grafiske klienter på Apple-platforme.
 Match, hvis netværket er i Lav dataforbrug-tilstand.
 
 #### interface_address
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Match grænsefladeadresse.
 
 #### network_interface_address
 
-<Callout type="info" title="Siden sing-box 1.13.0" />
-
 <Callout type="info">
 
 Understøttes kun i grafiske klienter på Android og Apple-platforme.
@@ -497,8 +479,6 @@ Understøttes kun i grafiske klienter på Android og Apple-platforme.
 Matcher adressen for netværksgrænsefladen (samme værdier som `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ Match Wi-Fi-BSSID.
 Se [Wi-Fi-tilstand](/configuration/shared/wifi-state/) for detaljer.
 
 #### preferred_by
-
-<Callout type="info" title="Siden sing-box 1.13.0" />
 
 Match foretrukne ruter for de angivne outbounds.
 
@@ -592,13 +570,9 @@ Match kildeenhedens værtsnavn fra DHCP-leaser.
 
 #### rule_set
 
-<Callout type="info" title="Siden sing-box 1.8.0" />
-
 Match [regelsæt](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Siden sing-box 1.8.0" />
 
 <Callout type="error" title="Forældet i sing-box 1.10.0">
 
@@ -609,8 +583,6 @@ Match [regelsæt](/configuration/route/#rule_set).
 Lad `ip_cidr` i regelsæt matche kilde-IP.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Siden sing-box 1.10.0" />
 
 Lad `ip_cidr` i regelsæt matche kilde-IP.
 

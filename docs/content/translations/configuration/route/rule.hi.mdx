@@ -205,7 +205,7 @@ title: रूट नियम
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // अप्रचलित
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: रूट नियम
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`अन्य फ़ील्ड`
 
 जब किसी रूल-सेट में `invert` के बिना सिर्फ़ एक डिफ़ॉल्ट नियम हो, तो ऊपर दिए लॉजिक के मुताबिक उसके फ़ील्ड बाहरी नियम में मर्ज माने जाते हैं; वरना, उसे `other field` के रूप में मैच किया जाता है; अलग-अलग रूल-सेट हमेशा OR अर्थ बनाए रखते हैं।
 
@@ -267,15 +267,13 @@ title: रूट नियम
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 से" />
-
 स्निफ़ किया गया क्लाइंट प्रकार, विवरण के लिए [प्रोटोकॉल स्निफ़](/configuration/route/sniff/) देखें।
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 में बदलाव">
 
-sing-box 1.13.0 से, आप नए `icmp` नेटवर्क के ज़रिए ICMP इको (पिंग) रिक्वेस्ट मैच कर सकते हैं।
+आप नए `icmp` नेटवर्क के ज़रिए ICMP इको (पिंग) रिक्वेस्ट मैच कर सकते हैं।
 
 ऐसा ट्रैफ़िक `TUN`, `WireGuard`, और `Tailscale` इनबाउंड से उत्पन्न होता है और इसे `Direct`, `WireGuard`, और `Tailscale` आउटबाउंड पर रूट किया जा सकता है।
 
@@ -337,8 +335,6 @@ geoip से मैच करें।
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 से" />
-
 नॉन-पब्लिक IP से मैच करें।
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip से मैच करें।
 IP CIDR से मैच करें।
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 से" />
 
 नॉन-पब्लिक सोर्स IP से मैच करें।
 
@@ -388,8 +382,6 @@ IP CIDR से मैच करें।
 प्रोसेस पाथ से मैच करें।
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 से" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash मोड से मैच करें।
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -449,8 +439,6 @@ Clash मोड से मैच करें।
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -462,8 +450,6 @@ Clash मोड से मैच करें।
 
 #### network_is_constrained
 
-<Callout type="info" title="sing-box 1.11.0 से" />
-
 <Callout type="info">
 
 केवल Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -473,8 +459,6 @@ Clash मोड से मैच करें।
 मैच करें अगर नेटवर्क लो डेटा मोड में है।
 
 #### interface_address
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 <Callout type="info">
 
@@ -486,8 +470,6 @@ Clash मोड से मैच करें।
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 से" />
-
 <Callout type="info">
 
 केवल Android और Apple प्लैटफ़ॉर्म के ग्राफ़िकल क्लाइंट में समर्थित।
@@ -497,8 +479,6 @@ Clash मोड से मैच करें।
 नेटवर्क इंटरफ़ेस (मान `network_type` जैसे ही) के एड्रेस से मैच करता है।
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 <Callout type="info">
 
@@ -521,8 +501,6 @@ WiFi BSSID से मैच करें।
 विवरण के लिए [Wi-Fi स्थिति](/configuration/shared/wifi-state/) देखें।
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 से" />
 
 तय किए गए आउटबाउंड के पसंदीदा रूट से मैच करें।
 
@@ -592,13 +570,9 @@ DHCP लीज़ से सोर्स डिवाइस के होस्�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 से" />
-
 [रूल-सेट](/configuration/route/#rule_set) से मैच करें।
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 से" />
 
 <Callout type="error" title="sing-box 1.10.0 में अप्रचलित">
 
@@ -609,8 +583,6 @@ DHCP लीज़ से सोर्स डिवाइस के होस्�
 रूल-सेट के `ip_cidr` को सोर्स IP से मैच कराएँ।
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 से" />
 
 रूल-सेट के `ip_cidr` को सोर्स IP से मैच कराएँ।
 

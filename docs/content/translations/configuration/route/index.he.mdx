@@ -51,13 +51,13 @@ title: ניתוב
     "find_neighbor": false,
     "dhcp_lease_files": [],
     "default_http_client": "",
-    "default_domain_resolver": "", // or {}
+    "default_domain_resolver": "", // או {}
     "default_network_strategy": "",
     "default_network_type": [],
     "default_fallback_network_type": [],
     "default_fallback_delay": "",
     
-    // Removed
+    // הוסר
 
     "geoip": {},
     "geosite": {}
@@ -78,8 +78,6 @@ title: ניתוב
 רשימת [כללי ניתוב](/configuration/route/rule/)
 
 #### rule_set
-
-<Callout type="info" title="החל מ-sing-box 1.8.0" />
 
 רשימת [rule-sets](/configuration/rule-set/)
 
@@ -157,7 +155,7 @@ title: ניתוב
 
 הפעלת זיהוי שכנים (neighbor resolution) לצורך רישום ביומן כאשר אין כללי `source_mac_address` או `source_hostname`.
 
-להגדרה ראו [Neighbor Resolution](/configuration/shared/neighbor/).
+להגדרה ראו [פתרון שכנים](/configuration/shared/neighbor/).
 
 #### dhcp_lease_files
 
@@ -183,15 +181,11 @@ title: ניתוב
 
 #### default_domain_resolver
 
-<Callout type="info" title="החל מ-sing-box 1.12.0" />
-
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/#domain_resolver).
 
 ניתן לדרוס באמצעות `outbound.domain_resolver`.
 
 #### default_network_strategy
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/#network_strategy).
 
@@ -203,18 +197,12 @@ title: ניתוב
 
 #### default_network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/#network_type).
 
 #### default_fallback_network_type
 
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
-
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/#fallback_network_type).
 
 #### default_fallback_delay
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 לפרטים ראו [שדות חיוג](/configuration/shared/dial/#fallback_delay).

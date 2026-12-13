@@ -77,7 +77,7 @@ title: TLS
   "handshake_timeout": "",
   "certificate_provider": "",
 
-  // Deprecated
+  // వాడుకలో లేదు
 
   "acme": {
     "domain": [],
@@ -100,7 +100,7 @@ title: TLS
     "key": [],
     "key_path": "",
 
-    // Deprecated
+    // వాడుకలో లేదు
     
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
@@ -111,7 +111,7 @@ title: TLS
       "server": "google.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // డయల్ ఫీల్డ్‌లు
     },
     "private_key": "UuMBgl7MXTPx9inmQp2UC7Jcnwc6XYbwDNebonM-FCc",
     "short_id": [
@@ -158,7 +158,7 @@ title: TLS
     "config_path": "",
     "query_server_name": "",
 
-    // Deprecated
+    // వాడుకలో లేదు
     "pq_signature_schemes_enabled": false,
     "dynamic_record_sizing_disabled": false
   },
@@ -312,8 +312,6 @@ TLS 1.3 సైఫర్ సూట్‌లు కాన్ఫిగర్ చే
 
 #### curve_preferences
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 మద్దతు ఉన్న కీ మార్పిడి విధానాల సెట్. జాబితా క్రమం విస్మరించబడుతుంది మరియు గోలాంగ్ యొక్క అంతర్గత ప్రాధాన్యత క్రమాన్ని ఉపయోగించి ఈ జాబితా నుండి కీ మార్పిడి విధానాలు ఎంచుకోబడతాయి.
 
 అందుబాటులో ఉన్న విలువలు, ఇదే డిఫాల్ట్ జాబితా కూడా:
@@ -351,16 +349,14 @@ base64 ఫార్మాట్‌లో సర్వర్ సర్టిఫ�
 సర్టిఫికెట్ కోసం SHA-256 హ్యాష్‌ను రూపొందించడానికి, ఈ క్రింది ఆదేశాలను ఉపయోగించండి:
 
 ```bash
-# For a certificate file
+# సర్టిఫికెట్ ఫైల్ కోసం
 openssl x509 -in certificate.pem -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# రిమోట్ సర్వర్ నుంచి పొందిన సర్టిఫికెట్ కోసం
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### certificate_public_key_sha256
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 **క్లయెంట్ మాత్రమే**
 
@@ -369,16 +365,14 @@ base64 ఫార్మాట్‌లో సర్వర్ సర్టిఫ�
 సర్టిఫికెట్ యొక్క పబ్లిక్ కీ కోసం SHA-256 హ్యాష్‌ను రూపొందించడానికి, ఈ క్రింది ఆదేశాలను ఉపయోగించండి:
 
 ```bash
-# For a certificate file
+# సర్టిఫికెట్ ఫైల్ కోసం
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# రిమోట్ సర్వర్ నుంచి పొందిన సర్టిఫికెట్ కోసం
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### client_certificate
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 **క్లయెంట్ మాత్రమే**
 
@@ -386,23 +380,17 @@ PEM ఫార్మాట్‌లో క్లయెంట్ సర్టి�
 
 #### client_certificate_path
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **క్లయెంట్ మాత్రమే**
 
 PEM ఫార్మాట్‌లో క్లయెంట్ సర్టిఫికెట్ చైన్ మార్గం.
 
 #### client_key
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **క్లయెంట్ మాత్రమే**
 
 PEM ఫార్మాట్‌లో క్లయెంట్ ప్రైవేట్ కీ లైన్ అర్రే.
 
 #### client_key_path
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 **క్లయెంట్ మాత్రమే**
 
@@ -428,8 +416,6 @@ PEM ఫార్మాట్‌లో సర్వర్ ప్రైవేట�
 
 #### client_authentication
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **సర్వర్ మాత్రమే**
 
 ఉపయోగించాల్సిన క్లయింట్ ప్రామాణీకరణ రకం.
@@ -446,15 +432,11 @@ PEM ఫార్మాట్‌లో సర్వర్ ప్రైవేట�
 
 #### client_certificate
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **సర్వర్ మాత్రమే**
 
 PEM ఫార్మాట్‌లో క్లయెంట్ సర్టిఫికెట్ చైన్ లైన్ అర్రే.
 
 #### client_certificate_path
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 **సర్వర్ మాత్రమే**
 
@@ -478,8 +460,6 @@ base64 ఫార్మాట్‌లో క్లయింట్ సర్ట�
 
 #### client_certificate_public_key_sha256
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **సర్వర్ మాత్రమే**
 
 base64 ఫార్మాట్‌లో క్లయింట్ సర్టిఫికెట్ పబ్లిక్ కీల SHA-256 హ్యాష్‌ల జాబితా.
@@ -487,16 +467,14 @@ base64 ఫార్మాట్‌లో క్లయింట్ సర్ట�
 సర్టిఫికెట్ యొక్క పబ్లిక్ కీ కోసం SHA-256 హ్యాష్‌ను రూపొందించడానికి, ఈ క్రింది ఆదేశాలను ఉపయోగించండి:
 
 ```bash
-# For a certificate file
+# సర్టిఫికెట్ ఫైల్ కోసం
 openssl x509 -in certificate.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 
-# For a certificate from a remote server
+# రిమోట్ సర్వర్ నుంచి పొందిన సర్టిఫికెట్ కోసం
 echo | openssl s_client -servername example.com -connect example.com:443 2>/dev/null | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64
 ```
 
 #### kernel_tx
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 
@@ -519,8 +497,6 @@ TLS 1.3 మాత్రమే మద్దతు ఇస్తుంది.
 కెర్నల్ TLS ట్రాన్స్‌మిట్ మద్దతును ప్రారంభించండి.
 
 #### kernel_rx
-
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
 
 <Callout type="info">
 
@@ -679,8 +655,6 @@ PEM ఫార్మాట్‌లో ECH కాన్ఫిగరేషన్ �
 
 #### query_server_name
 
-<Callout type="info" title="sing-box 1.13.0 నుండి" />
-
 **క్లయెంట్ మాత్రమే**
 
 ECH HTTPS రికార్డ్ క్వెరీల కోసం ఉపయోగించే డొమైన్ పేరును ఓవర్‌రైడ్ చేస్తుంది.
@@ -688,8 +662,6 @@ ECH HTTPS రికార్డ్ క్వెరీల కోసం ఉపయ�
 ఖాళీగా ఉంటే, క్వెరీల కోసం `server_name` ఉపయోగించబడుతుంది.
 
 #### fragment
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 **క్లయెంట్ మాత్రమే**
 
@@ -705,8 +677,6 @@ Linux, Apple ప్లాట్‌ఫారమ్‌లు, (అడ్మిన�
 
 #### fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
-
 **క్లయెంట్ మాత్రమే**
 
 TLS విభజన వేచి ఉండే సమయాన్ని స్వయంచాలకంగా నిర్ణయించలేనప్పుడు ఉపయోగించే ఫాల్‌బ్యాక్ విలువ.
@@ -714,8 +684,6 @@ TLS విభజన వేచి ఉండే సమయాన్ని స్వ
 డిఫాల్ట్‌గా `500ms` ఉపయోగించబడుతుంది.
 
 #### record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 నుండి" />
 
 **క్లయెంట్ మాత్రమే**
 
@@ -787,7 +755,7 @@ ClientHello యొక్క ServerName ఫీల్డ్ ఖాళీగా ఉ
 
 | విలువ | ప్రొవైడర్ |
 |---|---|
-| `letsencrypt (default)` | Let's Encrypt |
+| `letsencrypt` (డిఫాల్ట్) | Let's Encrypt |
 | `zerossl` | ZeroSSL |
 | `https://...` | కస్టమ్ |
 

@@ -12,20 +12,20 @@ title: Naive
 
 ```json
 {
-"type": "naive",
-"tag": "naive-in",
-"network": "udp",
-...
-// Listen Fields
+  "type": "naive",
+  "tag": "naive-in",
+  "network": "udp",
 
-"users": [
-{
-"username": "sekai",
-"password": "password"
-}
-],
-"quic_congestion_control": "",
-"tls": {}
+  ... // Listen alanları
+
+  "users": [
+    {
+      "username": "sekai",
+      "password": "password"
+    }
+  ],
+  "quic_congestion_control": "",
+  "tls": {}
 }
 ```
 
@@ -48,8 +48,6 @@ Boş bırakılırsa her ikisi de dinlenir.
 Naive kullanıcıları.
 
 #### quic_congestion_control
-
-<Callout type="info" title="sing-box 1.13.0 sürümünden itibaren" />
 
 QUIC tıkanıklık denetimi algoritması.
 

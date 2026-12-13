@@ -11,7 +11,7 @@ title: OpenVPN-szerver
   "type": "openvpn-server",
   "tag": "ovpn-server",
 
-  ... // Listen Fields
+  ... // Listen-mezők
 
   "system": false,
   "name": "",
@@ -93,7 +93,7 @@ title: OpenVPN-szerver
   "renegotiate_packets": 0,
   "handshake_window": "1m",
 
-  ... // UDP NAT Fields
+  ... // UDP NAT-mezők
 }
 ```
 
@@ -143,7 +143,7 @@ OpenVPN szállítási hálózat: `udp` vagy `tcp`.
 
 Alapértelmezés szerint `udp`.
 
-Endpointonként csak egy szállítási hálózat szolgálható ki; a TCP és UDP egyidejű kiszolgálásához konfiguráljon két endpointot külön `address` alhálózatokkal.
+Végpontonként csak egy szállítási hálózat szolgálható ki; a TCP és UDP egyidejű kiszolgálásához konfiguráljon két végpontot külön `address` alhálózatokkal.
 
 ### remote
 
@@ -175,7 +175,7 @@ Legfeljebb egy IPv4 és egy IPv6 előtag támogatott.
 
 Az előtag címe a szerverinterfészhez lesz rendelve. A maszkolt előtag szolgál kliens címtartományként és útvonalként.
 
-Az első IPv4 és IPv6 előtagcímek az endpoint helyi címeiként működnek.
+Az első IPv4 és IPv6 előtagcímek a végpont helyi címeiként működnek.
 
 `static_key` módban ezek helyi alagút-előtagok, nem címtartományok.
 

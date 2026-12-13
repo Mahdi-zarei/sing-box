@@ -2,8 +2,6 @@
 title: DERP
 ---
 
-<Callout type="info" title="sing-box 1.12.0부터" />
-
 DERP 서비스는 [derper](https://pkg.go.dev/tailscale.com/cmd/derper)와 유사한 Tailscale DERP 서버입니다.
 
 ### 구조
@@ -12,7 +10,7 @@ DERP 서비스는 [derper](https://pkg.go.dev/tailscale.com/cmd/derper)와 유�
 {
   "type": "derp",
   
-  ... // Listen Fields
+  ... // 수신 대기 필드
 
   "tls": {},
   "config_path": "",
@@ -60,7 +58,7 @@ Derper 설정 파일 경로입니다.
 {
   "url": "",
 
-  ... // HTTP Client Fields
+  ... // HTTP 클라이언트 필드
 }
 ```
 
@@ -99,7 +97,7 @@ Derper 설정 파일 경로입니다.
   "host": "",
   "tls": {},
   
-  ... // Dial Fields
+  ... // 다이얼 필드
 }
 ```
 
@@ -109,7 +107,7 @@ Derper 설정 파일 경로입니다.
 - `server_port`: **필수** DERP 서버 포트입니다.
 - `host`: 사용자 지정 DERP 호스트 이름입니다.
 - `tls`: [TLS](/configuration/shared/tls/#아웃바운드)
-- `Dial Fields`: [다이얼 필드](/configuration/shared/dial/)
+- `다이얼 필드`: [다이얼 필드](/configuration/shared/dial/)
 
 #### mesh_psk
 
@@ -129,7 +127,7 @@ STUN 서버 수신 대기 옵션입니다.
 {
   "enabled": true,
   
-  ... // Listen Fields
+  ... // 수신 대기 필드
 }
 ```
 
@@ -138,7 +136,7 @@ STUN 서버 수신 대기 옵션입니다.
 - `enabled`: **필수** STUN 서버를 활성화합니다.
 - `listen`: **필수** STUN 서버 수신 대기 주소입니다. 기본값은 `::`입니다.
 - `listen_port`: **필수** STUN 서버 수신 대기 포트입니다. 기본값은 `3478`입니다.
-- `other Listen Fields`: [수신 대기 필드](/configuration/shared/listen/)
+- `기타 수신 대기 필드`: [수신 대기 필드](/configuration/shared/listen/)
 
 `stun` 값을 숫자 `__PORT__`로 설정하는 것은 다음과 같이 설정하는 것과 동일합니다.
 

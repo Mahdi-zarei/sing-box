@@ -22,8 +22,6 @@ title: Ενέργεια κανόνα DNS
 
 </Callout>
 
-<Callout type="info" title="Από το sing-box 1.11.0" />
-
 ### Δομή [#structure]
 
 ```json
@@ -31,7 +29,7 @@ title: Ενέργεια κανόνα DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // Πεδία ενέργειας
 }
 ```
 
@@ -64,7 +62,7 @@ race δεν ταίριαξε.
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // προεπιλογή
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -98,8 +96,6 @@ Tag του διακομιστή προορισμού.
 εκκρεμείς κανόνες race· η απόκρισή του χρησιμοποιείται μόνο αφού διαπιστωθεί ότι κανένας κανόνας race δεν ταίριαξε.
 
 #### strategy
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 <Callout type="error" title="Παρωχημένο στο sing-box 1.14.0">
 
@@ -295,8 +291,6 @@ Tag της αξιολογημένης απόκρισης.
 Μη διαθέσιμο όταν το `method` έχει οριστεί σε drop.
 
 ### predefined
-
-<Callout type="info" title="Από το sing-box 1.12.0" />
 
 ```json
 {

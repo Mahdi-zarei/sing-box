@@ -73,12 +73,12 @@ title: מדור קודם
 
 | RCode             | תיאור                 | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `אין שגיאה`            |
+| `format_error`    | `שגיאת תבנית`        |
+| `server_failure`  | `כשל בשרת`      |
+| `name_error`      | `שם המתחם אינו קיים` |
+| `not_implemented` | `לא מיושם`     |
+| `refused`         | `השאילתה נדחתה`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ title: מדור קודם
 אם ריק, ייעשה שימוש ב-Outbound המוגדר כברירת מחדל.
 
 #### client_subnet
-
-<Callout type="info" title="החל מ-sing-box 1.9.0" />
 
 הוספת רשומת OPT נוספת מסוג `edns0-subnet` עם קידומת ה-IP שצוינה לכל שאילתה כברירת מחדל.
 

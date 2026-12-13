@@ -31,7 +31,7 @@ title: Fält för DNS01-utmaning
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Leverantörsfält
 }
 ```
 
@@ -91,8 +91,6 @@ DNS-leverantören. Se nedan för leverantörsspecifika fält.
 
 ##### security_token
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Säkerhetstoken för tillfälliga STS-autentiseringsuppgifter.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ Säkerhetstoken för tillfälliga STS-autentiseringsuppgifter.
 
 ##### zone_token
 
-<Callout type="info" title="Sedan sing-box 1.13.0" />
-
 Valfri API-token med behörigheten `Zone:Read`.
 
 När den anges kan `api_token` begränsas till en enda zon.
 
 #### ACME-DNS
-
-<Callout type="info" title="Sedan sing-box 1.13.0" />
 
 ```json
 {

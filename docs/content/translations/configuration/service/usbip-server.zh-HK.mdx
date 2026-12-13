@@ -1,10 +1,10 @@
 ---
-title: USB/IP Server
+title: USB/IP 伺服器
 ---
 
 <Callout type="info" title="自 sing-box 1.14.0 起" />
 
-USB/IP Server 服務透過 [USB/IP](https://usbip.sourceforge.net/) 匯出本機 USB 裝置，供 [USB/IP Client](/configuration/service/usbip-client/) 或標準 USB/IP
+USB/IP 伺服器透過 [USB/IP](https://usbip.sourceforge.net/) 匯出本機 USB 裝置，供 [USB/IP 用戶端](/configuration/service/usbip-client/) 或標準 USB/IP
 用戶端匯入。
 
 適用於 Linux、Windows 及 macOS（macOS 需使用 CGO 建構，而匯出裝置需停用「系統完整保護」）。不適用於 iOS。
@@ -36,7 +36,7 @@ USB/IP Server 服務透過 [USB/IP](https://usbip.sourceforge.net/) 匯出本機
 
 - `default`：匯出符合 `devices` 的本機裝置。此為預設值。
 - `dynamic`：裝置在執行時透過 [sing-box API](/configuration/service/api/)
-  用戶端提供，而非來自設定。支援的平台：[macOS](/clients/apple/) 及 [Android](/clients/android/) 上的 sing-box 圖形介面用戶端，以及配合 [sing-box Dashboard](https://github.com/SagerNet/sing-box-dashboard) 使用、以 Chromium 為基礎的瀏覽器。
+  用戶端提供，而非來自設定。支援的平台：[macOS](/clients/apple/) 及 [Android](/clients/android/) 上的 sing-box 圖形介面用戶端，以及配合 [sing-box 儀表板](https://github.com/SagerNet/sing-box-dashboard) 使用、以 Chromium 為基礎的瀏覽器。
 
 <Callout type="info">
 

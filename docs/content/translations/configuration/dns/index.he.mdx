@@ -33,12 +33,18 @@ title: DNS
     "strategy": "",
     "disable_cache": false,
     "disable_expire": false,
-    "independent_cache": false,
     "cache_capacity": 0,
-    "optimistic": false, // or {}
+    "optimistic": false, // או {}
     "timeout": "",
     "reverse_mapping": false,
     "client_subnet": "",
+
+    // הוצא משימוש
+
+    "independent_cache": false,
+
+    // הוסר
+
     "fakeip": {}
   }
 }
@@ -88,8 +94,6 @@ title: DNS
 הפיכת המטמון של כל שרת DNS לעצמאי למטרות מיוחדות. אם האפשרות מופעלת, הביצועים יפחתו מעט.
 
 #### cache_capacity
-
-<Callout type="info" title="החל מ-sing-box 1.11.0" />
 
 קיבולת מטמון LRU.
 
@@ -141,8 +145,6 @@ title: DNS
 בעייתי בסביבות כמו macOS, שבהן ה-DNS מועבר דרך Proxy ונשמר במטמון על ידי המערכת.
 
 #### client_subnet
-
-<Callout type="info" title="החל מ-sing-box 1.9.0" />
 
 הוספת רשומת OPT נוספת מסוג `edns0-subnet` עם קידומת ה-IP שצוינה לכל שאילתה כברירת מחדל.
 

@@ -17,18 +17,14 @@ title: رول سیٹ
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.8.0 سے" />
-
 ### ساخت [#structure]
 
 <Tabs items={["ان لائن", "مقامی فائل", "ریموٹ فائل"]}>
 <Tab value="ان لائن">
 
-<Callout type="info" title="sing-box 1.10.0 سے" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // اختیاری
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: رول سیٹ
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // یا []
+  "format": "source", // یا binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: رول سیٹ
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // یا []
+  "format": "source", // یا binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // یا {}
   "update_interval": "",
 
-  // Deprecated
+  // متروک
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: رول سیٹ
 
 ### ان لائن فیلڈز [#inline-fields]
 
-<Callout type="info" title="sing-box 1.10.0 سے" />
-
 #### rules
 
 **لازمی**
@@ -127,7 +121,7 @@ title: رول سیٹ
 
 <Callout type="info">
 
-sing-box 1.10.0 سے اگر فائل تبدیل ہو تو خودکار طور پر دوبارہ لوڈ ہو جائے گا۔
+اگر فائل تبدیل ہو تو خودکار طور پر دوبارہ لوڈ ہو جائے گا۔
 
 </Callout>
 

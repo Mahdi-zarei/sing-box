@@ -31,7 +31,7 @@ title: Πεδία πρόκλησης DNS01
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Πεδία παρόχου
 }
 ```
 
@@ -91,8 +91,6 @@ title: Πεδία πρόκλησης DNS01
 
 ##### security_token
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Το διακριτικό ασφαλείας (Security Token) για προσωρινά διαπιστευτήρια STS.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ title: Πεδία πρόκλησης DNS01
 
 ##### zone_token
 
-<Callout type="info" title="Από το sing-box 1.13.0" />
-
 Προαιρετικό διακριτικό API με δικαίωμα `Zone:Read`.
 
 Όταν παρέχεται, επιτρέπει τον περιορισμό του `api_token` σε μία μόνο ζώνη.
 
 #### ACME-DNS
-
-<Callout type="info" title="Από το sing-box 1.13.0" />
 
 ```json
 {

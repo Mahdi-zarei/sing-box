@@ -22,8 +22,6 @@ title: การดำเนินการของกฎ DNS
 
 </Callout>
 
-<Callout type="info" title="ตั้งแต่ sing-box 1.11.0" />
-
 ### โครงสร้าง
 
 ```json
@@ -31,7 +29,7 @@ title: การดำเนินการของกฎ DNS
   "action": "",
   "race": false,
 
-  ... // Action Fields
+  ... // ฟิลด์การดำเนินการ
 }
 ```
 
@@ -65,7 +63,7 @@ title: การดำเนินการของกฎ DNS
 
 ```json
 {
-  "action": "route",  // default
+  "action": "route",  // ค่าเริ่มต้น
   "server": "",
   "speculative": false,
   "strategy": "",
@@ -99,8 +97,6 @@ tag ของเซิร์ฟเวอร์เป้าหมาย
 กฎ race ที่รออยู่ การตอบกลับจะถูกใช้หลังจากไม่มีกฎ race ใดตรงกันเท่านั้น
 
 #### strategy
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 <Callout type="error" title="เลิกใช้ใน sing-box 1.14.0">
 
@@ -296,8 +292,6 @@ tag ของการตอบกลับที่ประเมินแล�
 ใช้ไม่ได้เมื่อตั้งค่า `method` เป็น drop
 
 ### predefined
-
-<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
 
 ```json
 {

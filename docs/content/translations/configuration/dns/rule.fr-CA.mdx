@@ -238,7 +238,7 @@ title: Règle DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Obsolète
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -280,7 +280,7 @@ La règle par défaut applique la logique de correspondance suivante :
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`autres champs`
 
 Lorsqu’un ensemble de règles ne contient qu’une seule règle par défaut sans `invert`, ses champs sont considérés comme fusionnés dans la règle externe selon la logique ci-dessus; sinon, il est évalué comme un `other field`. Des ensembles de règles différents conservent toujours une sémantique OU.
 
@@ -404,8 +404,6 @@ Correspond au CIDR de l’adresse IP source.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Depuis sing-box 1.8.0" />
-
 Correspond à une adresse IP source non publique.
 
 #### source_port
@@ -445,8 +443,6 @@ Pris en charge uniquement sous Linux, Windows et macOS.
 Correspond au chemin du processus.
 
 #### process_path_regex
-
-<Callout type="info" title="Depuis sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -492,8 +488,6 @@ Correspond au mode Clash.
 
 #### network_type
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -506,8 +500,6 @@ Valeurs disponibles : `wifi`, `cellular`, `ethernet` et `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -519,8 +511,6 @@ comme un réseau cellulaire ou un partage de connexion (sur les plateformes Appl
 
 #### network_is_constrained
 
-<Callout type="info" title="Depuis sing-box 1.11.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur les plateformes Apple.
@@ -530,8 +520,6 @@ Pris en charge uniquement dans les clients graphiques sur les plateformes Apple.
 Correspond si le réseau est en mode données réduites.
 
 #### interface_address
-
-<Callout type="info" title="Depuis sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -543,8 +531,6 @@ Correspond à l’adresse de l’interface.
 
 #### network_interface_address
 
-<Callout type="info" title="Depuis sing-box 1.13.0" />
-
 <Callout type="info">
 
 Pris en charge uniquement dans les clients graphiques sur Android et les plateformes Apple.
@@ -554,8 +540,6 @@ Pris en charge uniquement dans les clients graphiques sur Android et les platefo
 Correspond à l’adresse de l’interface réseau (mêmes valeurs que `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Depuis sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -601,6 +585,7 @@ Correspond aux domaines préférés des serveurs DNS indiqués.
 | `local`       | Entrées hosts, hôtes résolus par voisinage et domaines locaux mDNS           |
 | `mdns`        | Domaines locaux mDNS (`*.local.` et zones inverses lien-local IPv4/IPv6)     |
 | `tailscale`   | Hôtes MagicDNS et suffixes des routes DNS                                    |
+| `openvpn`     | DNS fractionné et domaines de recherche envoyés par le serveur RPV           |
 | `openconnect` | DNS fractionné et domaines de recherche envoyés par le serveur RPV           |
 | `ikev2`       | Domaines DNS fractionné envoyés par le serveur RPV                           |
 | `resolved`    | DNS fractionné et domaines de recherche des liens systemd-resolved           |
@@ -659,13 +644,9 @@ Correspond au BSSID Wi-Fi.
 
 #### rule_set
 
-<Callout type="info" title="Depuis sing-box 1.8.0" />
-
 Correspond à un [ensemble de règles](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Depuis sing-box 1.9.0" />
 
 <Callout type="error" title="Obsolète depuis sing-box 1.10.0">
 
@@ -676,8 +657,6 @@ Correspond à un [ensemble de règles](/configuration/route/#rule_set).
 Fait correspondre les éléments de règle `ip_cidr` des ensembles de règles à l’adresse IP source.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Depuis sing-box 1.10.0" />
 
 Fait correspondre les éléments de règle `ip_cidr` des ensembles de règles à l’adresse IP source.
 
@@ -699,8 +678,6 @@ Obligatoire pour les champs de correspondance de réponse (`response_rcode`, `re
 Également obligatoire pour `ip_cidr`, `ip_is_private` et `ip_accept_any` lorsqu’ils sont utilisés avec `evaluate` ou les champs de correspondance de réponse.
 
 #### ip_accept_any
-
-<Callout type="info" title="Depuis sing-box 1.12.0" />
 
 Correspond lorsque la réponse à la requête DNS contient au moins une adresse.
 
@@ -793,8 +770,6 @@ Correspond à GeoIP avec la réponse à la requête.
 
 #### ip_cidr
 
-<Callout type="info" title="Depuis sing-box 1.9.0" />
-
 Correspond au CIDR IP avec la réponse à la requête.
 
 En tant qu’ancien champ de filtrage d’adresse, obsolète. Utilisez-le plutôt avec `match_response`;
@@ -802,16 +777,12 @@ voir [Migration](/migration/#migrate-address-filter-fields-to-response-matching)
 
 #### ip_is_private
 
-<Callout type="info" title="Depuis sing-box 1.9.0" />
-
 Correspond à une adresse IP privée avec la réponse à la requête.
 
 En tant qu’ancien champ de filtrage d’adresse, obsolète. Utilisez-le plutôt avec `match_response`;
 voir [Migration](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Depuis sing-box 1.10.0" />
 
 <Callout type="error" title="Obsolète depuis sing-box 1.14.0">
 

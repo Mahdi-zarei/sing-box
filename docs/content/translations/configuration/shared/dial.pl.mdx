@@ -55,13 +55,13 @@ title: Pola wybierania
   "tcp_keep_alive_interval": "",
   "udp_fragment": false,
 
-  "domain_resolver": "", // or {}
+  "domain_resolver": "", // lub {}
   "network_strategy": "",
   "network_type": [],
   "fallback_network_type": [],
   "fallback_delay": "",
 
-  // Deprecated
+  // Przestarzałe
   
   "domain_strategy": ""
 }
@@ -95,8 +95,6 @@ Adres IPv6, z którym następuje powiązanie.
 
 #### bind_address_no_port
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 <Callout type="info">
 
 Obsługiwane tylko w systemie Linux.
@@ -124,8 +122,6 @@ Obsługiwane są liczby całkowite (np. `1234`) i ciągi szesnastkowe (np. `"0x1
 Ponowne użycie adresu nasłuchiwania.
 
 #### netns
-
-<Callout type="info" title="Od sing-box 1.12.0" />
 
 <Callout type="info">
 
@@ -163,13 +159,11 @@ Włącza TCP Multi Path.
 
 #### disable_tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0" />
-
 Wyłącza TCP keep alive.
 
 #### tcp_keep_alive
 
-<Callout type="info" title="Od sing-box 1.13.0">
+<Callout type="info">
 
 Wartość domyślna zmieniona z `10m` na `5m`.
 
@@ -180,8 +174,6 @@ Początkowy okres TCP keep alive.
 Domyślnie używane jest `5m`.
 
 #### tcp_keep_alive_interval
-
-<Callout type="info" title="Od sing-box 1.13.0" />
 
 Interwał TCP keep alive.
 
@@ -218,8 +210,6 @@ Ustawienie tej opcji bezpośrednio na ciąg znaków jest równoważne ustawieniu
 
 #### network_strategy
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane tylko w klientach graficznych na Androidzie i platformach Apple z włączonym `auto_detect_interface`.
@@ -242,8 +232,6 @@ Wyklucza się z `bind_interface`, `inet4_bind_address` i `inet6_bind_address`.
 
 #### network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane tylko w klientach graficznych na Androidzie i platformach Apple z włączonym `auto_detect_interface`.
@@ -259,8 +247,6 @@ Domyślnie używana jest domyślna sieć urządzenia.
 
 #### fallback_network_type
 
-<Callout type="info" title="Od sing-box 1.11.0" />
-
 <Callout type="info">
 
 Obsługiwane tylko w klientach graficznych na Androidzie i platformach Apple z włączonym `auto_detect_interface`.
@@ -272,8 +258,6 @@ Rezerwowe typy sieci używane przy strategii sieci `fallback`, gdy preferowane s
 Domyślnie używane są wszystkie sieci poza preferowanymi.
 
 #### fallback_delay
-
-<Callout type="info" title="Od sing-box 1.11.0" />
 
 <Callout type="info">
 

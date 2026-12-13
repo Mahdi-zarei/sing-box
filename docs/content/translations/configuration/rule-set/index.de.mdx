@@ -17,14 +17,10 @@ title: Regelsatz
 
 </Callout>
 
-<Callout type="info" title="Seit sing-box 1.8.0" />
-
 ### Struktur [#structure]
 
 <Tabs items={["Inline", "Lokale Datei", "Remote-Datei"]}>
 <Tab value="Inline">
-
-<Callout type="info" title="Seit sing-box 1.10.0" />
 
 ```json
 {
@@ -40,8 +36,8 @@ title: Regelsatz
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // oder []
+  "format": "source", // oder binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ Remote-Regelsätze werden zwischengespeichert, wenn `experimental.cache_file.ena
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // oder []
+  "format": "source", // oder binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // oder {}
   "update_interval": "",
 
-  // Deprecated
+  // Veraltet
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ Mehrere Tags sind nicht kombinierbar mit `type: inline`.
 
 ### Inline-Felder [#inline-fields]
 
-<Callout type="info" title="Seit sing-box 1.10.0" />
-
 #### rules
 
 **Erforderlich**
@@ -127,7 +121,7 @@ Optional, wenn `path` oder `url` die Endung `json` oder `srs` hat.
 
 <Callout type="info">
 
-Seit sing-box 1.10.0 wird die Datei bei Änderungen automatisch neu geladen.
+Die Datei wird bei Änderungen automatisch neu geladen.
 
 </Callout>
 

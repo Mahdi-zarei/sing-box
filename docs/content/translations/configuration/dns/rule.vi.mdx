@@ -238,7 +238,7 @@ title: Quy tắc DNS
         "action": "route",
         "server": "local",
 
-        // Deprecated
+        // Không còn khuyến nghị sử dụng
 
         "rule_set_ip_cidr_accept_empty": false,
         "rule_set_ipcidr_match_source": false,
@@ -400,8 +400,6 @@ Khớp IP CIDR nguồn.
 
 #### source_ip_is_private
 
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
-
 Khớp IP nguồn không công khai.
 
 #### source_port
@@ -441,8 +439,6 @@ Chỉ hỗ trợ trên Linux, Windows và macOS.
 Khớp đường dẫn tiến trình.
 
 #### process_path_regex
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 <Callout type="info">
 
@@ -488,8 +484,6 @@ Khớp chế độ Clash.
 
 #### network_type
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -502,8 +496,6 @@ Các giá trị khả dụng: `wifi`, `cellular`, `ethernet` và `other`.
 
 #### network_is_expensive
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -515,8 +507,6 @@ chẳng hạn như mạng di động hoặc điểm phát sóng cá nhân (trên
 
 #### network_is_constrained
 
-<Callout type="info" title="Kể từ sing-box 1.11.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Apple.
@@ -526,8 +516,6 @@ Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng A
 Khớp nếu mạng đang ở Chế độ dữ liệu thấp.
 
 #### interface_address
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -539,8 +527,6 @@ Khớp địa chỉ giao diện.
 
 #### network_interface_address
 
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
-
 <Callout type="info">
 
 Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng Android và Apple.
@@ -550,8 +536,6 @@ Chỉ hỗ trợ trong các ứng dụng khách đồ họa trên nền tảng A
 Khớp địa chỉ giao diện mạng (cùng các giá trị như `network_type`).
 
 #### default_interface_address
-
-<Callout type="info" title="Kể từ sing-box 1.13.0" />
 
 <Callout type="info">
 
@@ -597,6 +581,7 @@ Khớp các tên miền ưu tiên của những máy chủ DNS được chỉ đ
 | `local`       | Khớp mục hosts, máy chủ phân giải lân cận và tên miền cục bộ mDNS               |
 | `mdns`        | Khớp tên miền cục bộ mDNS (`*.local.` và vùng ngược link-local IPv4/IPv6)       |
 | `tailscale`   | Khớp máy chủ MagicDNS và hậu tố tuyến DNS                                        |
+| `openvpn`     | Khớp tên miền split DNS và tên miền tìm kiếm được máy chủ VPN đẩy xuống         |
 | `openconnect` | Khớp tên miền split DNS và tên miền tìm kiếm được máy chủ VPN đẩy xuống         |
 | `ikev2`       | Khớp tên miền split DNS được máy chủ VPN đẩy xuống                               |
 | `resolved`    | Khớp tên miền split DNS và tên miền tìm kiếm từ các liên kết systemd-resolved    |
@@ -655,13 +640,9 @@ Khớp WiFi BSSID.
 
 #### rule_set
 
-<Callout type="info" title="Kể từ sing-box 1.8.0" />
-
 Khớp [bộ quy tắc](/configuration/route/#rule_set).
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="Kể từ sing-box 1.9.0" />
 
 <Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.10.0">
 
@@ -672,8 +653,6 @@ Khớp [bộ quy tắc](/configuration/route/#rule_set).
 Làm cho các mục quy tắc `ip_cidr` trong bộ quy tắc khớp với IP nguồn.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 Làm cho các mục quy tắc `ip_cidr` trong bộ quy tắc khớp với IP nguồn.
 
@@ -695,8 +674,6 @@ Bắt buộc đối với Các trường khớp phản hồi (`response_rcode`, 
 Cũng bắt buộc đối với `ip_cidr`, `ip_is_private` và `ip_accept_any` khi dùng cùng `evaluate` hoặc Các trường khớp phản hồi.
 
 #### ip_accept_any
-
-<Callout type="info" title="Kể từ sing-box 1.12.0" />
 
 Khớp khi phản hồi truy vấn DNS chứa ít nhất một địa chỉ.
 
@@ -789,8 +766,6 @@ Khớp GeoIP với phản hồi truy vấn.
 
 #### ip_cidr
 
-<Callout type="info" title="Kể từ sing-box 1.9.0" />
-
 Khớp IP CIDR với phản hồi truy vấn.
 
 Với tư cách là Trường bộ lọc địa chỉ cũ, đã ngừng hỗ trợ. Hãy sử dụng cùng `match_response` thay thế,
@@ -798,16 +773,12 @@ xem [Di chuyển](/migration/#migrate-address-filter-fields-to-response-matching
 
 #### ip_is_private
 
-<Callout type="info" title="Kể từ sing-box 1.9.0" />
-
 Khớp IP riêng tư với phản hồi truy vấn.
 
 Với tư cách là Trường bộ lọc địa chỉ cũ, đã ngừng hỗ trợ. Hãy sử dụng cùng `match_response` thay thế,
 xem [Di chuyển](/migration/#migrate-address-filter-fields-to-response-matching).
 
 #### rule_set_ip_cidr_accept_empty
-
-<Callout type="info" title="Kể từ sing-box 1.10.0" />
 
 <Callout type="error" title="Ngừng hỗ trợ trong sing-box 1.14.0">
 

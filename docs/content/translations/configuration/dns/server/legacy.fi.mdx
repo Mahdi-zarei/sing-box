@@ -73,12 +73,12 @@ RCode-siirtoa käytetään usein kyselyiden estämiseen. Käytä sitä yhdessä 
 
 | RCode | Kuvaus |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Ei virhettä`            |
+| `format_error`    | `Muotovirhe`        |
+| `server_failure`  | `Palvelinvirhe`      |
+| `name_error`      | `Verkkotunnusta ei ole olemassa` |
+| `not_implemented` | `Ei toteutettu`     |
+| `refused`         | `Kysely hylätty`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Outboundin tunniste, jonka kautta DNS-palvelimeen muodostetaan yhteys.
 Jos kenttä on tyhjä, käytetään oletus-outboundia.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0:sta alkaen" />
 
 Lisää oletuksena jokaiseen kyselyyn `edns0-subnet`-tyyppinen OPT-lisätietue, jossa on määritetty IP-etuliite.
 

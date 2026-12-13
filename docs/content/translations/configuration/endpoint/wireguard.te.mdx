@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="sing-box 1.11.0 నుండి" />
-
 ### నిర్మాణం [#structure]
 
 ```json
@@ -43,18 +41,18 @@ title: WireGuard
     }
   ],
 
-  ... // UDP NAT Fields
+  ... // UDP NAT ఫీల్డ్‌లు
 
   "workers": 0,
   "on_demand": false,
  
-  ... // Dial Fields
+  ... // డయల్ ఫీల్డ్‌లు
 }
 ```
 
 <Callout type="info">
 
-కంటెంట్ కేవలం ఒకే అంశంగా ఉన్నప్పుడు JSON Array [] ట్యాగ్‌ను వదిలివేయవచ్చు
+ఒకే అంశం ఉంటే, JSON అర్రేలోని చదరపు బ్రాకెట్లను `[]` వదిలివేయవచ్చు.
 
 </Callout>
 
@@ -72,7 +70,7 @@ title: WireGuard
 
 #### mtu
 
-WireGuard MTU.
+WireGuard ఇంటర్‌ఫేస్ MTU.
 
 డిఫాల్ట్‌గా `1408` ఉపయోగించబడుతుంది.
 

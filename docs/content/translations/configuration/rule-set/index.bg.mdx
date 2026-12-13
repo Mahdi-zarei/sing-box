@@ -17,18 +17,14 @@ title: Набор от правила
 
 </Callout>
 
-<Callout type="info" title="От версия sing-box 1.8.0" />
-
 ### Структура [#structure]
 
 <Tabs items={["Вграден", "Локален файл", "Отдалечен файл"]}>
 <Tab value="Вграден">
 
-<Callout type="info" title="От версия sing-box 1.10.0" />
-
 ```json
 {
-  "type": "inline", // optional
+  "type": "inline", // незадължително
   "tag": "",
   "rules": []
 }
@@ -40,8 +36,8 @@ title: Набор от правила
 ```json
 {
   "type": "local",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // или []
+  "format": "source", // или binary
   "path": ""
 }
 ```
@@ -58,14 +54,14 @@ title: Набор от правила
 ```json
 {
   "type": "remote",
-  "tag": "", // or []
-  "format": "source", // or binary
+  "tag": "", // или []
+  "format": "source", // или binary
   "url": "",
   "initial_path": "",
-  "http_client": "", // or {}
+  "http_client": "", // или {}
   "update_interval": "",
 
-  // Deprecated
+  // Остаряло
 
   "download_detour": ""
 }
@@ -101,8 +97,6 @@ title: Набор от правила
 
 ### Полета за вграден набор [#inline-fields]
 
-<Callout type="info" title="От версия sing-box 1.10.0" />
-
 #### rules
 
 **Задължително**
@@ -127,7 +121,7 @@ title: Набор от правила
 
 <Callout type="info">
 
-Презарежда се автоматично при промяна на файла от версия sing-box 1.10.0.
+Презарежда се автоматично при промяна на файла.
 
 </Callout>
 

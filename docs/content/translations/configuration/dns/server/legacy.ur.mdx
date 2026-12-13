@@ -73,12 +73,12 @@ RCode ٹرانسپورٹ اکثر کیوریز کو بلاک کرنے کے لی�
 
 | RCode             | تفصیل                 | 
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `کوئی خرابی نہیں`            |
+| `format_error`    | `فارمیٹ کی خرابی`        |
+| `server_failure`  | `سرور کی ناکامی`      |
+| `name_error`      | `ڈومین موجود نہیں` |
+| `not_implemented` | `نافذ نہیں کیا گیا`     |
+| `refused`         | `استفسار مسترد کر دیا گیا`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ dns سرور سے منسلک ہونے کے لیے آؤٹ باؤنڈ کا ٹیگ�
 خالی ہونے پر ڈیفالٹ آؤٹ باؤنڈ استعمال ہوگا۔
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.9.0 سے" />
 
 ڈیفالٹ طور پر ہر کیوری میں متعین IP پریفکس کے ساتھ ایک `edns0-subnet` OPT اضافی ریکارڈ شامل کریں۔
 

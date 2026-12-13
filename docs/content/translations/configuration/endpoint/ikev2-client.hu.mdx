@@ -4,7 +4,7 @@ title: IKEv2-kliens
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-Az `ikev2-client` endpoint egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) kliens.
+Az `ikev2-client` végpont egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) kliens.
 
 ## Szerkezet [#structure]
 
@@ -51,8 +51,8 @@ Az `ikev2-client` endpoint egy IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.
   "mtu": 0,
   "on_demand": false,
 
-  ... // UDP NAT Fields
-  ... // Dial Fields
+  ... // UDP NAT-mezők
+  ... // Dial-mezők
 }
 ```
 
@@ -250,7 +250,7 @@ Rendszerinterfész használata.
 
 Rendszergazdai jogosultságot igényel, és nem ütközhet meglévő rendszerinterfészekkel.
 
-Az endpoint beállítja az interfész címeit és az MTU értékét, de nem telepít operációsrendszer-szintű útvonalakat vagy DNS-beállításokat.
+A végpont beállítja az interfész címeit és az MTU értékét, de nem telepít operációsrendszer-szintű útvonalakat vagy DNS-beállításokat.
 
 Ha le van tiltva, a sing-box a belső hálózati vermet használja.
 
@@ -270,7 +270,7 @@ Alapértelmezés szerint az 1500 bájtos útvonalba beleférő legnagyobb MTU é
 
 ### on_demand
 
-Lehetővé teszi az endpoint bontását, amikor szükséges.
+Lehetővé teszi a végpont bontását, amikor szükséges.
 
 ## UDP NAT-mezők [#udp-nat-fields]
 

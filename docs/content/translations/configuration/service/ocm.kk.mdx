@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0 нұсқасынан бастап" />
+<Callout type="error" title="sing-box 1.14.10 нұсқасында жойылды">
+
+OCM қызметі sing-box 1.14.10 нұсқасында жойылды. Мұндай пайдаланудың құны жоқ; оның орнына ADE пайдаланыңыз. Бұл қызмет көптен бері дұрыс жұмыс істей алмайды және тәуекелдерге ие.
+
+</Callout>
 
 OCM (OpenAI Codex Multiplexer) қызметі – жергілікті OpenAI Codex жазылымыңызға теңшелетін токендер арқылы қашықтан қол жеткізуге мүмкіндік беретін мультиплекстеу қызметі.
 
@@ -14,7 +18,7 @@ OCM (OpenAI Codex Multiplexer) қызметі – жергілікті OpenAI Co
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // Listen өрістері
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS конфигурациясы; қараңыз: [TLS](/configuration/shared/tl
 `~/.codex/config.toml` файлына қосыңыз:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # әдепкі профиль ретінде орнату
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ең жаңа модель әлі көпшілікке қолжетімді болмаса
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 `~/.codex/config.toml` файлына қосыңыз:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # әдепкі профиль ретінде орнату
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # ең жаңа модель әлі көпшілікке қолжетімді болмаса
 # model_reasoning_effort = "xhigh"
 ```
 

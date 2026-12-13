@@ -12,7 +12,7 @@ title: รายการฟีเจอร์ที่เลิกใช้
 ก่อนหน้าทั้งหมดในด้านประสิทธิภาพสูงสุด ประสิทธิภาพการใช้พลังงาน และการใช้หน่วยความจำ
 ให้ลบตัวเลือก `stack` เพื่อใช้งาน ดู[การย้ายระบบ](/migration/#migrate-tun-stack)
 
-[build tag](/installation/build-from-source/#build-tags) `with_gvisor` ไม่ได้รวมไว้โดยค่าเริ่มต้นอีกต่อไป
+[แท็กการบิลด์](/installation/build-from-source/#build-tags) `with_gvisor` ไม่ได้รวมไว้โดยค่าเริ่มต้นอีกต่อไป
 การกำหนดค่า `gvisor` หรือ `mixed` โดยไม่มี tag นี้จะทำให้เกิดคำเตือนการเลิกใช้และย้อนกลับไปใช้สแตก TCP/IP ของ sing-tun เอง
 
 #### `fallback_delay` แบบตัวเลขในการดำเนินการของกฎการกำหนดเส้นทาง
@@ -22,18 +22,26 @@ title: รายการฟีเจอร์ที่เลิกใช้
 
 รูปแบบเดิมจะถูกลบออกใน sing-box 1.17.0
 
+## 1.14.10
+
+#### บริการ CCM และ OCM
+
+บริการ CCM และ OCM ถูกลบออกแล้วใน sing-box 1.14.10
+
+การใช้งานลักษณะนี้ไม่มีคุณค่า ให้ใช้ ADE แทน ทั้งสองบริการไม่สามารถทำงานได้อย่างถูกต้องมานานแล้วและมีความเสี่ยง
+
 ## 1.14.0
 
-#### ตัวเลือก rule-set ระยะไกล `download_detour` แบบเดิม
+#### ตัวเลือกชุดกฎระยะไกล `download_detour` แบบเดิม [#ตัวเลือก-rule-set-ระยะไกล-download_detour-แบบเดิม]
 
-ตัวเลือก rule-set ระยะไกล `download_detour` แบบเดิมเลิกใช้แล้ว
+ตัวเลือกชุดกฎระยะไกล `download_detour` แบบเดิมเลิกใช้แล้ว
 ให้ใช้ `http_client` แทน
 
 ฟิลด์เดิมจะถูกลบออกใน sing-box 1.16.0
 
 #### ไคลเอนต์ HTTP เริ่มต้นโดยนัย
 
-ไคลเอนต์ HTTP เริ่มต้นโดยนัยที่ใช้ outbound เริ่มต้นสำหรับ rule-set ระยะไกลเลิกใช้แล้ว
+ไคลเอนต์ HTTP เริ่มต้นโดยนัยที่ใช้ขาออกเริ่มต้นสำหรับชุดกฎระยะไกลเลิกใช้แล้ว
 ให้กำหนดค่า `http_clients` และ `route.default_http_client` อย่างชัดเจน
 
 พฤติกรรมเดิมจะถูกลบออกใน sing-box 1.16.0
@@ -109,36 +117,36 @@ title: รายการฟีเจอร์ที่เลิกใช้
 
 ## 1.11.0
 
-#### outbound พิเศษแบบเดิม
+#### ขาออกพิเศษแบบเดิม [#outbound-พิเศษแบบเดิม]
 
-outbound พิเศษแบบเดิม (`block` / `dns`) เลิกใช้แล้ว
+ขาออกพิเศษแบบเดิม (`block` / `dns`) เลิกใช้แล้ว
 และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
 ดู[การย้ายระบบ](/migration/#migrate-legacy-special-outbounds-to-rule-actions)
 
 ฟิลด์เดิมถูกลบออกแล้วใน sing-box 1.13.0
 
-#### ฟิลด์ inbound แบบเดิม
+#### ฟิลด์ขาเข้าแบบเดิม [#ฟิลด์-inbound-แบบเดิม]
 
-ฟิลด์ inbound แบบเดิม (`inbound.<sniff/domain_strategy/...>`) เลิกใช้แล้ว
+ฟิลด์ขาเข้าแบบเดิม (`inbound.<sniff/domain_strategy/...>`) เลิกใช้แล้ว
 และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
 ดู[การย้ายระบบ](/migration/#migrate-legacy-inbound-fields-to-rule-actions)
 
 ฟิลด์เดิมถูกลบออกแล้วใน sing-box 1.13.0
 
-#### ฟิลด์แทนที่ปลายทางใน outbound direct
+#### ฟิลด์แทนที่ปลายทางในขาออก direct [#ฟิลด์แทนที่ปลายทางใน-outbound-direct]
 
-ฟิลด์แทนที่ปลายทาง (`override_address` / `override_port`) ใน outbound direct เลิกใช้แล้ว
+ฟิลด์แทนที่ปลายทาง (`override_address` / `override_port`) ในขาออก direct เลิกใช้แล้ว
 และสามารถแทนที่ได้ด้วยการดำเนินการของกฎ
 ดู[การย้ายระบบ](/migration/#migrate-destination-override-fields-to-route-options)
 
 ฟิลด์เดิมถูกลบออกแล้วใน sing-box 1.13.0
 
-#### outbound WireGuard
+#### ขาออก WireGuard [#outbound-wireguard]
 
-outbound WireGuard เลิกใช้แล้ว และสามารถแทนที่ได้ด้วย endpoint
+ขาออก WireGuard เลิกใช้แล้ว และสามารถแทนที่ได้ด้วยปลายทาง
 ดู[การย้ายระบบ](/migration/#migrate-wireguard-outbound-to-endpoint)
 
-outbound เดิมถูกลบออกแล้วใน sing-box 1.13.0
+ขาออกเดิมถูกลบออกแล้วใน sing-box 1.13.0
 
 #### ตัวเลือก GSO ใน TUN
 
@@ -180,7 +188,7 @@ GeoIP เลิกใช้แล้ว และถูกลบออกใน 
 ไม่เหมาะสมอย่างสมบูรณ์สำหรับการข้ามทราฟฟิก
 และการใช้งานที่มีอยู่ทั้งหมดล้วนมีปัญหาการใช้หน่วยความจำสูงและจัดการได้ยาก
 
-sing-box 1.8.0 ได้เปิดตัว [rule-set](/configuration/rule-set/) ซึ่งสามารถแทนที่ GeoIP ได้อย่างสมบูรณ์
+sing-box 1.8.0 ได้เปิดตัว [ชุดกฎ](/configuration/rule-set/) ซึ่งสามารถแทนที่ GeoIP ได้อย่างสมบูรณ์
 ดู[การย้ายระบบ](/migration/#migrate-geoip-to-rule-sets)
 
 #### Geosite
@@ -190,7 +198,7 @@ Geosite เลิกใช้แล้ว และถูกลบออกใ�
 Geosite ซึ่งเป็นโปรเจกต์ `domain-list-community` ที่ V2Ray ดูแลในฐานะโซลูชันการข้ามทราฟฟิกในยุคแรก
 มีปัญหาหลายประการ รวมถึงการขาดการดูแลรักษา กฎที่ไม่แม่นยำ และการจัดการที่ยุ่งยาก
 
-sing-box 1.8.0 ได้เปิดตัว [rule-set](/configuration/rule-set/) ซึ่งสามารถแทนที่ Geosite ได้อย่างสมบูรณ์
+sing-box 1.8.0 ได้เปิดตัว [ชุดกฎ](/configuration/rule-set/) ซึ่งสามารถแทนที่ Geosite ได้อย่างสมบูรณ์
 ดู[การย้ายระบบ](/migration/#migrate-geosite-to-rule-sets)
 
 ## 1.6.0

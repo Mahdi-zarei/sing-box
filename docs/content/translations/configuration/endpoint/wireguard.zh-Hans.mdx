@@ -16,8 +16,6 @@ title: WireGuard
 
 </Callout>
 
-<Callout type="info" title="自 sing-box 1.11.0 起" />
-
 ### 结构
 
 ```json
@@ -74,28 +72,26 @@ title: WireGuard
 
 WireGuard MTU。
 
-默认使用 1408。
+默认使用 `1408`。
 
 #### address
 
 **必填**
 
-接口的 IPv4/IPv6 地址或地址段的列表。
-
-要分配给接口的 IP（v4 或 v6）地址段列表。
+分配给接口的 IPv4 或 IPv6 地址前缀列表。
 
 #### private_key
 
 **必填**
 
-WireGuard 需要 base64 编码的公钥和私钥。 这些可以使用 wg(8) 实用程序生成：
+WireGuard 需要 base64 编码的公钥和私钥。可以使用 wg(8) 工具生成：
 
 ```shell
 wg genkey
 echo "private key" | wg pubkey
 ```
 
-或 `sing-box generate wg-keypair`.
+也可以使用 `sing-box generate wg-keypair` 命令生成。
 
 #### peers
 
@@ -139,7 +135,7 @@ WireGuard 对等方的列表。
 
 #### workers
 
-WireGuard worker 数量。
+WireGuard 工作协程数。
 
 默认使用 CPU 数量。
 
@@ -147,7 +143,7 @@ WireGuard worker 数量。
 
 <Callout type="info" title="自 sing-box 1.15.0 起" />
 
-允许该 endpoint 在需要时断开连接。
+允许该端点在需要时断开连接。
 
 ### UDP NAT 字段
 

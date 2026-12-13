@@ -15,7 +15,7 @@ title: ShadowTLS
   "type": "shadowtls",
   "tag": "st-in",
 
-  ... // Listen Fields
+  ... // Listen-kentät
 
   "version": 3,
   "password": "fuck me till the daylight",
@@ -29,14 +29,14 @@ title: ShadowTLS
     "server": "google.com",
     "server_port": 443,
     
-    ... // Dial Fields
+    ... // Dial-kentät
   },
   "handshake_for_server_name": {
     "example.com": {
       "server": "example.com",
       "server_port": 443,
 
-      ... // Dial Fields
+      ... // Dial-kentät
     }
   },
   "strict_mode": false,
@@ -93,8 +93,6 @@ ShadowTLS:n tiukka tila.
 Käytettävissä vain ShadowTLS-protokollassa 3.
 
 #### wildcard_sni
-
-<Callout type="info" title="sing-box 1.12.0:sta alkaen" />
 
 ShadowTLS:n wildcard SNI -tila.
 

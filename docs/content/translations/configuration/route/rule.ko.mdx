@@ -205,7 +205,7 @@ title: 라우팅 규칙
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // 사용 중단 예정
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -241,7 +241,7 @@ title: 라우팅 규칙
 (`port` || `port_range`) &&  
 (`source_geoip` || `source_ip_cidr` || `source_ip_is_private`) &&  
 (`source_port` || `source_port_range`) &&  
-`other fields`
+`기타 필드`
 
 규칙 세트에 `invert`가 없는 단일 기본 규칙만 포함된 경우 해당 필드는 위 로직에 따라 외부 규칙에 병합된 것으로 간주됩니다. 그렇지 않으면 `other field`로 매칭됩니다. 서로 다른 규칙 세트 간에는 항상 OR 의미가 유지됩니다.
 
@@ -267,15 +267,13 @@ title: 라우팅 규칙
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0부터" />
-
 스니핑된 클라이언트 유형입니다. 자세한 내용은 [프로토콜 스니핑](/configuration/route/sniff/)을 참조하십시오.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0의 변경 사항">
 
-sing-box 1.13.0부터 새로운 `icmp` 네트워크를 통해 ICMP 에코(ping) 요청을 매칭할 수 있습니다.
+새로운 `icmp` 네트워크를 통해 ICMP 에코(ping) 요청을 매칭할 수 있습니다.
 
 이러한 트래픽은 `TUN`, `WireGuard` 및 `Tailscale` 인바운드에서 발생하며 `Direct`, `WireGuard` 및 `Tailscale` 아웃바운드로 라우팅할 수 있습니다.
 
@@ -337,8 +335,6 @@ geoip를 매칭합니다.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0부터" />
-
 비공개 IP를 매칭합니다.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip를 매칭합니다.
 IP CIDR을 매칭합니다.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0부터" />
 
 비공개 소스 IP를 매칭합니다.
 
@@ -388,8 +382,6 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 프로세스 경로를 매칭합니다.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0부터" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash 모드를 매칭합니다.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -449,8 +439,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -460,8 +448,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 네트워크가 데이터 통신량 제한 네트워크(Android)로 간주되거나 셀룰러 또는 개인용 핫스팟과 같은 고비용 네트워크(Apple 플랫폼)로 간주되는 경우 매칭합니다.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0부터" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 <Callout type="info">
 
 Linux, Windows 및 macOS에서만 지원됩니다.
@@ -485,8 +469,6 @@ Linux, Windows 및 macOS에서만 지원됩니다.
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0부터" />
-
 <Callout type="info">
 
 Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니다.
@@ -496,8 +478,6 @@ Android 및 Apple 플랫폼의 그래픽 클라이언트에서만 지원됩니�
 네트워크 인터페이스(값은 `network_type`과 동일)의 주소를 매칭합니다.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ Wi-Fi BSSID를 매칭합니다.
 자세한 내용은 [Wi-Fi 상태](/configuration/shared/wifi-state/)를 참조하십시오.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0부터" />
 
 지정한 아웃바운드의 우선 경로를 매칭합니다.
 
@@ -591,13 +569,9 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름을 매칭합�
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0부터" />
-
 [규칙 세트](/configuration/route/#rule_set)를 매칭합니다.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0부터" />
 
 <Callout type="error" title="sing-box 1.10.0에서 사용 중단됨">
 
@@ -608,8 +582,6 @@ DHCP 임대 정보에서 얻은 소스 기기의 호스트 이름을 매칭합�
 규칙 세트의 `ip_cidr`이 소스 IP와 매칭되도록 합니다.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0부터" />
 
 규칙 세트의 `ip_cidr`이 소스 IP와 매칭되도록 합니다.
 

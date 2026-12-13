@@ -31,7 +31,7 @@ title: DNS01-haasteen kentät
   "override_domain": "",
   "provider": "",
 
-  ... // Provider Fields
+  ... // Palveluntarjoajan kentät
 }
 ```
 
@@ -91,8 +91,6 @@ DNS-palveluntarjoaja. Katso palveluntarjoajakohtaiset kentät alta.
 
 ##### security_token
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 STS:n tilapäisten tunnistetietojen suojaustunnus.
 
 #### Cloudflare
@@ -107,15 +105,11 @@ STS:n tilapäisten tunnistetietojen suojaustunnus.
 
 ##### zone_token
 
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
-
 Valinnainen API-tunnus, jolla on `Zone:Read`-käyttöoikeus.
 
 Kun se on annettu, `api_token` voidaan rajata yhteen vyöhykkeeseen.
 
 #### ACME-DNS
-
-<Callout type="info" title="sing-box 1.13.0:sta alkaen" />
 
 ```json
 {

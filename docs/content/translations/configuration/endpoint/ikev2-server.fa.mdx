@@ -4,7 +4,7 @@ title: سرور IKEv2
 
 <Callout type="info" title="از sing-box 1.15.0" />
 
-endpoint از نوع `ikev2-server` یک سرور IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) است.
+نقطهٔ پایانی از نوع `ikev2-server` یک سرور IKEv2/IPsec ([RFC 7296](https://datatracker.ietf.org/doc/html/rfc7296)) است.
 
 ## ساختار [#structure]
 
@@ -13,7 +13,7 @@ endpoint از نوع `ikev2-server` یک سرور IKEv2/IPsec ([RFC 7296](https:
   "type": "ikev2-server",
   "tag": "ikev2-server",
 
-  ... // Listen Fields
+  ... // فیلدهای Listen
 
   "nat_traversal_port": 4500,
   "tcp_encapsulation": false,
@@ -51,7 +51,7 @@ endpoint از نوع `ikev2-server` یک سرور IKEv2/IPsec ([RFC 7296](https:
   "name": "",
   "mtu": 0,
 
-  ... // UDP NAT Fields
+  ... // فیلدهای UDP NAT
 }
 ```
 
@@ -245,7 +245,7 @@ Set-VpnConnectionIPsecConfiguration -ConnectionName <name> -AuthenticationTransf
 
 نیازمند دسترسی سطح بالا است و نباید با رابط‌های سیستمی موجود تداخل داشته باشد.
 
-این endpoint نشانی‌های رابط و MTU را پیکربندی می‌کند اما مسیرها یا تنظیمات DNS سیستم‌عامل را نصب نمی‌کند.
+این نقطهٔ پایانی نشانی‌های رابط و MTU را پیکربندی می‌کند اما مسیرها یا تنظیمات DNS سیستم‌عامل را نصب نمی‌کند.
 
 در صورت غیرفعال بودن، sing-box از پشتهٔ شبکهٔ داخلی استفاده می‌کند.
 

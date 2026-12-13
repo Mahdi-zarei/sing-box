@@ -27,8 +27,6 @@ title: Tailscale
 
 </Callout>
 
-<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
-
 ### Szerkezet [#structure]
 
 ```json
@@ -53,11 +51,11 @@ title: Tailscale
   "system_interface_name": "",
   "system_interface_mtu": 0,
   "udp_timeout": "5m",
-  "ssh_server": false,
+  "ssh_server": false, // vagy {}
   "taildrop_directory": "",
   "on_demand": false,
 
-  ... // Dial Fields
+  ... // Dial-mezők
 }
 ```
 
@@ -135,8 +133,6 @@ Jelzi, hogy a csomópont kilépési csomópontként hirdesse-e magát.
 
 #### advertise_tags
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 A csomóponthoz meghirdetett címkék ACL-érvényesítés céljából.
 
 Példa: `["tag:server"]`
@@ -151,31 +147,21 @@ Alapértelmezés szerint a rendszer automatikusan választ egy portot.
 
 #### relay_server_port
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 A más Tailscale csomópontoktól érkező bejövő továbbítási (relay) kapcsolatok figyelésére használt port.
 
 #### relay_server_static_endpoints
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 A továbbítószerverhez meghirdetett statikus végpontok.
 
 #### system_interface
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Rendszerszintű TUN-interfész létrehozása a Tailscale számára.
 
 #### system_interface_name
 
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
-
 Egyéni TUN-interfésznév. Alapértelmezés szerint `tailscale` (vagy macOS-en `utun`).
 
 #### system_interface_mtu
-
-<Callout type="info" title="A sing-box 1.13.0 verziója óta" />
 
 A TUN MTU felülbírálása. Alapértelmezés szerint a Tailscale saját MTU értéke.
 
@@ -243,13 +229,13 @@ Alapértelmezés szerint `Taildrop`.
 
 <Callout type="info" title="A sing-box 1.15.0 verziója óta" />
 
-Lehetővé teszi az endpoint bontását, amikor szükséges.
+Lehetővé teszi a végpont bontását, amikor szükséges.
 
 ### Dial-mezők [#dial-fields]
 
 <Callout type="info">
 
-A Tailscale endpointok Dial-mezői csak a vezérlősíkhoz (control plane) való csatlakozást szabályozzák, és nincs közük a tényleges kapcsolatokhoz.
+A Tailscale végpontok Dial-mezői csak a vezérlősíkhoz (control plane) való csatlakozást szabályozzák, és nincs közük a tényleges kapcsolatokhoz.
 
 </Callout>
 
@@ -257,4 +243,4 @@ Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).
 
 ### Interaktív hitelesítés [#interactive-authentication]
 
-Az endpoint hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Tools` > `Endpoints` menüjét.
+A végpont hitelesítéséhez és kezeléséhez használja a sing-box vezérlőpult vagy bármely grafikus sing-box kliens `Eszközök` > `Végpontok` menüjét.

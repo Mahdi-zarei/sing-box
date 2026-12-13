@@ -35,10 +35,10 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 
 ```json
 {
-  "action": "route", // default
+  "action": "route", // ಡೀಫಾಲ್ಟ್
   "outbound": "",
  
-  ... // route-options Fields
+  ... // route-options ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -56,8 +56,6 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
 
 ### bypass
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 `auto_redirect` ಸಕ್ರಿಯಗೊಳಿಸಿದ Linux ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -69,7 +67,7 @@ title: ನಿಯಮ ಕ್ರಿಯೆ
   "action": "bypass",
   "outbound": "",
 
-  ... // route-options Fields
+  ... // route-options ಕ್ಷೇತ್ರಗಳು
 }
 ```
 
@@ -91,14 +89,14 @@ auto-redirect ಅಲ್ಲದ ಸಂಪರ್ಕಗಳು ಮತ್ತು ಈಗ
 
 <Callout type="info" title="sing-box 1.13.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
-sing-box 1.13.0 ರಿಂದ, ನೀವು `reject` ಕ್ರಿಯೆಯನ್ನು ಬಳಸಿ ICMP echo (ping) ವಿನಂತಿಗಳನ್ನು ತಿರಸ್ಕರಿಸಬಹುದು (ಅಥವಾ ನೇರವಾಗಿ ಉತ್ತರಿಸಬಹುದು).
+ನೀವು `reject` ಕ್ರಿಯೆಯನ್ನು ಬಳಸಿ ICMP echo (ping) ವಿನಂತಿಗಳನ್ನು ತಿರಸ್ಕರಿಸಬಹುದು (ಅಥವಾ ನೇರವಾಗಿ ಉತ್ತರಿಸಬಹುದು).
 
 </Callout>
 
 ```json
 {
   "action": "reject",
-  "method": "default", // default
+  "method": "default", // ಡೀಫಾಲ್ಟ್
   "no_drop": false
 }
 ```
@@ -214,8 +212,6 @@ UDP ಸಂಪರ್ಕಗಳಿಗಾಗಿ ಟೈಮ್‌ಔಟ್.
 
 #### tls_fragment
 
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
-
 ಫೈರ್‌ವಾಲ್‌ಗಳನ್ನು ಬೈಪಾಸ್ ಮಾಡಲು TLS ಹ್ಯಾಂಡ್‌ಶೇಕ್‌ಗಳನ್ನು ವಿಭಜಿಸಿ (fragment).
 
 ಈ ವೈಶಿಷ್ಟ್ಯವು **ಸರಳಪಠ್ಯ ಪ್ಯಾಕೆಟ್ ಹೊಂದಾಣಿಕೆ** ಆಧಾರಿತ ಸರಳ ಫೈರ್‌ವಾಲ್‌ಗಳನ್ನು ತಪ್ಪಿಸಲು ಉದ್ದೇಶಿಸಲಾಗಿದೆ, ಮತ್ತು ನಿಜವಾದ ಸೆನ್ಸಾರ್‌ಶಿಪ್ ತಪ್ಪಿಸಲು ಬಳಸಬಾರದು.
@@ -228,15 +224,11 @@ Linux, Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳು, (ನಿರ್�
 
 #### tls_fragment_fallback_delay
 
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
-
 TLS ವಿಭಜನೆಯು ಕಾಯುವ ಸಮಯವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಧರಿಸಲು ಸಾಧ್ಯವಾಗದಿದ್ದಾಗ ಬಳಸುವ ಫಾಲ್‌ಬ್ಯಾಕ್ ಮೌಲ್ಯ.
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ `500ms` ಬಳಸಲಾಗುತ್ತದೆ.
 
 #### tls_record_fragment
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 ಫೈರ್‌ವಾಲ್‌ಗಳನ್ನು ಬೈಪಾಸ್ ಮಾಡಲು TLS ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಅನ್ನು ಬಹು TLS ದಾಖಲೆಗಳಾಗಿ ವಿಭಜಿಸಿ.
 
@@ -315,8 +307,6 @@ DNS ರೆಸಲ್ಯೂಶನ್ ತಂತ್ರ, ಲಭ್ಯವಿರುವ 
 
 #### disable_cache
 
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
-
 ಈ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಕ್ಯಾಶ್ ಮತ್ತು ಕ್ಯಾಶ್ ಉಳಿಸುವಿಕೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 #### disable_optimistic_cache
@@ -326,8 +316,6 @@ DNS ರೆಸಲ್ಯೂಶನ್ ತಂತ್ರ, ಲಭ್ಯವಿರುವ 
 ಈ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಆಶಾವಾದಿ (optimistic) DNS ಕ್ಯಾಶಿಂಗ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.
 
 #### rewrite_ttl
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 DNS ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ TTL ಅನ್ನು ಪುನಃ ಬರೆಯಿರಿ.
 
@@ -340,8 +328,6 @@ DNS ಪ್ರತಿಕ್ರಿಯೆಗಳಲ್ಲಿ TTL ಅನ್ನು ಪ�
 `dns.timeout` ಅನ್ನು ಓವರ್‌ರೈಡ್ ಮಾಡುತ್ತದೆ.
 
 #### client_subnet
-
-<Callout type="info" title="sing-box 1.12.0 ರಿಂದ" />
 
 ಡೀಫಾಲ್ಟ್ ಆಗಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ IP ಪೂರ್ವಪ್ರತ್ಯಯದೊಂದಿಗೆ `edns0-subnet` OPT ಹೆಚ್ಚುವರಿ ದಾಖಲೆಯನ್ನು ಸೇರಿಸಿ.
 

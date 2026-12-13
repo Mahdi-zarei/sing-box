@@ -55,13 +55,13 @@ sing-box ورودی TUN مربوط به clash-premium (تبدیل L3 به L4) ر
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[رابط TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. مسیر .-> tun
+    linux -. iproute2 مسیر/قاعده .-> tun
     tun --> stack[پشتهٔ TCP/IP در sing-tun]
     assemble([سرهم‌سازی L3 به L4])
     stack --> assemble
     assemble --> conn[اتصال‌های TCP و UDP]
-    conn --> router[sing-box Router]
+    conn --> router[مسیریاب sing-box]
     router --> direct[خروجی مستقیم]
     router --> proxy[خروجی‌های پراکسی]
     router -- ربودن DNS --> dns_out[خروجی DNS]
@@ -103,7 +103,7 @@ sing-box ورودی TUN مربوط به clash-premium (تبدیل L3 به L4) ر
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // در لینوکس
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ sing-box ورودی TUN مربوط به clash-premium (تبدیل L3 به L4) ر
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // در لینوکس
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ sing-box ورودی TUN مربوط به clash-premium (تبدیل L3 به L4) ر
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // در لینوکس
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ sing-box ورودی TUN مربوط به clash-premium (تبدیل L3 به L4) ر
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // هر نشانی IP کلاینت در چین
       }
     ]
   },

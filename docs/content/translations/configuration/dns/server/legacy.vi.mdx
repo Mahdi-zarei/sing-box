@@ -73,12 +73,12 @@ Transport RCode thường được dùng để chặn truy vấn. Sử dụng c�
 
 | RCode             | Mô tả           |
 |-------------------|-----------------------|
-| `success`         | `No error`            |
-| `format_error`    | `Format error`        |
-| `server_failure`  | `Server failure`      |
-| `name_error`      | `Non-existent domain` |
-| `not_implemented` | `Not implemented`     |
-| `refused`         | `Query refused`       |
+| `success`         | `Không có lỗi`            |
+| `format_error`    | `Lỗi định dạng`        |
+| `server_failure`  | `Lỗi máy chủ`      |
+| `name_error`      | `Tên miền không tồn tại` |
+| `not_implemented` | `Chưa triển khai`     |
+| `refused`         | `Truy vấn bị từ chối`       |
 
 #### address_resolver
 
@@ -109,8 +109,6 @@ Tag của outbound dùng để kết nối đến máy chủ DNS.
 Outbound mặc định sẽ được sử dụng nếu để trống.
 
 #### client_subnet
-
-<Callout type="info" title="Kể từ sing-box 1.9.0" />
 
 Mặc định thêm một bản ghi bổ sung OPT `edns0-subnet` với tiền tố IP được chỉ định vào mọi truy vấn.
 

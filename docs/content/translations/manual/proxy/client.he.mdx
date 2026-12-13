@@ -55,13 +55,13 @@ Proxy מערכתי, הפניה באמצעות חומת אש וממשק וירט�
     packet --> windows[Windows / macOS]
     packet --> linux[Linux]
     tun[ממשק TUN]
-    windows -. route .-> tun
-    linux -. iproute2 route/rule .-> tun
+    windows -. נתיב .-> tun
+    linux -. iproute2 נתיב/כלל .-> tun
     tun --> stack[מחסנית TCP/IP של sing-tun]
     assemble([הרכבה מ-L3 ל-L4])
     stack --> assemble
     assemble --> conn[חיבורי TCP ו-UDP]
-    conn --> router[sing-box Router]
+    conn --> router[נתב sing-box]
     router --> direct[Outbound ישיר]
     router --> proxy[Outbounds של Proxy]
     router -- חטיפת DNS --> dns_out[Outbound של DNS]
@@ -103,7 +103,7 @@ Proxy מערכתי, הפניה באמצעות חומת אש וממשק וירט�
       "type": "tun",
       "address": ["172.19.0.1/30"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // ב־Linux
       "strict_route": true
     }
   ],
@@ -158,7 +158,7 @@ Proxy מערכתי, הפניה באמצעות חומת אש וממשק וירט�
       "type": "tun",
       "address": ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // ב־Linux
       "strict_route": true
     }
   ],
@@ -229,7 +229,7 @@ Proxy מערכתי, הפניה באמצעות חומת אש וממשק וירט�
       "type": "tun",
       "address": ["172.19.0.1/30","fdfe:dcba:9876::1/126"],
       "auto_route": true,
-      // "auto_redirect": true, // On linux
+      // "auto_redirect": true, // ב־Linux
       "strict_route": true
     }
   ],
@@ -378,7 +378,7 @@ Proxy מערכתי, הפניה באמצעות חומת אש וממשק וירט�
           }
         ],
         "server": "google",
-        "client_subnet": "114.114.114.114/24" // Any China client IP address
+        "client_subnet": "114.114.114.114/24" // כתובת IP כלשהי של לקוח בסין
       }
     ]
   },

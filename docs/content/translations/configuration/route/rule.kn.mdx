@@ -205,7 +205,7 @@ title: ರೂಟ್ ನಿಯಮ
           "geoip-cn",
           "geosite-cn"
         ],
-        // deprecated
+        // ಬಳಕೆಯಲ್ಲಿಲ್ಲ
         "rule_set_ipcidr_match_source": false,
         "rule_set_ip_cidr_match_source": false,
         "invert": false,
@@ -267,15 +267,13 @@ title: ರೂಟ್ ನಿಯಮ
 
 #### client
 
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
-
 ಸ್ನಿಫ್ ಮಾಡಲಾದ ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ, ವಿವರಗಳಿಗಾಗಿ [ಪ್ರೋಟೋಕಾಲ್ ಸ್ನಿಫ್](/configuration/route/sniff/) ನೋಡಿ.
 
 #### network
 
 <Callout type="info" title="sing-box 1.13.0 ನಲ್ಲಿ ಬದಲಾವಣೆಗಳು">
 
-sing-box 1.13.0 ರಿಂದ, ನೀವು ಹೊಸ `icmp` ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ICMP echo (ping) ವಿನಂತಿಗಳನ್ನು ಹೊಂದಿಸಬಹುದು.
+ನೀವು ಹೊಸ `icmp` ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ICMP echo (ping) ವಿನಂತಿಗಳನ್ನು ಹೊಂದಿಸಬಹುದು.
 
 ಅಂತಹ ಟ್ರಾಫಿಕ್ `TUN`, `WireGuard` ಮತ್ತು `Tailscale` ಇನ್‌ಬೌಂಡ್‌ಗಳಿಂದ ಹುಟ್ಟುತ್ತದೆ ಮತ್ತು `Direct`, `WireGuard` ಹಾಗೂ `Tailscale` ಔಟ್‌ಬೌಂಡ್‌ಗಳಿಗೆ ರೂಟ್ ಮಾಡಬಹುದು.
 
@@ -337,8 +335,6 @@ geoip ಹೊಂದಿಸಿ.
 
 #### ip_is_private
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 ಸಾರ್ವಜನಿಕವಲ್ಲದ IP ಹೊಂದಿಸಿ.
 
 #### ip_cidr
@@ -346,8 +342,6 @@ geoip ಹೊಂದಿಸಿ.
 IP CIDR ಹೊಂದಿಸಿ.
 
 #### source_ip_is_private
-
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
 
 ಸಾರ್ವಜನಿಕವಲ್ಲದ ಮೂಲ IP ಹೊಂದಿಸಿ.
 
@@ -388,8 +382,6 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
 ಪ್ರಕ್ರಿಯೆಯ ಮಾರ್ಗ ಹೊಂದಿಸಿ.
 
 #### process_path_regex
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -435,8 +427,6 @@ Clash ಮೋಡ್ ಹೊಂದಿಸಿ.
 
 #### network_type
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -449,8 +439,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 
 #### network_is_expensive
 
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -460,8 +448,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಮೀಟರ್ ಮಾಡಲಾಗಿದೆ ಎಂದು ಪರಿಗಣಿಸಿದರೆ (Android ನಲ್ಲಿ) ಅಥವಾ ದುಬಾರಿ ಎಂದು ಪರಿಗಣಿಸಿದರೆ, ಉದಾಹರಣೆಗೆ Cellular ಅಥವಾ Personal Hotspot (Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿ) ಹೊಂದಿಸಿ.
 
 #### network_is_constrained
-
-<Callout type="info" title="sing-box 1.11.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -473,8 +459,6 @@ Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರ�
 
 #### interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -485,8 +469,6 @@ Linux, Windows ಮತ್ತು macOS ನಲ್ಲಿ ಮಾತ್ರ ಬೆಂ�
 
 #### network_interface_address
 
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
-
 <Callout type="info">
 
 Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳಲ್ಲಿನ ಗ್ರಾಫಿಕಲ್ ಕ್ಲೈಂಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಬೆಂಬಲಿತವಾಗಿದೆ.
@@ -496,8 +478,6 @@ Android ಮತ್ತು Apple ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳ�
 ನೆಟ್‌ವರ್ಕ್ ಇಂಟರ್‌ಫೇಸ್ (`network_type` ನಂತೆಯೇ ಮೌಲ್ಯಗಳು) ವಿಳಾಸವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.
 
 #### default_interface_address
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 <Callout type="info">
 
@@ -520,8 +500,6 @@ WiFi BSSID ಹೊಂದಿಸಿ.
 ವಿವರಗಳಿಗಾಗಿ [Wi-Fi ಸ್ಥಿತಿ](/configuration/shared/wifi-state/) ನೋಡಿ.
 
 #### preferred_by
-
-<Callout type="info" title="sing-box 1.13.0 ರಿಂದ" />
 
 ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ಔಟ್‌ಬೌಂಡ್‌ಗಳ ಆದ್ಯತೆಯ ರೂಟ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ.
 
@@ -591,13 +569,9 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 
 #### rule_set
 
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
-
 [ನಿಯಮ ಸೆಟ್](/configuration/route/#rule_set) ಹೊಂದಿಸಿ.
 
 #### rule_set_ipcidr_match_source
-
-<Callout type="info" title="sing-box 1.8.0 ರಿಂದ" />
 
 <Callout type="error" title="sing-box 1.10.0 ನಲ್ಲಿ ಅಸಮ್ಮತಗೊಳಿಸಲಾಗಿದೆ">
 
@@ -608,8 +582,6 @@ DHCP ಲೀಸ್‌ಗಳಿಂದ ಮೂಲ ಸಾಧನದ ಹೋಸ್ಟ್
 ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ `ip_cidr` ಮೂಲ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡಿ.
 
 #### rule_set_ip_cidr_match_source
-
-<Callout type="info" title="sing-box 1.10.0 ರಿಂದ" />
 
 ನಿಯಮ ಸೆಟ್‌ಗಳಲ್ಲಿನ `ip_cidr` ಮೂಲ IP ಗೆ ಹೊಂದಿಕೆಯಾಗುವಂತೆ ಮಾಡಿ.
 

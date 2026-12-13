@@ -2,7 +2,11 @@
 title: OCM
 ---
 
-<Callout type="info" title="sing-box 1.13.0以降" />
+<Callout type="error" title="sing-box 1.14.10で削除">
+
+OCMサービスはsing-box 1.14.10で削除されました。この用法には価値がないため、代わりにADEを使用してください。このサービスは長期間正常に動作しておらず、リスクを伴います。
+
+</Callout>
 
 OCM（OpenAI Codex Multiplexer）サービスは、カスタムトークンを使用してローカルのOpenAI Codexサブスクリプションにリモートからアクセスできるようにする多重化サービスです。
 
@@ -14,7 +18,7 @@ OCM（OpenAI Codex Multiplexer）サービスは、カスタムトークンを�
 {
   "type": "ocm",
 
-  ... // Listen Fields
+  ... // リッスンフィールド
 
   "credential_path": "",
   "usages_path": "",
@@ -111,7 +115,7 @@ TLS設定。[TLS](/configuration/shared/tls/#インバウンド)を参照して�
 `~/.codex/config.toml`に次を追加します:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # デフォルトのプロファイルに設定
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -120,7 +124,7 @@ supports_websockets = true
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # 最新モデルがまだ一般公開されていない場合
 # model_reasoning_effort = "xhigh"
 ```
 
@@ -162,7 +166,7 @@ codex --profile ocm
 `~/.codex/config.toml`に次を追加します:
 
 ```toml
-# profile = "ocm"                # set as default profile
+# profile = "ocm"                # デフォルトのプロファイルに設定
 
 [model_providers.ocm]
 name = "OCM Proxy"
@@ -172,7 +176,7 @@ experimental_bearer_token = "sk-ocm-hello-world"
 
 [profiles.ocm]
 model_provider = "ocm"
-# model = "gpt-5.4"              # if the latest model is not yet publicly released
+# model = "gpt-5.4"              # 最新モデルがまだ一般公開されていない場合
 # model_reasoning_effort = "xhigh"
 ```
 
