@@ -1,0 +1,160 @@
+---
+title: Hysteria
+---
+
+<Callout type="info" title="Zmeny v sing-box 1.12.0">
+
+- ➕ [server_ports](#server_ports)
+- ➕ [hop_interval](#hop_interval)
+
+</Callout>
+
+### Štruktúra [#structure]
+
+```json
+{
+  "type": "hysteria",
+  "tag": "hysteria-out",
+  
+  "server": "127.0.0.1",
+  "server_port": 1080,
+  "server_ports": [
+    "2080:3000"
+  ],
+  "hop_interval": "",
+  "up": "100 Mbps",
+  "up_mbps": 100,
+  "down": "100 Mbps",
+  "down_mbps": 100,
+  "obfs": "fuck me till the daylight",
+  "auth": "",
+  "auth_str": "password",
+  "network": "",
+  "tls": {},
+
+  ... // QUIC Fields
+
+  ... // Dial Fields
+
+  // Deprecated
+
+  "recv_window_conn": 0,
+  "recv_window": 0,
+  "disable_mtu_discovery": false
+}
+```
+
+### Polia [#fields]
+
+#### server
+
+**Povinné**
+
+Adresa servera.
+
+#### server_port
+
+**Povinné**
+
+Port servera.
+
+#### server_ports
+
+<Callout type="info" title="Od sing-box 1.12.0" />
+
+Koliduje s
+
+Interval preskakovania portov. `server_port`.
+
+#### hop_interval
+
+<Callout type="info" title="Od sing-box 1.12.0" />
+
+Predvolene sa používa `30s`.
+
+
+
+#### up, down
+
+**Povinné**
+
+Formát: `[Integer] [Unit]` napr. `100 Mbps, 640 KBps, 2 Gbps`
+
+Podporované jednotky (rozlišujú sa veľké a malé písmená, b = bity, B = bajty, 8b=1B):
+
+    bps (bits per second)
+    Bps (bytes per second)
+    Kbps (kilobits per second)
+    KBps (kilobytes per second)
+    Mbps (megabits per second)
+    MBps (megabytes per second)
+    Gbps (gigabits per second)
+    GBps (gigabytes per second)
+    Tbps (terabits per second)
+    TBps (terabytes per second)
+
+#### up_mbps, down_mbps
+
+**Povinné**
+
+`up, down` v Mbps.
+
+#### obfs
+
+Heslo na obfuskáciu.
+
+#### auth
+
+Overovacie heslo v base64.
+
+#### auth_str
+
+Overovacie heslo.
+
+#### network
+
+Zapnutá sieť
+
+Jedna z hodnôt `tcp` `udp`.
+
+Predvolene sú zapnuté obe.
+
+#### tls
+
+**Povinné**
+
+Konfigurácia TLS, pozrite [TLS](/configuration/shared/tls/#outbound).
+
+### Polia QUIC [#quic-fields]
+
+Podrobnosti sú uvedené v časti [Polia QUIC](/configuration/shared/quic/).
+
+### Polia vytáčania [#dial-fields]
+
+Podrobnosti sú uvedené v časti [Polia vytáčania](/configuration/shared/dial/).
+
+### Namiesto toho použite pole QUIC [#deprecated-fields]
+
+#### recv_window_conn
+
+<Callout type="error" title="Zastarané v sing-box 1.14.0">
+
+. `stream_receive_window`Zoznam rozsahov portov servera.
+
+</Callout>
+
+#### recv_window
+
+<Callout type="error" title="Zastarané v sing-box 1.14.0">
+
+. `connection_receive_window`Zoznam rozsahov portov servera.
+
+</Callout>
+
+#### disable_mtu_discovery
+
+<Callout type="error" title="Zastarané v sing-box 1.14.0">
+
+. `disable_path_mtu_discovery`Zoznam rozsahov portov servera.
+
+</Callout>

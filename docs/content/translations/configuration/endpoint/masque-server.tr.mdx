@@ -1,0 +1,128 @@
+---
+title: MASQUE sunucusu
+---
+
+<Callout type="info" title="sing-box 1.15.0 sürümünden itibaren" />
+
+`masque-server` endpoint’i, HTTP üzerinden IP proxy’leme ([RFC 9484](https://datatracker.ietf.org/doc/html/rfc9484), CONNECT-IP) sunucusudur.
+
+## Yapı [#structure]
+
+```json
+{
+  "type": "masque-server",
+  "tag": "masque-server",
+
+  ... // Listen Fields
+
+  "version": [],
+  "users": [
+    {
+      "username": "",
+      "password": ""
+    }
+  ],
+  "tls": {},
+  "path": "",
+  "address": [],
+  "advertise_routes": [],
+  "system": false,
+  "name": "",
+  "mtu": 1280,
+
+  ... // HTTP2 Fields / QUIC Fields
+  ... // UDP NAT Fields
+}
+```
+
+<Callout type="info">
+
+İçerik yalnızca tek bir öğeden oluşuyorsa JSON dizisi [] işaretini kullanmayabilirsiniz
+
+</Callout>
+
+## Listen alanları [#listen-fields]
+
+Ayrıntılar için [Listen alanları](/configuration/shared/listen/) bölümüne bakın. `udp_timeout`, aşağıdaki [UDP NAT alanlarının](#udp-nat-fields) bir parçasıdır.
+
+## Alanlar [#fields]
+
+### version
+
+Sunulacak HTTP sürümlerinin listesi.
+
+Kullanılabilir değerler: `1`, `2`, `3`.
+
+Varsayılan olarak tüm sürümler kullanılır.
+
+`3` için TLS gerekir.
+
+### users
+
+`Authorization` başlığıyla doğrulanan HTTP kullanıcıları.
+
+Boş bırakılırsa kimlik doğrulaması gerekmez.
+
+### tls
+
+TLS yapılandırması, bkz. [TLS](/configuration/shared/tls/#inbound).
+
+IP proxy’leme TLS veya QUIC üzerinden çalıştırılmalıdır. Yalnızca sunucu TLS’i sonlandıran bir HTTP aracısının arkasındaysa devre dışı bırakın.
+
+### path
+
+IP proxy’leme kaynağının URI şablonu yolu; `target` ve `ipproto` değişkenlerini içerebilir.
+
+Varsayılan olarak `/.well-known/masque/ip/{target}/{ipproto}/` kullanılır.
+
+### address
+
+**Zorunlu**
+
+Tünel ağının IP öneklerinin listesi; her IP sürümü için en fazla bir tane.
+
+Önekin adresini sunucunun kendisi kullanır, önekteki diğer adresler istemcilere atanır.
+
+### advertise_routes
+
+Tünel ağına ek olarak istemcilere duyurulacak IP öneklerinin listesi.
+
+İstemcilerden diğer hedeflere giden trafik reddedilir.
+
+Varsayılan olarak tüm adresler duyurulur.
+
+### system
+
+Sistem arayüzünü kullanır.
+
+Ayrıcalık gerektirir ve mevcut sistem arayüzleriyle çakışmamalıdır.
+
+Devre dışı bırakılırsa sing-box dahili ağ yığınını kullanır.
+
+### name
+
+Sistem arayüzü için özel arayüz adı.
+
+Varsayılan olarak otomatik oluşturulan bir `masque` arayüz adı kullanılır.
+
+### mtu
+
+Tünel MTU değeri.
+
+Varsayılan olarak `1280` kullanılır.
+
+## HTTP2 alanları [#http2-fields]
+
+`version`, `2` değerini içerdiğinde.
+
+Ayrıntılar için [HTTP2 alanları](/configuration/shared/http2/) bölümüne bakın.
+
+## QUIC alanları [#quic-fields]
+
+`version`, `3` değerini içerdiğinde (varsayılan) [HTTP2 alanları](#http2-fields) yerine QUIC alanları kullanılır.
+
+Ayrıntılar için [QUIC alanları](/configuration/shared/quic/) bölümüne bakın.
+
+## UDP NAT alanları [#udp-nat-fields]
+
+Ayrıntılar için [UDP NAT alanları](/configuration/shared/udp-nat/) bölümüne bakın.

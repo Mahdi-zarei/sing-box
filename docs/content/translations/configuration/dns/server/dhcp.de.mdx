@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Seit sing-box 1.12.0" />
+
+### Struktur [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Felder [#fields]
+
+#### interface
+
+Name der Schnittstelle, auf der gelauscht wird. 
+
+Wenn weggelassen, wird die Standardschnittstelle verwendet.
+
+### Dial-Felder [#dial-fields]
+
+Details findest du unter [Dial-Felder](/configuration/shared/dial/). 

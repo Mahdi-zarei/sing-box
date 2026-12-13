@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Începând cu sing-box 1.12.0" />
+
+### Structură
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Câmpuri
+
+#### interface
+
+Numele interfeței pe care se ascultă. 
+
+Dacă este omis, se folosește interfața implicită.
+
+### Câmpuri de conectare
+
+Consultați [Câmpuri de conectare](/configuration/shared/dial/) pentru detalii. 

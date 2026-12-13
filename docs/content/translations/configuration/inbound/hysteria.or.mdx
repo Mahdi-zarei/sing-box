@@ -1,0 +1,130 @@
+---
+title: Hysteria
+---
+
+### ଗଠନ
+
+```json
+{
+  "type": "hysteria",
+  "tag": "hysteria-in",
+  
+  ... // Listen Fields
+
+  "up": "100 Mbps",
+  "up_mbps": 100,
+  "down": "100 Mbps",
+  "down_mbps": 100,
+  "obfs": "fuck me till the daylight",
+
+  "users": [
+    {
+      "name": "sekai",
+      "auth": "",
+      "auth_str": "password"
+    }
+  ],
+  
+  "tls": {},
+
+  ... // QUIC Fields
+
+  // Deprecated
+
+  "recv_window_conn": 0,
+  "recv_window_client": 0,
+  "max_conn_client": 0,
+  "disable_mtu_discovery": false
+}
+```
+
+### ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ
+
+ବିବରଣୀ ପାଇଁ [ଶୁଣିବା ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/listen/) ଦେଖନ୍ତୁ।
+
+### ଫିଲ୍ଡଗୁଡ଼ିକ
+
+#### up, down
+
+**ଆବଶ୍ୟକ**
+
+ଫର୍ମାଟ୍: `[Integer] [Unit]` ଯେପରିକି `100 Mbps, 640 KBps, 2 Gbps`
+
+ସମର୍ଥିତ ଏକକ (କେସ୍ ସମ୍ବେଦନଶୀଳ, b = ବିଟ୍, B = ବାଇଟ୍, 8b=1B):
+
+    bps (bits per second)
+    Bps (bytes per second)
+    Kbps (kilobits per second)
+    KBps (kilobytes per second)
+    Mbps (megabits per second)
+    MBps (megabytes per second)
+    Gbps (gigabits per second)
+    GBps (gigabytes per second)
+    Tbps (terabits per second)
+    TBps (terabytes per second)
+
+#### up_mbps, down_mbps
+
+**ଆବଶ୍ୟକ**
+
+Mbps ରେ `up, down`।
+
+#### obfs
+
+ଅବଫସ୍କେଟେଡ୍ ପାସୱାର୍ଡ।
+
+#### users
+
+Hysteria ବ୍ୟବହାରକାରୀ
+
+#### users.auth
+
+base64 ରେ ପ୍ରମାଣୀକରଣ ପାସୱାର୍ଡ।
+
+#### users.auth_str
+
+ପ୍ରମାଣୀକରଣ ପାସୱାର୍ଡ।
+
+#### tls
+
+**ଆବଶ୍ୟକ**
+
+TLS କନଫିଗରେସନ୍, [TLS](/configuration/shared/tls/#ଇନବାଉଣ୍ଡ) ଦେଖନ୍ତୁ।
+
+### QUIC ଫିଲ୍ଡଗୁଡ଼ିକ
+
+ବିବରଣୀ ପାଇଁ [QUIC ଫିଲ୍ଡଗୁଡ଼ିକ](/configuration/shared/quic/) ଦେଖନ୍ତୁ।
+
+### ଅପ୍ରଚଳିତ ଫିଲ୍ଡଗୁଡ଼ିକ
+
+#### recv_window_conn
+
+<Callout type="error" title="sing-box 1.14.0 ରେ ଅପ୍ରଚଳିତ">
+
+ଏହା ବଦଳରେ QUIC ଫିଲ୍ଡ `stream_receive_window` ବ୍ୟବହାର କରନ୍ତୁ।
+
+</Callout>
+
+#### recv_window_client
+
+<Callout type="error" title="sing-box 1.14.0 ରେ ଅପ୍ରଚଳିତ">
+
+ଏହା ବଦଳରେ QUIC ଫିଲ୍ଡ `connection_receive_window` ବ୍ୟବହାର କରନ୍ତୁ।
+
+</Callout>
+
+#### max_conn_client
+
+<Callout type="error" title="sing-box 1.14.0 ରେ ଅପ୍ରଚଳିତ">
+
+ଏହା ବଦଳରେ QUIC ଫିଲ୍ଡ `max_concurrent_streams` ବ୍ୟବହାର କରନ୍ତୁ।
+
+</Callout>
+
+#### disable_mtu_discovery
+
+<Callout type="error" title="sing-box 1.14.0 ରେ ଅପ୍ରଚଳିତ">
+
+ଏହା ବଦଳରେ QUIC ଫିଲ୍ଡ `disable_path_mtu_discovery` ବ୍ୟବହାର କରନ୍ତୁ।
+
+</Callout>

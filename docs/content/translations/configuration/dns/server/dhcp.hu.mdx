@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="A sing-box 1.12.0 verziója óta" />
+
+### Szerkezet [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Mezők [#fields]
+
+#### interface
+
+A figyeléshez használt interfész neve.
+
+Ha nincs megadva, az alapértelmezett interfész lesz használva.
+
+### Dial-mezők [#dial-fields]
+
+Részletekért lásd: [Dial-mezők](/configuration/shared/dial/).

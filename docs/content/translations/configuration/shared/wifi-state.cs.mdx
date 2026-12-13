@@ -1,0 +1,41 @@
+---
+title: Stav Wi-Fi
+---
+
+<Callout type="info" title="Změny v sing-box 1.13.0">
+
+➕ Podpora Linuxu  
+➕ Podpora Windows
+
+</Callout>
+
+sing-box může sledovat stav Wi-Fi a umožnit tak pravidla směrování založená na `wifi_ssid` a `wifi_bssid`.
+
+### Podpora platforem [#platform-support]
+
+| Platforma | Podpora | Poznámky |
+|---|---|---|
+| Android | ✅ | V grafickém klientovi |
+| Platformy Apple | ✅ | V grafických klientech |
+| Linux | ✅ | Vyžaduje podporovaného démona |
+| Windows | ✅ | WLAN API |
+| Ostatní | ❌ | |
+
+### Linux
+
+<Callout type="info" title="Od sing-box 1.13.0" />
+
+Podporovány jsou následující backendy, které se automaticky detekují v pořadí podle priority:
+
+| Backend | Rozhraní |
+|---|---|
+| NetworkManager | D-Bus |
+| IWD | D-Bus |
+| wpa_supplicant | Unix socket |
+| ConnMan | D-Bus |
+
+### Windows
+
+<Callout type="info" title="Od sing-box 1.13.0" />
+
+Používá Windows WLAN API.

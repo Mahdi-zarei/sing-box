@@ -1,0 +1,42 @@
+---
+title: Resolved
+---
+
+<Callout type="info" title="Începând cu sing-box 1.12.0" />
+
+Serviciul Resolved este un serviciu DBUS systemd-resolved simulat pentru a primi setări DNS de la alte programe
+(de ex. NetworkManager) și a oferi rezolvare DNS.
+
+Consultați și: [Server DNS Resolved](/configuration/dns/server/resolved/)
+
+### Structură [#structure]
+
+```json
+{
+  "type": "resolved",
+  
+  ... // Listen Fields
+}
+```
+
+### Câmpuri de ascultare [#listen-fields]
+
+Consultați [Câmpuri de ascultare](/configuration/shared/listen/) pentru detalii.
+
+### Câmpuri [#fields]
+
+#### listen
+
+**Obligatoriu**
+
+Adresa de ascultare.
+
+Implicit se utilizează `127.0.0.53`.
+
+#### listen_port
+
+**Obligatoriu**
+
+Portul de ascultare.
+
+Implicit se utilizează `53`.

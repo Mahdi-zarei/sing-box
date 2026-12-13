@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Od sing-box 1.12.0" />
+
+### Struktura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Pola [#fields]
+
+#### interface
+
+Nazwa interfejsu, na którym ma odbywać się nasłuchiwanie.
+
+Jeśli zostanie pominięta, używany jest domyślny interfejs.
+
+### Pola wybierania [#dial-fields]
+
+Szczegóły znajdziesz w [Polach wybierania](/configuration/shared/dial/).

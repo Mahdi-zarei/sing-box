@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Από το sing-box 1.12.0" />
+
+### Δομή [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Πεδία [#fields]
+
+#### interface
+
+Όνομα της διεπαφής στην οποία γίνεται ακρόαση.
+
+Αν παραλειφθεί, χρησιμοποιείται η προεπιλεγμένη διεπαφή.
+
+### Πεδία Dial [#dial-fields]
+
+Για λεπτομέρειες, ανατρέξτε στα [Πεδία Dial](/configuration/shared/dial/).

@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Desde o sing-box 1.12.0" />
+
+### Estrutura
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Campos de discagem
+      }
+    ]
+  }
+}
+```
+
+### Campos
+
+#### interface
+
+Nome da interface na qual escutar.
+
+Se omitido, a interface padrão é usada.
+
+### Campos de discagem
+
+Consulte [Campos de discagem](/configuration/shared/dial/) para mais detalhes.

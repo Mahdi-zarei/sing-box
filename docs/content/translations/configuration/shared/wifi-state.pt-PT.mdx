@@ -1,0 +1,41 @@
+---
+title: Estado da rede Wi-Fi
+---
+
+<Callout type="info" title="Alterações no sing-box 1.13.0">
+
+➕ Suporte para Linux  
+➕ Suporte para Windows
+
+</Callout>
+
+O sing-box pode monitorizar o estado da rede Wi-Fi para permitir regras de encaminhamento baseadas em `wifi_ssid` e `wifi_bssid`.
+
+### Suporte de plataformas
+
+| Plataforma      | Suporte          | Notas                    |
+|-----------------|------------------|--------------------------|
+| Android         | ✅ | No cliente gráfico       |
+| Plataformas Apple | ✅ | Nos clientes gráficos    |
+| Linux           | ✅ | Requer um daemon suportado |
+| Windows         | ✅ | WLAN API                 |
+| Outras          | ❌ |                          |
+
+### Linux
+
+<Callout type="info" title="Desde o sing-box 1.13.0" />
+
+São suportados os seguintes backends, que são detetados automaticamente por ordem de prioridade:
+
+| Backend          | Interface   |
+|------------------|-------------|
+| NetworkManager   | D-Bus       |
+| IWD              | D-Bus       |
+| wpa_supplicant   | Unix socket |
+| ConnMan          | D-Bus       |
+
+### Windows
+
+<Callout type="info" title="Desde o sing-box 1.13.0" />
+
+Utiliza a API WLAN do Windows.

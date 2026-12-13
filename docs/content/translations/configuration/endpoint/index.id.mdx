@@ -1,0 +1,38 @@
+---
+title: Endpoint
+---
+
+<Callout type="info" title="Sejak sing-box 1.11.0" />
+
+Endpoint adalah protokol yang memiliki perilaku inbound dan outbound.
+
+### Struktur [#structure]
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "",
+      "tag": ""
+    }
+  ]
+}
+```
+
+### Field [#fields]
+
+| Jenis            | Format                                                        |
+|------------------|---------------------------------------------------------------|
+| `wireguard`      | [WireGuard](/configuration/endpoint/wireguard/)               |
+| `tailscale`      | [Tailscale](/configuration/endpoint/tailscale/)               |
+| `openconnect`    | [Klien OpenConnect](/configuration/endpoint/openconnect/)     |
+| `openvpn-client` | [Klien OpenVPN](/configuration/endpoint/openvpn-client/)      |
+| `openvpn-server` | [Server OpenVPN](/configuration/endpoint/openvpn-server/)     |
+| `ikev2-client`   | [Klien IKEv2](/configuration/endpoint/ikev2-client/)          |
+| `ikev2-server`   | [Server IKEv2](/configuration/endpoint/ikev2-server/)         |
+| `masque-client`  | [Klien MASQUE](/configuration/endpoint/masque-client/)        |
+| `masque-server`  | [Server MASQUE](/configuration/endpoint/masque-server/)       |
+
+#### tag
+
+Tag endpoint.

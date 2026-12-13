@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="sing-box 1.12.0 sürümünden itibaren" />
+
+### Yapı [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Alanlar [#fields]
+
+#### interface
+
+Dinlenecek arayüzün adı.
+
+Belirtilmezse varsayılan arayüz kullanılır.
+
+### Dial alanları [#dial-fields]
+
+Ayrıntılar için [Dial alanları](/configuration/shared/dial/) bölümüne bakın.

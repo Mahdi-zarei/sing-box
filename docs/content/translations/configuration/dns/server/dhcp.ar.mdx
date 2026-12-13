@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="منذ sing-box 1.12.0" />
+
+### الهيكل [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### الحقول [#fields]
+
+#### interface
+
+اسم الواجهة التي يُستمَع عليها.
+
+إذا حُذف، تُستخدم الواجهة الافتراضية.
+
+### حقول الاتصال [#dial-fields]
+
+راجع [حقول الاتصال](/configuration/shared/dial/) للتفاصيل.

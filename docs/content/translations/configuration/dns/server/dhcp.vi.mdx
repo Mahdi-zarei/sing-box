@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Kể từ sing-box 1.12.0" />
+
+### Cấu trúc
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Các trường
+
+#### interface
+
+Tên giao diện để lắng nghe. 
+
+Nếu bỏ qua, giao diện mặc định sẽ được sử dụng.
+
+### Trường Dial
+
+Xem [Trường Dial](/configuration/shared/dial/) để biết chi tiết. 

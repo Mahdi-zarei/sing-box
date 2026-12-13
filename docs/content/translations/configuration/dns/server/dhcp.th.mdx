@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="ตั้งแต่ sing-box 1.12.0" />
+
+### โครงสร้าง
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### ฟิลด์
+
+#### interface
+
+ชื่ออินเทอร์เฟซที่จะรับฟัง 
+
+หากไม่ระบุ จะใช้อินเทอร์เฟซเริ่มต้น
+
+### ฟิลด์ Dial
+
+ดูรายละเอียดที่ [ฟิลด์ Dial](/configuration/shared/dial/) 

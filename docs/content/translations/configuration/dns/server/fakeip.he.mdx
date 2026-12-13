@@ -1,0 +1,33 @@
+---
+title: Fake IP
+---
+
+<Callout type="info" title="החל מ-sing-box 1.12.0" />
+
+### מבנה [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "fakeip",
+        "tag": "",
+
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "2001:2::/48"
+      }
+    ]
+  }
+}
+```
+
+### שדות [#fields]
+
+#### inet4_range
+
+טווח כתובות IPv4 עבור FakeIP.
+
+#### inet6_range
+
+טווח כתובות IPv6 עבור FakeIP.

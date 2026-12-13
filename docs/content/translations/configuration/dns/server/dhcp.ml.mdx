@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="sing-box 1.12.0 മുതൽ" />
+
+### ഘടന
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### ഫീൽഡുകൾ
+
+#### interface
+
+ലിസൺ ചെയ്യേണ്ട ഇന്റർഫേസ് നാമം.
+
+ഒഴിവാക്കിയാൽ, സ്ഥിരസ്ഥിതി ഇന്റർഫേസ് ഉപയോഗിക്കും.
+
+### ഡയൽ ഫീൽഡുകൾ
+
+വിശദാംശങ്ങൾക്ക് [ഡയൽ ഫീൽഡുകൾ](/configuration/shared/dial/) കാണുക.

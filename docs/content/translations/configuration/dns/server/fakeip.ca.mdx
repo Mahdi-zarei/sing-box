@@ -1,0 +1,33 @@
+---
+title: Fake IP
+---
+
+<Callout type="info" title="Des de sing-box 1.12.0" />
+
+### Estructura [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "fakeip",
+        "tag": "",
+
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "2001:2::/48"
+      }
+    ]
+  }
+}
+```
+
+### Camps [#fields]
+
+#### inet4_range
+
+Interval d’adreces IPv4 per a FakeIP.
+
+#### inet6_range
+
+Interval d’adreces IPv6 per a FakeIP.

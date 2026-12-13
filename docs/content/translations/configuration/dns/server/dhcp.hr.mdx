@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="Od verzije sing-box 1.12.0" />
+
+### Struktura
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### Polja
+
+#### interface
+
+Naziv sučelja na kojem se osluškuje. 
+
+Ako je izostavljeno, koristi se zadano sučelje.
+
+### Polja za povezivanje
+
+Pojedinosti potražite u [Polja za povezivanje](/configuration/shared/dial/). 

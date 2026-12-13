@@ -1,0 +1,42 @@
+---
+title: Resolved
+---
+
+<Callout type="info" title="از sing-box 1.12.0" />
+
+سرویس Resolved یک سرویس DBUS جعلی systemd-resolved است که تنظیمات DNS را از برنامه‌های دیگر
+(مانند NetworkManager) دریافت می‌کند و تفکیک DNS ارائه می‌دهد.
+
+همچنین ببینید: [سرور DNS از نوع Resolved](/configuration/dns/server/resolved/)
+
+### ساختار [#structure]
+
+```json
+{
+  "type": "resolved",
+  
+  ... // Listen Fields
+}
+```
+
+### فیلدهای Listen [#listen-fields]
+
+برای جزئیات، [فیلدهای Listen](/configuration/shared/listen/) را ببینید.
+
+### فیلدها [#fields]
+
+#### listen
+
+**الزامی**
+
+Listen address.
+
+به‌طور پیش‌فرض از `127.0.0.53` استفاده می‌شود.
+
+#### listen_port
+
+**الزامی**
+
+Listen port.
+
+به‌طور پیش‌فرض از `53` استفاده می‌شود.

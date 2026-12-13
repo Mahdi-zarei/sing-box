@@ -1,0 +1,38 @@
+---
+title: Endpoint
+---
+
+<Callout type="info" title="A sing-box 1.11.0 verziója óta" />
+
+Az endpoint olyan protokoll, amely inbound és outbound viselkedéssel is rendelkezik.
+
+### Szerkezet [#structure]
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "",
+      "tag": ""
+    }
+  ]
+}
+```
+
+### Mezők [#fields]
+
+| Típus            | Formátum                                |
+|------------------|-----------------------------------------|
+| `wireguard`      | [WireGuard](/configuration/endpoint/wireguard/)               |
+| `tailscale`      | [Tailscale](/configuration/endpoint/tailscale/)               |
+| `openconnect`    | [OpenConnect-kliens](/configuration/endpoint/openconnect/)    |
+| `openvpn-client` | [OpenVPN-kliens](/configuration/endpoint/openvpn-client/)     |
+| `openvpn-server` | [OpenVPN-kiszolgáló](/configuration/endpoint/openvpn-server/) |
+| `ikev2-client`   | [IKEv2-kliens](/configuration/endpoint/ikev2-client/)         |
+| `ikev2-server`   | [IKEv2-kiszolgáló](/configuration/endpoint/ikev2-server/)     |
+| `masque-client`  | [MASQUE-kliens](/configuration/endpoint/masque-client/)       |
+| `masque-server`  | [MASQUE-kiszolgáló](/configuration/endpoint/masque-server/)   |
+
+#### tag
+
+Az endpoint címkéje.

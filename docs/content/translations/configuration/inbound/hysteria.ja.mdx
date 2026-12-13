@@ -1,0 +1,130 @@
+---
+title: Hysteria
+---
+
+### 構造
+
+```json
+{
+  "type": "hysteria",
+  "tag": "hysteria-in",
+  
+  ... // リッスンフィールド
+
+  "up": "100 Mbps",
+  "up_mbps": 100,
+  "down": "100 Mbps",
+  "down_mbps": 100,
+  "obfs": "fuck me till the daylight",
+
+  "users": [
+    {
+      "name": "sekai",
+      "auth": "",
+      "auth_str": "password"
+    }
+  ],
+  
+  "tls": {},
+
+  ... // QUICフィールド
+
+  // 非推奨
+
+  "recv_window_conn": 0,
+  "recv_window_client": 0,
+  "max_conn_client": 0,
+  "disable_mtu_discovery": false
+}
+```
+
+### リッスンフィールド
+
+詳細は[リッスンフィールド](/configuration/shared/listen/)を参照してください。
+
+### フィールド
+
+#### up, down
+
+**必須**
+
+形式: `[Integer] [Unit]` 例: `100 Mbps, 640 KBps, 2 Gbps`
+
+サポートされている単位（大文字と小文字を区別。b = ビット、B = バイト、8b=1B）:
+
+    bps (bits per second)
+    Bps (bytes per second)
+    Kbps (kilobits per second)
+    KBps (kilobytes per second)
+    Mbps (megabits per second)
+    MBps (megabytes per second)
+    Gbps (gigabits per second)
+    GBps (gigabytes per second)
+    Tbps (terabits per second)
+    TBps (terabytes per second)
+
+#### up_mbps, down_mbps
+
+**必須**
+
+Mbps単位の`up, down`。
+
+#### obfs
+
+難読化パスワード。
+
+#### users
+
+Hysteriaユーザ。
+
+#### users.auth
+
+Base64形式の認証パスワード。
+
+#### users.auth_str
+
+認証パスワード。
+
+#### tls
+
+**必須**
+
+TLS設定。[TLS](/configuration/shared/tls/#インバウンド)を参照してください。
+
+### QUICフィールド
+
+詳細は[QUICフィールド](/configuration/shared/quic/)を参照してください。
+
+### 非推奨フィールド
+
+#### recv_window_conn
+
+<Callout type="error" title="sing-box 1.14.0で非推奨">
+
+代わりにQUICフィールドの`stream_receive_window`を使用してください。
+
+</Callout>
+
+#### recv_window_client
+
+<Callout type="error" title="sing-box 1.14.0で非推奨">
+
+代わりにQUICフィールドの`connection_receive_window`を使用してください。
+
+</Callout>
+
+#### max_conn_client
+
+<Callout type="error" title="sing-box 1.14.0で非推奨">
+
+代わりにQUICフィールドの`max_concurrent_streams`を使用してください。
+
+</Callout>
+
+#### disable_mtu_discovery
+
+<Callout type="error" title="sing-box 1.14.0で非推奨">
+
+代わりにQUICフィールドの`disable_path_mtu_discovery`を使用してください。
+
+</Callout>

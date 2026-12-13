@@ -1,0 +1,42 @@
+---
+title: Resolved
+---
+
+<Callout type="info" title="Sejak sing-box 1.12.0" />
+
+Perkhidmatan Resolved ialah perkhidmatan D-Bus systemd-resolved palsu untuk menerima tetapan DNS daripada program lain
+(contohnya NetworkManager) dan menyediakan penyelesaian DNS.
+
+Lihat juga: [Pelayan DNS Resolved](/configuration/dns/server/resolved/)
+
+### Struktur [#structure]
+
+```json
+{
+  "type": "resolved",
+  
+  ... // Listen Fields
+}
+```
+
+### Medan Dengar [#listen-fields]
+
+Lihat [Medan Dengar](/configuration/shared/listen/) untuk butiran.
+
+### Medan [#fields]
+
+#### listen
+
+**Wajib**
+
+Alamat pendengaran.
+
+`127.0.0.53` akan digunakan secara lalai.
+
+#### listen_port
+
+**Wajib**
+
+Port pendengaran.
+
+`53` akan digunakan secara lalai.

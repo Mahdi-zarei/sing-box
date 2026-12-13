@@ -1,0 +1,38 @@
+---
+title: Endpoint
+---
+
+<Callout type="info" title="sing-box 1.11.0:sta alkaen" />
+
+Endpoint on protokolla, jolla on sekä inbound- että outbound-toiminta.
+
+### Rakenne [#structure]
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "",
+      "tag": ""
+    }
+  ]
+}
+```
+
+### Kentät [#fields]
+
+| Tyyppi | Muoto |
+|------------------|-----------------------------------------|
+| `wireguard`      | [WireGuard](/configuration/endpoint/wireguard/)               |
+| `tailscale`      | [Tailscale](/configuration/endpoint/tailscale/)               |
+| `openconnect` | [OpenConnect-asiakas](/configuration/endpoint/openconnect/) |
+| `openvpn-client` | [OpenVPN-asiakas](/configuration/endpoint/openvpn-client/) |
+| `openvpn-server` | [OpenVPN-palvelin](/configuration/endpoint/openvpn-server/) |
+| `ikev2-client` | [IKEv2-asiakas](/configuration/endpoint/ikev2-client/) |
+| `ikev2-server` | [IKEv2-palvelin](/configuration/endpoint/ikev2-server/) |
+| `masque-client` | [MASQUE-asiakas](/configuration/endpoint/masque-client/) |
+| `masque-server` | [MASQUE-palvelin](/configuration/endpoint/masque-server/) |
+
+#### tag
+
+Endpointin tunniste.

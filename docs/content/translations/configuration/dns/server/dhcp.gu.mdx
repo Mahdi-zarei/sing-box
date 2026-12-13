@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="sing-box 1.12.0 થી" />
+
+### માળખું [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### ફીલ્ડ [#fields]
+
+#### interface
+
+લિસન કરવા માટે ઇન્ટરફેસનું નામ. 
+
+ખાલી છોડવામાં આવે તો ડિફૉલ્ટ ઇન્ટરફેસનો ઉપયોગ થાય છે.
+
+### ડાયલ ફીલ્ડ [#dial-fields]
+
+વિગતો માટે [ડાયલ ફીલ્ડ](/configuration/shared/dial/) જુઓ. 

@@ -1,0 +1,29 @@
+---
+title: Default
+---
+
+<Callout type="info" title="sing-box 1.14.0 以降" />
+
+既存のネットワーク名前空間にアタッチします。
+
+### 構造
+
+```json
+{
+  "network_namespaces": [
+    {
+      "type": "default", // optional
+      "tag": "",
+      "path": ""
+    }
+  ]
+}
+```
+
+### フィールド
+
+#### path
+
+**必須**
+
+ネットワーク名前空間の名前またはパス。例：`sing`、`/run/netns/sing`。

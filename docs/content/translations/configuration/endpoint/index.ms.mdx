@@ -1,0 +1,38 @@
+---
+title: Titik Akhir
+---
+
+<Callout type="info" title="Sejak sing-box 1.11.0" />
+
+Titik akhir ialah protokol yang mempunyai tingkah laku inbound dan outbound.
+
+### Struktur [#structure]
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "",
+      "tag": ""
+    }
+  ]
+}
+```
+
+### Medan [#fields]
+
+| Jenis            | Format                                  |
+|------------------|-----------------------------------------|
+| `wireguard`      | [WireGuard](/configuration/endpoint/wireguard/)               |
+| `tailscale`      | [Tailscale](/configuration/endpoint/tailscale/)               |
+| `openconnect`    | [Klien OpenConnect](/configuration/endpoint/openconnect/)    |
+| `openvpn-client` | [Klien OpenVPN](/configuration/endpoint/openvpn-client/)     |
+| `openvpn-server` | [Pelayan OpenVPN](/configuration/endpoint/openvpn-server/)     |
+| `ikev2-client`   | [Klien IKEv2](/configuration/endpoint/ikev2-client/)         |
+| `ikev2-server`   | [Pelayan IKEv2](/configuration/endpoint/ikev2-server/)         |
+| `masque-client`  | [Klien MASQUE](/configuration/endpoint/masque-client/)       |
+| `masque-server`  | [Pelayan MASQUE](/configuration/endpoint/masque-server/)       |
+
+#### tag
+
+Tag titik akhir.

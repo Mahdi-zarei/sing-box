@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="sing-box 1.12.0以降" />
+
+### 構造
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### フィールド
+
+#### interface
+
+リッスンするネットワークインターフェイス名。
+
+デフォルトでは、デフォルトインターフェイスが使用されます。
+
+### ダイヤルフィールド
+
+詳しくは[ダイヤルフィールド](/configuration/shared/dial/)を参照してください。

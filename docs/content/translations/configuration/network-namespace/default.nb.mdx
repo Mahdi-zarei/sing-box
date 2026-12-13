@@ -1,0 +1,29 @@
+---
+title: Default
+---
+
+<Callout type="info" title="Siden sing-box 1.14.0" />
+
+Koble til et eksisterende nettverksnavnerom.
+
+### Struktur [#structure]
+
+```json
+{
+  "network_namespaces": [
+    {
+      "type": "default", // optional
+      "tag": "",
+      "path": ""
+    }
+  ]
+}
+```
+
+### Felt [#fields]
+
+#### path
+
+**Påkrevd**
+
+Navn på eller sti til nettverksnavnerommet, for eksempel `sing` eller `/run/netns/sing`.

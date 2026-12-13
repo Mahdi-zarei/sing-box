@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="sing-box 1.12.0 سے" />
+
+### ساخت [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### فیلڈز [#fields]
+
+#### interface
+
+سننے کے لیے انٹرفیس کا نام۔ 
+
+اگر چھوڑ دیا جائے تو ڈیفالٹ انٹرفیس استعمال ہوتا ہے۔
+
+### ڈائل فیلڈز [#dial-fields]
+
+تفصیلات کے لیے [ڈائل فیلڈز](/configuration/shared/dial/) دیکھیں۔ 

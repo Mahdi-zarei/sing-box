@@ -1,0 +1,38 @@
+---
+title: Endpoint
+---
+
+<Callout type="info" title="החל מ-sing-box 1.11.0" />
+
+‏Endpoint הוא פרוטוקול בעל התנהגות של Inbound ו-Outbound כאחד.
+
+### מבנה [#structure]
+
+```json
+{
+  "endpoints": [
+    {
+      "type": "",
+      "tag": ""
+    }
+  ]
+}
+```
+
+### שדות [#fields]
+
+| סוג              | פורמט                                   |
+|------------------|-----------------------------------------|
+| `wireguard`      | [WireGuard](/configuration/endpoint/wireguard/)               |
+| `tailscale`      | [Tailscale](/configuration/endpoint/tailscale/)               |
+| `openconnect`    | [לקוח OpenConnect](/configuration/endpoint/openconnect/)      |
+| `openvpn-client` | [לקוח OpenVPN](/configuration/endpoint/openvpn-client/)       |
+| `openvpn-server` | [שרת OpenVPN](/configuration/endpoint/openvpn-server/)        |
+| `ikev2-client`   | [לקוח IKEv2](/configuration/endpoint/ikev2-client/)           |
+| `ikev2-server`   | [שרת IKEv2](/configuration/endpoint/ikev2-server/)            |
+| `masque-client`  | [לקוח MASQUE](/configuration/endpoint/masque-client/)         |
+| `masque-server`  | [שרת MASQUE](/configuration/endpoint/masque-server/)          |
+
+#### tag
+
+ה-tag של ה-Endpoint.

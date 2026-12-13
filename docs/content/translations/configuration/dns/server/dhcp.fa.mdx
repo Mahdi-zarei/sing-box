@@ -1,0 +1,36 @@
+---
+title: DHCP
+---
+
+<Callout type="info" title="از sing-box 1.12.0" />
+
+### ساختار [#structure]
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "type": "dhcp",
+        "tag": "",
+
+        "interface": "",
+        
+        // Dial Fields
+      }
+    ]
+  }
+}
+```
+
+### فیلدها [#fields]
+
+#### interface
+
+نام رابطی که روی آن شنود می‌شود.
+
+اگر حذف شود، از رابط پیش‌فرض استفاده می‌شود.
+
+### فیلدهای Dial [#dial-fields]
+
+برای جزئیات، [فیلدهای Dial](/configuration/shared/dial/) را ببینید.
